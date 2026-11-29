@@ -77,5 +77,24 @@
   "workPackages": {
     "done": 2,
     "total": 8
+  },
+  "latestReadBack": {
+    "date": "2026-11-29",
+    "candidateHead": "91fe7b67225fdc12ed9e0229d205a5700ac2cb0e",
+    "run": "https://github.com/hu-qi/arkcompat/actions/runs/45619127963",
+    "passedJobs": 8,
+    "totalJobs": 8,
+    "checkedOutCommit": "d6c952cb61a736edfb71c7e6c726ab2edba74b05",
+    "artifactVerified": true,
+    "pinnedManifestMatchesCheckout": true,
+    "canonicalExportMatchesPin": true,
+    "rejectionStdoutBytes": 0,
+    "rejectionDiagnosticMatches": true,
+    "recoveryByteIdentical": true,
+    "localTestFiles": 42,
+    "localTestsPassed": 620,
+    "requiredContexts": 6,
+    "strict": true,
+    "administratorsEnforced": true
   }
 }
