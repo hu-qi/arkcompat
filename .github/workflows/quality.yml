@@ -29,6 +29,8 @@ jobs:
           node-version: "24"
       - name: Validate Markdown references and project contract
         run: node scripts/validate-docs.mjs
+      - name: Verify engineering evidence integrity and retained runtime identity
+        run: node scripts/verify-engineering-delivery.mjs
 
   actionlint:
     name: actionlint

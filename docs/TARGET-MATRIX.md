@@ -1,6 +1,8 @@
 # Target & Surface Delivery Matrix · ArkCompat (Stage 1 / Issue #1)
 
-**Status:** Candidate matrix drafted 2026-11-12 for owner sign-off under [DECISIONS](DECISIONS.md) (`D-01`, `D-05`, `D-09`). HarmonyOS **6.0.0 / API 20** is the confirmed minimum engineering floor; rows marked `Pending` are **not** claimed supported.
+> **现行工程交付口径（2026-11-29）：** 按项目负责人本轮指示，完成实现与工程验证即可交付；正式验收、独立准确率评分和验收签字不阻塞工程完成。现行 E1–E8 清单、证据与复现步骤见[工程交付记录](ENGINEERING-DELIVERY.md)。本文原 A1–A8、待签/待验收项及旧提交数字保留为历史验收计划，不再作为当前工程进度分母。
+
+**Historical acceptance status:** Candidate matrix drafted 2026-11-12 for owner sign-off under [DECISIONS](DECISIONS.md) (`D-01`, `D-05`, `D-09`). HarmonyOS **6.0.0 / API 20** is the confirmed minimum engineering floor; rows marked `Pending` are **not** claimed supported.
 
 ## 1. Target Runtime & HarmonyOS Matrix (A4)
 

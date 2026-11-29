@@ -1,5 +1,7 @@
 # ArkCompat Roadmap
 
+> **Current engineering delivery definition · 2026-11-29:** The owner now defines completion as implemented functionality plus engineering verification, without formal acceptance/signatures as blockers. The E1–E8 checklist and reproducible evidence in [Engineering delivery](docs/ENGINEERING-DELIVERY.md) are the current progress denominator. The original acceptance milestones below remain historical/separate and do not determine engineering completion.
+
 > Version: draft 0.1 · drafted 2026-11-02 · first acceptance deadline: **2026-12-23**.
 >
 > **Status legend:** ◻ planned · ▶ active · ✓ verified · ⛔ blocked. All milestones below are **proposed delivery targets**, not completed work or commitments by Huawei.
@@ -10,7 +12,7 @@ One TypeScript-first, evidence-based compatibility analysis engine serving **CLI
 
 **Success is quality, not the number of demos.** No entry point may claim "supported" without smoke tests, versioned artifacts and parity checks. If implementation risk exceeds the deadline, raise an explicit scope/acceptance decision rather than silently relaxing verification.
 
-## First release milestones
+## Original acceptance milestones (separate from engineering completion)
 
 | Milestone | Dates (2026) | Deliverables | Exit gate |
 |---|---|---|---|

@@ -1,0 +1,69 @@
+{
+  "releaseCommit": "f3c57e0e5f19832a9acf8111669f21377f9af46b",
+  "releaseTag": "v0.1.1",
+  "runtimeVersion": "0.1.1",
+  "unchangedSinceRelease": true,
+  "bindings": [
+    {
+      "path": "apps",
+      "object": "e55f79f2e26e93e477388c4ca3c9c75c1ea9632e"
+    },
+    {
+      "path": "packages",
+      "object": "9061a38732609979ff3e3070d4c6805ec595f08d"
+    },
+    {
+      "path": ".github/actions",
+      "object": "a8e7990d03f54154e931e54e3409c4c1ee0ea6d2"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "object": "c8d6107fcb37a99daef4c4f5d18d138760db7ca8"
+    },
+    {
+      "path": "data/knowledge",
+      "object": "903b58d8eb0039a320f122f36564f647fa834a4b"
+    },
+    {
+      "path": "data/rules",
+      "object": "bf2db02a8e85bbd7a908ffd78ed455501c8895ef"
+    },
+    {
+      "path": "scripts/package-cli.mjs",
+      "object": "742c6a4101d343d8cb51478f2c98f9ae25987918"
+    },
+    {
+      "path": "scripts/package-deveco.mjs",
+      "object": "277ed8cfce072b4cb1ed1672159f11eccd4ccf21"
+    },
+    {
+      "path": "scripts/package-release.mjs",
+      "object": "ec9133fdb9f7a9edcf7cdd1a2a80f9a471383010"
+    },
+    {
+      "path": "scripts/package-vscode.mjs",
+      "object": "5f5f37884745a67342c667ecf18fe54a7dba4fa1"
+    },
+    {
+      "path": "scripts/verify-release.mjs",
+      "object": "db2cb119dd252ba2b40e9db0e4eaf639ed0b5ddf"
+    },
+    {
+      "path": "scripts/deterministic-tar.mjs",
+      "object": "54a386fabd93d6d8a6870aa15a90d14821cb2149"
+    },
+    {
+      "path": "scripts/runtime-sbom.mjs",
+      "object": "38e0fbd8e1cf2819720c51b8587994c824ccf7a2"
+    },
+    {
+      "path": "scripts/runtime-notices.mjs",
+      "object": "3aa43313d0ffe0b5c0c9fc945278acb814f869b2"
+    },
+    {
+      "path": "scripts/validate-runtime-provenance.mjs",
+      "object": "d586489a0a37781d71a7654e33c4a53cf79517b3"
+    }
+  ],
+  "scope": "Application/core/adapter and packaging source identity only. Documentation, quality workflow and evidence tooling have advanced; no new IDE installation is claimed."
+}

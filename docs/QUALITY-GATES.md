@@ -1,5 +1,7 @@
 # Quality and Acceptance Plan · ArkCompat
 
+> **Engineering delivery update · 2026-11-29:** The owner defines completion as implemented, documented functionality with passing engineering verification. [Engineering delivery](ENGINEERING-DELIVERY.md) defines E1–E8 and the supported boundaries. Original independent accuracy targets and formal acceptance records below remain separate; they do not block engineering delivery. Build, test, security, package and actual-use checks remain required.
+
 **Status:** Product thresholds confirmed by the project requester on 2026-11-07. Evaluation methodology, independent labels, target profiles and adjudication remain pending. Initial delivery **2026-12-23**.
 
 ## Official requirements (preserve wording/threshold)
