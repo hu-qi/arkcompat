@@ -68,7 +68,7 @@
 |    3 | 扫描、知识库和产品闭环 | 基础实现已具备；真实 reviewed 数据、授权项目和 holdout 待提供          | 第 2 项与获准输入       | 真实项目演练、reviewed 知识快照、完整指标                |
 |    4 | 多入口交付与 parity    | CLI、VSIX、DevEco、Web、MCP、CI 已有局部 smoke                         | 第 2、3 项              | 各入口安装/恢复/卸载日志与 parity 报告                   |
 |    5 | 独立验收与整改         | 无正式评分                                                             | 第 2–4 项               | 冻结 manifest、完整混淆矩阵、安全/性能/运行时报告        |
-|    6 | 正式发布与交接         | v0.1.0 工程预览已发布但制品有 P1 缺陷；修复未发布，正式验收未完成        | 第 5 项、修复评审/CI 和 S-09/S-10 | 可下载且可重现的修复制品、签名/校验和、三远端读回、交接单 |
+|    6 | 正式发布与交接         | v0.1.1 工程预览补丁已发布并完成下载验证；正式验收未完成        | 第 5 项、修复评审/CI 和 S-09/S-10 | 可下载且可重现的修复制品、签名/校验和、三远端读回、交接单 |
 
 `READY` 表示工程输入已经具备；`GATED` 表示下一步依赖具名签字、外部数据、
 目标运行时或发布授权；`BLOCKED` 仅用于已确认的前置条件失败，并必须记录原因
@@ -85,7 +85,7 @@
 | [#6](https://github.com/hu-qi/arkcompat/issues/6) M4 多入口     | 已承诺入口可安装并语义一致                            | CLI、VSIX、DevEco、Web、MCP、CI 局部 smoke                                          | 公开分发、完整 parity、恢复/卸载/回滚、受支持宿主矩阵                   | 冻结入口范围后建立 canonical parity fixture   | 每个承诺入口都能安装、运行、恢复和卸载，finding 语义一致                           |
 | [#7](https://github.com/hu-qi/arkcompat/issues/7) M5 验收与安全 | 正式指标、运行时、安全、性能与验收包                  | 回归、评测骨架、API 20 局部运行时、安全边界                                         | 独立 holdout、冻结运行时矩阵、完整安全/性能/许可审查、最终裁定          | M5-05 与 M5-07                                | 四项指标达标；目标运行时通过；无阻断缺陷；裁定人签署验收包                         |
 | [#8](https://github.com/hu-qi/arkcompat/issues/8) M6 发布       | 可复现安装、指标、制品与交接                          | 可重建 CLI/VSIX、SBOM/通知/哈希机制                                                 | 验收签字、签名/信任、tag/release、下载 smoke、双远端同步                | 完成 #3–#7 与 #11 适用门禁后冻结 candidate    | 验收方能在干净环境复现；GitHub 与 AtomGit 的代码和制品一致                         |
-| [#11](https://github.com/hu-qi/arkcompat/issues/11) CI          | 合并门禁覆盖代码、评测、provenance、parity 和 release | 5 个必需 CI job、分支保护、Stage 0/1                                                | Stage 2 的 benchmark、provenance、shipped-surface parity、release smoke | 在依赖产物冻结后新增门禁和失败拦截探针        | 坏代码、坏数据、入口不一致和坏制品都能被必需检查阻断                               |
+| [#11](https://github.com/hu-qi/arkcompat/issues/11) CI          | 合并门禁覆盖代码、评测、provenance、parity 和 release | 8 个必需 CI job、分支保护、Stage 0/1、离线快照及双平台制品探针                                                | 独立 benchmark、真实来源/评审、完整宿主 parity、DevEco/签名/发布后门禁 | 在依赖产物冻结后新增门禁和失败拦截探针        | 坏代码、坏数据、入口不一致和坏制品都能被必需检查阻断                               |
 
 ## 4. 当前工程队列
 
@@ -107,7 +107,7 @@
 **工程完成：** 包脚本执行数为 0；资源上限和错误行为有回归测试。独立安全复核
 仍作为正式验收门禁保留，不能用本地回归替代。
 
-R-02 至 R-04 与 `READY-ENG-01` 已完成工程切片。2026-11-25 追加 #11 的[离线规则/知识门禁](DATA-SNAPSHOT-GATE.md)：2/2 自带快照通过结构、固定哈希、规范化导出和 candidate-only 检查，CI 篡改拒绝与恢复证据已保留，新增必需检查已读回。独立标签、真实项目验收及整体 Stage 2 门禁仍未闭环。
+R-02 至 R-04 与 `READY-ENG-01` 已完成工程切片。2026-11-25 追加 #11 的[离线规则/知识门禁](DATA-SNAPSHOT-GATE.md)：2/2 自带快照通过结构、固定哈希、规范化导出和 candidate-only 检查，CI 篡改拒绝与恢复证据已保留，新增必需检查已读回。独立标签、真实项目验收及整体 Stage 2 门禁仍未闭环。2026-11-29 追加[发布制品门禁](RELEASE-INTEGRITY-GATE.md)：Linux/macOS 两项检查成为必需门禁，6/6 损坏、缺失和意外制品探针通过，恢复后 CLI/Web smoke 与原输出一致；完整 Stage 2 和正式验收仍未完成。
 
 ### R-01 · M3-04：CLI beta 安装、升级、离线与恢复（工程切片已完成）
 
