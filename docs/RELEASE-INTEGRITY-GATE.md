@@ -16,7 +16,7 @@ Both platform artifacts retain the three rejection stdout/stderr pairs, `recover
 
 ## Required checks and remaining scope
 
-Add these two exact job contexts, bound to GitHub Actions app 15368, only after real PR runs demonstrate success and downloaded evidence is verified. Preserve the existing six required contexts, strict up-to-date enforcement and administrator enforcement. Read back protection and observe the PR blocked while the required checks are pending; YAML alone does not enforce merging policy.
+Run [46277920932](https://github.com/hu-qi/arkcompat/actions/runs/46277920932) passed all 8/8 jobs. Downloaded evidence confirms both runners passed all three rejection cases, restored smoke and byte-identical recovery; every retained artifact hash matches its verifier output. The two exact release contexts are now required and bound to GitHub Actions app 15368. Protection read-back confirms the previous six contexts are retained, strict up-to-date and administrator enforcement remain enabled, and every other protection field is unchanged. See [CI and protection evidence](evidence/release-integrity-gate-2026-11-29/ci-and-protection.json). Observe the final PR blocked while required checks are pending and verify its final head before merging; YAML alone does not enforce merging policy.
 
 Engineering coverage here is two hosted-runner packaging jobs and three negative cases on each. It is not all-surface parity or the complete Issue #11 release gate: DevEco packaging/host verification, public download verification, signing/trust, independent benchmark and final adjudication remain separate. Work packages remain 2/8 (25%); formal acceptance remains 0/5 (0%).
 
