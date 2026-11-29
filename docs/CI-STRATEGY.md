@@ -1,5 +1,7 @@
 # Continuous Integration & Delivery Strategy
 
+The [release integrity rehearsal gate](RELEASE-INTEGRITY-GATE.md) adds damaged/missing/unexpected-artifact rejection and restored CLI/Web smoke to both existing release-package jobs. Actual CI evidence and branch-protection read-back are required before describing these contexts as mandatory; this remains a packaging rehearsal, not formal acceptance or publication.
+
 **Status:** Proposal and staged implementation · 2026-11-02 · [M0 issue #11](https://github.com/hu-qi/arkcompat/issues/11)
 
 ## Decision

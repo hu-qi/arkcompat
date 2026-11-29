@@ -273,6 +273,7 @@ jobs:
           mkdir -p "$evidence"
           cp "$RUNNER_TEMP/release-a/SHA256SUMS" "$evidence/SHA256SUMS"
           cp "$RUNNER_TEMP/verify-a.json" "$RUNNER_TEMP/verify-b.json" "$evidence/"
+          git rev-parse HEAD > "$evidence/checked-out-commit.txt"
           {
             echo "runner=${{ matrix.os }}"
             echo "node=$(node --version)"
@@ -280,6 +281,32 @@ jobs:
             echo "vsce=$("$VSCE_PATH" --version)"
             echo "deveco=absent-hosted-runner"
           } > "$evidence/toolchain.txt"
+      - name: Reject damaged, missing and unexpected artifacts, then recover
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/release-evidence"
+          probe="$RUNNER_TEMP/release-b"
+          expect_rejection() {
+            local case_name="$1" diagnostic="$2"
+            if node scripts/verify-release.mjs "$probe" --deveco-expected=no > "$evidence/$case_name.stdout" 2> "$evidence/$case_name.stderr"; then
+              echo "Invalid release incorrectly passed: $case_name" >&2
+              exit 1
+            fi
+            test ! -s "$evidence/$case_name.stdout"
+            grep -Fq "$diagnostic" "$evidence/$case_name.stderr"
+          }
+          printf '\n' >> "$probe/arkcompat-cli-portable.tar.gz"
+          expect_rejection damaged 'SHA256SUMS mismatch: arkcompat-cli-portable.tar.gz'
+          cp "$RUNNER_TEMP/release-a/arkcompat-cli-portable.tar.gz" "$probe/arkcompat-cli-portable.tar.gz"
+          mv "$probe/arkcompat-web.tar.gz" "$RUNNER_TEMP/release-web-probe-backup.tar.gz"
+          expect_rejection missing 'missing: [arkcompat-web.tar.gz]'
+          mv "$RUNNER_TEMP/release-web-probe-backup.tar.gz" "$probe/arkcompat-web.tar.gz"
+          touch "$probe/arkcompat-deveco.zip"
+          expect_rejection unexpected 'unexpected: [arkcompat-deveco.zip]'
+          rm "$probe/arkcompat-deveco.zip"
+          node scripts/verify-release.mjs "$probe" --deveco-expected=no --smoke > "$evidence/recovered.json"
+          cmp "$evidence/verify-b.json" "$evidence/recovered.json"
       - name: Retain release packaging rehearsal, not a release
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
