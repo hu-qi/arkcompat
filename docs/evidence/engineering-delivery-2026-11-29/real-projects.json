@@ -1,0 +1,261 @@
+{
+  "date": "2026-11-29",
+  "scope": "engineering-functional-regression-not-accuracy",
+  "repetitions": 3,
+  "projects": [
+    {
+      "name": "express",
+      "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "subdirectory": ".",
+      "sourceRepository": "https://github.com/expressjs/express",
+      "licenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "95a5762890e5c1c9808921cef095661fc482c5e1f0bba31446ac85595df6237c"
+        }
+      ],
+      "dependencies": 44,
+      "findings": 639,
+      "apiUsages": 187,
+      "sourceFiles": 142,
+      "scanStatuses": [
+        "unknown"
+      ],
+      "reportByteStable": true,
+      "workspaceUnchanged": true,
+      "packageScriptsInvoked": false,
+      "scanExplainAssess": true,
+      "assessmentSha256": "8d1c69943d2fe2decb0eb8c80e7c5e59ca3b8d8b6b9c98927057388d64f8288c",
+      "assessmentTopLevelKeys": [
+        "apiAssessments",
+        "dependencies",
+        "limitations",
+        "scannerVersion",
+        "schemaVersion",
+        "snapshots",
+        "summary",
+        "target"
+      ],
+      "observations": [
+        {
+          "seconds": 0.471,
+          "maxRssBytes": 212336640,
+          "reportSha256": "ecef584326641ca64fc2149664f58a4b5b004774174c15bbd7a88b83fd664c4b"
+        },
+        {
+          "seconds": 0.451,
+          "maxRssBytes": 214204416,
+          "reportSha256": "ecef584326641ca64fc2149664f58a4b5b004774174c15bbd7a88b83fd664c4b"
+        },
+        {
+          "seconds": 0.483,
+          "maxRssBytes": 214220800,
+          "reportSha256": "ecef584326641ca64fc2149664f58a4b5b004774174c15bbd7a88b83fd664c4b"
+        }
+      ],
+      "coverageLimitations": [
+        "commonjs-export-mutation-not-analyzed",
+        "commonjs-exports-not-analyzed",
+        "compatibility-not-evaluated",
+        "excluded-directories-not-analyzed",
+        "gitignore-not-applied",
+        "module-alias-dataflow-not-analyzed",
+        "module-mutations-and-returned-values-not-analyzed",
+        "mutable-module-binding-not-analyzed",
+        "npm-lockfile-missing",
+        "transitive-dependencies-not-analyzed",
+        "unlisted-global-apis-not-analyzed"
+      ],
+      "assessmentSummary": {
+        "dependencies": {
+          "total": 44,
+          "ohpmRelease": 0,
+          "gitcodePort": 0,
+          "pureJs": 0,
+          "missingPort": 0,
+          "unknown": 44,
+          "recommendedSubstitutes": 0
+        },
+        "apis": {
+          "total": 187,
+          "incompatible": 12,
+          "conditional": 0,
+          "potentialRisk": 0,
+          "unknown": 175
+        }
+      }
+    },
+    {
+      "name": "changesets",
+      "commit": "9a035ec36045aeb6141dd0bbac9ab9e3c69ac0bc",
+      "subdirectory": ".",
+      "sourceRepository": "https://github.com/changesets/changesets",
+      "licenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "e39132f5537ddee680881e318c4d2b34b44077f2db24fdd5d437a9c3095c376f"
+        }
+      ],
+      "dependencies": 23,
+      "findings": 5147,
+      "apiUsages": 4261,
+      "sourceFiles": 160,
+      "scanStatuses": [
+        "unknown"
+      ],
+      "reportByteStable": true,
+      "workspaceUnchanged": true,
+      "packageScriptsInvoked": false,
+      "scanExplainAssess": true,
+      "assessmentSha256": "f8949f1763c5b03b781d243fc305ca532c4d1b66b3eb9e162c253d7844cfda9f",
+      "assessmentTopLevelKeys": [
+        "apiAssessments",
+        "dependencies",
+        "limitations",
+        "scannerVersion",
+        "schemaVersion",
+        "snapshots",
+        "summary",
+        "target"
+      ],
+      "observations": [
+        {
+          "seconds": 0.596,
+          "maxRssBytes": 277200896,
+          "reportSha256": "86f7c63992979b8d003544493398c983e320684c65c0f15d940ab6394135c19c"
+        },
+        {
+          "seconds": 0.652,
+          "maxRssBytes": 279314432,
+          "reportSha256": "86f7c63992979b8d003544493398c983e320684c65c0f15d940ab6394135c19c"
+        },
+        {
+          "seconds": 0.661,
+          "maxRssBytes": 234553344,
+          "reportSha256": "86f7c63992979b8d003544493398c983e320684c65c0f15d940ab6394135c19c"
+        }
+      ],
+      "coverageLimitations": [
+        "commonjs-exports-not-analyzed",
+        "compatibility-not-evaluated",
+        "dependency-edge-missing",
+        "dependency-edge-unsupported",
+        "dependency-range-mismatch",
+        "dependency-ranges-partially-validated",
+        "dynamic-import-bindings-not-analyzed",
+        "excluded-directories-not-analyzed",
+        "gitignore-not-applied",
+        "lockfile-install-state-not-verified",
+        "module-alias-dataflow-not-analyzed",
+        "module-mutations-and-returned-values-not-analyzed",
+        "pnpm-peer-conditions-not-verified",
+        "unlisted-global-apis-not-analyzed"
+      ],
+      "assessmentSummary": {
+        "dependencies": {
+          "total": 154,
+          "ohpmRelease": 0,
+          "gitcodePort": 0,
+          "pureJs": 0,
+          "missingPort": 0,
+          "unknown": 154,
+          "recommendedSubstitutes": 0
+        },
+        "apis": {
+          "total": 4261,
+          "incompatible": 210,
+          "conditional": 6,
+          "potentialRisk": 0,
+          "unknown": 4045
+        }
+      }
+    },
+    {
+      "name": "ohpm-ability-feature",
+      "commit": "a826ab0e75fe51d028c1c5af58188e908736b53b",
+      "subdirectory": "code/BasicFeature/Ability/AbilityFeature",
+      "sourceRepository": "https://github.com/openharmony/applications_app_samples",
+      "licenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "dfaa1c5e0761c202d57112b644bab40cd68988fb303668ad37621fa5073466ba"
+        }
+      ],
+      "dependencies": 1,
+      "findings": 200,
+      "apiUsages": 149,
+      "sourceFiles": 15,
+      "scanStatuses": [
+        "unknown"
+      ],
+      "reportByteStable": true,
+      "workspaceUnchanged": true,
+      "packageScriptsInvoked": false,
+      "scanExplainAssess": true,
+      "assessmentSha256": "b89c1e848eb571da9e8facac4707c79848d2726eee89ae602fa6b79fd842487f",
+      "assessmentTopLevelKeys": [
+        "apiAssessments",
+        "dependencies",
+        "limitations",
+        "scannerVersion",
+        "schemaVersion",
+        "snapshots",
+        "summary",
+        "target"
+      ],
+      "observations": [
+        {
+          "seconds": 0.308,
+          "maxRssBytes": 145620992,
+          "reportSha256": "7648e457adecfe377749752d9878f709da7025d78dbf9bf12cc884d8335a9e82"
+        },
+        {
+          "seconds": 0.308,
+          "maxRssBytes": 147013632,
+          "reportSha256": "7648e457adecfe377749752d9878f709da7025d78dbf9bf12cc884d8335a9e82"
+        },
+        {
+          "seconds": 0.307,
+          "maxRssBytes": 146833408,
+          "reportSha256": "7648e457adecfe377749752d9878f709da7025d78dbf9bf12cc884d8335a9e82"
+        }
+      ],
+      "coverageLimitations": [
+        "commonjs-exports-not-analyzed",
+        "compatibility-not-evaluated",
+        "ets-arkui-dsl-not-analyzed",
+        "ets-source-syntax-partially-analyzed",
+        "ets-type-check-partially-analyzed",
+        "excluded-directories-not-analyzed",
+        "gitignore-not-applied",
+        "module-mutations-and-returned-values-not-analyzed",
+        "mutable-module-binding-not-analyzed",
+        "transitive-dependencies-not-analyzed",
+        "unlisted-global-apis-not-analyzed"
+      ],
+      "assessmentSummary": {
+        "dependencies": {
+          "total": 1,
+          "ohpmRelease": 0,
+          "gitcodePort": 0,
+          "pureJs": 0,
+          "missingPort": 0,
+          "unknown": 1,
+          "recommendedSubstitutes": 0
+        },
+        "apis": {
+          "total": 149,
+          "incompatible": 3,
+          "conditional": 0,
+          "potentialRisk": 0,
+          "unknown": 146
+        }
+      }
+    }
+  ],
+  "guardrails": {
+    "maxSecondsPerScan": 30,
+    "maxRssBytesPerScan": 1073741824,
+    "scope": "local engineering smoke on the recorded host; not a cross-host performance guarantee"
+  }
+}

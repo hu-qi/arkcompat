@@ -1,11 +1,13 @@
 # ArkCompat 项目完成计划 · 剩余 issue、验收与发布
 
+> **现行工程交付口径（2026-11-29）：** 按项目负责人本轮指示，完成实现与工程验证即可交付；正式验收、独立准确率评分和验收签字不阻塞工程完成。现行 E1–E8 清单、证据与复现步骤见[工程交付记录](ENGINEERING-DELIVERY.md)。本文原 A1–A8、待签/待验收项及旧提交数字保留为历史验收计划，不再作为当前工程进度分母。
+
 **更新时间：** 2026-11-12
 **目标日期：** 2026-12-23
 **当前 main 基线：** `b6ff4eb2702b90441118880aca88781271cb7a86`
 **PR 检查：** [`READY-ENG-01` PR #116 / 43236623133](https://github.com/hu-qi/arkcompat/actions/runs/43236623133) 五项必需检查通过
 **main 检查：** [43237122871](https://github.com/hu-qi/arkcompat/actions/runs/43237122871) 五项必需 job 全部成功
-**当前工程动作：** A1/A2 与 `READY-ENG-01` 工程切片为 `DONE`；A3–A8 全部 `GATED`，
+**历史工程动作（现行状态见页首工程交付记录）：** A1/A2 与 `READY-ENG-01` 工程切片为 `DONE`；A3–A8 全部 `GATED`，
 正式验收、S-09 和人工签字仍待完成
 **用途：** 把 [#3](https://github.com/hu-qi/arkcompat/issues/3)、
 [#4](https://github.com/hu-qi/arkcompat/issues/4)、

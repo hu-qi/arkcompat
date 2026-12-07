@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-07",
+  "scope": "Point-in-time pnpm audit on the delivery branch, refreshed from the earlier 2026-11-12/2026-11-29 snapshot. Not a guarantee of future vulnerability freedom and not formal acceptance.",
+  "tool": {
+    "command_full": "pnpm audit --json",
+    "command_prod": "pnpm audit --prod --json"
+  },
+  "all_dependency_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 3,
+    "critical": 1
+  },
+  "all_dependency_metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 2,
+      "high": 3,
+      "critical": 1
+    },
+    "dependencies": 243,
+    "devDependencies": 0,
+    "optionalDependencies": 0,
+    "totalDependencies": 243
+  },
+  "production_audit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "dependencies": 25
+  },
+  "production_note": "All current advisories are reachable only through devDependencies (@modelcontextprotocol/client -> cross-spawn; eslint -> minimatch). `pnpm audit --prod` reports no known vulnerabilities; shipped runtime packages are not affected.",
+  "open_dev_advisories": [
+    {
+      "module_name": "cross-spawn",
+      "severity": "critical",
+      "vulnerable_versions": ">=7.0.0 <7.1.0",
+      "patched_versions": ">=7.1.0",
+      "advisory_reference": "- https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m",
+      "findings_paths": [".>@modelcontextprotocol/client>cross-spawn"]
+    },
+    {
+      "module_name": "cross-spawn",
+      "severity": "high",
+      "vulnerable_versions": ">=7.0.4 <7.1.0",
+      "patched_versions": ">=7.1.0",
+      "advisory_reference": "- https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh",
+      "findings_paths": [".>@modelcontextprotocol/client>cross-spawn"]
+    },
+    {
+      "module_name": "cross-spawn",
+      "severity": "high",
+      "vulnerable_versions": ">=7.0.0 <7.1.1",
+      "patched_versions": ">=7.1.1",
+      "advisory_reference": "- https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f",
+      "findings_paths": [".>@modelcontextprotocol/client>cross-spawn"]
+    },
+    {
+      "module_name": "minimatch",
+      "severity": "high",
+      "vulnerable_versions": ">=11.0.0 <=11.0.6",
+      "patched_versions": ">=11.0.7",
+      "advisory_reference": "- https://github.com/isaacs/minimatch/security/advisories/GHSA-cf2h-pxjq-68xw",
+      "findings_paths": [".>eslint>minimatch"]
+    },
+    {
+      "module_name": "minimatch",
+      "severity": "moderate",
+      "vulnerable_versions": ">=7.4.0 <=11.0.7",
+      "patched_versions": ">=11.0.8",
+      "advisory_reference": "- https://github.com/isaacs/minimatch/security/advisories/GHSA-c859-jr93-m5j4",
+      "findings_paths": [".>eslint>minimatch"]
+    },
+    {
+      "module_name": "minimatch",
+      "severity": "moderate",
+      "vulnerable_versions": ">=11.0.3 <=11.0.7",
+      "patched_versions": ">=11.0.8",
+      "advisory_reference": "- https://github.com/isaacs/minimatch/security/advisories/GHSA-hqmv-qgp3-jx75",
+      "findings_paths": [".>eslint>minimatch"]
+    }
+  ],
+  "remediation": "Upgrade via pnpm overrides: cross-spawn >=7.1.1, minimatch >=11.0.8. Dev-scope hardening; does not block engineering delivery and does not change runtime scope."
+}

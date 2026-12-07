@@ -6,31 +6,30 @@
 
 - **策略**：TypeScript First；确定性规则 + 版本化知识库 + 可选 AI 辅助分析。
 - **目标形态**：CLI / VS Code-Cursor / DevEco Studio / Web / MCP / CI/CD，共享同一扫描引擎。
-- **交付时间**：2026-12-23
-- **当前进度**：工程预览补丁 [v0.1.1](https://github.com/hu-qi/arkcompat/releases/tag/v0.1.1) 发布与下载验证 **100%（1/1）**；入口局部一致性 **100%（7/7）**。完整交付工作包 **25%（2/8）**；正式验收 **0%（0/5）**。
-- **进度核对日期**：2026-11-29（宿主原始证据日期：2026-11-24）；发布、局部入口验证、工作包与正式验收分别计数。
+- **工程交付核验日期**：2026-11-29；原 2026-12-23 正式验收计划独立保留。
+- **当前进度：工程交付 100%（E1–E8，8/8）；正式验收 0%（0/5）**。功能实现、工程验证、制品与使用文档已完成；[完成清单与证据](docs/ENGINEERING-DELIVERY.md)。正式验收、独立评分和验收签字不计入本轮工程完成条件，也**不代表已通过**。
+- **验证口径**：完整回归 **628/628**；三真实项目 **9/9** 次重复扫描稳定；既有单 fixture 入口/宿主一致性 **7/7**；两发布后端各 **8/8** 文件下载校验通过。宿主观察日期为 2026-11-24，应用/核心/适配器源码与该发布逐项绑定一致。
 - **发布代码基线**：`f3c57e0e5f19832a9acf8111669f21377f9af46b`（PR #125 合并提交）；发布时 GitHub、AtomGit、GitCode 的 main/tag 已读回一致。[发布主干 CI](https://github.com/hu-qi/arkcompat/actions/runs/45311509077) **7/7 通过**，本地 **608/608 测试**通过。不同形态的 8 个发布文件双构建一致，两个发布后端的下载与 CLI/Web smoke 通过。见[发布说明](docs/RELEASE-0.1.1.md)与[验证证据](docs/evidence/release-0.1.1-2026-11-24/index.md)。
 
-首个验收节点目标 HarmonyOS 6.0.0+，里程碑排期见 [ROADMAP](ROADMAP.md)。
-**[项目总控 TODO](docs/PROJECT-MASTER-TODO.md) 是项目总控与维护总览**，包含文档索引、
-逐项命令、证据路径和 Issue 关闭条件。A1/A2 与 `READY-ENG-01` 工程切片已完成；
-后续工作依次为范围与签字复核、扫描/知识缺口闭环、独立评测、真实项目与入口验收、Stage 2 CI 和发布。
+当前工程交付以 [E1–E8 完成清单](docs/ENGINEERING-DELIVERY.md) 为准；[项目总控 TODO](docs/PROJECT-MASTER-TODO.md) 保留维护索引和原验收计划。项目负责人于 2026-11-29 明确：实现完成、工程验证通过即可作为完整交付物，正式验收不再阻塞交付。原 A1–A8 的 25% 属于旧验收混合口径，不再作为当前工程进度。
 
-已具备：npm、pnpm 和 Yarn 锁文件的部分依赖图、受限 [npm](docs/NPM-WORKSPACES.md)、[pnpm](docs/PNPM-WORKSPACES.md) 与 [Yarn](docs/YARN-WORKSPACES.md) workspace 清单和作用域投影、JS/TS 与部分 ETS 导入/调用清单、JSON/Markdown/SARIF 报告、[本地静态 API 规则评估](docs/LOCAL-API-RULES.md)、[知识库快照导出](docs/KNOWLEDGE-SEMANTICS.md#cli-export)，以及本地 Web、MCP、VS Code、DevEco 和 CI 入口。DevEco 已在 26.0.0.865（macOS arm64）完成本地磁盘安装、加载、报告一致性和编辑器导航验证，公开分发、签名与更新路线仍需落实。Web 与 MCP 可按操作者显式选择的离线快照查询带排除原因和来源的元数据，但不会据此生成替代建议。默认扫描的兼容状态仍为 `unknown`；默认知识库样例为合成数据，公开来源候选快照尚不构成已验证替代关系。真实替代关系、经验证的兼容规则、正式分发和独立验收仍待完成。验证范围与证据见[交付记录](docs/DELIVERY-STATUS.md)。
+已具备：npm、pnpm 和 Yarn 锁文件的部分依赖图、受限 [npm](docs/NPM-WORKSPACES.md)、[pnpm](docs/PNPM-WORKSPACES.md) 与 [Yarn](docs/YARN-WORKSPACES.md) workspace 清单和作用域投影、JS/TS 与部分 ETS 导入/调用清单、JSON/Markdown/SARIF 报告、[本地静态 API 规则评估](docs/LOCAL-API-RULES.md)、[知识库快照导出](docs/KNOWLEDGE-SEMANTICS.md#cli-export)，以及本地 Web、MCP、VS Code、DevEco 和 CI 入口。DevEco 已在 26.0.0.865（macOS arm64）完成本地磁盘安装、加载、报告一致性和编辑器导航验证，采用已验证的磁盘安装路线；市场上架、签名与自动更新属于后续扩展。Web 与 MCP 可按操作者显式选择的离线快照查询带排除原因和来源的元数据，但不会据此生成替代建议。默认扫描的兼容状态仍为 `unknown`；默认知识库样例为合成数据，公开来源候选快照尚不构成已验证替代关系。当前交付包括候选知识数据与可运行的评估/查询工具，不包含已验证的真实替代关系目录；公开市场分发、其他宿主/设备及独立准确率评测属于后续扩展。工程验证范围、复现与维护见[工程交付记录](docs/ENGINEERING-DELIVERY.md)。
 
 > 这里的“已验证”只指所列工程任务与 CI 通过，不代表准确率验收、运行时支持或发布批准；开发者 fixture、模型评审和本地制品不构成正式验收。
 
-2026-11-13 完成证据复核发现 PR #119 的正式验收结论不成立：作者 fixture 不是独立 holdout，入口投影不是宿主实测，生成的签字不能代表实际评审。该结论已撤回，详见 [验收纠正记录](docs/ACCEPTANCE-CORRECTION.md)。用户的全部授权继续有效；实测与正式评分仍需完成。
+2026-11-13 完成证据复核发现 PR #119 的正式验收结论不成立：作者 fixture 不是独立 holdout，入口投影不是宿主实测，生成的签字不能代表实际评审。该结论已撤回，详见 [验收纠正记录](docs/ACCEPTANCE-CORRECTION.md)。用户的全部授权继续有效；该历史撤回不变，后续正式评分独立记录，不计入当前工程交付条件。
 
 ## 进度快照
 
-**百分比口径**：按 [项目总控 TODO](docs/PROJECT-MASTER-TODO.md) 的 A1–A8 八个工作包等权计数，A1 安全边界、A2 供应链审计的工程切片已完成，S-01–S-10 决策已签署确认；其余各项按实测推进。正式验收按四项指标及知识库交付共五项计算。
+**百分比口径**：按[工程交付记录](docs/ENGINEERING-DELIVERY.md) 的 E1–E8 八个工程工作包等权计数，已完成 **8/8（100%）**。正式验收与独立评分保留原记录，不冒称通过，也不阻塞当前工程交付。
 
-本轮已合并的工程增量（局部验证不代表整个 A3–A8 工作包完成，因此工作包计数仍为 2/8）：
+以下为可追溯的工程证据；历史发布、局部入口验证和当前工程工作包分别计数：
 
 | 核对项 | 已验证进度 | 证据与剩余边界 |
 | --- | --- | --- |
-| 合并前 PR CI | **100%（7/7 job）** | PR #125 最终 head `8c1dc55`，run 45311232848；41 文件 / 608 项测试及文档/打包检查通过 |
+| 本地工程交付回归 | **100%（628/628 项测试）** | 43 个测试文件；证据校验负例、功能/安全/报告/入口回归及格式、类型、构建检查通过；[证据](docs/evidence/engineering-delivery-2026-11-29/verification.json) |
+| 三真实项目复跑 | **100%（9/9 次稳定扫描）** | 固定提交 Express、Changesets、OHPM/ETS 样例，各三次扫描并完成 explain/assess；[完整分母与资源观察](docs/evidence/engineering-delivery-2026-11-29/real-projects.json) |
+| 发布时合并前 PR CI | **100%（7/7 job）** | PR #125 最终 head `8c1dc55`，run 45311232848；41 文件 / 608 项测试及文档/打包检查通过 |
 | 本轮入口一致性 | **100%（7/7 个独立入口/宿主）** | CLI、MCP、Web、VS Code、Cursor、CI action 与 DevEco 发布 ZIP 实测匹配同一 fixture 的 4 条 finding；这是局部语义验证 |
 | 合并后主干 CI | **100%（7/7 job）** | 发布提交 `f3c57e0`，run 45311509077 全部通过 |
 | 修复发布 | **100%（1/1 次新补丁发布）** | v0.1.1 已发布至 GitHub 与 AtomGit/GitCode；8 个文件下载校验通过，v0.1.0 保留为历史证据 |
@@ -39,6 +38,8 @@
 | 发布制品必需门禁 | **100%（2/2 个 runner；6/6 个拒绝探针）** | Linux/macOS 各自双构建一致；损坏、缺失及意外制品被拒绝，恢复后 CLI/Web smoke 通过；[证据与范围](docs/RELEASE-INTEGRITY-GATE.md)，不代表全部宿主验收 |
 
 入口分母将 VS Code 和 Cursor 分开计数；它们共用 VSIX。一致性只覆盖一个冻结 fixture，不代表准确率或完整生命周期验收。VS Code/Cursor 已实测安装、扫描与卸载；DevEco 发布 ZIP 经用户原生安装，已验证加载、扫描、定位、错误恢复、重启加载和隔离目录移除，未宣称原生 UI 卸载。见[宿主与发布证据](docs/evidence/release-0.1.1-2026-11-24/index.md)。
+
+以下里程碑表保留原正式验收计划与其未闭环状态，不作为 E1–E8 工程完成度的分母。
 
 | 里程碑            | 计划时间           | 状态                                                                                           |
 | ----------------- | ------------------ | ---------------------------------------------------------------------------------------------- |
@@ -62,6 +63,7 @@ Node 22.13+（22 系列）或 Node 24，pnpm 10.34.9。便携 CLI 和 VSIX **不
 
 ## Project documentation
 
+- [工程交付完成清单、验证证据与维护手册](docs/ENGINEERING-DELIVERY.md)
 - [v0.1.0 发布验证 — 制品、重建、功能、安全、性能与入口结果](docs/RELEASE-0.1.0-VERIFICATION.md)
 - [v0.1.0 后续事项 — 本轮工程、后续工程与外部验收](docs/RELEASE-0.1.0-FOLLOWUPS.md)
 - [项目总控 TODO — 里程碑和 Issue 总览快照](docs/PROJECT-MASTER-TODO.md)

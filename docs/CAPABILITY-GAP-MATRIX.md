@@ -1,5 +1,7 @@
 # Scanner & Engine Capability Gap Matrix · ArkCompat (Stage 2 / B1)
 
+> **2026-11-29 scope note:** This matrix records implemented limits and potential extensions. Current engineering completion is defined in [Engineering delivery](ENGINEERING-DELIVERY.md); independent labels, formal scores and real-data review are not substituted by engineering tests. Unsupported features remain visible limitations, not claims of implemented support.
+
 **Updated:** 2026-11-12. Maps current implemented capabilities (`packages/core`, `packages/knowledge`, `packages/evaluation`, `apps/*`) against the candidate targets in [TARGET-MATRIX](TARGET-MATRIX.md) and [ACCEPTANCE-PROTOCOL](ACCEPTANCE-PROTOCOL.md).
 
 ## 1. Dependency & Workspace Resolution Matrix

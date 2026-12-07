@@ -1,5 +1,7 @@
 # Product Requirements Document · ArkCompat
 
+> **Engineering delivery update · 2026-11-29:** The owner defines completion as implemented, documented functionality with passing engineering verification. [Engineering delivery](ENGINEERING-DELIVERY.md) defines E1–E8 and the supported boundaries. Original independent accuracy targets and formal acceptance records below remain separate; they do not block engineering delivery. Build, test, security, package and actual-use checks remain required.
+
 **Status:** Draft v0.1 / 2026-11-02. **Acceptance:** 2026-12-23. **Owner/approver:** TBD.
 
 ## 1. Problem and value

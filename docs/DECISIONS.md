@@ -1,6 +1,20 @@
 # Decisions, Assumptions & Expert Escalations
 
-**Updated:** 2026-11-12. A question here is an actual **project decision** or request for non-public evidence, not something readily answerable by reading basic documentation. Candidate proposals (`A1`–`A4`, `A6`) are documented in [ACCEPTANCE-PROTOCOL](ACCEPTANCE-PROTOCOL.md) and [TARGET-MATRIX](TARGET-MATRIX.md) for explicit owner/adjudicator sign-off.
+## Current owner decision · Engineering completion (2026-11-29)
+
+- **Date:** 2026-11-29.
+- **Decision-maker / authority:** Project owner (the requester), in the delivery conversation; quoted verbatim below.
+- **Evidence link:** The owner instruction quoted verbatim in the delivery conversation (reproduced below). This decision relies on that instruction, not on a signed external artifact; no such artifact is claimed.
+- **Considered options:** (a) keep A1–A8 with formal acceptance as a completion blocker; (b) measure engineering progress by E1–E8 while retaining formal acceptance as a separate, unpassed track. Option (b) was directed by the owner.
+- **Rationale:** Owner directed that implementation plus engineering verification constitutes a complete engineering deliverable and that formal acceptance should not block it.
+- **Scope of decision:** Completion definition and progress denominator only. It does not change acceptance thresholds, activate unreviewed knowledge, alter licenses or distribution routes, relax security, or mark any formal metric passed.
+- **Revisit trigger:** Owner changes the supported scope or commissions formal evaluation.
+
+The project owner explicitly instructed in the delivery conversation: “不要考虑正式验收” and “项目写完、验证完毕” constitutes a complete deliverable, then instructed “继续完成至 100%”. Therefore current engineering completion is measured by E1–E8 in [ENGINEERING-DELIVERY](ENGINEERING-DELIVERY.md). Formal acceptance, independent accuracy scores and acceptance signatures are not prerequisites for this delivery. The historical A1–A8 25% denominator is superseded for engineering progress; original formal metrics are not marked passed.
+
+This instruction does not authorize invented data, unverified substitutions, hidden failures, remote source upload, relaxed security or silent capability claims. Existing bounded scanner formats, static evidence tiers, candidate-only bundled knowledge, local disk-install/release channels and tested-host limitations remain explicit. Independent assessment and future ecosystem/runtime expansion remain separate backlog work.
+
+**Updated:** 2026-11-29 (this engineering-completion decision); the D-01–D-10 table below was last updated 2026-11-12. A question here is an actual **project decision** or request for non-public evidence, not something readily answerable by reading basic documentation. Candidate proposals (`A1`–`A4`, `A6`) are documented in [ACCEPTANCE-PROTOCOL](ACCEPTANCE-PROTOCOL.md) and [TARGET-MATRIX](TARGET-MATRIX.md) for explicit owner/adjudicator sign-off.
 
 | ID   | Status                                            | Decision or dependency                                    | Working default                                                                                                                                                           | Needed from Huawei / owner                                                                                    | Due               |
 | ---- | ------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------- |
