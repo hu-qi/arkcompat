@@ -69,14 +69,15 @@
       "complete": true,
       "evidence": [
         "docs/ENGINEERING-DELIVERY.md",
-        "docs/evidence/release-integrity-gate-2026-11-29/ci-and-protection.json"
+        "docs/evidence/release-integrity-gate-2026-11-29/ci-and-protection.json",
+        "docs/evidence/release-0.1.1-2026-11-24/release-refs.json"
       ]
     }
   ],
   "evidence": [
     {
       "path": "docs/ENGINEERING-DELIVERY.md",
-      "sha256": "a6f170d1f61bd7bdb918cad46f79b2bf44ff4f3960417cc8107a950b850432e1"
+      "sha256": "b630fe17198e59f9f63bcc8b9adec916cd8779d989bf383717d8113e2bd01bf6"
     },
     {
       "path": "docs/evidence/cli-beta-lifecycle-2026-11-12.json",
@@ -88,7 +89,7 @@
     },
     {
       "path": "docs/evidence/engineering-delivery-2026-11-29/audit.json",
-      "sha256": "a97bbd4a932b7f453e0413d4d47784b0bde54b53b598315bdec22c06360724d8"
+      "sha256": "5f81ed3126fa370340a814887faf957144f6f9bf5f72471a0525370ded5fd90a"
     },
     {
       "path": "docs/evidence/engineering-delivery-2026-11-29/cli-mcp-parity.json",
@@ -133,6 +134,10 @@
     {
       "path": "docs/evidence/security-negative-matrix-2026-11-12.json",
       "sha256": "f070a80bce3ca3c75b9a0475ce0caa0fb5eea3e637b7f3d7924ef2d4259e627f"
+    },
+    {
+      "path": "docs/evidence/release-0.1.1-2026-11-24/release-refs.json",
+      "sha256": "f33c431b8d4d029a1b98d7ff9282c19b594f2946b1d8815a91323230af26e44a"
     }
   ],
   "runtimeBindings": [

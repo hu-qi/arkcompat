@@ -15,7 +15,7 @@ Engineering completion uses **E1–E8**, eight equally weighted packages. The ol
 | E5 | Local-only execution, resource boundaries, dependency audit and provenance are checked | Security/lifecycle regressions, dated audit, runtime SBOM/notices and checksum verification |
 | E6 | Real-project walkthroughs and repeated resource/stability checks pass | Fixed Express, Changesets and OpenHarmony OHPM/ETS sample commits; three scans each, explain and assess |
 | E7 | Separate usable release artifacts, download integrity and recovery are verified | v0.1.1 eight-file release; fresh download verifier, both hosted-runner double builds, six rejection/recovery probes and lifecycle records |
-| E8 | Reproduction, maintenance and source handover are documented and checked | This runbook, pinned evidence receipt, required Actions and three-remote main read-back at delivery |
+| E8 | Reproduction, maintenance and source handover are documented and checked | This runbook, pinned evidence receipt and required Actions; three-remote main/tag read-back recorded **at release time (2026-11-24, `f3c57e0`)** in the pinned [release-refs evidence](evidence/release-0.1.1-2026-11-24/release-refs.json). Post-delivery main resynchronization is a separate follow-up step and is not claimed here. |
 
 [Evidence receipt](evidence/engineering-delivery-2026-11-29/manifest.json) pins the evidence file digests and runtime-source identities. `pnpm verify:engineering-delivery` checks that all eight packages are represented, their files have not drifted and the retained host evidence still applies to the application/core/adapter source. This is an evidence-integrity check, not independent authentication of the observations. CI runs the functional tests and real package rehearsals separately.
 
