@@ -162,12 +162,22 @@ jobs:
         if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
         working-directory: ${{ runner.temp }}/arkcompat-developer-evaluation
         run: sha256sum --check SHA256SUMS
+      - name: Verify the developer-only evaluation summary
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        run: |
+          summary="$RUNNER_TEMP/arkcompat-micro-summary.json"
+          node scripts/summarize-evaluation.mjs --developer "$summary" \
+            fixtures/developer/dependency-evaluation/labels.json "$RUNNER_TEMP/arkcompat-root-predictions.json" \
+            fixtures/developer/evaluation/labels.json fixtures/developer/evaluation/predictions.json
+          jq -e '.acceptance == "not-adjudicated" and .origin == "developer-fixture" and .categories["root-dependency"].f1 == 1 and .categories["missing-port"].fn == 1 and .categories["missing-port"].precision == null' "$summary"
       - name: Retain developer-only evaluation example
         if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: developer-evaluation-example-not-acceptance
-          path: ${{ runner.temp }}/arkcompat-developer-evaluation/
+          path: |
+            ${{ runner.temp }}/arkcompat-developer-evaluation/
+            ${{ runner.temp }}/arkcompat-micro-summary.json
           if-no-files-found: error
           retention-days: 14
 
@@ -309,6 +319,28 @@ jobs:
           rm "$probe/arkcompat-deveco.zip"
           node scripts/verify-release.mjs "$probe" --deveco-expected=no --smoke > "$evidence/recovered.json"
           cmp "$evidence/verify-b.json" "$evidence/recovered.json"
+      - name: Verify the offline npm CLI package
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/release-evidence/arkcompat-cli-npm-candidate.tgz"
+          node scripts/package-cli-npm.mjs "$candidate"
+          node scripts/package-cli-npm.mjs "$RUNNER_TEMP/arkcompat-cli-npm-repeat.tgz"
+          cmp "$candidate" "$RUNNER_TEMP/arkcompat-cli-npm-repeat.tgz"
+          if node scripts/package-cli-npm.mjs "$candidate" 2> "$RUNNER_TEMP/npm-overwrite.stderr"; then
+            echo "npm candidate incorrectly overwritten" >&2
+            exit 1
+          fi
+          grep -Fxq 'Output file already exists.' "$RUNNER_TEMP/npm-overwrite.stderr"
+          cmp "$candidate" "$RUNNER_TEMP/arkcompat-cli-npm-repeat.tgz"
+      - name: Verify the offline npm MCP package
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/release-evidence/arkcompat-mcp-npm-candidate.tgz"
+          node scripts/package-mcp-npm.mjs "$candidate"
+          node scripts/package-mcp-npm.mjs "$RUNNER_TEMP/arkcompat-mcp-npm-repeat.tgz"
+          cmp "$candidate" "$RUNNER_TEMP/arkcompat-mcp-npm-repeat.tgz"
       - name: Retain release packaging rehearsal, not a release
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
