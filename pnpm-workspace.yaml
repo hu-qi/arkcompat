@@ -2,7 +2,8 @@ packages:
   - packages/*
   - apps/*
 
-# Issue #11 / GHSA-g3hv-75wg-m249: temporary dev-toolchain fix.
+# Issue #11 / Dependabot alerts 4–8: temporary dev-toolchain fixes.
 # Remove when upstream consumers resolve a patched version without an override.
 overrides:
-  minimatch@10.2.6: 11.0.4
+  minimatch@10.2.6: 11.0.10
+  cross-spawn@7.0.6: 7.1.1
