@@ -19,3 +19,18 @@ The clean macOS arm64 checkout ran `pnpm install --frozen-lockfile --ignore-scri
 Release approval remains pending. The curated snapshot has six candidates and zero reviewed mappings. Independent accuracy and original acceptance remain open. Five development-dependency alerts need release disposition. Neither affected package appears in the candidate portable CLI SBOM or the MCP production dependency tree. This check covers those two runtime outputs. Record installation results against the actual distribution artifacts before publishing them or closing #6.
 
 For history cutover, preserve the current default branch tip, existing release tags and evidence references. Review which branch becomes the default and how open PRs and mirrors will be carried forward before changing remote branch protections or replacing the current default history.
+
+## DevEco isolated lifecycle follow-up
+
+DevEco Studio 26.0.0.865 loaded the published v0.1.1 ZIP from a separate
+configuration, cache and plugin directory. Fresh, recovered and post-restart
+reports all matched the CLI report byte for byte. The action navigated to
+`package.json:5:21`, showed the expected diagnostic when inputs were removed,
+and disappeared on restart after moving the test plugin out of the isolated
+directory. The running regular IDE session was preserved. See the
+[observations and digests](evidence/deveco-isolated-rehearsal-2026-12-10.json).
+
+This run pre-staged the published ZIP. Fresh signed-input packaging and native
+Install Plugin from Disk are still pending for this round. The prior
+[v0.1.1 installation record](evidence/release-0.1.1-2026-11-24/index.md)
+retains its native installation evidence.
