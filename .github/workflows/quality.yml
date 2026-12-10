@@ -1,0 +1,321 @@
+name: quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs-integrity:
+    name: docs-integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Validate Markdown references and project contract
+        run: node scripts/validate-docs.mjs
+      - name: Verify engineering evidence integrity and retained runtime identity
+        run: node scripts/verify-engineering-delivery.mjs
+
+  actionlint:
+    name: actionlint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install actionlint
+        run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+      - name: Validate workflows
+        run: |
+          "$(go env GOPATH)/bin/actionlint" -color
+
+  workspace:
+    name: workspace (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            node: "22"
+          - os: ubuntu-24.04
+            node: "24"
+          - os: macos-15
+            node: "24"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install pinned pnpm
+        run: npm install --global pnpm@10.34.9 --ignore-scripts
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check formatting, lint, types, fixtures, schema and CLI parity
+        run: pnpm check
+      - name: Package and validate deterministic CLI provenance
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        shell: bash
+        run: |
+          first="$RUNNER_TEMP/arkcompat-cli-provenance-a"
+          second="$RUNNER_TEMP/arkcompat-cli-provenance-b"
+          pnpm package:cli "$first"
+          pnpm verify:runtime-provenance "$first"
+          pnpm package:cli "$second"
+          pnpm verify:runtime-provenance "$second"
+          cmp "$first/SBOM.cdx.json" "$second/SBOM.cdx.json"
+          cmp "$first/THIRD-PARTY-NOTICES.json" "$second/THIRD-PARTY-NOTICES.json"
+          cmp "$first/SHA256SUMS" "$second/SHA256SUMS"
+          node "$first/dist/index.js" --help > "$RUNNER_TEMP/arkcompat-cli-provenance-help.txt"
+      - name: Retain CLI provenance rehearsal, not a release
+        if: ${{ always() && matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cli-runtime-provenance-rehearsal-not-release
+          path: ${{ runner.temp }}/arkcompat-cli-provenance-a/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain shared unit coverage evidence
+        if: ${{ always() && matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: core-unit-coverage
+          path: coverage/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Run the local inventory action on a developer fixture
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        id: inventory-action
+        uses: ./.github/actions/arkcompat-scan
+        with:
+          project: fixtures/developer/yarn-berry-graph
+          runtime: arkts
+          release: "6.0.0"
+          api-level: "20"
+      - name: Verify action and CLI report parity
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        env:
+          ARKCOMPAT_ACTION_REPORT: ${{ steps.inventory-action.outputs.report-path }}
+        run: |
+          node apps/cli/dist/index.js scan fixtures/developer/yarn-berry-graph --runtime arkts --release 6.0.0 --api-level 20 > "$RUNNER_TEMP/arkcompat-action-expected.json"
+          cmp "$RUNNER_TEMP/arkcompat-action-expected.json" "$ARKCOMPAT_ACTION_REPORT"
+      - name: Bind action and CLI parity reports to inputs
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        env:
+          ARKCOMPAT_ACTION_REPORT: ${{ steps.inventory-action.outputs.report-path }}
+          ARKCOMPAT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          out="$RUNNER_TEMP/arkcompat-action-parity"
+          mkdir -p "$out"
+          cp "$ARKCOMPAT_ACTION_REPORT" "$out/action-report.json"
+          cp "$RUNNER_TEMP/arkcompat-action-expected.json" "$out/cli-report.json"
+          action_sha=$(sha256sum "$out/action-report.json" | cut -d' ' -f1)
+          cli_sha=$(sha256sum "$out/cli-report.json" | cut -d' ' -f1)
+          printf '{\n  "checkedOutCommit": "%s",\n  "headSha": "%s",\n  "ref": "%s",\n  "workflowRun": "%s/%s/actions/runs/%s",\n  "fixture": "fixtures/developer/yarn-berry-graph",\n  "target": { "os": "HarmonyOS", "release": "6.0.0", "runtime": "arkts", "apiLevel": 20 },\n  "actionReportSha256": "%s",\n  "cliReportSha256": "%s",\n  "byteIdentical": true\n}\n' \
+            "$GITHUB_SHA" "$ARKCOMPAT_HEAD_SHA" "$GITHUB_REF" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$action_sha" "$cli_sha" \
+            > "$out/binding.json"
+      - name: Retain action and CLI parity reports
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arkcompat-action-parity
+          path: ${{ runner.temp }}/arkcompat-action-parity/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Generate label-blind developer dependency predictions
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        run: pnpm --silent evaluate predict-dependencies fixtures/developer/inventory fixtures/developer/dependency-evaluation/cases.json > "$RUNNER_TEMP/arkcompat-root-predictions.json"
+      - name: Evaluate the developer dependency predictions
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        run: |
+          pnpm evaluate fixtures/developer/dependency-evaluation/labels.json "$RUNNER_TEMP/arkcompat-root-predictions.json" "$RUNNER_TEMP/arkcompat-root-evaluation"
+          cd "$RUNNER_TEMP/arkcompat-root-evaluation"
+          sha256sum --check SHA256SUMS
+          jq -e '.acceptance == "not-adjudicated" and .independence == "unverified" and .total.labeled == 3 and .total.tp == 1 and .total.tn == 2 and .total.fp == 0 and .total.fn == 0' results.json
+      - name: Generate developer-only evaluation example
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        run: pnpm evaluate fixtures/developer/evaluation/labels.json fixtures/developer/evaluation/predictions.json "$RUNNER_TEMP/arkcompat-developer-evaluation"
+      - name: Verify developer example checksums
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        working-directory: ${{ runner.temp }}/arkcompat-developer-evaluation
+        run: sha256sum --check SHA256SUMS
+      - name: Retain developer-only evaluation example
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.node == '24' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: developer-evaluation-example-not-acceptance
+          path: ${{ runner.temp }}/arkcompat-developer-evaluation/
+          if-no-files-found: error
+          retention-days: 14
+
+  data-snapshots:
+    name: data-snapshots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Install pinned pnpm
+        run: npm install --global pnpm@10.34.9 --ignore-scripts
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build existing metadata validators
+        run: pnpm build
+      - name: Verify pinned snapshots and canonical CLI export
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/data-snapshot-evidence"
+          mkdir -p "$evidence"
+          node scripts/verify-data-snapshots.mjs . > "$evidence/verification.json"
+          cp data/snapshot-integrity.json "$evidence/snapshot-integrity.json"
+          git rev-parse HEAD > "$evidence/checked-out-commit.txt"
+          node apps/cli/dist/index.js knowledge-export data/knowledge/curated-provenance-snapshot.json > "$evidence/knowledge.canonical.json"
+          expected=$(jq -r '.checks[] | select(.kind == "knowledge") | .canonicalSha256' "$evidence/verification.json")
+          actual=$(sha256sum "$evidence/knowledge.canonical.json" | cut -d' ' -f1)
+          test "$expected" = "$actual"
+      - name: Demonstrate drift rejection and restored-input recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/data-snapshot-evidence"
+          probe="$RUNNER_TEMP/data-snapshot-probe"
+          mkdir -p "$probe"
+          cp -R data "$probe/data"
+          printf '\n' >> "$probe/data/knowledge/curated-provenance-snapshot.json"
+          if node scripts/verify-data-snapshots.mjs "$probe" > "$evidence/rejected.stdout" 2> "$evidence/rejected.stderr"; then
+            echo "Changed snapshot incorrectly passed the data gate" >&2
+            exit 1
+          fi
+          grep -q 'digest mismatch' "$evidence/rejected.stderr"
+          cp data/knowledge/curated-provenance-snapshot.json "$probe/data/knowledge/curated-provenance-snapshot.json"
+          node scripts/verify-data-snapshots.mjs "$probe" > "$evidence/recovered.json"
+          cmp "$evidence/verification.json" "$evidence/recovered.json"
+      - name: Retain declared metadata evidence, not acceptance
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: data-snapshot-metadata-not-acceptance
+          path: ${{ runner.temp }}/data-snapshot-evidence/
+          if-no-files-found: error
+          retention-days: 14
+
+  release-package:
+    name: release-package (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Install pinned pnpm
+        run: npm install --global pnpm@10.34.9 --ignore-scripts
+      - name: Install pinned VS Code Extension Manager
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/arkcompat-tools" --ignore-scripts \
+            --no-audit --no-fund --save-exact @vscode/vsce@4.1.0
+          echo "VSCE_PATH=$RUNNER_TEMP/arkcompat-tools/node_modules/.bin/vsce" >> "$GITHUB_ENV"
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Package the release twice from the same clean SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          # DevEco Studio is not installed on hosted runners. The expected
+          # artifact set explicitly excludes arkcompat-deveco.zip; an
+          # unexpected ZIP fails verification instead of being ignored.
+          pnpm package:release "$RUNNER_TEMP/release-a"
+          pnpm package:release "$RUNNER_TEMP/release-b"
+          node scripts/verify-release.mjs "$RUNNER_TEMP/release-a" --deveco-expected=no --smoke --compare="$RUNNER_TEMP/release-b" > "$RUNNER_TEMP/verify-a.json"
+          node scripts/verify-release.mjs "$RUNNER_TEMP/release-b" --deveco-expected=no --smoke > "$RUNNER_TEMP/verify-b.json"
+      - name: Record toolchain and artifact hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/release-evidence"
+          mkdir -p "$evidence"
+          cp "$RUNNER_TEMP/release-a/SHA256SUMS" "$evidence/SHA256SUMS"
+          cp "$RUNNER_TEMP/verify-a.json" "$RUNNER_TEMP/verify-b.json" "$evidence/"
+          git rev-parse HEAD > "$evidence/checked-out-commit.txt"
+          {
+            echo "runner=${{ matrix.os }}"
+            echo "node=$(node --version)"
+            echo "pnpm=$(pnpm --version)"
+            echo "vsce=$("$VSCE_PATH" --version)"
+            echo "deveco=absent-hosted-runner"
+          } > "$evidence/toolchain.txt"
+      - name: Reject damaged, missing and unexpected artifacts, then recover
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/release-evidence"
+          probe="$RUNNER_TEMP/release-b"
+          expect_rejection() {
+            local case_name="$1" diagnostic="$2"
+            if node scripts/verify-release.mjs "$probe" --deveco-expected=no > "$evidence/$case_name.stdout" 2> "$evidence/$case_name.stderr"; then
+              echo "Invalid release incorrectly passed: $case_name" >&2
+              exit 1
+            fi
+            test ! -s "$evidence/$case_name.stdout"
+            grep -Fq "$diagnostic" "$evidence/$case_name.stderr"
+          }
+          printf '\n' >> "$probe/arkcompat-cli-portable.tar.gz"
+          expect_rejection damaged 'SHA256SUMS mismatch: arkcompat-cli-portable.tar.gz'
+          cp "$RUNNER_TEMP/release-a/arkcompat-cli-portable.tar.gz" "$probe/arkcompat-cli-portable.tar.gz"
+          mv "$probe/arkcompat-web.tar.gz" "$RUNNER_TEMP/release-web-probe-backup.tar.gz"
+          expect_rejection missing 'missing: [arkcompat-web.tar.gz]'
+          mv "$RUNNER_TEMP/release-web-probe-backup.tar.gz" "$probe/arkcompat-web.tar.gz"
+          touch "$probe/arkcompat-deveco.zip"
+          expect_rejection unexpected 'unexpected: [arkcompat-deveco.zip]'
+          rm "$probe/arkcompat-deveco.zip"
+          node scripts/verify-release.mjs "$probe" --deveco-expected=no --smoke > "$evidence/recovered.json"
+          cmp "$evidence/verify-b.json" "$evidence/recovered.json"
+      - name: Retain release packaging rehearsal, not a release
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-packaging-rehearsal-not-release-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/release-a/
+            ${{ runner.temp }}/release-evidence/
+          if-no-files-found: error
+          retention-days: 14
