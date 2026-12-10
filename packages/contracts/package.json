@@ -1,0 +1,21 @@
+{
+  "name": "@arkcompat/contracts",
+  "version": "0.1.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./api-rules.schema.json": "./api-rules.schema.json",
+    "./assessment-report.schema.json": "./assessment-report.schema.json",
+    "./finding-explanation.schema.json": "./finding-explanation.schema.json",
+    "./knowledge.schema.json": "./knowledge.schema.json",
+    "./scan-report.schema.json": "./scan-report.schema.json"
+  },
+  "types": "./dist/index.d.ts",
+  "dependencies": {},
+  "files": [
+    "dist",
+    "*.schema.json"
+  ]
+}

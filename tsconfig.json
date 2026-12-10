@@ -1,0 +1,13 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/contracts" },
+    { "path": "packages/core" },
+    { "path": "apps/cli" },
+    { "path": "apps/mcp" },
+    { "path": "packages/knowledge" },
+    { "path": "packages/evaluation" },
+    { "path": "apps/evaluate" },
+    { "path": "apps/vscode" }
+  ]
+}
