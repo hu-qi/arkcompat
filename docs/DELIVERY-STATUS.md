@@ -2,7 +2,9 @@
 
 > **现行工程交付口径（2026-11-29）：** 按项目负责人本轮指示，完成实现与工程验证即可交付；正式验收、独立准确率评分和验收签字不阻塞工程完成。现行 E1–E8 清单、证据与复现步骤见[工程交付记录](ENGINEERING-DELIVERY.md)。本文原 A1–A8、待签/待验收项及旧提交数字保留为历史验收计划，不再作为当前工程进度分母。
 
-**2026-11-24 发布更新：** v0.1.1 工程预览补丁已发布；发布提交 `f3c57e0e5f19832a9acf8111669f21377f9af46b`，PR #125 合并，主干 CI [run 45311509077](https://github.com/hu-qi/arkcompat/actions/runs/45311509077) **7/7（100%）**。GitHub 与 AtomGit/GitCode 均提供 8 个制品文件，重新下载后全部校验并通过 CLI/Web smoke；本地双构建 **8/8（100%）** 文件一致。本轮入口局部一致性 **7/7（100%）**：CLI、MCP、Web、VS Code、Cursor、CI action 与 DevEco 发布 ZIP 均有同一 fixture 的实际观察。DevEco 追加宿主验证已通过原生安装、加载、扫描、定位、错误恢复和重启；移除采用隔离插件目录搬移，未宣称原生 UI 卸载。工作包仍 **2/8（25%）**，正式验收仍 **0/5（0%）**。v0.1.0 原 tag、资产和历史问题保留。详见[发布说明](RELEASE-0.1.1.md)与[发布证据](evidence/release-0.1.1-2026-11-24/index.md)。
+**2026-12-10 进度复核（最新）：** 在 `main` `e4ed014` 上重跑门禁：`pnpm check` 通过（43 文件 / **628 项测试全绿**，行覆盖 96.50%），`verify:data-snapshots` 通过（6 条候选、**0 条已审阅映射**），`verify:engineering-delivery` 通过（**8/8**，`formalAcceptanceClaim: false`）。据此 E1–E8 工程包为 **8/8（100%）**；把三个仍未启动的验收关键包（已验证替代目录、独立准确率评测、正式验收签字）并入同一等权分母后，**总进度 8/11（72.7%）**，正式验收仍 **0/5（0%）**。公式、门禁输出与口径敏感性见[进度复核](PROGRESS-SNAPSHOT-2026-12-10.md)。下方 2026-11-24 段落中的“工作包 2/8（25%）”是**该日期的历史读数**，已被本轮复核取代。
+
+**2026-11-24 发布更新：** v0.1.1 工程预览补丁已发布；发布提交 `f3c57e0e5f19832a9acf8111669f21377f9af46b`，PR #125 合并，主干 CI [run 45311509077](https://github.com/hu-qi/arkcompat/actions/runs/45311509077) **7/7（100%）**。GitHub 与 AtomGit/GitCode 均提供 8 个制品文件，重新下载后全部校验并通过 CLI/Web smoke；本地双构建 **8/8（100%）** 文件一致。本轮入口局部一致性 **7/7（100%）**：CLI、MCP、Web、VS Code、Cursor、CI action 与 DevEco 发布 ZIP 均有同一 fixture 的实际观察。DevEco 追加宿主验证已通过原生安装、加载、扫描、定位、错误恢复和重启；移除采用隔离插件目录搬移，未宣称原生 UI 卸载。工作包（该日期读数）**2/8（25%）**，正式验收仍 **0/5（0%）**。v0.1.0 原 tag、资产和历史问题保留。详见[发布说明](RELEASE-0.1.1.md)与[发布证据](evidence/release-0.1.1-2026-11-24/index.md)。
 
 Issues #3–#8 and #11 remain open; no original acceptance gate was waived. The dated v0.1.0 records below describe historical evidence, not the current patch status.
 
