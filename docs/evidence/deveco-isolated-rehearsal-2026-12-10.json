@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-10",
+  "scope": "published DevEco ZIP isolated native lifecycle rehearsal",
+  "productVersion": "26.0.0.865",
+  "buildNumber": "261.23567.138.36.2600865",
+  "os": "27.2.1",
+  "architecture": "arm64",
+  "release": "v0.1.1",
+  "archiveSha256": "db3ccef1a3727329bdf87ffd0a5292df665027192c2342c42f2467f2f36173b3",
+  "jarSha256": "beb7a7a846e9b1f8d6f514e81aab4613b080cb006ced84f523de97d17b316123",
+  "fixture": "fixtures/developer/yarn-berry-graph",
+  "installation": "published archive pre-staged in the isolated plugin directory",
+  "scan": {
+    "findings": 4,
+    "freshRecoveryAndRestartReportsByteIdenticalToCli": true,
+    "reportSha256": "f87df8cbf60068addf1c7afad1cf6ec4ca37cd2f83fb49aea6250a462022cebd"
+  },
+  "navigation": {
+    "file": "package.json",
+    "line": 5,
+    "column": 21
+  },
+  "missingInputDiagnostic": "No package.json, oh-package.json5 or lockfile was found in the current project.",
+  "rollback": "plugin directory moved out after shutdown, scan action absent on next start",
+  "regularIdeProcessRemainedRunning": true,
+  "limitations": [
+    "Pre-staged published ZIP; native install from disk and native UI uninstall were outside this run.",
+    "Did not rebuild from an IDE installation bundle that passes strict signature verification.",
+    "Fixture tests inventory behavior rather than independent accuracy."
+  ]
+}
