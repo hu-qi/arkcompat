@@ -97,3 +97,29 @@ snapshot/SDK verification, release evidence and real acceptance remain open in
 #7/#8, with data/rules prerequisites in #3/#4.
 
 The Linux Node24 quality job also regenerates and verifies the committed **developer-only** example before retaining its explicitly named non-acceptance artifact for14days. This is a checksum/CLI regression gate. It does not load an external or hidden dataset, evaluate scanner accuracy or approve the proposed acceptance formula.
+
+## Combine evaluator-owned datasets
+
+After building the workspace and generating label-blind predictions, an
+evaluator can combine multiple frozen pairs locally:
+
+```sh
+node scripts/summarize-evaluation.mjs --holdout /private/evaluation/summary.json \
+  /private/evaluation/project-a/labels.json /private/evaluation/project-a/predictions.json \
+  /private/evaluation/project-b/labels.json /private/evaluation/project-b/predictions.json
+```
+
+The command reuses the evaluator's validated reader and counter for each pair.
+In holdout mode every label file must declare external origin and include a
+binding that matches its predictions. Empty and duplicate datasets are
+rejected. Within each category, the scanner version, scope and relevant
+rules/knowledge snapshot identities must match. Counts are summed by category
+before deriving micro precision, recall and F1. The output also preserves
+false-positive counts and rates, abstentions, missing predictions and the exact
+input digests. A denominator of zero produces `null`.
+
+The summary can be reproduced without uploading inputs. The adjudicator still
+checks source rights, label independence, whether different dataset IDs describe
+overlapping cases, SDK/runtime evidence and how the supplied categories map to
+the acceptance rubric. The command records `not-adjudicated` and applies no
+pass threshold. Hosted CI exercises only the public developer mode.
