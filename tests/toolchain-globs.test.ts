@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, realpath, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -17,7 +17,7 @@ afterEach(async () => {
 it("bounds ESLint's resolved matcher expansion for repeated parent globstars", () => {
   // Resolve through the consumer, so a second vulnerable transitive copy cannot
   // be hidden by a patched direct test dependency. Keep the old-version case small.
-  const output = execFileSync(
+  const result = spawnSync(
     process.execPath,
     [
       "--input-type=module",
@@ -31,7 +31,16 @@ it("bounds ESLint's resolved matcher expansion for repeated parent globstars", (
     ],
     { encoding: "utf8", timeout: 3000 },
   );
-  expect(Number(output.trim())).toBeLessThanOrEqual(16);
+  expect(result.error).toBeUndefined();
+  if (result.status === 0) {
+    expect(result.stdout.trim()).toMatch(/^\d+$/);
+    expect(Number(result.stdout.trim())).toBeLessThanOrEqual(16);
+  } else {
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(
+      /RangeError: optimizationLevel 2: too many patterns/,
+    );
+  }
 });
 
 it("keeps ESLint nested brace selection and ignore patterns effective", async () => {
