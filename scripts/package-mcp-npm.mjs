@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
   copyFileSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   realpathSync,
@@ -48,7 +49,6 @@ function stageMcp(stage) {
     ])
       rmSync(join(dependencies, metadata), { force: true, recursive: true });
     const readManifest = (path) => JSON.parse(readFileSync(path, "utf8"));
-    const manifestPath = join(runtime, "package.json");
     const manifest = readManifest(join(root, "apps/mcp/package.json"));
     manifest.engines = readManifest(join(root, "package.json")).engines;
     manifest.mcpName = "io.github.hu-qi/arkcompat";
@@ -59,16 +59,19 @@ function stageMcp(stage) {
         ).version;
       }
     }
-    writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
-    for (const source of ["src", "tsconfig.json", "pnpm-lock.yaml"])
-      rmSync(join(runtime, source), { force: true, recursive: true });
-    copyFileSync(join(root, "LICENSE"), join(runtime, "LICENSE"));
+    mkdirSync(stage);
+    renameSync(join(runtime, "dist"), join(stage, "dist"));
+    renameSync(dependencies, join(stage, "node_modules"));
     writeFileSync(
-      join(runtime, "THIRD-PARTY-NOTICES.json"),
-      JSON.stringify(runtimeNotices(runtime), null, 2) + "\n",
+      join(stage, "package.json"),
+      JSON.stringify(manifest, null, 2) + "\n",
     );
-    writeRuntimeProvenance(runtime);
-    renameSync(runtime, stage);
+    copyFileSync(join(root, "LICENSE"), join(stage, "LICENSE"));
+    writeFileSync(
+      join(stage, "THIRD-PARTY-NOTICES.json"),
+      JSON.stringify(runtimeNotices(stage), null, 2) + "\n",
+    );
+    writeRuntimeProvenance(stage);
   } finally {
     rmSync(temporary, { force: true, recursive: true });
   }
