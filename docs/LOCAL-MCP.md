@@ -106,3 +106,28 @@ Pinned official `@modelcontextprotocol/server` and test client2.4.0, plus zod4.6
 Developer regressions cover SDK handshake/tool listing, complete MCP/core/CLI report equality, unchanged explain evidence, unavailable and explicitly loaded knowledge modes, candidate withholding, exact reviewed metadata parity, missing/wildcard query rejection, absent operator grant, strict target/argument rejection, unsafe paths/symlink escape, missing/non-directory projects, cleared cache, deadlines/report-size/concurrency/cancellation and startup error privacy. These are engineering fixtures, not independent accuracy or SDK runtime acceptance.
 
 Rollback: remove this host configuration, omit the report-access flag and omit both knowledge flags; existing CLI/core/report schema and local Web viewer are unchanged. Revert the scoped MCP PR to remove the private adapter/dependencies/project reference. IDE/DevEco product integration, public distribution, target SDK/runtime evidence and independent acceptance remain tracked in #6 and the delivery register.
+
+## npm candidate
+
+On macOS or Linux, after the frozen workspace install, build and install the
+`@arkcompat/mcp` candidate in a clean local prefix:
+
+```sh
+candidate_dir=$(mktemp -d)
+node scripts/package-mcp-npm.mjs "$candidate_dir/arkcompat-mcp.tgz"
+npm install --prefix "$candidate_dir/consumer" --offline --ignore-scripts \
+  --no-audit --no-fund "$candidate_dir/arkcompat-mcp.tgz"
+```
+
+Use the absolute path to `consumer/node_modules/.bin/arkcompat-mcp` as the
+client command and supply the same workspace and explicit access arguments as
+the source-run configuration above. The tarball includes the server worker and
+production dependencies, MIT license, SBOM, notices and checksum inventory.
+The builder verifies the archive, installs it using an empty npm cache with
+lifecycle scripts disabled, and exercises the installed server's discovery,
+scan, explanation and default knowledge state through a real stdio client.
+
+The candidate declares `io.github.hu-qi/arkcompat` as its MCP Registry
+ownership identifier. Public npm installation, namespace ownership and MCP
+Registry listing remain separate release checks. Hosted CI retains reproducible
+tarballs as rehearsal artifacts.
