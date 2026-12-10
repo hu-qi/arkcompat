@@ -79,7 +79,7 @@
 - 不主张任何准确率指标达标（≥80% / 100% 均未测）。
 - 不主张正式验收通过或已签字。
 - 不主张存在已验证的替代关系或已验证知识数据。
-- 本地门禁通过 ≠ CI 通过。CI 以 GitHub Actions 为准：最近一次 `main` 运行 [run 47731710207](https://github.com/hu-qi/arkcompat/actions/runs/47731710207)（2026-12-07）为 `success`；本轮文档改动尚未经过 CI。
+- 本地门禁通过 ≠ CI 通过。CI 以 GitHub Actions 为准：上一轮 `main` 运行 [run 47731710207](https://github.com/hu-qi/arkcompat/actions/runs/47731710207)（2026-12-07）为 `success`；本进度修订的 PR [#131](https://github.com/hu-qi/arkcompat/pull/131) [run 48452864332](https://github.com/hu-qi/arkcompat/actions/runs/48452864332) **8/8 job 通过**（含 docs-integrity、data-snapshots、actionlint、两个 release-package 与三个 workspace 组合）。
 - 镜像仓库（AtomGit/GitCode）本轮未同步，三远端一致性不在此次结论内。
 
 ## 8. 复现
