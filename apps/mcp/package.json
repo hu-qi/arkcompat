@@ -1,0 +1,17 @@
+{
+  "name": "@arkcompat/mcp",
+  "version": "0.1.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "arkcompat-mcp": "dist/index.js"
+  },
+  "dependencies": {
+    "@arkcompat/contracts": "workspace:*",
+    "@arkcompat/core": "workspace:*",
+    "@arkcompat/knowledge": "workspace:*",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  }
+}
