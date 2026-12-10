@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-29",
+  "issue": 11,
+  "assessment": "release-rehearsal-not-acceptance",
+  "baselineRun": "https://github.com/hu-qi/arkcompat/actions/runs/46276521441",
+  "baselineHead": "991a2cf7507196339088bfb2dc68a50289323641",
+  "baselineArtifact": "release-packaging-rehearsal-not-release-ubuntu-24.04",
+  "probeExecution": "Exact workflow shell block, on an isolated copy of the downloaded artifact",
+  "cases": {
+    "damaged": {
+      "stdoutBytes": 0,
+      "stderr": "Release verification failed: SHA256SUMS mismatch: arkcompat-cli-portable.tar.gz\n"
+    },
+    "missing": {
+      "stdoutBytes": 0,
+      "stderr": "Release verification failed: Unexpected artifact set; missing: [arkcompat-web.tar.gz], unexpected: []\n"
+    },
+    "unexpected": {
+      "stdoutBytes": 0,
+      "stderr": "Release verification failed: Unexpected artifact set; missing: [], unexpected: [arkcompat-deveco.zip]\n"
+    }
+  },
+  "recoveryByteIdentical": true,
+  "restoredSmoke": {
+    "cli": {
+      "version": "arkcompat 0.1.1",
+      "findings": 4
+    },
+    "web": {
+      "status": 200
+    }
+  },
+  "formalAcceptance": {
+    "passed": 0,
+    "total": 5
+  },
+  "workPackages": {
+    "done": 2,
+    "total": 8
+  }
+}

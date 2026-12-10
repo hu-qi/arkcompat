@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "scope": "engineering-delivery",
+  "formalAcceptanceClaim": false,
+  "version": "0.1.1",
+  "releaseCommit": "f3c57e0e5f19832a9acf8111669f21377f9af46b",
+  "groups": [
+    {
+      "id": "E1",
+      "complete": true,
+      "evidence": [
+        "docs/ENGINEERING-DELIVERY.md"
+      ]
+    },
+    {
+      "id": "E2",
+      "complete": true,
+      "evidence": [
+        "docs/evidence/engineering-delivery-2026-11-29/verification.json",
+        "docs/evidence/release-integrity-gate-2026-11-29/ci-and-protection.json"
+      ]
+    },
+    {
+      "id": "E3",
+      "complete": true,
+      "evidence": [
+        "docs/evidence/engineering-delivery-2026-11-29/real-projects.json",
+        "docs/evidence/data-snapshot-gate-2026-11-25/local-verification.json"
+      ]
+    },
+    {
+      "id": "E4",
+      "complete": true,
+      "evidence": [
+        "docs/evidence/engineering-delivery-2026-11-29/runtime-source-binding.json",
+        "docs/evidence/engineering-delivery-2026-11-29/cli-mcp-parity.json",
+        "docs/evidence/release-0.1.1-2026-11-24/deveco-host/manifest.json",
+        "docs/evidence/release-0.1.1-2026-11-24/vscode-host.json",
+        "docs/evidence/release-0.1.1-2026-11-24/cursor-host.json"
+      ]
+    },
+    {
+      "id": "E5",
+      "complete": true,
+      "evidence": [
+        "docs/evidence/engineering-delivery-2026-11-29/audit.json",
+        "docs/evidence/cli-beta-lifecycle-2026-11-12.json",
+        "docs/evidence/security-negative-matrix-2026-11-12.json"
+      ]
+    },
+    {
+      "id": "E6",
+      "complete": true,
+      "evidence": [
+        "docs/evidence/engineering-delivery-2026-11-29/real-projects.json"
+      ]
+    },
+    {
+      "id": "E7",
+      "complete": true,
+      "evidence": [
+        "docs/evidence/engineering-delivery-2026-11-29/downloads.json",
+        "docs/evidence/engineering-delivery-2026-11-29/source-kit.json",
+        "docs/evidence/release-integrity-gate-2026-11-29/ci-and-protection.json"
+      ]
+    },
+    {
+      "id": "E8",
+      "complete": true,
+      "evidence": [
+        "docs/ENGINEERING-DELIVERY.md",
+        "docs/evidence/release-integrity-gate-2026-11-29/ci-and-protection.json",
+        "docs/evidence/release-0.1.1-2026-11-24/release-refs.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/ENGINEERING-DELIVERY.md",
+      "sha256": "b630fe17198e59f9f63bcc8b9adec916cd8779d989bf383717d8113e2bd01bf6"
+    },
+    {
+      "path": "docs/evidence/cli-beta-lifecycle-2026-11-12.json",
+      "sha256": "b1963577b814afc7790fc85e893dffb4b10e0764efa05381ee6ec0943c3229c8"
+    },
+    {
+      "path": "docs/evidence/data-snapshot-gate-2026-11-25/local-verification.json",
+      "sha256": "e8aedc82e4459a8105f4311dce13c0c9fecd564b0c698ae280e17f13f7359329"
+    },
+    {
+      "path": "docs/evidence/engineering-delivery-2026-11-29/audit.json",
+      "sha256": "5f81ed3126fa370340a814887faf957144f6f9bf5f72471a0525370ded5fd90a"
+    },
+    {
+      "path": "docs/evidence/engineering-delivery-2026-11-29/cli-mcp-parity.json",
+      "sha256": "e3375827d86d9e11522fcc518da1b9723fb2483196b0767108944d93db828f9f"
+    },
+    {
+      "path": "docs/evidence/engineering-delivery-2026-11-29/downloads.json",
+      "sha256": "73c4cfa1a3e412c8017b304e29618693945949bf763256e8749e01cad6836951"
+    },
+    {
+      "path": "docs/evidence/engineering-delivery-2026-11-29/real-projects.json",
+      "sha256": "b60b7269465910b3e055eea90cd15ab9b72c7f8517bc05dcda25fe48d9e64a46"
+    },
+    {
+      "path": "docs/evidence/engineering-delivery-2026-11-29/runtime-source-binding.json",
+      "sha256": "788d45ac91b569e57e7b872ee9498467259be172c43321d0706b69e347d36360"
+    },
+    {
+      "path": "docs/evidence/engineering-delivery-2026-11-29/source-kit.json",
+      "sha256": "f79208d42f3839eae6cb6a42b1ce9958eb642f63d1285bf935f2be48e45205c9"
+    },
+    {
+      "path": "docs/evidence/engineering-delivery-2026-11-29/verification.json",
+      "sha256": "ed8d9387dbda3527495f40cea2774b483706e0a660268995608faa05cf04a739"
+    },
+    {
+      "path": "docs/evidence/release-0.1.1-2026-11-24/cursor-host.json",
+      "sha256": "97a70dfc2a3ae3e63e734b45d4dad70794c8c51629eac86f69a2dbce6b84e190"
+    },
+    {
+      "path": "docs/evidence/release-0.1.1-2026-11-24/deveco-host/manifest.json",
+      "sha256": "6643b4d83419f165b517249e12e408953068cac4f693baff740f896ce688cf94"
+    },
+    {
+      "path": "docs/evidence/release-0.1.1-2026-11-24/vscode-host.json",
+      "sha256": "323f1e2a36f1cb52711f62cc7d0652db7ef97aba649aa77dc8fe8333b53a72ad"
+    },
+    {
+      "path": "docs/evidence/release-integrity-gate-2026-11-29/ci-and-protection.json",
+      "sha256": "f3f67b49d0fb26155c01dfc2f43586e56533177391e655b173abc6b21c647429"
+    },
+    {
+      "path": "docs/evidence/security-negative-matrix-2026-11-12.json",
+      "sha256": "f070a80bce3ca3c75b9a0475ce0caa0fb5eea3e637b7f3d7924ef2d4259e627f"
+    },
+    {
+      "path": "docs/evidence/release-0.1.1-2026-11-24/release-refs.json",
+      "sha256": "f33c431b8d4d029a1b98d7ff9282c19b594f2946b1d8815a91323230af26e44a"
+    }
+  ],
+  "runtimeBindings": [
+    {
+      "path": "apps",
+      "object": "e55f79f2e26e93e477388c4ca3c9c75c1ea9632e"
+    },
+    {
+      "path": "packages",
+      "object": "9061a38732609979ff3e3070d4c6805ec595f08d"
+    },
+    {
+      "path": ".github/actions",
+      "object": "a8e7990d03f54154e931e54e3409c4c1ee0ea6d2"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "object": "c8d6107fcb37a99daef4c4f5d18d138760db7ca8"
+    },
+    {
+      "path": "data/knowledge",
+      "object": "903b58d8eb0039a320f122f36564f647fa834a4b"
+    },
+    {
+      "path": "data/rules",
+      "object": "bf2db02a8e85bbd7a908ffd78ed455501c8895ef"
+    },
+    {
+      "path": "scripts/package-cli.mjs",
+      "object": "742c6a4101d343d8cb51478f2c98f9ae25987918"
+    },
+    {
+      "path": "scripts/package-deveco.mjs",
+      "object": "277ed8cfce072b4cb1ed1672159f11eccd4ccf21"
+    },
+    {
+      "path": "scripts/package-release.mjs",
+      "object": "ec9133fdb9f7a9edcf7cdd1a2a80f9a471383010"
+    },
+    {
+      "path": "scripts/package-vscode.mjs",
+      "object": "5f5f37884745a67342c667ecf18fe54a7dba4fa1"
+    },
+    {
+      "path": "scripts/verify-release.mjs",
+      "object": "db2cb119dd252ba2b40e9db0e4eaf639ed0b5ddf"
+    },
+    {
+      "path": "scripts/deterministic-tar.mjs",
+      "object": "54a386fabd93d6d8a6870aa15a90d14821cb2149"
+    },
+    {
+      "path": "scripts/runtime-sbom.mjs",
+      "object": "38e0fbd8e1cf2819720c51b8587994c824ccf7a2"
+    },
+    {
+      "path": "scripts/runtime-notices.mjs",
+      "object": "3aa43313d0ffe0b5c0c9fc945278acb814f869b2"
+    },
+    {
+      "path": "scripts/validate-runtime-provenance.mjs",
+      "object": "d586489a0a37781d71a7654e33c4a53cf79517b3"
+    }
+  ]
+}

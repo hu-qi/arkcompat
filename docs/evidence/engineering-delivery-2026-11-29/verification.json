@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-29",
+  "scope": "engineering-verification",
+  "host": {
+    "system": "Darwin",
+    "release": "27.2.0",
+    "machine": "arm64",
+    "node": "v22.23.4",
+    "pnpm": "10.34.9"
+  },
+  "check": {
+    "passed": true,
+    "testFiles": 43,
+    "tests": 628,
+    "format": true,
+    "lint": true,
+    "types": true,
+    "build": true,
+    "coverage": true,
+    "docs": true
+  },
+  "newEvidenceChecker": {
+    "tests": 8,
+    "redBeforeImplementation": true,
+    "passAfterImplementation": true
+  },
+  "candidateKnowledgeRecords": 6,
+  "reviewedBundledKnowledgeRecords": 0,
+  "realProjects": 3,
+  "stableRepeatedScans": 9,
+  "formalAcceptanceClaim": false
+}

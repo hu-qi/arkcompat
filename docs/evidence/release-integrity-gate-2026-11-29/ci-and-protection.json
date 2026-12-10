@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-29",
+  "issue": 11,
+  "assessment": "release-rehearsal-not-acceptance",
+  "candidateHead": "4e94e6057bf572fe86225e8a6b973f24961438ef",
+  "run": "https://github.com/hu-qi/arkcompat/actions/runs/46277920932",
+  "platforms": {
+    "ubuntu-24.04": {
+      "checkedOutCommit": "903b6bf0a5973baddc10391becb8de2065d3fd75",
+      "jobConclusion": "success",
+      "artifactHashesMatch": true,
+      "artifactCount": 7,
+      "repeatedBuildByteIdentical": true,
+      "recoveryByteIdentical": true,
+      "cli": {
+        "version": "arkcompat 0.1.1",
+        "findings": 4
+      },
+      "web": {
+        "status": 200
+      },
+      "rejectionCases": {
+        "damaged": {
+          "stdoutBytes": 0,
+          "stderr": "Release verification failed: SHA256SUMS mismatch: arkcompat-cli-portable.tar.gz\n"
+        },
+        "missing": {
+          "stdoutBytes": 0,
+          "stderr": "Release verification failed: Unexpected artifact set; missing: [arkcompat-web.tar.gz], unexpected: []\n"
+        },
+        "unexpected": {
+          "stdoutBytes": 0,
+          "stderr": "Release verification failed: Unexpected artifact set; missing: [], unexpected: [arkcompat-deveco.zip]\n"
+        }
+      },
+      "sha256sums": "a78e702f3c53b690654140e0d2bf76b7ef063f5515674154ffe034543961b680  SBOM.cdx.json\n2d266f7f844a91a75164d3a5b939074234d06a257c4705bfe58871b73cc373f6  THIRD-PARTY-NOTICES.json\ne51664b893d3eb997c6dff0e8dceb2a1ba307274eda01e979bfc72455dad75ef  arkcompat-cli-portable.tar.gz\n00b97f8bb2a4a88a6991ffb626117aa49aa1bf105d2223e8be8f5af7f9f65683  arkcompat-source.tar.gz\n90c5e4f8f6ef56757ec9e6287ddcb45242da66e6e0ad55c21c3343f499889a5c  arkcompat-vscode.vsix\n3fd91400c2b7c0fb35ae3d91ab5d351239896cbac2a3f258a02f29fdbdffd41f  arkcompat-web.tar.gz\n"
+    },
+    "macos-15": {
+      "checkedOutCommit": "903b6bf0a5973baddc10391becb8de2065d3fd75",
+      "jobConclusion": "success",
+      "artifactHashesMatch": true,
+      "artifactCount": 7,
+      "repeatedBuildByteIdentical": true,
+      "recoveryByteIdentical": true,
+      "cli": {
+        "version": "arkcompat 0.1.1",
+        "findings": 4
+      },
+      "web": {
+        "status": 200
+      },
+      "rejectionCases": {
+        "damaged": {
+          "stdoutBytes": 0,
+          "stderr": "Release verification failed: SHA256SUMS mismatch: arkcompat-cli-portable.tar.gz\n"
+        },
+        "missing": {
+          "stdoutBytes": 0,
+          "stderr": "Release verification failed: Unexpected artifact set; missing: [arkcompat-web.tar.gz], unexpected: []\n"
+        },
+        "unexpected": {
+          "stdoutBytes": 0,
+          "stderr": "Release verification failed: Unexpected artifact set; missing: [], unexpected: [arkcompat-deveco.zip]\n"
+        }
+      },
+      "sha256sums": "a78e702f3c53b690654140e0d2bf76b7ef063f5515674154ffe034543961b680  SBOM.cdx.json\n2d266f7f844a91a75164d3a5b939074234d06a257c4705bfe58871b73cc373f6  THIRD-PARTY-NOTICES.json\n0b7070fbc803ce7e6012bddb93a790b6ad0dde1161b326a0f90e6424e9a99fda  arkcompat-cli-portable.tar.gz\nc79a63f44087cbb594a929f46667a78eac844a168fe9b06cfe12d3085bba561a  arkcompat-source.tar.gz\n90c5e4f8f6ef56757ec9e6287ddcb45242da66e6e0ad55c21c3343f499889a5c  arkcompat-vscode.vsix\n61a2888428549b3540b91a3f2869d05764cf799a257007932ec848680050b6cb  arkcompat-web.tar.gz\n"
+    }
+  },
+  "protection": {
+    "previousRequiredChecks": [
+      {
+        "context": "docs-integrity",
+        "app_id": 15368
+      },
+      {
+        "context": "actionlint",
+        "app_id": 15368
+      },
+      {
+        "context": "workspace (ubuntu-24.04, Node 22)",
+        "app_id": 15368
+      },
+      {
+        "context": "workspace (ubuntu-24.04, Node 24)",
+        "app_id": 15368
+      },
+      {
+        "context": "workspace (macos-15, Node 24)",
+        "app_id": 15368
+      },
+      {
+        "context": "data-snapshots",
+        "app_id": 15368
+      }
+    ],
+    "requiredChecks": [
+      {
+        "context": "docs-integrity",
+        "app_id": 15368
+      },
+      {
+        "context": "actionlint",
+        "app_id": 15368
+      },
+      {
+        "context": "workspace (ubuntu-24.04, Node 22)",
+        "app_id": 15368
+      },
+      {
+        "context": "workspace (ubuntu-24.04, Node 24)",
+        "app_id": 15368
+      },
+      {
+        "context": "workspace (macos-15, Node 24)",
+        "app_id": 15368
+      },
+      {
+        "context": "data-snapshots",
+        "app_id": 15368
+      },
+      {
+        "context": "release-package (ubuntu-24.04)",
+        "app_id": 15368
+      },
+      {
+        "context": "release-package (macos-15)",
+        "app_id": 15368
+      }
+    ],
+    "strict": true,
+    "administratorsEnforced": true,
+    "otherProtectionFieldsUnchanged": true
+  },
+  "passedJobs": 8,
+  "totalJobs": 8,
+  "review": {
+    "kind": "user-authorized independent read-only subagent code review",
+    "reviewedHead": "4e94e6057bf572fe86225e8a6b973f24961438ef",
+    "actionableFindings": 0,
+    "formalAcceptance": false
+  }
+}
