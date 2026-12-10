@@ -143,3 +143,25 @@ This evidence establishes local packaging and lifecycle mechanics. Registry or
 marketplace publication, code signing, public beta acceptance, a clean
 independent host and the real-project walkthrough remain separate Issue #5
 completion conditions.
+
+## npm candidate
+
+On macOS or Linux, after the frozen workspace install, build the
+`@arkcompat/cli` candidate into a new file outside the checkout:
+
+```sh
+candidate_dir=$(mktemp -d)
+node scripts/package-cli-npm.mjs "$candidate_dir/arkcompat-cli.tgz"
+npm install --prefix "$candidate_dir/consumer" --offline --ignore-scripts \
+  --no-audit --no-fund "$candidate_dir/arkcompat-cli.tgz"
+"$candidate_dir/consumer/node_modules/.bin/arkcompat" --version
+```
+
+The candidate contains the portable CLI's production dependencies, MIT license,
+SBOM, notices and checksum inventory. The build verifies the unpacked tarball,
+installs it with an empty npm cache and compares the installed command's output
+with the portable CLI on the Yarn Berry fixture. Hosted release-package jobs
+build twice, compare bytes and verify that an existing candidate cannot be
+overwritten. The workflow retains the resulting tarballs as rehearsal artifacts.
+Public registry installation and publisher authorization are checked separately
+before a beta release.
