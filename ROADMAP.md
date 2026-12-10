@@ -1,6 +1,8 @@
 # ArkCompat Roadmap
 
 > **Current engineering delivery definition · 2026-11-29:** The owner now defines completion as implemented functionality plus engineering verification, without formal acceptance/signatures as blockers. The E1–E8 checklist and reproducible evidence in [Engineering delivery](docs/ENGINEERING-DELIVERY.md) are the current progress denominator. The original acceptance milestones below remain historical/separate and do not determine engineering completion.
+>
+> **Progress re-measurement · 2026-12-10:** with the E1–E8 engineering packages all closed, the published headline figure is now **8/11 equally weighted packages (72.7%)**: E1–E8 are complete, while three acceptance-critical packages — verified replacement catalog, independent accuracy evaluation and formal sign-off — remain at zero and stay in the denominator. Engineering-only denominator stays **8/8 (100%)**; original A1–A5 metrics stay **0/5 (0%)**. Formula, gate output and sensitivity: [progress snapshot 2026-12-10](docs/PROGRESS-SNAPSHOT-2026-12-10.md).
 
 > Version: draft 0.1 · drafted 2026-11-02 · first acceptance deadline: **2026-12-23**.
 >
@@ -26,7 +28,7 @@ One TypeScript-first, evidence-based compatibility analysis engine serving **CLI
 
 **Critical path**: trustworthy reference data → deterministic classification → independent benchmark → consistent multi-entry integration → delivery verification.
 
-**Release status · 2026-11-24:** v0.1.1 engineering preview patch is published at `f3c57e0e5f19832a9acf8111669f21377f9af46b` via PR #125. All 7 release-commit CI jobs pass; eight local release files rebuild identically, and GitHub plus AtomGit/GitCode downloads pass digest and CLI/Web smoke checks. Current-round one-fixture semantic parity covers **7/7 surfaces/hosts (100%)**, including the published DevEco ZIP after owner-operated native installation, scan/navigation/recovery and restart checks. Plugin removal was verified by moving the isolated plugin directory after shutdown, not through native UI uninstall. Work packages remain **2/8 (25%)**, formal acceptance **0/5 (0%)**. v0.1.0 remains immutable historical evidence. See [patch notes](docs/RELEASE-0.1.1.md) and [verification](docs/evidence/release-0.1.1-2026-11-24/index.md).
+**Release status · 2026-11-24:** v0.1.1 engineering preview patch is published at `f3c57e0e5f19832a9acf8111669f21377f9af46b` via PR #125. All 7 release-commit CI jobs pass; eight local release files rebuild identically, and GitHub plus AtomGit/GitCode downloads pass digest and CLI/Web smoke checks. Current-round one-fixture semantic parity covers **7/7 surfaces/hosts (100%)**, including the published DevEco ZIP after owner-operated native installation, scan/navigation/recovery and restart checks. Plugin removal was verified by moving the isolated plugin directory after shutdown, not through native UI uninstall. At the time of that record the work-package register read **2/8 (25%)**; the register was subsequently closed out, and the 2026-12-10 re-measurement puts the E1–E8 packages at **8/8 (100%)** and the headline delivery, including the three unstarted acceptance-critical packages, at **8/11 (72.7%)**. Formal acceptance remains **0/5 (0%)**. v0.1.0 remains immutable historical evidence. See [patch notes](docs/RELEASE-0.1.1.md), [verification](docs/evidence/release-0.1.1-2026-11-24/index.md) and [progress snapshot](docs/PROGRESS-SNAPSHOT-2026-12-10.md).
 
 ## Engineering progress · 2026-11-05
 
