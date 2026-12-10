@@ -132,3 +132,13 @@ determinism comparison, relocation smoke and upload in the same workspace job.
 ## Stage 2 offline snapshot increment · 2026-11-25
 
 Issue #11 adds [the offline snapshot gate](DATA-SNAPSHOT-GATE.md) for the two bundled rules/knowledge datasets. It pins source bytes, schema/identity/counts and canonical export, rejects candidate promotion and retains a deliberate drift-rejection/recovery probe. This verifies declared metadata and integrity only; independent labels, actual source authentication, reviewed mappings and whole Stage 2 acceptance remain open. Run 45618541880 passed the new data job, and its downloaded artifact verifies drift rejection and restored-input recovery. Protection read-back retains strict mode, administrator enforcement and all five old required checks while adding `data-snapshots` bound to GitHub Actions app 15368; the complete final PR status remains a separate merge gate.
+
+## Development dependency update · 2026-12-10
+
+Issue #11 updates the scoped ESLint and MCP test-client resolutions to
+`minimatch@11.0.10` and `cross-spawn@7.1.1` for Dependabot alerts 4–8.
+A fresh registry audit returned zero advisories. CLI, VSIX, Web, SBOM and
+notices matched the published v0.1.1 digests, and CLI/MCP report parity passed.
+The evidence receipt binds the new lockfile and links the
+[verification record](evidence/ci-development-dependencies-2026-12-10.json).
+The historical host observations retain their original release source.

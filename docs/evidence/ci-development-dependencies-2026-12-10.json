@@ -1,0 +1,32 @@
+{
+  "scope": "development-dependency-update",
+  "issue": 11,
+  "sourceCommit": "0c242e7e0f9283515cdf477fd521389557545426",
+  "previousLockfileObject": "c8d6107fcb37a99daef4c4f5d18d138760db7ca8",
+  "verifiedLockfileObject": "384ba0fe22fc5620e70fb8110f11cff64907b908",
+  "versions": {
+    "cross-spawn": "7.1.1",
+    "minimatch": "11.0.10"
+  },
+  "npmRegistryAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "publishedReleaseCompared": "v0.1.1",
+  "identicalArtifactSha256": {
+    "arkcompat-cli-portable.tar.gz": "0b7070fbc803ce7e6012bddb93a790b6ad0dde1161b326a0f90e6424e9a99fda",
+    "arkcompat-vscode.vsix": "90c5e4f8f6ef56757ec9e6287ddcb45242da66e6e0ad55c21c3343f499889a5c",
+    "arkcompat-web.tar.gz": "61a2888428549b3540b91a3f2869d05764cf799a257007932ec848680050b6cb",
+    "SBOM.cdx.json": "a78e702f3c53b690654140e0d2bf76b7ef063f5515674154ffe034543961b680",
+    "THIRD-PARTY-NOTICES.json": "2d266f7f844a91a75164d3a5b939074234d06a257c4705bfe58871b73cc373f6"
+  },
+  "cliAndMcpCanonicalParity": {
+    "fixture": "fixtures/developer/yarn-berry-graph",
+    "findings": 4,
+    "allCanonicalFieldsEqual": true
+  },
+  "devecoZipRebuilt": false
+}
