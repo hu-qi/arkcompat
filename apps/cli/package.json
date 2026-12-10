@@ -1,0 +1,20 @@
+{
+  "name": "@arkcompat/cli",
+  "version": "0.1.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@arkcompat/contracts": "workspace:*",
+    "@arkcompat/core": "workspace:*",
+    "@arkcompat/knowledge": "workspace:*"
+  },
+  "bin": {
+    "arkcompat": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ]
+}
