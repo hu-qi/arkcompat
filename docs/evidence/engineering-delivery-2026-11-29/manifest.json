@@ -45,7 +45,8 @@
       "evidence": [
         "docs/evidence/engineering-delivery-2026-11-29/audit.json",
         "docs/evidence/cli-beta-lifecycle-2026-11-12.json",
-        "docs/evidence/security-negative-matrix-2026-11-12.json"
+        "docs/evidence/security-negative-matrix-2026-11-12.json",
+        "docs/evidence/ci-development-dependencies-2026-12-10.json"
       ]
     },
     {
@@ -138,6 +139,10 @@
     {
       "path": "docs/evidence/release-0.1.1-2026-11-24/release-refs.json",
       "sha256": "f33c431b8d4d029a1b98d7ff9282c19b594f2946b1d8815a91323230af26e44a"
+    },
+    {
+      "path": "docs/evidence/ci-development-dependencies-2026-12-10.json",
+      "sha256": "b6e90de4f26c6d6088782da205f96fc80f9a01ca400f4879f5ed4520cc391f97"
     }
   ],
   "runtimeBindings": [
@@ -155,7 +160,7 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "object": "c8d6107fcb37a99daef4c4f5d18d138760db7ca8"
+      "object": "384ba0fe22fc5620e70fb8110f11cff64907b908"
     },
     {
       "path": "data/knowledge",
