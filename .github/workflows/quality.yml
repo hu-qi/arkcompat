@@ -309,6 +309,20 @@ jobs:
           rm "$probe/arkcompat-deveco.zip"
           node scripts/verify-release.mjs "$probe" --deveco-expected=no --smoke > "$evidence/recovered.json"
           cmp "$evidence/verify-b.json" "$evidence/recovered.json"
+      - name: Verify the offline npm CLI package
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/release-evidence/arkcompat-cli-npm-candidate.tgz"
+          node scripts/package-cli-npm.mjs "$candidate"
+          node scripts/package-cli-npm.mjs "$RUNNER_TEMP/arkcompat-cli-npm-repeat.tgz"
+          cmp "$candidate" "$RUNNER_TEMP/arkcompat-cli-npm-repeat.tgz"
+          if node scripts/package-cli-npm.mjs "$candidate" 2> "$RUNNER_TEMP/npm-overwrite.stderr"; then
+            echo "npm candidate incorrectly overwritten" >&2
+            exit 1
+          fi
+          grep -Fxq 'Output file already exists.' "$RUNNER_TEMP/npm-overwrite.stderr"
+          cmp "$candidate" "$RUNNER_TEMP/arkcompat-cli-npm-repeat.tgz"
       - name: Retain release packaging rehearsal, not a release
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
