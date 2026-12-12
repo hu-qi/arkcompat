@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "snapshotId": "arkcompat-curated-public-candidates-2026-11-12",
-  "generatedAt": "2026-11-12T00:00:00Z",
+  "snapshotId": "arkcompat-curated-public-candidates-2026-12-12",
+  "generatedAt": "2026-12-12T15:56:24Z",
   "records": [
     {
       "id": "npm.axios.to.ohos-axios.api20",
@@ -48,10 +48,10 @@
           "retrievedAt": "2026-11-12T00:00:00Z"
         },
         {
-          "url": "https://registry.npmjs.org/axios/latest",
+          "url": "https://registry.npmjs.org/axios/1.21.1",
           "license": "MIT",
           "sourceVersion": "1.21.1",
-          "retrievedAt": "2026-11-12T00:00:00Z"
+          "retrievedAt": "2026-12-12T15:56:24Z"
         }
       ],
       "review": {
@@ -104,10 +104,10 @@
           "retrievedAt": "2026-11-12T00:00:00Z"
         },
         {
-          "url": "https://registry.npmjs.org/crypto-js/latest",
+          "url": "https://registry.npmjs.org/crypto-js/4.2.0",
           "license": "MIT",
           "sourceVersion": "4.2.0",
-          "retrievedAt": "2026-11-12T00:00:00Z"
+          "retrievedAt": "2026-12-12T15:56:24Z"
         }
       ],
       "review": {
@@ -144,10 +144,10 @@
       },
       "provenance": [
         {
-          "url": "https://registry.npmjs.org/dayjs/latest",
+          "url": "https://registry.npmjs.org/dayjs/1.11.23",
           "license": "MIT",
           "sourceVersion": "1.11.23",
-          "retrievedAt": "2026-11-12T00:00:00Z"
+          "retrievedAt": "2026-12-12T15:56:24Z"
         },
         {
           "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/dayjs",
@@ -164,9 +164,9 @@
       "validUntil": "2027-05-12T00:00:00Z"
     },
     {
-      "id": "npm.iabtechlabtcf-core.to.gitcode-ohos-iabtcf.api20",
+      "id": "npm.iabtcf-core.to.gitcode-ohos-iabtcf.api20",
       "source": {
-        "name": "@iabtechlabtcf/core",
+        "name": "@iabtcf/core",
         "versionRange": ">=1.5.0 <2.0.0"
       },
       "target": {
@@ -200,10 +200,10 @@
           "retrievedAt": "2026-11-12T00:00:00Z"
         },
         {
-          "url": "https://registry.npmjs.org/%40iabtcf%2Fcore/latest",
+          "url": "https://registry.npmjs.org/%40iabtcf%2Fcore/1.5.6",
           "license": "Apache-2.0",
           "sourceVersion": "1.5.6",
-          "retrievedAt": "2026-11-12T00:00:00Z"
+          "retrievedAt": "2026-12-12T15:56:24Z"
         }
       ],
       "review": {
@@ -237,10 +237,10 @@
       },
       "provenance": [
         {
-          "url": "https://registry.npmjs.org/sharp/latest",
+          "url": "https://registry.npmjs.org/sharp/0.35.5",
           "license": "Apache-2.0",
           "sourceVersion": "0.35.5",
-          "retrievedAt": "2026-11-12T00:00:00Z"
+          "retrievedAt": "2026-12-12T15:56:24Z"
         },
         {
           "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/sharp",
@@ -277,10 +277,10 @@
       },
       "provenance": [
         {
-          "url": "https://registry.npmjs.org/zod/latest",
+          "url": "https://registry.npmjs.org/zod/4.6.7",
           "license": "MIT",
           "sourceVersion": "4.6.7",
-          "retrievedAt": "2026-11-12T00:00:00Z"
+          "retrievedAt": "2026-12-12T15:56:24Z"
         },
         {
           "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/zod",
