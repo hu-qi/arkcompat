@@ -4,10 +4,10 @@
     {
       "kind": "knowledge",
       "path": "data/knowledge/curated-provenance-snapshot.json",
-      "sha256": "71618d138a13785dfb2c05643f3d8da6c9e72b85b1d666f031ea3aa20de2bc99",
-      "snapshotId": "arkcompat-curated-public-candidates-2026-11-12",
+      "sha256": "10ecee2010aae25b9199def6117eea4ef2fbde241c591be0e5a6f241a3f7b971",
+      "snapshotId": "arkcompat-curated-public-candidates-2026-12-12",
       "count": 6,
-      "canonicalSha256": "bc7b2249df65b913404ac234e66b321d8c8c8a5fedd34248d3fd06f998a640fe"
+      "canonicalSha256": "58a40e114340f69ec9dc24ce3e4aaa894b2e5fea67780a997278991754eb0c2b"
     },
     {
       "kind": "rules",
