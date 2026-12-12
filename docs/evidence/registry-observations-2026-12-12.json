@@ -1,0 +1,101 @@
+{
+  "issue": 4,
+  "scope": "Public registry metadata only. Hashes cover response bytes at observation time. No package execution, license approval, runtime test or mapping promotion.",
+  "npm": [
+    {
+      "url": "https://registry.npmjs.org/axios/1.21.1",
+      "name": "axios",
+      "version": "1.21.1",
+      "declaredLicense": "MIT",
+      "observedAt": "2026-12-12T15:59:17.514Z",
+      "sha256": "1ebbf4c18593c31a87abcb4e74c79540f1ba88beee388d479e30f2bfba79d0a8"
+    },
+    {
+      "url": "https://registry.npmjs.org/crypto-js/4.2.0",
+      "name": "crypto-js",
+      "version": "4.2.0",
+      "declaredLicense": "MIT",
+      "observedAt": "2026-12-12T15:59:17.911Z",
+      "sha256": "1783483f16ca6c846e5cd539a8c1e438c5557aca5280c28023d4cb104e015047"
+    },
+    {
+      "url": "https://registry.npmjs.org/dayjs/1.11.23",
+      "name": "dayjs",
+      "version": "1.11.23",
+      "declaredLicense": "MIT",
+      "observedAt": "2026-12-12T15:59:18.361Z",
+      "sha256": "10605afabe5722eb2d3b884fa02fe44ab469edc8cec7916abceca62ab1046459"
+    },
+    {
+      "url": "https://registry.npmjs.org/%40iabtcf%2Fcore/1.5.6",
+      "name": "@iabtcf/core",
+      "version": "1.5.6",
+      "declaredLicense": "Apache-2.0",
+      "observedAt": "2026-12-12T15:59:18.997Z",
+      "sha256": "890069c1a422a4742d48290798f75142f733722da51c05ca31dcb7aedbe17784"
+    },
+    {
+      "url": "https://registry.npmjs.org/sharp/0.35.5",
+      "name": "sharp",
+      "version": "0.35.5",
+      "declaredLicense": "Apache-2.0",
+      "observedAt": "2026-12-12T15:59:19.413Z",
+      "sha256": "534cddc062d4b03df11e7558d28cb9f6c8d527f0979377c849b7e5ebb2a10612"
+    },
+    {
+      "url": "https://registry.npmjs.org/zod/4.6.7",
+      "name": "zod",
+      "version": "4.6.7",
+      "declaredLicense": "MIT",
+      "observedAt": "2026-12-12T15:59:19.887Z",
+      "sha256": "d6eac84f6c13cbef91acd6ee6b4c1ccbaef774a2f5e7147a0166880ca30ccbbb"
+    }
+  ],
+  "ohpm": [
+    {
+      "url": "https://repo.harmonyos.com/ohpm/@ohos%2Faxios",
+      "schemaVersion": "0.1.0",
+      "package": "@ohos/axios",
+      "version": "2.2.15",
+      "observedAt": "2026-12-12T15:58:58Z",
+      "compatibility": "unknown",
+      "evidence": {
+        "kind": "ohpm-metadata-capture",
+        "sha256": "10eebcceaf205cfbca5dc1d8b191ad44865513594a96efde07504fba63a91560",
+        "trust": "caller-supplied-unverified"
+      },
+      "status": "release-observed",
+      "declaredLicense": "MIT"
+    },
+    {
+      "url": "https://repo.harmonyos.com/ohpm/@ohos%2Fcrypto-js",
+      "schemaVersion": "0.1.0",
+      "package": "@ohos/crypto-js",
+      "version": "2.0.6",
+      "observedAt": "2026-12-12T15:59:00Z",
+      "compatibility": "unknown",
+      "evidence": {
+        "kind": "ohpm-metadata-capture",
+        "sha256": "2d43abd754f26717a9b2452cfadc0c85adc3bdb4edb4c9734b08fe843c746489",
+        "trust": "caller-supplied-unverified"
+      },
+      "status": "release-observed",
+      "declaredLicense": "MIT"
+    },
+    {
+      "url": "https://repo.harmonyos.com/ohpm/dayjs",
+      "schemaVersion": "0.1.0",
+      "package": "dayjs",
+      "version": "1.11.13",
+      "observedAt": "2026-12-12T15:59:02Z",
+      "compatibility": "unknown",
+      "evidence": {
+        "kind": "ohpm-metadata-capture",
+        "sha256": "09b9643abe47408b8b042fd09e7a1c8eba55d15df2b46503af5dcfac25f2a48e",
+        "trust": "caller-supplied-unverified"
+      },
+      "status": "release-observed",
+      "declaredLicense": "MIT"
+    }
+  ]
+}

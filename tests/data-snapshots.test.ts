@@ -237,3 +237,47 @@ it("requires both rule and knowledge inventories even if files and pins are remo
     error: expect.stringContaining("Invalid snapshot inventory"),
   });
 });
+
+it.each(["%40iabtechlabtcf%2Fcore", "%40iabtcf%2Fcore-extra", "%ZZ", "core"])(
+  "rejects resealed npm provenance for another identity (%s)",
+  async (name) => {
+    const root = await fixture();
+    await mutate<KnowledgeSnapshot>(
+      root,
+      knowledge,
+      (data) => {
+        const entry = data.records.find(
+          (r) => r.availability === "gitcode-port",
+        )!;
+        entry.provenance.find((p) =>
+          p.url.startsWith("https://registry.npmjs.org/"),
+        )!.url = `https://registry.npmjs.org/${name}/1.5.6`;
+      },
+      true,
+    );
+    const result = run(root);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("npm source identity mismatch");
+  },
+);
+
+it.each([
+  ["1.0.0", "1.21.1"],
+  ["latest", "latest"],
+  ["2.0.0", "2.0.0"],
+])("rejects an invalid npm pin %s at %s", async (version, pathVersion) => {
+  const root = await fixture();
+  await mutate<KnowledgeSnapshot>(
+    root,
+    knowledge,
+    (data) => {
+      const source = data.records[0]!.provenance.find((p) =>
+        p.url.startsWith("https://registry.npmjs.org/"),
+      )!;
+      source.sourceVersion = version;
+      source.url = "https://registry.npmjs.org/axios/" + pathVersion;
+    },
+    true,
+  );
+  expect(run(root).stderr).toContain("npm source identity mismatch");
+});

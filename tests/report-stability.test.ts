@@ -29,7 +29,7 @@ const validateScan = new Ajv({ allErrors: true }).compile(scanSchema);
 const validateAssessment = new Ajv({ allErrors: true }).compile(
   assessmentSchema,
 );
-const asOf = "2026-11-12T12:00:00Z";
+const asOf = "2026-12-12T23:59:59Z";
 
 function cli(flags: string[]) {
   return execFileSync(
@@ -182,13 +182,13 @@ it("keeps report schemas, bytes, projections and CLI/Web semantics stable", asyn
       "fe5554e5e2ca69749c121113ef6f90ff3acd5269c7c573ee5fe3b86188c55ccb",
     sarif: "da6e66fd21c919e867da7f3e6e06e3ff55f352424de0ab014e03814604d6a204",
     assessmentJson:
-      "220b2ff5b5ef2e92f23fed94b9726a935ceda5457c4459f6f74c10f14b88f50a",
+      "f3aad90674a5a46d61404c3312a5b1f0e24a01f92cc66c825da8aabb21bb9ad1",
     assessmentMarkdown:
-      "8d9bc21a877c68f4b9d870c38f625e12a3198920b9d09e07d7012d215f4dd5f4",
+      "9c5b395c6f644a91c016302f13560729e52334697ce175a6e15bdcd498da3428",
   });
 
   const evidence = JSON.parse(
-    await readFile("docs/evidence/report-stability-2026-11-24.json", "utf8"),
+    await readFile("docs/evidence/report-stability-2026-12-12.json", "utf8"),
   );
   expect({
     outputHashes: evidence.outputHashes,
