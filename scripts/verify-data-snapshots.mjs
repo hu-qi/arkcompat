@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { evaluateApiRules } from "../packages/core/dist/index.js";
 import {
@@ -7,6 +8,11 @@ import {
   importKnowledge,
   isKnowledgeTimestamp,
 } from "../packages/knowledge/dist/index.js";
+
+import { exactVersion } from "../packages/knowledge/dist/validation.js";
+const { satisfies } = createRequire(
+  new URL("../packages/knowledge/package.json", import.meta.url),
+)("semver");
 
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const manifestPath = "data/snapshot-integrity.json";
@@ -118,6 +124,24 @@ function verify(root) {
         throw new Error(
           "Bundled knowledge is candidate-only; reviewed promotion requires an explicit reviewed-data policy change.",
         );
+      for (const record of data.records) {
+        const registry = "https://registry.npmjs.org/";
+        const sources = record.provenance.filter((p) =>
+          p.url.startsWith(registry),
+        );
+        const source = sources[0];
+        if (
+          sources.length !== 1 ||
+          !exactVersion(source.sourceVersion) ||
+          !satisfies(source.sourceVersion, record.source.versionRange) ||
+          source.url !==
+            registry +
+              encodeURIComponent(record.source.name) +
+              "/" +
+              source.sourceVersion
+        )
+          throw new Error("Bundled npm source identity mismatch.");
+      }
       const canonical = exportKnowledge(data);
       if (canonical !== exportKnowledge(importKnowledge(canonical)))
         throw new Error("Knowledge canonical round-trip mismatch.");

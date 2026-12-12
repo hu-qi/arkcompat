@@ -20,7 +20,7 @@ const rulesText = await readFile(
   "data/rules/harmonyos-6.0-api20-rules.json",
   "utf8",
 );
-const asOf = "2026-11-12T12:00:00Z";
+const asOf = "2026-12-12T23:59:59Z";
 
 function reviewedSnapshotText() {
   const s = JSON.parse(curatedText) as KnowledgeSnapshot;
@@ -28,7 +28,7 @@ function reviewedSnapshotText() {
     r.review = {
       state: "reviewed",
       reviewer: "independent-reviewer",
-      reviewedAt: "2026-11-12T00:00:00Z",
+      reviewedAt: "2026-12-12T15:56:24Z",
     };
   }
   return JSON.stringify(s);
@@ -348,7 +348,7 @@ it("predicts 5-way missing ports without OHPM name-absence fallacy", () => {
     cases: [
       { id: "sharp", package: "sharp", version: "0.35.5" },
       { id: "axios", package: "axios", version: "1.21.1" },
-      { id: "iabtcf", package: "@iabtechlabtcf/core", version: "1.5.6" },
+      { id: "iabtcf", package: "@iabtcf/core", version: "1.5.6" },
       { id: "dayjs", package: "dayjs", version: "1.11.23" },
       { id: "zod", package: "zod", version: "4.6.7" },
       { id: "unlisted", package: "not-in-kb", version: "1.0.0" },
