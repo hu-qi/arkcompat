@@ -55,10 +55,15 @@ it("ships a self-contained web server that runs outside the workspace", async ()
   try {
     const page = await fetch(base + "/");
     const status = await fetch(base + "/api/knowledge/status");
+    const html = await page.text();
+    const schema = JSON.parse(
+      await readFile("packages/contracts/scan-report.schema.json", "utf8"),
+    );
+    expect(html).toContain(`Schema ${schema.properties.schemaVersion.const} ·`);
     expect({
       bareImports: /from\s*["']@arkcompat\//.test(bundle),
       pageStatus: page.status,
-      pageHasViewer: (await page.text()).includes("ArkCompat"),
+      pageHasViewer: html.includes("ArkCompat"),
       knowledgeStatus: status.status,
       knowledgeBody: await status.json(),
     }).toMatchObject({

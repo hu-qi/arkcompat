@@ -1,0 +1,14 @@
+{
+  "issue": 6,
+  "appsTree": "104bb358bcffcced84c991a86bcf738326dee38e",
+  "baseline": "042ace9d9c25056dd3e80aa46645a3f2182ec81d",
+  "scope": "Local packaged viewer on macOS arm64. The only output change was the schema hint in index.html from 0.10.0 to 0.12.0. Run tests/web-package.test.ts to verify the served page against the contract.",
+  "sha256": {
+    "app.js": "9fabe0d16ded9e46e1194eca9d848c3aef87a276688d75d639a3913f5c92d48f",
+    "index.html": "31195dc357b5ba84f32fbc587a48dd0eb1f93d4a927388a5d9e0e1e87f84b4d7",
+    "knowledge.schema.json": "efc58d60a1ef3a1a76d7a66c355d3d20c8f29fcc00d341ca3cae7ab8710ef397",
+    "server.bundle.mjs": "a30ed44138e07ece54b44bd87cfc6ebce0a7268f6e6c114dbaaf52782555bdfe",
+    "styles.css": "96e206c000ce1842be470642ec830df580fc7df601af6ca79853fd6c1c348702",
+    "validator.mjs": "faa25b2ab2437dc3c087db71df7e4436379db20fc73cdc46078d9dee73d2b933"
+  }
+}
