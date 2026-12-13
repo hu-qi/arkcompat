@@ -46,6 +46,22 @@ The evaluator rejects a label category that does not match the prediction
 binding scope. Missing or duplicate cases and unknown sites remain visible;
 an unknown on a positive label counts as a false negative.
 
+For a matching partial replacement, supply the exact capability IDs in
+`requiredFeatures`. A listed exclusion yields `negative`, even when another
+requested capability is undocumented. With no exclusions, every requested
+capability must be explicitly included to yield `positive`. Missing, empty or
+partly undocumented requirements yield `unknown`. Keep those cases in the
+denominator. Regenerate predictions from frozen inputs when comparing against
+earlier runs that treated unlisted capabilities as supported. For version-specific cases, provide `targetVersionRange` alongside
+`targetRegistry` and `targetName`. An exact version is also a valid range.
+The complete proposed range must fit the matching record's target range.
+For example, against `^2.2.15`, version `2.2.15` is in scope. Both `^2.2.14`
+and `3.0.0` yield `unknown` before feature checks. The case digest includes
+this field. Omitting it retains package-only results, which cannot establish
+version-specific accuracy. Empty, malformed and unsatisfiable ranges fail
+input validation. Range containment alone does not establish publication,
+feature coverage or runtime equivalence.
+
 ### Root dependency example
 
 The following example uses an authored [case manifest](../fixtures/developer/dependency-evaluation/cases.json) that contains only case IDs, a target profile, and exact dependency section/name selectors. Generate predictions before supplying the separate [labels](../fixtures/developer/dependency-evaluation/labels.json):

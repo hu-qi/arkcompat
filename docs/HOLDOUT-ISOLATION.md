@@ -18,7 +18,7 @@ All five prediction adapters in `@arkcompat/evaluation` (`apps/evaluate/dist/ind
 | `root-declaration-presence` | `predict-dependencies <project> <cases.json>` | `{ id, section, name }` | `root-dependency` |
 | `dependency-graph` | `predict-dependency-graph <project> <cases.json>` | `{ id, modulePath, kind, section?, name, resolvedVersion? }` | `dependency-graph` |
 | `incompatible-api` | `predict-apis <project> <cases.json> <rules.json>` | `{ id, path, line, column, module, apiPath, kind }` | `incompatible-api` |
-| `replacement-mapping` | `predict-replacements <cases.json> <snapshot.json> <as-of>` | `{ id, package, version, requiredFeatures?, targetRegistry, targetName }` | `replacement-mapping` |
+| `replacement-mapping` | `predict-replacements <cases.json> <snapshot.json> <as-of>` | `{ id, package, version, requiredFeatures?, targetRegistry, targetName, targetVersionRange? }` | `replacement-mapping` |
 | `missing-port` | `predict-missing-ports <cases.json> <snapshot.json> <as-of>` | `{ id, package, version }` | `missing-port` |
 
 1. Every `cases.json` schema sets `additionalProperties: false`: embedding `expected`, `label`, or adjudicator notes causes prediction generation to fail immediately.
