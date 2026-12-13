@@ -26,7 +26,9 @@
       "evidence": [
         "docs/evidence/engineering-delivery-2026-11-29/real-projects.json",
         "docs/evidence/data-snapshot-gate-2026-11-25/local-verification.json",
-        "docs/evidence/report-stability-2026-12-12.json"
+        "docs/evidence/report-stability-2026-12-12.json",
+        "docs/evidence/iab-upstream-2026-12-13.json",
+        "docs/evidence/report-stability-2026-12-13.json"
       ]
     },
     {
@@ -148,6 +150,14 @@
     {
       "path": "docs/evidence/report-stability-2026-12-12.json",
       "sha256": "0d95c233b6e619bb0e14f06b58e6aec296b10fc3dd2889a01d77e98e79604aa1"
+    },
+    {
+      "path": "docs/evidence/iab-upstream-2026-12-13.json",
+      "sha256": "fda955721f4c25b0a63b45cf280f78329b102bf819cd95b756f2e772eeffc262"
+    },
+    {
+      "path": "docs/evidence/report-stability-2026-12-13.json",
+      "sha256": "6d633a4363cd2de3ddc542f12752ce422c137c39229cabd9cdc2533c72e99263"
     }
   ],
   "runtimeBindings": [
@@ -169,7 +179,7 @@
     },
     {
       "path": "data/knowledge",
-      "object": "98e90349f69adc23487071e72908af76ef9ce4cb"
+      "object": "d7510ec4e5914d3807ab1fc0ee81b8565953559e"
     },
     {
       "path": "data/rules",
