@@ -90,3 +90,15 @@ record therefore remains gated on independent feature/runtime review.
 3. **Conflict abstention**: When two or more active reviewed records match `(package, version, target)` simultaneously, `queryKnowledge` rejects both with `ambiguous-match` and abstains rather than picking a winner.
 4. **Expiry & refresh**: Every record carries an explicit UTC `validUntil` (default 180 days from retrieval). At `asOf >= validUntil`, the record is excluded with `expired`.
 5. **Revocation / withdrawal**: To revoke a previously reviewed entry (e.g., upstream regression, security issue, or license dispute), either demote `review.state` back to `"candidate"` (`reviewer: null, reviewedAt: null`) or advance `validUntil` to the revocation timestamp in a new snapshot, re-export canonically, and publish updated SHA-256 checksums.
+
+### Bundled OHPM release checks
+
+For each `ohpm-release` candidate, the snapshot gate requires one OHPM
+detail URL for the encoded target package and an exact observed version
+inside the target range. Tests compare the package, version and declared
+license with the [registry observations](evidence/registry-observations-2026-12-12.json).
+When refreshing a release, retain the previous observation and link the new
+capture in the test. The gate runs offline and checks metadata consistency.
+A matching declaration alone cannot establish license approval, compatibility
+across the range or eligibility for promotion. An OHPM lookup for a pure JS
+package such as Day.js does not change its classification.

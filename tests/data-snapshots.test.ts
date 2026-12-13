@@ -329,3 +329,84 @@ it("binds the GitCode IAB port to its declared upstream, not the older npm scope
     ]),
   );
 });
+
+it.each([
+  "wrong package",
+  "wrong host",
+  "range as version",
+  "outside target range",
+  "missing detail",
+  "ambiguous details",
+])("rejects resealed OHPM target provenance with %s", async (fault) => {
+  const root = await fixture();
+  await mutate<KnowledgeSnapshot>(
+    root,
+    knowledge,
+    (data) => {
+      const record = data.records.find(
+        (r) => r.target?.name === "@ohos/axios",
+      )!;
+      const detail = record.provenance.find((p) =>
+        p.url.startsWith("https://ohpm.openharmony.cn/"),
+      )!;
+      switch (fault) {
+        case "wrong package":
+          detail.url = detail.url.replace("axios", "crypto-js");
+          break;
+        case "wrong host":
+          detail.url = detail.url.replace("ohpm.openharmony.cn", "example.org");
+          break;
+        case "range as version":
+          detail.sourceVersion = "^2.2.15";
+          break;
+        case "outside target range":
+          detail.sourceVersion = "3.0.0";
+          break;
+        case "missing detail":
+          record.provenance = record.provenance.filter((p) => p !== detail);
+          break;
+        case "ambiguous details":
+          record.provenance.push({
+            ...detail,
+            url: detail.url.replace("axios", "crypto-js"),
+          });
+          break;
+      }
+    },
+    true,
+  );
+  const result = run(root);
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain("OHPM target identity mismatch");
+});
+
+it("matches the bundled OHPM releases to observed package versions and declared licenses", async () => {
+  const snapshot = importKnowledge(await readFile(knowledge, "utf8"));
+  const observations = JSON.parse(
+    await readFile(
+      "docs/evidence/registry-observations-2026-12-12.json",
+      "utf8",
+    ),
+  );
+  const releases = snapshot.records.filter(
+    (record) => record.availability === "ohpm-release",
+  );
+  expect(releases.map((record) => record.target!.name).sort()).toEqual([
+    "@ohos/axios",
+    "@ohos/crypto-js",
+  ]);
+  for (const record of releases) {
+    const detail = record.provenance.find((p) =>
+      p.url.startsWith("https://ohpm.openharmony.cn/"),
+    )!;
+    expect(observations.ohpm).toContainEqual(
+      expect.objectContaining({
+        package: record.target!.name,
+        version: detail.sourceVersion,
+        declaredLicense: detail.license,
+        status: "release-observed",
+        compatibility: "unknown",
+      }),
+    );
+  }
+});
