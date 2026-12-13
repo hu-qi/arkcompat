@@ -46,6 +46,7 @@ interface Predictions {
         scope: "replacement-mapping" | "missing-port";
         casesSha256: string;
         knowledgeSha256: string;
+        asOf?: string;
       };
   predictions: { id: string; actual: "positive" | "negative" | "unknown" }[];
 }
@@ -68,6 +69,7 @@ export interface Metrics {
   falsePositiveRate: number | null;
 }
 const ajv = new Ajv();
+ajv.addFormat("knowledge-time", isKnowledgeTimestamp);
 const id = { type: "string", pattern: "^[A-Za-z0-9._:+-]{1,128}$" };
 const digest = { type: "string", pattern: "^[a-f0-9]{64}$" };
 const packageName = {
@@ -337,6 +339,7 @@ const bindingSchema = {
         scope: { enum: ["replacement-mapping", "missing-port"] },
         casesSha256: digest,
         knowledgeSha256: digest,
+        asOf: { type: "string", format: "knowledge-time" },
       },
     },
   ],
@@ -421,7 +424,7 @@ function sameBinding(
   if (left.scope !== right.scope) return false;
   const fields =
     left.scope === "replacement-mapping" || left.scope === "missing-port"
-      ? (["scope", "casesSha256", "knowledgeSha256"] as const)
+      ? (["scope", "casesSha256", "knowledgeSha256", "asOf"] as const)
       : left.scope === "incompatible-api"
         ? (["scope", "casesSha256", "scanReportSha256", "rulesSha256"] as const)
         : (["scope", "casesSha256", "scanReportSha256"] as const);
@@ -802,6 +805,7 @@ export function predictReplacements(
       scope: "replacement-mapping",
       casesSha256: sha256(casesText),
       knowledgeSha256,
+      asOf,
     },
     predictions,
   };
@@ -862,6 +866,7 @@ export function predictMissingPorts(
       scope: "missing-port",
       casesSha256: sha256(casesText),
       knowledgeSha256,
+      asOf,
     },
     predictions,
   };
