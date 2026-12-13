@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Ajv } from "ajv";
@@ -180,6 +180,9 @@ it("classifies reviewed 5-way dependencies, lifecycle exclusions, and API rules 
         packages: {
           "": { dependencies: { axios: "^1.20.0" } },
           "node_modules/axios": { version: "1.21.1" },
+          "node_modules/archive": { version: "1.0.0" },
+          "node_modules/local": { version: "1.0.0" },
+          "node_modules/tarball": { version: "1.0.0" },
         },
       }),
     },
@@ -614,3 +617,205 @@ it("locates duplicate package declarations by section instead of reusing the fir
   expect(development.location?.path).toBe("package.json");
   expect(dependency.location?.line).not.toBe(development.location?.line);
 });
+
+const identityTarget = {
+  os: "HarmonyOS",
+  release: "6.0.0",
+  runtime: "arkts",
+  apiLevel: 20,
+} as const;
+it("keeps OHPM root and module packages out of npm replacement and missing-port queries", async () => {
+  const root = await mkdtemp(join(tmpdir(), "arkcompat-ohpm-identity-"));
+  dirs.push(root);
+  await mkdir(join(root, "entry"));
+  await writeFile(
+    join(root, "build-profile.json5"),
+    "{modules:[{srcPath:'./entry'}]}",
+  );
+  await writeFile(
+    join(root, "oh-package.json5"),
+    "{dependencies:{sharp:'0.35.5'}}",
+  );
+  await writeFile(
+    join(root, "entry/oh-package.json5"),
+    "{dependencies:{axios:'1.21.1'}}",
+  );
+  const scan = await scanProject(root, identityTarget);
+  const knowledge = await loadKnowledgeStore(curatedPath, asOf);
+  const report = assessReport(scan, { knowledge, asOf });
+  expect(validateAssessment(report)).toBe(true);
+  expect(
+    report.dependencies.map((d) => [
+      d.modulePath,
+      d.resolvedVersion,
+      d.classification,
+      d.excludedRecordReasons[0]?.reasons,
+    ]),
+  ).toEqual([
+    [".", "0.35.5", "unknown", ["ohpm-source"]],
+    ["entry", "1.21.1", "unknown", ["ohpm-source"]],
+  ]);
+  expect(report.snapshots.knowledge).not.toBe("none");
+});
+
+it("checks locked npm aliases by source identity and rejects contradictory lock metadata", async () => {
+  const dependencies = {
+    sharp: "npm:axios@^1.0.0",
+    consent: "npm:@iabtechlabtcf/core@1.5.21",
+    axios: "npm:other@^1",
+    dayjs: "1.11.23",
+    zod: "4.6.7",
+  };
+  const root = await makeTempProject(
+    { dependencies },
+    {},
+    {
+      name: "package-lock.json",
+      content: JSON.stringify({
+        lockfileVersion: 3,
+        packages: {
+          "": { dependencies },
+          "node_modules/sharp": { name: "axios", version: "1.21.1" },
+          "node_modules/consent": {
+            name: "@iabtechlabtcf/core",
+            version: "1.5.21",
+          },
+          "node_modules/axios": { name: "axios", version: "1.21.1" },
+          "node_modules/dayjs": { name: "other", version: "1.11.23" },
+          "node_modules/zod": { version: "3.0.0" },
+        },
+      }),
+    },
+  );
+  const scan = await scanProject(root, identityTarget);
+  const store = await loadKnowledgeStore(curatedPath, asOf);
+  const queries: string[] = [];
+  const report = assessReport(scan, {
+    knowledge: {
+      query(request) {
+        queries.push(request.package);
+        return store.query(request);
+      },
+    },
+    asOf,
+  });
+  expect(validateAssessment(report)).toBe(true);
+  expect(queries.sort()).toEqual(["@iabtechlabtcf/core", "axios"]);
+  expect(report.dependencies.find((d) => d.name === "sharp")).toMatchObject({
+    specifier: "npm:axios@^1.0.0",
+    resolvedVersion: "1.21.1",
+    excludedRecordReasons: [
+      { id: "npm.axios.to.ohos-axios.api20", reasons: ["not-reviewed"] },
+    ],
+  });
+  for (const name of ["axios", "dayjs", "zod"])
+    expect(report.dependencies.find((d) => d.name === name)).toMatchObject({
+      classification: "unknown",
+      replacement: null,
+      excludedRecordReasons: [{ reasons: ["package-identity-conflict"] }],
+    });
+});
+
+it("abstains on local links, non-registry packages and malformed exact versions", async () => {
+  const dependencies = {
+    axios: "https://example.invalid/axios.tgz",
+    archive: "source.TGZ",
+    local: "archive.tar.gz",
+    tarball: "archive.tar",
+    sharp: "file:../sharp",
+    zod: "4.06.7",
+    dayjs: "latest",
+  };
+  const root = await makeTempProject(
+    { dependencies },
+    {},
+    {
+      name: "package-lock.json",
+      content: JSON.stringify({
+        lockfileVersion: 3,
+        packages: {
+          "": { dependencies },
+          "node_modules/axios": { version: "1.21.1" },
+          "node_modules/archive": { version: "1.0.0" },
+          "node_modules/local": { version: "1.0.0" },
+          "node_modules/tarball": { version: "1.0.0" },
+          "node_modules/sharp": { version: "0.35.5" },
+          "node_modules/zod": { version: "4.06.7" },
+          "node_modules/dayjs": { version: "1.11.23" },
+        },
+      }),
+    },
+  );
+  const scan = await scanProject(root, identityTarget);
+  const store = await loadKnowledgeStore(curatedPath, asOf);
+  const queries: string[] = [];
+  const report = assessReport(scan, {
+    knowledge: {
+      query(request) {
+        queries.push(request.package);
+        return store.query(request);
+      },
+    },
+    asOf,
+  });
+  expect(validateAssessment(report)).toBe(true);
+  expect(queries).toEqual(["dayjs"]);
+  expect(JSON.stringify(report)).not.toContain("example.invalid");
+  expect(report.summary.dependencies.unknown).toBe(7);
+});
+
+it.each([false, true])(
+  "ignores overridden declarations per workspace (lockfile %s)",
+  async (locked) => {
+    const manifest = {
+      dependencies: { axios: "1.21.1" },
+      optionalDependencies: { axios: "npm:other@1.0.0" },
+    };
+    const root = await makeTempProject(
+      { ...manifest, workspaces: ["packages/*"] },
+      {},
+      locked
+        ? {
+            name: "package-lock.json",
+            content: JSON.stringify({
+              lockfileVersion: 3,
+              packages: {
+                "": manifest,
+                "node_modules/axios": { name: "other", version: "1.0.0" },
+              },
+            }),
+          }
+        : undefined,
+    );
+    await mkdir(join(root, "packages/client"), { recursive: true });
+    await writeFile(
+      join(root, "packages/client/package.json"),
+      JSON.stringify({ name: "client", dependencies: manifest.dependencies }),
+    );
+    const scan = await scanProject(root, identityTarget);
+    const store = await loadKnowledgeStore(curatedPath, asOf);
+    const queries: string[] = [];
+    const report = assessReport(scan, {
+      knowledge: {
+        query(request) {
+          queries.push(request.package);
+          return store.query(request);
+        },
+      },
+      asOf,
+    });
+    expect(validateAssessment(report)).toBe(true);
+    expect(queries.sort()).toEqual(locked ? ["axios", "other"] : ["axios"]);
+    expect(report.dependencies).toHaveLength(3);
+    expect(
+      report.dependencies.find(
+        (d) => d.modulePath === "." && d.section === "dependencies",
+      ),
+    ).toMatchObject({
+      resolvedVersion: null,
+      replacement: null,
+      classification: "unknown",
+      excludedRecordReasons: [{ reasons: ["overridden-by-optional"] }],
+    });
+  },
+);

@@ -1,0 +1,141 @@
+{
+  "issue": 4,
+  "scope": "Offline installed CLI developer fixture. No independent scoring or mapping review.",
+  "base": "6f30a85317de3d34702fea7ed6271f3308d24a55",
+  "source": "0e1aed8568474504136610316b79802f0c1363a4",
+  "packagesTree": "76920003c744562e91092289d9f1a40d2f26a11b",
+  "archiveSha256": "540432339f15a405bbca50f6702d0540e98b819c70edf32333cb4f48cecd0dfe",
+  "args": [
+    "--runtime",
+    "arkts",
+    "--release",
+    "6.0.0",
+    "--api-level",
+    "20",
+    "--knowledge",
+    "data/knowledge/curated-provenance-snapshot.json",
+    "--as-of",
+    "2026-12-13T02:55:26Z"
+  ],
+  "manifest": {
+    "dependencies": {
+      "axios": "1.21.1",
+      "dayjs": "archive.tgz",
+      "sharp": "latest"
+    },
+    "optionalDependencies": {
+      "axios": "npm:other@1.0.0"
+    }
+  },
+  "lock": {
+    "lockfileVersion": 3,
+    "packages": {
+      "": {
+        "dependencies": {
+          "axios": "1.21.1",
+          "dayjs": "archive.tgz",
+          "sharp": "latest"
+        },
+        "optionalDependencies": {
+          "axios": "npm:other@1.0.0"
+        }
+      },
+      "node_modules/axios": {
+        "name": "other",
+        "version": "1.0.0"
+      },
+      "node_modules/dayjs": {
+        "version": "1.11.23"
+      },
+      "node_modules/sharp": {
+        "version": "0.35.5"
+      }
+    }
+  },
+  "before": {
+    "dependencies/axios": [
+      "1.21.1",
+      "unknown",
+      [
+        {
+          "id": "npm.axios.to.ohos-axios.api20",
+          "reasons": [
+            "not-reviewed"
+          ]
+        }
+      ]
+    ],
+    "dependencies/dayjs": [
+      "1.11.23",
+      "unknown",
+      [
+        {
+          "id": "npm.dayjs.pure-js.api20",
+          "reasons": [
+            "not-reviewed"
+          ]
+        }
+      ]
+    ],
+    "dependencies/sharp": [
+      "0.35.5",
+      "unknown",
+      [
+        {
+          "id": "npm.sharp.missing-port.api20",
+          "reasons": [
+            "not-reviewed"
+          ]
+        }
+      ]
+    ],
+    "optionalDependencies/axios": [
+      "1.0.0",
+      "unknown",
+      []
+    ]
+  },
+  "after": {
+    "dependencies/axios": [
+      null,
+      "unknown",
+      [
+        {
+          "id": "(query-precondition)",
+          "reasons": [
+            "overridden-by-optional"
+          ]
+        }
+      ]
+    ],
+    "dependencies/dayjs": [
+      "1.11.23",
+      "unknown",
+      [
+        {
+          "id": "(query-precondition)",
+          "reasons": [
+            "package-identity-conflict"
+          ]
+        }
+      ]
+    ],
+    "dependencies/sharp": [
+      "0.35.5",
+      "unknown",
+      [
+        {
+          "id": "npm.sharp.missing-port.api20",
+          "reasons": [
+            "not-reviewed"
+          ]
+        }
+      ]
+    ],
+    "optionalDependencies/axios": [
+      "1.0.0",
+      "unknown",
+      []
+    ]
+  }
+}
