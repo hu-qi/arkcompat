@@ -9,6 +9,8 @@ import type {
   SourceLocation,
   TargetProfile,
 } from "@arkcompat/contracts";
+import { valid } from "semver";
+import { registryRangeStatus } from "./registry-range.js";
 import { evaluateApiRules } from "./api-rules.js";
 
 export interface KnowledgeQueryOutcome {
@@ -37,36 +39,46 @@ export interface AssessReportOptions {
   asOf?: string;
 }
 
-const exactSemver = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+function exactVersion(value: string) {
+  return /^\d/.test(value) && value.trim() === value && valid(value) !== null;
+}
 
-function resolveModuleVersions(
-  declarations: ScanReport["dependencies"],
-  graph: DependencyGraph,
-): Map<string, string | null> {
+function resolveModulePackages(graph: DependencyGraph) {
   const nodes = new Map(graph.nodes.map((node) => [node.id, node]));
-  const resolved = new Map<string, string | null>();
-  for (const dep of declarations) {
-    const key = JSON.stringify([dep.section, dep.name]);
-    const edge = graph.edges.find(
-      (item) =>
-        item.from === "" &&
-        item.section === dep.section &&
-        item.name === dep.name &&
-        item.specifier === dep.specifier,
+  const edges = new Map(
+    graph.edges
+      .filter((edge) => edge.from === "")
+      .map((edge) => [
+        JSON.stringify([edge.section, edge.name, edge.specifier]),
+        edge,
+      ]),
+  );
+  return (dep: ScanReport["dependencies"][number]) => {
+    const edge = edges.get(
+      JSON.stringify([dep.section, dep.name, dep.specifier]),
     );
-    const nodeVersion =
-      edge?.resolution === "locked" && edge.to
-        ? (nodes.get(edge.to)?.version ?? null)
-        : null;
-    if (nodeVersion && exactSemver.test(nodeVersion)) {
-      resolved.set(key, nodeVersion);
-    } else if (exactSemver.test(dep.specifier)) {
-      resolved.set(key, dep.specifier);
-    } else {
-      resolved.set(key, null);
+    const node = edge?.to ? nodes.get(edge.to) : undefined;
+    if (!edge || edge.resolution === "missing") {
+      return {
+        version: exactVersion(dep.specifier) ? dep.specifier : null,
+        source: dep.name,
+      };
     }
-  }
-  return resolved;
+    if (edge.resolution !== "locked" || !node || node.link)
+      return { version: null, source: null };
+    const version = node.version;
+    if (!version || !exactVersion(version))
+      return { version: null, source: dep.name };
+    // A lock node can be installed under an alias. Only trust a declaration
+    // that agrees with the recorded package identity and version.
+    const agrees = dep.specifier.startsWith("npm:")
+      ? dep.specifier.startsWith("npm:" + node.name + "@") &&
+        registryRangeStatus(dep.specifier, version) === "satisfied"
+      : dep.name === node.name &&
+        (registryRangeStatus(dep.specifier, version) === "satisfied" ||
+          /^[a-zA-Z][a-zA-Z0-9._-]*$/.test(dep.specifier));
+    return { version, source: agrees ? node.name : null };
+  };
 }
 
 function findDependencyLocation(
@@ -102,6 +114,8 @@ function buildDependencyAssessment(
   modulePath: string,
   dep: ScanReport["dependencies"][number],
   resolvedVersion: string | null,
+  source: string | null,
+  ohpm: boolean,
   location: SourceLocation | null,
   target: TargetProfile,
   knowledge?: KnowledgeQueryProvider,
@@ -147,28 +161,41 @@ function buildDependencyAssessment(
       },
     };
   }
-  if (resolvedVersion === null) {
+  if (ohpm || source === null || resolvedVersion === null) {
+    const [reason, recommendedAction] = ohpm
+      ? [
+          "ohpm-source",
+          "This dependency is declared in an OHPM manifest. Check its HarmonyOS package directly before considering npm substitutions.",
+        ]
+      : source === null
+        ? [
+            "package-identity-conflict",
+            "Check the declared source, alias and lockfile resolution before using npm replacement records.",
+          ]
+        : [
+            "unresolved-exact-version",
+            "Generate or supply a supported lockfile so an exact resolved package version can be checked against reviewed records.",
+          ];
     return {
       assessment: {
         modulePath,
         name: dep.name,
         section: dep.section,
         specifier: dep.specifier,
-        resolvedVersion: null,
+        resolvedVersion,
         availability: "unknown",
         classification: "unknown",
         replacement: null,
         excludedRecordReasons: [
-          { id: "(query-precondition)", reasons: ["unresolved-exact-version"] },
+          { id: "(query-precondition)", reasons: [reason] },
         ],
         location,
-        recommendedAction:
-          "Generate or supply a supported lockfile so an exact resolved package version can be checked against reviewed records.",
+        recommendedAction,
       },
     };
   }
   const outcome = knowledge.query({
-    package: dep.name,
+    package: source,
     version: resolvedVersion,
     target,
   });
@@ -329,23 +356,32 @@ export function assessReport(
       modulePath: ".",
       declarations: report.dependencies,
       graph: report.dependencyGraph,
+      ohpm:
+        report.dependencyGraph.source === "oh-package-lock.json5" ||
+        report.findings.some(
+          (f) =>
+            f.ruleId === "inventory.dependency" &&
+            f.location.path === "oh-package.json5",
+        ),
     },
     ...(report.modules ?? []).map((mod) => ({
       modulePath: mod.path,
       declarations: mod.dependencies,
       graph: mod.dependencyGraph,
+      ohpm: mod.kind === "ohpm",
     })),
   ];
   for (const scope of moduleScopes) {
-    const versions = resolveModuleVersions(scope.declarations, scope.graph);
+    const resolvePackage = resolveModulePackages(scope.graph);
     for (const dep of scope.declarations) {
-      const resolvedVersion =
-        versions.get(JSON.stringify([dep.section, dep.name])) ?? null;
+      const { version, source } = resolvePackage(dep);
       const location = findDependencyLocation(report, scope.modulePath, dep);
       const { assessment, snapshot } = buildDependencyAssessment(
         scope.modulePath,
         dep,
-        resolvedVersion,
+        version,
+        source,
+        scope.ohpm,
         location,
         report.target,
         options.knowledge,
