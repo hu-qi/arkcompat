@@ -1,0 +1,5 @@
+import axios, { AxiosRequestConfig } from './npm'
+const source = axios.CancelToken.source()
+const options: AxiosRequestConfig = { cancelToken: source.token }
+source.cancel('cancelled')
+export const configured = !!options.cancelToken
