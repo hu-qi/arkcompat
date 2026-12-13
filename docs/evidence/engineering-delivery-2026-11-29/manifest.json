@@ -31,7 +31,8 @@
         "docs/evidence/report-stability-2026-12-12.json",
         "docs/evidence/partial-feature-evaluation-2026-12-13.json",
         "docs/evidence/knowledge-time-2026-12-13.json",
-        "docs/evidence/assessment-identity-2026-12-13.json"
+        "docs/evidence/assessment-identity-2026-12-13.json",
+        "docs/evidence/assessment-optional-2026-12-14.json"
       ]
     },
     {
@@ -173,6 +174,10 @@
     {
       "path": "docs/evidence/assessment-identity-2026-12-13.json",
       "sha256": "5f3dd9823b00d70df41083e2ba3286792a73184883699dca91e7f6b8e3d87cf3"
+    },
+    {
+      "path": "docs/evidence/assessment-optional-2026-12-14.json",
+      "sha256": "067fbc19ce205e6c5a7dc270ddaca05d46b13f45f6330fd39f88a374beff170d"
     }
   ],
   "runtimeBindings": [
@@ -182,7 +187,7 @@
     },
     {
       "path": "packages",
-      "object": "47668f1626f17b33b4211933388334f89b932b0a"
+      "object": "76920003c744562e91092289d9f1a40d2f26a11b"
     },
     {
       "path": ".github/actions",
