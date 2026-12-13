@@ -238,7 +238,7 @@ it("requires both rule and knowledge inventories even if files and pins are remo
   });
 });
 
-it.each(["%40iabtechlabtcf%2Fcore", "%40iabtcf%2Fcore-extra", "%ZZ", "core"])(
+it.each(["%40iabtcf%2Fcore", "%40iabtechlabtcf%2Fcore-extra", "%ZZ", "core"])(
   "rejects resealed npm provenance for another identity (%s)",
   async (name) => {
     const root = await fixture();
@@ -251,7 +251,7 @@ it.each(["%40iabtechlabtcf%2Fcore", "%40iabtcf%2Fcore-extra", "%ZZ", "core"])(
         )!;
         entry.provenance.find((p) =>
           p.url.startsWith("https://registry.npmjs.org/"),
-        )!.url = `https://registry.npmjs.org/${name}/1.5.6`;
+        )!.url = `https://registry.npmjs.org/${name}/1.5.21`;
       },
       true,
     );
@@ -280,4 +280,52 @@ it.each([
     true,
   );
   expect(run(root).stderr).toContain("npm source identity mismatch");
+});
+
+it("binds the GitCode IAB port to its declared upstream, not the older npm scope", async () => {
+  const snapshot = importKnowledge(await readFile(knowledge, "utf8"));
+  const ports = snapshot.records.filter(
+    (r) => r.target?.name === "@ohos/ohos_iabtcf",
+  );
+  expect(ports).toHaveLength(1);
+  const port = ports[0]!;
+  expect(port.source).toEqual({
+    name: "@iabtechlabtcf/core",
+    versionRange: "1.5.21",
+  });
+  expect(port.target).toEqual({
+    name: "@ohos/ohos_iabtcf",
+    registry: "gitcode",
+    versionRange: "1.0.0",
+  });
+  expect(port.review.state).toBe("candidate");
+  expect(snapshot.records.some((r) => r.source.name === "@iabtcf/core")).toBe(
+    false,
+  );
+  const evidence = JSON.parse(
+    await readFile("docs/evidence/iab-upstream-2026-12-13.json", "utf8"),
+  );
+  expect(evidence.declaredUpstream).toBe(
+    port.source.name + "@" + port.source.versionRange,
+  );
+  expect(evidence.build.probeSha256).toBe(
+    digest(await readFile("spikes/harmony-runtime/iab/Index.ets", "utf8")),
+  );
+  expect(port.relation).toBe("partial");
+  expect(evidence.commit).toMatch(/^[0-9a-f]{40}$/);
+  expect(port.provenance).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        url: "https://registry.npmjs.org/%40iabtechlabtcf%2Fcore/1.5.21",
+        sourceVersion: "1.5.21",
+      }),
+      expect.objectContaining({
+        url:
+          "https://raw.gitcode.com/CPF-ApplicationTPC/ohos_iabtcf/raw/" +
+          evidence.commit +
+          "/library/oh-package.json5",
+        sourceVersion: "1.0.0-" + evidence.commit.slice(0, 7),
+      }),
+    ]),
+  );
 });

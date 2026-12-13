@@ -1,6 +1,6 @@
 # Knowledge & Rules Data Provenance Register · ArkCompat (Stage 2 / B4)
 
-**Updated:** 2026-12-12. Records public provenance, licensing, review status, expiry, revocation, and withdrawal policies for ArkCompat rule and knowledge datasets.
+**Updated:** 2026-12-13. Records public provenance, licensing, review status, expiry, revocation, and withdrawal policies for ArkCompat rule and knowledge datasets.
 
 ## 1. Active Rule Snapshot (`data/rules/harmonyos-6.0-api20-rules.json`)
 
@@ -10,7 +10,7 @@
 
 ## 2. Candidate Knowledge Snapshot (`data/knowledge/curated-provenance-snapshot.json`)
 
-The 2026-12-12 snapshot corrects the former `@iabtechlabtcf/core` identity to [`@iabtcf/core@1.5.6`](https://registry.npmjs.org/%40iabtcf%2Fcore/1.5.6). The original npm capture below names the latter package. The two scopes are distinct. All six npm records were rechecked for name, exact version and declared license on 2026-12-12. The [registry observations](evidence/registry-observations-2026-12-12.json) include a separate recheck of three OHPM versions with the [offline adapter](OHPM-RELEASE-EVIDENCE.md). The snapshot retains original OHPM and GitCode observation dates. For reproduction, save each public URL response with `curl -fsS`, compare SHA-256, and inspect npm name, version and license or run `ohpm-evidence` on the version table. Registry metadata may change over time. No expiry was extended.
+The 2026-12-12 npm capture established the identity of `@iabtcf/core@1.5.6`. The port's manifest and `README.OpenSource` both identify `@iabtechlabtcf/core@1.5.21` as upstream. The 2026-12-13 snapshot scopes this candidate to the exact declared versions. See the [pinned evidence](evidence/iab-upstream-2026-12-13.json) and [API 20 build procedure](../spikes/harmony-runtime/iab/README.md). The earlier observations below preserve the original lookup history. All six npm records were rechecked for name, exact version and declared license on 2026-12-12. The [registry observations](evidence/registry-observations-2026-12-12.json) include a separate recheck of three OHPM versions with the [offline adapter](OHPM-RELEASE-EVIDENCE.md). For reproduction, save each public URL response with `curl -fsS`, compare SHA-256, and inspect npm name, version and license or run `ohpm-evidence` on the version table. Registry metadata may change over time. No expiry was extended.
 
 On refresh, retrieve the exact npm version endpoint, compare these three fields to the candidate and review upstream license files separately before promotion. Withhold conflicting records. Run `pnpm build` and `pnpm verify:data-snapshots` after updating both digest pins. The offline gate requires one canonical npm URL per bundled record with an encoded package name and an exact version satisfying the source range. It cannot authenticate a registry response or prove functional equivalence.
 
@@ -21,7 +21,7 @@ All records below originated on **2026-11-12** and are held strictly in `review.
 | `npm.axios.to.ohos-axios.api20` | `axios` (`>=1.0.0 <2.0.0`, observed `1.21.1`) | `@ohos/axios` (`^2.2.15`, `ohpm-release`, `partial`) | `MIT` | OHPM OpenAPI (`2.2.15`), GitCode `CPF-ApplicationTPC/ohos_axios`, npm `1.21.1` | `candidate` ([typed cancelToken gap](../spikes/harmony-runtime/axios/README.md) observed, signal build passed, device and independent review pending) |
 | `npm.crypto-js.to.ohos-crypto-js.api20` | `crypto-js` (`>=4.0.0 <5.0.0`, observed `4.2.0`) | `@ohos/crypto-js` (`^2.0.6`, `ohpm-release`, `partial`) | `MIT` | OHPM OpenAPI (`2.0.6`), GitCode `CPF-ApplicationTPC/ohos_crypto_js`, npm `4.2.0` | `candidate` (awaits independent review) |
 | `npm.dayjs.pure-js.api20` | `dayjs` (`>=1.11.0 <2.0.0`, observed `1.11.23`) | `null` (`pure-js`, `partial`) | `MIT` | npm `1.11.23` (zero deps), OHPM `dayjs@1.11.13` | `candidate` (awaits ArkTS locale/plugin check) |
-| `npm.iabtcf-core.to.gitcode-ohos-iabtcf.api20` | `@iabtcf/core` (`>=1.5.0 <2.0.0`) | `@ohos/ohos_iabtcf` (`^1.0.0`, `gitcode-port`, `partial`) | `Apache-2.0` | GitCode `CPF-ApplicationTPC/ohos_iabtcf` (`5419aba`, `library/oh-package.json5`), npm `@iabtcf/core@1.5.6`, absent from OHPM | `candidate` (awaits HAR build & runtime verification) |
+| `npm.iabtechlabtcf-core.to.gitcode-ohos-iabtcf.api20` | `@iabtechlabtcf/core` (`1.5.21`) | `@ohos/ohos_iabtcf` (`1.0.0`, `gitcode-port`, `partial`) | `Apache-2.0` | GitCode `5419aba`, npm exact archive, local HAR and consumer HAP builds | `candidate` (runtime and review pending) |
 | `npm.sharp.missing-port.api20` | `sharp` (`>=0.33.0 <1.0.0`, observed `0.35.5`) | `null` (`missing-port`, `none`) | `Apache-2.0` | npm `0.35.5` (native `libvips`/N-API deps), OHPM `sharp` absent | `candidate` (awaits negative-search reviewer sign-off) |
 | `npm.zod.unknown.api20` | `zod` (`>=3.0.0 <5.0.0`, observed `4.6.7`) | `null` (`unknown`, `unknown`) | `MIT` | npm `4.6.7` (zero deps), OHPM `zod` absent | `candidate` |
 
@@ -73,7 +73,7 @@ Observation on **2026-11-12T07:11:13Z**:
 
 The GitCode response is an immutable raw file at commit
 `5419aba74b8d1769e88417607f8afd09ef6f8156`; verify that commit with
-`git ls-remote https://gitcode.com/CPF-ApplicationTPC/ohos_iabtcf.git HEAD`.
+`git show 5419aba74b8d1769e88417607f8afd09ef6f8156:library/oh-package.json5` in a clone of `https://gitcode.com/CPF-ApplicationTPC/ohos_iabtcf.git`.
 The OHPM absence observations for `sharp` and `zod` returned `code: 200` with
 `body: "success"` rather than package detail. This is negative-search evidence
 only and cannot alone justify a `missing-port` classification. Each candidate

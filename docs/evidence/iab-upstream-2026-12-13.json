@@ -1,0 +1,33 @@
+{
+  "issue": 4,
+  "commit": "5419aba74b8d1769e88417607f8afd09ef6f8156",
+  "declaredUpstream": "@iabtechlabtcf/core@1.5.21",
+  "gitcodeSha256": {
+    "library/oh-package.json5": "7d910b870baa30bfa09374ead5715d202e6a704412ba2484a0d31c05b5732fb9",
+    "README.OpenSource": "a5261610b7de526f31ebd113d4fb36c040c499983512371ece64061ecf8e7e57",
+    "LICENSE": "bdd1d336d8c32a6c75db938aacf353d23addd33c85681b54513eb25bf160b90a"
+  },
+  "npm": {
+    "url": "https://registry.npmjs.org/%40iabtechlabtcf%2Fcore/1.5.21",
+    "metadataSha256": "3bf2a9253c24b03627304e8054f3321265728c95c5e7144955c601bf97b9acde",
+    "integrity": "sha512-DgesUdC/s4qiL41X8TfgF+EPINMGUMyd9AL2up5jC2l+uTbgJycf1mIEniPFJwuxGgSvDx9X4H44JIN+2rw66Q==",
+    "archiveSha256": "8ba1d11eaab8335e44ed30a2b217a40a661fbaee4f087ee941d4b173ce29c88b"
+  },
+  "build": {
+    "devecocli": "1.3.10",
+    "compileSdkVersion": "26.0.0.105",
+    "minAPIVersion": 60000020,
+    "targetAPIVersion": 60000020,
+    "probeSha256": "42178f0733600f77007cbf6039f1190bb8710605d949542cea5dc9e4bbe6ed58",
+    "harSha256": "0cb1499161f1d29e9a28372ea2a069aa856f0f9e9d2f9782a9539ad89ffac9af",
+    "unsignedHapSha256": "b00fa35fb4e069049a58224210c6ef9ca0798a50752026feaa25756269c24aa2",
+    "abcSha256": "8b552df03d8e4293c9736fca434a5cab14c4a1095ba0c34398109cb3aed3774c",
+    "abcMarkers": [
+      "ohos_iabtcf",
+      "TCString",
+      "TCModel"
+    ]
+  },
+  "runtime": "untested",
+  "review": "candidate"
+}
