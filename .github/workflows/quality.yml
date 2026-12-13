@@ -341,8 +341,8 @@ jobs:
           node scripts/package-mcp-npm.mjs "$candidate"
           node scripts/package-mcp-npm.mjs "$RUNNER_TEMP/arkcompat-mcp-npm-repeat.tgz"
           cmp "$candidate" "$RUNNER_TEMP/arkcompat-mcp-npm-repeat.tgz"
-          tar -tzf "$candidate" | awk -F / '$2 != "" { print $2 }' | LC_ALL=C sort -u > "$RUNNER_TEMP/arkcompat-mcp-npm-paths.txt"
-          printf '%s\n' LICENSE SBOM.cdx.json SHA256SUMS THIRD-PARTY-NOTICES.json dist node_modules package.json | \
+          tar -tzf "$candidate" | awk -F / '$2 != "" { print ($2 == "data" ? $0 : $2) }' | LC_ALL=C sort -u > "$RUNNER_TEMP/arkcompat-mcp-npm-paths.txt"
+          printf '%s\n' LICENSE README.md SBOM.cdx.json SHA256SUMS THIRD-PARTY-NOTICES.json dist node_modules package.json package/data/ package/data/knowledge/ package/data/knowledge/curated-provenance-snapshot.json | \
             cmp - "$RUNNER_TEMP/arkcompat-mcp-npm-paths.txt"
       - name: Retain release packaging rehearsal, not a release
         if: ${{ always() }}
