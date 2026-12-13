@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { minVersion, subset, validRange } from "semver";
 import { Ajv } from "ajv";
 import { ARKCOMPAT_VERSION } from "@arkcompat/contracts";
 import type { DependencySection, TargetProfile } from "@arkcompat/contracts";
@@ -150,6 +151,7 @@ interface ReplacementCases {
     requiredFeatures?: string[];
     targetRegistry: "ohpm" | "gitcode" | "npm";
     targetName: string;
+    targetVersionRange?: string;
   }[];
 }
 interface MissingPortCases {
@@ -268,6 +270,7 @@ const validateReplacementCases = ajv.compile<ReplacementCases>({
           },
           targetRegistry: { enum: ["ohpm", "gitcode", "npm"] },
           targetName: { type: "string", minLength: 1, maxLength: 214 },
+          targetVersionRange: { type: "string", minLength: 1, maxLength: 256 },
         },
       },
     },
@@ -691,6 +694,21 @@ export async function predictIncompatibleApis(
   };
 }
 
+// With no prerelease comparator, <3.0.0 excludes all 3.0.0 prereleases.
+// Express that boundary the same way semver expands ^2.x for subset().
+function targetCovered(requested: string, supported: string) {
+  const normalized = requested
+    .split("||")
+    .map((part) => {
+      const range = validRange(part)!;
+      return range.includes("-")
+        ? range
+        : range.replace(/<(\d+\.\d+\.\d+)\b/g, "<$1-0");
+    })
+    .join(" || ");
+  return subset(normalized, supported);
+}
+
 /** Label-blind replacement recommendation prediction against a knowledge snapshot. */
 export function predictReplacements(
   casesText: string,
@@ -702,6 +720,17 @@ export function predictReplacements(
   try {
     const input = parse(casesText);
     if (!validateReplacementCases(input)) throw new Error();
+    for (const { targetVersionRange: range } of input.cases) {
+      // Empty semver alternatives otherwise behave as wildcards.
+      if (
+        range !== undefined &&
+        (range.trim() !== range ||
+          range.split("||").some((part) => !part.trim()) ||
+          validRange(range) === null ||
+          minVersion(range) === null)
+      )
+        throw new Error();
+    }
     const ids = new Set(input.cases.map(({ id }) => id));
     if (ids.size !== input.cases.length) throw new Error();
     if (!isKnowledgeTimestamp(asOf)) throw new Error();
@@ -733,15 +762,25 @@ export function predictReplacements(
         record.target.registry === item.targetRegistry &&
         record.target.name === item.targetName
       ) {
-        const missingFeature = (item.requiredFeatures ?? []).some((feat) =>
-          record.features.excluded.includes(feat),
-        );
-        return {
-          id: item.id,
-          actual: missingFeature
-            ? ("negative" as const)
-            : ("positive" as const),
-        };
+        if (
+          item.targetVersionRange !== undefined &&
+          !targetCovered(item.targetVersionRange, record.target.versionRange)
+        )
+          return { id: item.id, actual: "unknown" as const };
+        const required = item.requiredFeatures ?? [];
+        if (
+          required.some((feature) => record.features.excluded.includes(feature))
+        )
+          return { id: item.id, actual: "negative" as const };
+        if (
+          record.relation === "partial" &&
+          (!required.length ||
+            !required.every((feature) =>
+              record.features.included.includes(feature),
+            ))
+        )
+          return { id: item.id, actual: "unknown" as const };
+        return { id: item.id, actual: "positive" as const };
       }
       return { id: item.id, actual: "negative" as const };
     }
