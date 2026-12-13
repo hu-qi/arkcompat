@@ -1,6 +1,24 @@
 # Offline knowledge metadata processing · Issue #4 / M2
 
-The private `@arkcompat/knowledge` 0.1.0 package adds semantic validation, conservative metadata matching and deterministic JSON export to [schema0.1.0](KNOWLEDGE-CONTRACT.md). It imports **no real mapping dataset**. The existing authored synthetic candidate remains the only fixture; scanner knowledge stays `none`, findings stay unknown. MCP and the local Web viewer can query only a snapshot explicitly selected by the operator at process startup, through this shared package.
+The knowledge package validates versioned metadata and produces deterministic
+JSON exports. The [bundled snapshot](DATA-PROVENANCE-REGISTER.md) contains
+public candidate records. A scan alone leaves knowledge set to `none`.
+Assessment requires an explicitly selected snapshot and decision time.
+
+## Dependency identity in CLI assessment
+
+The mapping source is an npm package. When a dependency comes from a root or
+module `oh-package.json5`, the assessment preserves its declaration and reports
+`unknown` with `ohpm-source` instead of applying a same-named npm record.
+
+For a locked npm alias such as `"sharp": "npm:axios@^1.0.0"`, a lock node
+naming `axios` at version `1.21.1` selects the npm Axios record. The report
+retains `sharp` as the local name and the original alias specifier. A missing
+exact version leaves the lookup unresolved. Contradictory names, mismatched
+versions and unsupported lock edges suppress the lookup with
+`package-identity-conflict`. A plain exact declaration can still be checked
+when no lock resolution is available. None of these checks establishes
+whether a package has a working HarmonyOS port.
 
 ## CLI export
 

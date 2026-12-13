@@ -43,5 +43,29 @@
     "signedHapSha256": "60be5cb5e185479bb0fdfc9016be45cbc8f2ea8da0d53f19685770e5b3a71e36",
     "abcSha256": "d3ceca5dda3b09ec6df7277f3198962ec7b41d3c95bea48e82f3e253f07d428b"
   },
-  "phone": null
+  "phone": {
+    "observedAt": "2026-12-13T19:42:07Z",
+    "system": "HarmonyOS 7.0.0.130",
+    "bundle": "org.arkcompat.zodprobe",
+    "apiLevel": 26,
+    "missingList": "EncodingError",
+    "roundTrips": [
+      {
+        "ready": true,
+        "vendor": "Test vendor",
+        "listVersion": 42,
+        "purpose": false,
+        "consent": false,
+        "encodedSha256": "c762abb2fe47ecf289c2ca9e0c97d6aeb89560b3cd384248982dccd98a540013"
+      },
+      {
+        "ready": true,
+        "vendor": "Test vendor",
+        "listVersion": 42,
+        "purpose": true,
+        "consent": true,
+        "encodedSha256": "66e0f5aff3db23e6a81e08469d2b8824d4d7472a170c56eab44e02fcfca91ea4"
+      }
+    ]
+  }
 }
