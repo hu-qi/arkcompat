@@ -26,7 +26,8 @@
       "evidence": [
         "docs/evidence/engineering-delivery-2026-11-29/real-projects.json",
         "docs/evidence/data-snapshot-gate-2026-11-25/local-verification.json",
-        "docs/evidence/report-stability-2026-12-12.json"
+        "docs/evidence/report-stability-2026-12-12.json",
+        "docs/evidence/partial-feature-evaluation-2026-12-13.json"
       ]
     },
     {
@@ -148,6 +149,10 @@
     {
       "path": "docs/evidence/report-stability-2026-12-12.json",
       "sha256": "0d95c233b6e619bb0e14f06b58e6aec296b10fc3dd2889a01d77e98e79604aa1"
+    },
+    {
+      "path": "docs/evidence/partial-feature-evaluation-2026-12-13.json",
+      "sha256": "d3dda0a726b470731f498a37ef049e10f8013ca636cf411bc25792ac0f21a5ad"
     }
   ],
   "runtimeBindings": [
@@ -157,7 +162,7 @@
     },
     {
       "path": "packages",
-      "object": "9061a38732609979ff3e3070d4c6805ec595f08d"
+      "object": "2588fca09f9e05a8395ecd1bcc6e392fec17d960"
     },
     {
       "path": ".github/actions",

@@ -1,0 +1,46 @@
+{
+  "issue": 4,
+  "scope": "Developer regression only. Synthetic reviewed state in memory or temporary files. No runtime host rerun, mapping promotion or independent accuracy claim.",
+  "base": "b831cf59b1963e6cdbdd25879e50e0e8f1e163b2",
+  "source": "7ac72e4464fc32fea7bcdc308c1d166121b79cc1",
+  "changedPackageSource": "packages/evaluation/src/index.ts",
+  "test": "tests/evaluation-adapters.test.ts",
+  "requiredFeaturesInOrder": [
+    null,
+    [],
+    [
+      "unlisted-capability"
+    ],
+    [
+      "http-get-post-requests",
+      "unlisted-capability"
+    ],
+    [
+      "unlisted-capability",
+      "node-http-agent-sockets"
+    ],
+    [
+      "http-get-post-requests",
+      "interceptors"
+    ]
+  ],
+  "omittedAtIndex": 0,
+  "before": [
+    "positive",
+    "positive",
+    "positive",
+    "positive",
+    "negative",
+    "positive"
+  ],
+  "after": [
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "negative",
+    "positive"
+  ],
+  "identicalPortableCliFiles": 1073,
+  "portableCliChecksumsSha256": "0bbe8d1ce0d166d7cf0af22bbaa79dd454befb283086e632973bc545c626701d"
+}
