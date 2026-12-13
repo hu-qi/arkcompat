@@ -51,5 +51,15 @@ it("pins the missing-list rejection and both embedded-list encoding controls", (
         "66e0f5aff3db23e6a81e08469d2b8824d4d7472a170c56eab44e02fcfca91ea4",
     },
   ]);
-  expect(observed.build).toMatchObject({ minimumApi: 20, targetApi: 20 });
+  expect(observed.build).toMatchObject({
+    minimumApi: 20,
+    targetApi: 20,
+    signedHapSha256:
+      "60be5cb5e185479bb0fdfc9016be45cbc8f2ea8da0d53f19685770e5b3a71e36",
+  });
+  expect(observed.phone).toMatchObject({
+    apiLevel: 26,
+    missingList: observed.node.missingList,
+    roundTrips: observed.node.roundTrips,
+  });
 });
