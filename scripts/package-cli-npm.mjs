@@ -1,20 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { readFileSync, realpathSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { packageNpm } from "./package-npm-candidate.mjs";
+import { packageNpm, verifySnapshots } from "./package-npm-candidate.mjs";
 
 const root = realpathSync(fileURLToPath(new URL("..", import.meta.url)));
 const [target, ...extra] = process.argv.slice(2);
-
-function verifySnapshots(directory) {
-  const result = execFileSync(
-    process.execPath,
-    [join(root, "scripts/verify-data-snapshots.mjs"), directory],
-    { encoding: "utf8" },
-  );
-  return JSON.parse(result).checks;
-}
 
 try {
   await packageNpm({
@@ -30,16 +21,6 @@ try {
         [join(root, "scripts/package-cli.mjs"), stage],
         { stdio: "inherit" },
       );
-      const checks = verifySnapshots(root);
-      for (const path of [
-        "data/snapshot-integrity.json",
-        ...checks.map((entry) => entry.path),
-      ]) {
-        const destination = join(stage, path);
-        mkdirSync(dirname(destination), { recursive: true });
-        copyFileSync(join(root, path), destination);
-      }
-      copyFileSync(join(root, "docs/CLI-NPM.md"), join(stage, "README.md"));
     },
     verify({ prefix, stage, manifest }) {
       const installed = join(prefix, "node_modules", manifest.name);
