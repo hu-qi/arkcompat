@@ -85,6 +85,22 @@ function validEntry(entry) {
         /^[a-f0-9]{64}$/.test(entry.canonicalSha256)))
   );
 }
+function verifyOhpmTarget(record) {
+  if (record.availability !== "ohpm-release") return;
+  const origin = "https://ohpm.openharmony.cn/";
+  const detail = origin + "ohpmweb/registry/oh-package/openapi/v1/detail/";
+  const sources = record.provenance.filter((p) => p.url.startsWith(origin));
+  const source = sources[0];
+  if (
+    record.target?.registry !== "ohpm" ||
+    sources.length !== 1 ||
+    source.url !== detail + encodeURIComponent(record.target.name) ||
+    !exactVersion(source.sourceVersion) ||
+    !satisfies(source.sourceVersion, record.target.versionRange)
+  )
+    throw new Error("Bundled OHPM target identity mismatch.");
+}
+
 function verify(root) {
   const manifest = JSON.parse(read(root, manifestPath, 64 * 1024));
   if (
@@ -125,6 +141,7 @@ function verify(root) {
           "Bundled knowledge is candidate-only; reviewed promotion requires an explicit reviewed-data policy change.",
         );
       for (const record of data.records) {
+        verifyOhpmTarget(record);
         const registry = "https://registry.npmjs.org/";
         const sources = record.provenance.filter((p) =>
           p.url.startsWith(registry),
