@@ -7,7 +7,7 @@ M2 · #4. Both candidates yield `unknown` under the checked-in snapshot. These d
 - The exact unscoped and `@ohos` lookups returned HTTP 404 from the OHPM repository. Both unscoped detail endpoints returned HTTP 200 with a generic success string. Both endpoints identified the positive control `@ohos/axios`.
 - Neither of the two pinned TPC README files mentioned sharp or zod. The resource catalogue listed cross-compilation for **libvips**. This leaves the sharp JS binding unresolved. Renamed ports, other catalogues and later releases remain possible.
 - The sharp 0.35.5 ESM entry imports a constructor using Node streams and a loader using Node module APIs and .node binaries. Compilation stopped on the JSON import attribute in utility.mjs. A local JSON import failed with the attribute and built without it. This probe covers the first parser failure only. It omits transitive packages, native builds, alternative loaders and transformations.
-- The zod 4.6.7 ESM entry built with a JS bridge for string validation. Only the Zod build contained all four recorded Zod markers in the ABC. Whether the two validation calls return the expected results on a device remains open.
+- The zod 4.6.7 ESM entry built with a JS bridge for string validation. Only the Zod build contained all four recorded Zod markers in the ABC. A [later phone run](../PHONE.md) observed both expected validation results on API 26.
 
 ## Reproduction
 

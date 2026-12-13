@@ -21,7 +21,7 @@ All records below originated on **2026-11-12** and are held strictly in `review.
 | `npm.axios.to.ohos-axios.api20` | `axios` (`>=1.0.0 <2.0.0`, observed `1.21.1`) | `@ohos/axios` (`^2.2.15`, `ohpm-release`, `partial`) | `MIT` | OHPM OpenAPI (`2.2.15`), GitCode `CPF-ApplicationTPC/ohos_axios`, npm `1.21.1` | `candidate` ([typed cancelToken gap](../spikes/harmony-runtime/axios/README.md) observed, signal build passed, device and independent review pending) |
 | `npm.crypto-js.to.ohos-crypto-js.api20` | `crypto-js` (`>=4.0.0 <5.0.0`, observed `4.2.0`) | `@ohos/crypto-js` (`^2.0.6`, `ohpm-release`, `partial`) | `MIT` | OHPM OpenAPI (`2.0.6`), GitCode `CPF-ApplicationTPC/ohos_crypto_js`, npm `4.2.0` | `candidate` (awaits independent review) |
 | `npm.dayjs.pure-js.api20` | `dayjs` (`>=1.11.0 <2.0.0`, observed `1.11.23`) | `null` (`pure-js`, `partial`) | `MIT` | npm `1.11.23` (zero deps), OHPM `dayjs@1.11.13` | `candidate` (awaits ArkTS locale/plugin check) |
-| `npm.iabtechlabtcf-core.to.gitcode-ohos-iabtcf.api20` | `@iabtechlabtcf/core` (`1.5.21`) | `@ohos/ohos_iabtcf` (`1.0.0`, `gitcode-port`, `partial`) | `Apache-2.0` | GitCode `5419aba`, npm exact archive, local HAR and consumer HAP builds | `candidate` (runtime and review pending) |
+| `npm.iabtechlabtcf-core.to.gitcode-ohos-iabtcf.api20` | `@iabtechlabtcf/core` (`1.5.21`) | `@ohos/ohos_iabtcf` (`1.0.0`, `gitcode-port`, `partial`) | `Apache-2.0` | GitCode `5419aba`, npm exact archive, local HAR and consumer HAP builds | `candidate` (invalid-input run only, review pending) |
 | `npm.sharp.missing-port.api20` | `sharp` (`>=0.33.0 <1.0.0`, observed `0.35.5`) | `null` (`missing-port`, `none`) | `Apache-2.0` | npm `0.35.5` (native `libvips`/N-API deps), OHPM exact-name lookup inconclusive | `candidate` (awaits negative-search reviewer sign-off) |
 | `npm.zod.unknown.api20` | `zod` (`>=3.0.0 <5.0.0`, observed `4.6.7`) | `null` (`unknown`, `unknown`) | `MIT` | npm `4.6.7` (zero deps), OHPM exact-name lookup inconclusive | `candidate` |
 
@@ -74,6 +74,8 @@ Observation on **2026-11-12T07:11:13Z**:
 The GitCode response is an immutable raw file at commit
 `5419aba74b8d1769e88417607f8afd09ef6f8156`; verify that commit with
 `git show 5419aba74b8d1769e88417607f8afd09ef6f8156:library/oh-package.json5` in a clone of `https://gitcode.com/CPF-ApplicationTPC/ohos_iabtcf.git`.
+The [physical phone observations](../spikes/harmony-runtime/PHONE.md) extend the build checks with six signed runs on one API 26 phone. They cover exact inputs and individual cases. The candidates still await independent review.
+
 The [2026-12-13 search and build controls](../spikes/harmony-runtime/missing-port/README.md) cover four OHPM repository lookups for these names, two TPC catalogues and two API 20 ESM builds. Sharp encountered a JSON import attribute parser error. Zod compiled. Both candidates yield unknown pending independent adjudication.
 
 The earlier OHPM detail observations for `sharp` and `zod` returned `code: 200` with

@@ -1,0 +1,148 @@
+{
+  "issue": 4,
+  "scope": "Single physical phone. Developer cases, debug builds, offline comparisons only.",
+  "device": {
+    "os": "HarmonyOS",
+    "version": "7.0.0.130",
+    "apiLevel": 26
+  },
+  "targetApiLevel": 20,
+  "minApiLevel": 20,
+  "bundle": "org.arkcompat.zodprobe",
+  "reviewedMappings": 0,
+  "independentBenchmark": false,
+  "runs": {
+    "dayjs-1.11.13": {
+      "observedAt": "2026-12-13T09:12:20Z",
+      "signedHapSha256": "dbd98f2d9bc5050c06ca7dc78f28b56b991744001d388bfde868eee4ac0e3eb9",
+      "abcSha256": "d9f6801938d0501914e317a2f13825956ab2b0f403e6033aa198af27c8b7a5d3",
+      "compileSdkVersion": "26.0.0.105",
+      "output": [
+        "invalid=false",
+        "invalid-iso=RangeError",
+        "overflow=2023-03-01",
+        "leap=2024-02-29",
+        "common=2023-02-28",
+        "original=2024-01-31",
+        "year=2025-01-01",
+        "offset=2023-12-31T22:00:00.000Z",
+        "epoch=0"
+      ],
+      "sources": {
+        "dayjs/Index.ets": "b02d8ff70a0b806a9c7bf289caade1006d7c546f36262bb051d495ed3aa4e38f",
+        "dayjs/Cases.ets": "74befab5124e517c4c26842266b3fb018206f9fdb647b923d936576a742ff717"
+      },
+      "inputSha256": "be0396c0f91583421b68f9a034227fb552eb87d93e59add775d533a65f70e47e"
+    },
+    "dayjs-1.11.23": {
+      "observedAt": "2026-12-13T09:12:30Z",
+      "signedHapSha256": "5b92b3001c90c7fd047d9c53968f07a25073716350118494be7091929c002e6b",
+      "abcSha256": "a3dcf496ba776b73d5183188a6cf9559ed77cbb5451390db9a77aadf8f2cce9a",
+      "compileSdkVersion": "26.0.0.105",
+      "output": [
+        "invalid=false",
+        "invalid-iso=RangeError",
+        "overflow=2023-03-01",
+        "leap=2024-02-29",
+        "common=2023-02-28",
+        "original=2024-01-31",
+        "year=2025-01-01",
+        "offset=2023-12-31T22:00:00.000Z",
+        "epoch=0"
+      ],
+      "sources": {
+        "dayjs/Index.ets": "b02d8ff70a0b806a9c7bf289caade1006d7c546f36262bb051d495ed3aa4e38f",
+        "dayjs/Cases.ets": "74befab5124e517c4c26842266b3fb018206f9fdb647b923d936576a742ff717"
+      },
+      "inputSha256": "7da0ff55ddb6d4050b91ea0a11a8e9d92c048305155039387373f20be080e594"
+    },
+    "axios": {
+      "observedAt": "2026-12-13T09:12:40Z",
+      "signedHapSha256": "b42fdb808fe338c0b554697d2166be460bd547fb6c5ebcc73819aa826b8d1b1d",
+      "abcSha256": "fbf1a46b731473e6c79686e2ae39ed6d605ac0a794bdb4117f82a59f91822802",
+      "compileSdkVersion": "26.0.0.105",
+      "output": [
+        "request",
+        "adapter:get",
+        "response",
+        "get:8",
+        "request",
+        "adapter:post",
+        "json:true",
+        "response",
+        "post:8",
+        "request",
+        "cancel:true"
+      ],
+      "sources": {
+        "axios/transport.ets": "c50599c6c5e00e293b861183040d54b8f9ca7193374c19e4209e61344dc0ab66"
+      },
+      "inputSha256": "9c1d6784b915692f863abe1f2fb807bd6535bf0abd88703d61bc64e0e044a734"
+    },
+    "crypto": {
+      "observedAt": "2026-12-13T09:12:50Z",
+      "signedHapSha256": "c7553e6751139099757f4da95a0b46cf466260d486e6d87457c417e09dd2cd11",
+      "abcSha256": "5d7731d3b93ccb0fa6deaeb259b7befd31363a29a18cd5a4f985dc18d6df7c61",
+      "compileSdkVersion": "26.0.0.105",
+      "output": [
+        "d41d8cd98f00b204e9800998ecf8427e",
+        "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+        "6df6beb16dc989ba903020cbb11138f0998bf3b25525115fc69c7305509c092d",
+        "0a940bb5416ef045f1c39458c653ea5a",
+        "",
+        "900150983cd24fb0d6963f7d28e17f72",
+        "a9993e364706816aba3e25717850c26c9cd0d89d",
+        "7d0b5a5f7e5fa0128da245d43d25cdf9a4ed45b11c9c4851580fa9a1b0a5f19d",
+        "12502cb082a43c4b029bb67b4f00f5d7",
+        "abc",
+        "db5e9b7c3a29c38bfad3609d2840a6f5",
+        "14eb3e76b694195e4ce6789c222df84cf1702265",
+        "5ec72a8ec68dbd795e55e5ab9f413b86fccbe4c65510cdbd6f86907288b0f221",
+        "358e31f55e2ddc374161832606a319a9",
+        "兼容性🔑",
+        "014842d480b571495a4a0363793f7367",
+        "0098ba824b5c16427bd7a1122a5a442a25ec644d",
+        "c887874ff875ec15cee532a407605e983b9c06f9753f7ff257c5add27d12c58e",
+        "b814ee4193ecd6d991510e3ea6e44119cb210706f48446f3906953da152ab912c4d63b934c4c7b75da18bf15d32f828c55136359add892a4fcdac6472852a3971678d42aaccd0de0ce58f6078f768fa4",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "sources": {
+        "crypto/Index.ets": "89e6e6d1edf73d90f05edd982a4b358d489f683f60de5fc2a674664b37bf5b28",
+        "crypto/Cases.ets": "b3d7469eecad718084fbdd1f37732ac2e128b97cddce43a6c9d6cbef5d37bd6c"
+      },
+      "inputSha256": "f4892f6546067d93bb0b7d7dfe42d827984677b6b94e9b0d05b72767a0997e2d"
+    },
+    "iab": {
+      "observedAt": "2026-12-13T09:13:00Z",
+      "signedHapSha256": "8085b14dda7cd56afd4340060cb7a4a305e5f825bad35c7425cfcccb8bad8368",
+      "abcSha256": "51bfbb4b2c983420dd67a2721f0564ab68677c258f64003bc55f84e22754742e",
+      "compileSdkVersion": "26.0.0.105",
+      "output": [
+        "rejected"
+      ],
+      "sources": {
+        "iab/Index.ets": "42178f0733600f77007cbf6039f1190bb8710605d949542cea5dc9e4bbe6ed58"
+      },
+      "inputSha256": "0cb1499161f1d29e9a28372ea2a069aa856f0f9e9d2f9782a9539ad89ffac9af"
+    },
+    "zod": {
+      "observedAt": "2026-12-13T09:13:04Z",
+      "signedHapSha256": "8076fa097d1faee3150659b5764814ee06c06b2647bdab365d78f510f6b65f57",
+      "abcSha256": "fae798615f379f2bab1d9f9f073535b32687eef844ff13fe60c94a6311228255",
+      "compileSdkVersion": "26.0.0.105",
+      "output": [
+        "pass"
+      ],
+      "sources": {
+        "missing-port/Index.ets": "56ccd0b434cbd697f3cd48cace38a13bfb22f87d433258bbb044699a26694026",
+        "missing-port/Zod.js.txt": "9255bad52d7614d644e416e1434c996708297383c143e8a6a57142d29c97de7b",
+        "missing-port/check.d.ts.txt": "0ff7c8cc718db5fd0423e0634d388dd5d45dffea5f83142f8a5fef4af223df7a"
+      },
+      "inputSha256": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698"
+    }
+  },
+  "cryptoReference": {
+    "crypto-js@4.2.0": "2d288a658b3eae000d7fadfdfdf5fe2bec3952cb19212360db8c7686c2b6ce09",
+    "@ohos/crypto-js@2.0.6": "f4892f6546067d93bb0b7d7dfe42d827984677b6b94e9b0d05b72767a0997e2d"
+  }
+}
