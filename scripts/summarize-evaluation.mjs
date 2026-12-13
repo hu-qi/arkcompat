@@ -27,8 +27,12 @@ function ratio(numerator, denominator) {
 
 function metrics(count) {
   const { tp, fp, fn, tn, labeled, positive, negative, abstained } = count;
+  const positivePredictions = tp + fp;
   return {
     ...count,
+    positivePredictions,
+    positivePredictionRate: ratio(positivePredictions, labeled),
+    abstentionRate: ratio(abstained, labeled),
     precision: ratio(tp, tp + fp),
     recall: ratio(tp, positive),
     f1: ratio(2 * tp, 2 * tp + fp + fn),
