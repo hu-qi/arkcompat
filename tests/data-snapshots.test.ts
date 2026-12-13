@@ -308,6 +308,10 @@ it("binds the GitCode IAB port to its declared upstream, not the older npm scope
   expect(evidence.declaredUpstream).toBe(
     port.source.name + "@" + port.source.versionRange,
   );
+  expect(evidence.build.probeSha256).toBe(
+    digest(await readFile("spikes/harmony-runtime/iab/Index.ets", "utf8")),
+  );
+  expect(port.relation).toBe("partial");
   expect(evidence.commit).toMatch(/^[0-9a-f]{40}$/);
   expect(port.provenance).toEqual(
     expect.arrayContaining([

@@ -25,10 +25,10 @@
       "complete": true,
       "evidence": [
         "docs/evidence/engineering-delivery-2026-11-29/real-projects.json",
-        "docs/evidence/data-snapshot-gate-2026-11-25/local-verification.json",
-        "docs/evidence/report-stability-2026-12-12.json",
         "docs/evidence/iab-upstream-2026-12-13.json",
-        "docs/evidence/report-stability-2026-12-13.json"
+        "docs/evidence/report-stability-2026-12-13.json",
+        "docs/evidence/data-snapshot-gate-2026-11-25/local-verification.json",
+        "docs/evidence/report-stability-2026-12-12.json"
       ]
     },
     {
@@ -144,20 +144,20 @@
       "sha256": "f33c431b8d4d029a1b98d7ff9282c19b594f2946b1d8815a91323230af26e44a"
     },
     {
-      "path": "docs/evidence/ci-development-dependencies-2026-12-10.json",
-      "sha256": "b6e90de4f26c6d6088782da205f96fc80f9a01ca400f4879f5ed4520cc391f97"
-    },
-    {
-      "path": "docs/evidence/report-stability-2026-12-12.json",
-      "sha256": "0d95c233b6e619bb0e14f06b58e6aec296b10fc3dd2889a01d77e98e79604aa1"
-    },
-    {
       "path": "docs/evidence/iab-upstream-2026-12-13.json",
       "sha256": "fda955721f4c25b0a63b45cf280f78329b102bf819cd95b756f2e772eeffc262"
     },
     {
       "path": "docs/evidence/report-stability-2026-12-13.json",
       "sha256": "6d633a4363cd2de3ddc542f12752ce422c137c39229cabd9cdc2533c72e99263"
+    },
+    {
+      "path": "docs/evidence/ci-development-dependencies-2026-12-10.json",
+      "sha256": "b6e90de4f26c6d6088782da205f96fc80f9a01ca400f4879f5ed4520cc391f97"
+    },
+    {
+      "path": "docs/evidence/report-stability-2026-12-12.json",
+      "sha256": "0d95c233b6e619bb0e14f06b58e6aec296b10fc3dd2889a01d77e98e79604aa1"
     }
   ],
   "runtimeBindings": [
