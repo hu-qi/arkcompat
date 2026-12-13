@@ -1,0 +1,59 @@
+{
+  "issue": 4,
+  "scope": "Developer Node reference and unsigned debug build only. No HarmonyOS runtime or independent compatibility verdict.",
+  "devecoCli": "1.3.10",
+  "sources": {
+    "Index.ets": "b02d8ff70a0b806a9c7bf289caade1006d7c546f36262bb051d495ed3aa4e38f",
+    "Cases.ets": "74befab5124e517c4c26842266b3fb018206f9fdb647b923d936576a742ff717",
+    "baseline.mjs": "b97ee342c4b4f20bce271ee4e0c8cbb6442771e9efd3723df3477a27a8d45078",
+    "expected.json": "eba730d9826af3e29bd8fa18a91e8f54319a2577da69cddada4a5af4e5e782ee"
+  },
+  "builds": [
+    {
+      "version": "1.11.13",
+      "registry": "ohpm",
+      "archiveSha256": "be0396c0f91583421b68f9a034227fb552eb87d93e59add775d533a65f70e47e",
+      "moduleSha256": "9cfdb93f38afcf2d076abecd66d32bfd3383cdf1967654ebc26a26605daf4173",
+      "node": "v22.23.4",
+      "nodeResults": [
+        "invalid=false",
+        "invalid-iso=RangeError",
+        "overflow=2023-03-01",
+        "leap=2024-02-29",
+        "common=2023-02-28",
+        "original=2024-01-31",
+        "year=2025-01-01",
+        "offset=2023-12-31T22:00:00.000Z",
+        "epoch=0"
+      ],
+      "minApi": 20,
+      "targetApi": 20,
+      "compileSdk": "26.0.0.105",
+      "hapSha256": "f27ebc05125a80e5a8d3efec7c4b2c7f9bad7a1f8d51426453e978b36c99a18c",
+      "abcSha256": "e63151da09cb3ed1bd87d09d96c716cbb8f376d7207909565592f3ef8bf4629d"
+    },
+    {
+      "version": "1.11.23",
+      "registry": "npm",
+      "archiveSha256": "7da0ff55ddb6d4050b91ea0a11a8e9d92c048305155039387373f20be080e594",
+      "moduleSha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e",
+      "node": "v22.23.4",
+      "nodeResults": [
+        "invalid=false",
+        "invalid-iso=RangeError",
+        "overflow=2023-03-01",
+        "leap=2024-02-29",
+        "common=2023-02-28",
+        "original=2024-01-31",
+        "year=2025-01-01",
+        "offset=2023-12-31T22:00:00.000Z",
+        "epoch=0"
+      ],
+      "minApi": 20,
+      "targetApi": 20,
+      "compileSdk": "26.0.0.105",
+      "hapSha256": "bce4bed83bd329b0b5c889e084ad0400cb7cc97579232773960ef9bfe12233e6",
+      "abcSha256": "4abc5860163ecc210e3d59a369a56936d49c8809ae285786a0f6873e44ecac82"
+    }
+  ]
+}
