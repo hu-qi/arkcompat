@@ -46,6 +46,16 @@ The evaluator rejects a label category that does not match the prediction
 binding scope. Missing or duplicate cases and unknown sites remain visible;
 an unknown on a positive label counts as a false negative.
 
+For a matching partial replacement, supply the exact capability IDs in
+`requiredFeatures`. A listed exclusion yields `negative`, even when another
+requested capability is undocumented. With no exclusions, every requested
+capability must be explicitly included to yield `positive`. Missing, empty or
+partly undocumented requirements yield `unknown`. Keep those cases in the
+denominator. Regenerate predictions from frozen inputs when comparing against
+earlier runs that treated unlisted capabilities as supported. This adapter
+tests the proposed target name and registry, without validating a target
+version or proving runtime equivalence.
+
 ### Root dependency example
 
 The following example uses an authored [case manifest](../fixtures/developer/dependency-evaluation/cases.json) that contains only case IDs, a target profile, and exact dependency section/name selectors. Generate predictions before supplying the separate [labels](../fixtures/developer/dependency-evaluation/labels.json):

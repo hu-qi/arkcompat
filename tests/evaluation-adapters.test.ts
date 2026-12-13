@@ -501,6 +501,14 @@ it("rejects cross-category scoring and malformed inputs, and executes via evalua
       cases: [
         {
           id: "ax",
+          requiredFeatures: ["http-get-post-requests"],
+          package: "axios",
+          version: "1.21.1",
+          targetRegistry: "ohpm",
+          targetName: "@ohos/axios",
+        },
+        {
+          id: "ax-unscoped",
           package: "axios",
           version: "1.21.1",
           targetRegistry: "ohpm",
@@ -523,7 +531,10 @@ it("rejects cross-category scoring and malformed inputs, and executes via evalua
         { encoding: "utf8" },
       ),
     ).predictions,
-  ).toEqual([{ id: "ax", actual: "positive" }]);
+  ).toEqual([
+    { id: "ax", actual: "positive" },
+    { id: "ax-unscoped", actual: "unknown" },
+  ]);
 
   const depCasesPath = join(dir, "dep-cases.json");
   await writeFile(
@@ -642,4 +653,76 @@ it("rejects cross-category scoring and malformed inputs, and executes via evalua
   await expect(
     predictIncompatibleApis("fixtures/developer/inventory", leaked, rulesText),
   ).rejects.toThrow("Invalid API prediction cases.");
+});
+
+it("withholds partial replacements without explicit coverage of every required feature", () => {
+  const included = "http-get-post-requests";
+  const excluded = "node-http-agent-sockets";
+  const undocumented = "unlisted-capability";
+  const requirements = [
+    undefined,
+    [],
+    [undocumented],
+    [included, undocumented],
+    [undocumented, excluded],
+    [included, "interceptors"],
+  ];
+  const cases = requirements.map((requiredFeatures, index) => ({
+    id: "scope-" + index,
+    package: "axios",
+    version: "1.21.1",
+    targetRegistry: "ohpm",
+    targetName: "@ohos/axios",
+    requiredFeatures,
+  }));
+  const datasetId = "partial-coverage";
+  const manifest = JSON.stringify({
+    schemaVersion: "0.1.0",
+    datasetId,
+    target: {
+      os: "HarmonyOS",
+      release: "6.0.0",
+      runtime: "arkts",
+      apiLevel: 20,
+    },
+    cases,
+  });
+  const result = predictReplacements(manifest, reviewedSnapshotText(), asOf);
+  expect(result.predictions.map((item) => item.actual)).toEqual([
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "negative",
+    "positive",
+  ]);
+  const labels = JSON.stringify({
+    schemaVersion: "0.1.0",
+    datasetId,
+    origin: "developer-fixture",
+    binding: result.binding,
+    provenance: {
+      source: "fixture",
+      license: "MIT",
+      labelAuthor: "author",
+      sdk: "none",
+      target: "6.0.0",
+    },
+    cases: cases.map(({ id }, index) => ({
+      id,
+      category: "replacement-mapping",
+      expected: index === 3 || index === 5 ? "positive" : "negative",
+    })),
+  });
+  expect(evaluate(labels, JSON.stringify(result)).total).toMatchObject({
+    labeled: 6,
+    abstained: 4,
+    abstainedPositive: 1,
+    abstainedNegative: 3,
+    fn: 1,
+    fp: 0,
+    tp: 1,
+    tn: 1,
+    coverage: 2 / 6,
+  });
 });

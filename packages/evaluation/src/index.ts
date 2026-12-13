@@ -733,15 +733,20 @@ export function predictReplacements(
         record.target.registry === item.targetRegistry &&
         record.target.name === item.targetName
       ) {
-        const missingFeature = (item.requiredFeatures ?? []).some((feat) =>
-          record.features.excluded.includes(feat),
-        );
-        return {
-          id: item.id,
-          actual: missingFeature
-            ? ("negative" as const)
-            : ("positive" as const),
-        };
+        const required = item.requiredFeatures ?? [];
+        if (
+          required.some((feature) => record.features.excluded.includes(feature))
+        )
+          return { id: item.id, actual: "negative" as const };
+        if (
+          record.relation === "partial" &&
+          (!required.length ||
+            !required.every((feature) =>
+              record.features.included.includes(feature),
+            ))
+        )
+          return { id: item.id, actual: "unknown" as const };
+        return { id: item.id, actual: "positive" as const };
       }
       return { id: item.id, actual: "negative" as const };
     }
