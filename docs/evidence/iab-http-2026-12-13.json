@@ -1,0 +1,80 @@
+{
+  "issue": 4,
+  "scope": "Offline source comparison using simulated transports. No device run, cookies or network traffic.",
+  "node": "v22.23.4",
+  "typescript": "5.9.3",
+  "gitcodeCommit": "5419aba74b8d1769e88417607f8afd09ef6f8156",
+  "archiveSha256": "8ba1d11eaab8335e44ed30a2b217a40a661fbaee4f087ee941d4b173ce29c88b",
+  "npmSha256": "65f229cf097431ee24e05a42781c6df80794d5f7570dbf813ebcbb352b4ae2a8",
+  "portSha256": "8ac806068dce601427b8f9e08919adcec81f5ca6aa814b57d66972613b596aa2",
+  "probeSha256": "8cfab5064305eb052c1291e7d46663417984a4bb810a4e9ab2e6021919c109b4",
+  "npm": {
+    "requests": [
+      {
+        "method": "GET",
+        "withCredentials": false,
+        "timeout": 0,
+        "body": null
+      },
+      {
+        "method": "GET",
+        "withCredentials": true,
+        "timeout": 0,
+        "body": null
+      },
+      {
+        "method": "POST",
+        "withCredentials": true,
+        "timeout": 250,
+        "body": "{\"sample\":1}"
+      }
+    ],
+    "responses": [
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      }
+    ],
+    "circularBody": "synchronous-throw"
+  },
+  "port": {
+    "requests": [
+      {
+        "method": "GET",
+        "readTimeout": 0,
+        "body": null
+      },
+      {
+        "method": "GET",
+        "readTimeout": 0,
+        "body": null
+      },
+      {
+        "method": "POST",
+        "readTimeout": 250,
+        "connectTimeout": 250,
+        "header": {
+          "content-Type": "application/json"
+        },
+        "body": "{\"sample\":1}"
+      }
+    ],
+    "responses": [
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      }
+    ],
+    "circularBody": "promise-rejection"
+  }
+}

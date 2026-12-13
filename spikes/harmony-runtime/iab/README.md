@@ -63,3 +63,36 @@ and America/Los_Angeles produced identical output on Node.
 These checks cover a synthetic list supplied as an object. Remote list
 retrieval, cookies, timeouts, list updates and other policy versions remain
 outside this probe.
+
+## HTTP wrapper differences
+
+The [offline comparison](../../../docs/evidence/iab-http-2026-12-13.json)
+runs the pinned JSON wrappers against a simulated XMLHttpRequest and a simulated
+Network Kit request. The port is transpiled with TypeScript. No requests leave
+the process. No cookies, real timeout durations or device transport behavior
+were tested.
+
+| Input | npm wrapper | GitCode wrapper |
+| --- | --- | --- |
+| GET with `sendCookies` changed from false to true | Changes `withCredentials` from false to true | Sends identical request options for both calls |
+| POST of a small object with timeout 250 | One timeout field | Sets both read and connect timeouts to 250 |
+| POST of a circular object | Throws before returning a promise | Returns a rejected promise |
+
+Both wrappers serialized the ordinary POST body identically and parsed the
+same three synthetic success responses. When migrating a caller, check any
+dependency on browser credentials. Use `try` around `await Json.post(...)`
+to handle both failure paths. A synchronous catch alone misses the port's
+rejection, and attaching only a promise handler misses the npm throw.
+
+To reproduce, use the [pinned inputs](../../../docs/evidence/iab-upstream-2026-12-13.json).
+From the repository root set `archive` to the verified npm tarball and `port`
+to the local GitCode checkout. The script checks both module hashes before
+execution. Review the code before running it. The Node VM provides separate
+globals for the mocks and does not sandbox untrusted inputs.
+
+```sh
+tmp=$(mktemp -d)
+tar -xOf "$archive" package/lib/cjs/Json.js > "$tmp/Json.js"
+git -C "$port" show 5419aba74b8d1769e88417607f8afd09ef6f8156:library/src/main/ets/core/Json.ets > "$tmp/Json.ets"
+node spikes/harmony-runtime/iab/http.mjs "$tmp/Json.js" "$tmp/Json.ets"
+```
