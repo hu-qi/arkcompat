@@ -1,0 +1,5 @@
+import sharp from './package/dist/index.mjs'
+
+export function check() {
+  return typeof sharp().resize
+}

@@ -1,0 +1,5 @@
+import sample from './sample.json' with { type: 'json' }
+
+export function check() {
+  return sample.value
+}
