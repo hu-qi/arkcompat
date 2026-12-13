@@ -23,5 +23,5 @@ All five prediction adapters in `@arkcompat/evaluation` (`apps/evaluate/dist/ind
 
 1. Every `cases.json` schema sets `additionalProperties: false`: embedding `expected`, `label`, or adjudicator notes causes prediction generation to fail immediately.
 2. Every generated `predictions.json` embeds a cryptographic `binding` (`scope`, `casesSha256`, and `scanReportSha256` / `rulesSha256` / `knowledgeSha256`).
-3. `evaluate(labels, predictions)` verifies `datasetId` equality, checks that every label `category` matches the bound `scope`, rejects missing/duplicate/extra predictions, counts abstained positives as `FN`, and refuses to turn zero recommendations into 100% precision.
+3. `evaluate(labels, predictions)` verifies `datasetId` equality, checks that every label `category` matches the bound `scope`, rejects duplicate and extra predictions, reports omitted predictions in `missingPredictions` as a subset of abstentions, counts abstained positives as `FN`, and refuses to turn zero recommendations into 100% precision.
 4. Blind holdout ground-truth labels must remain outside public CI logs and public build artifacts (`D8`).

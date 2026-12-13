@@ -83,12 +83,22 @@ it("sums counts before calculating F1 and gives the same output in either datase
         fn: 1,
         tn: 0,
         abstained: 2,
+        positivePredictions: 2,
+        positivePredictionRate: 0.5,
+        abstentionRate: 0.5,
         precision: 0.5,
         recall: 0.5,
         f1: 0.5,
         falsePositiveRate: 0.5,
       },
-      "missing-port": { labeled: 1, fn: 1, precision: null, f1: 0 },
+      "missing-port": {
+        labeled: 1,
+        fn: 1,
+        precision: null,
+        f1: 0,
+        abstentionRate: 1,
+        positivePredictionRate: 0,
+      },
     },
   });
   const reverse = join(root, "reverse.json");
@@ -223,4 +233,57 @@ it("keeps legacy knowledge pairs readable but requires a common decision time fo
     "Cannot combine",
   );
   expect(run("--holdout", summary, ...first).status).toBe(0);
+});
+
+it("separates rejected replacements from recommendations and missing predictions", async () => {
+  const { root, summary, labels, predictions } = await setup();
+  const source = JSON.parse(await readFile(labels, "utf8"));
+  const projected = JSON.parse(await readFile(predictions, "utf8"));
+  const left = join(root, "mapping-labels.json");
+  const right = join(root, "mapping-predictions.json");
+  const cases = [
+    { id: "eligible", expected: "positive" },
+    { id: "invalid", expected: "negative" },
+    { id: "unresolved", expected: "positive" },
+    { id: "omitted", expected: "negative" },
+  ].map((item) => ({ ...item, category: "replacement-mapping" }));
+  await writeFile(left, JSON.stringify({ ...source, cases }));
+  async function score(output: string, actual: string[]) {
+    await writeFile(
+      right,
+      JSON.stringify({
+        ...projected,
+        predictions: actual.map((value, index) => ({
+          id: cases[index]!.id,
+          actual: value,
+        })),
+      }),
+    );
+    expect(run("--developer", output, left, right).status).toBe(0);
+    return JSON.parse(await readFile(output, "utf8")).categories[
+      "replacement-mapping"
+    ];
+  }
+  expect(await score(summary, Array(4).fill("negative"))).toMatchObject({
+    labeled: 4,
+    coverage: 1,
+    abstentionRate: 0,
+    positivePredictions: 0,
+    positivePredictionRate: 0,
+    precision: null,
+  });
+  expect(
+    await score(join(root, "mixed.json"), ["positive", "positive", "unknown"]),
+  ).toMatchObject({
+    labeled: 4,
+    tp: 1,
+    fp: 1,
+    fn: 1,
+    abstained: 2,
+    missingPredictions: 1,
+    abstentionRate: 0.5,
+    positivePredictions: 2,
+    positivePredictionRate: 0.5,
+    precision: 0.5,
+  });
 });

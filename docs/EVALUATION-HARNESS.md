@@ -142,6 +142,20 @@ before deriving micro precision, recall and F1. The output also preserves
 false-positive counts and rates, abstentions, missing predictions and the exact
 input digests. A denominator of zero produces `null`.
 
+For each category the summary reports three distinct rates over **all labeled
+units**, after pooling counts across datasets.
+
+- `coverage` counts both positive and negative predictions.
+- `positivePredictionRate` divides `positivePredictions` (`tp + fp`) by `labeled`.
+  For replacement cases this measures how often the proposed mapping received
+  a positive prediction, including false recommendations.
+- `abstentionRate` divides `abstained` by `labeled`, including omitted predictions.
+
+For example, rejecting all four proposed mappings gives 100% decision coverage,
+0% positive predictions and 0% abstentions. Precision remains `null`. Only an
+adjudicator can establish whether the labeled set represents eligible cases
+under the proposed minimum coverage rule.
+
 The summary can be reproduced without uploading inputs. The adjudicator still
 checks source rights, label independence, whether different dataset IDs describe
 overlapping cases, SDK/runtime evidence and how the supplied categories map to
