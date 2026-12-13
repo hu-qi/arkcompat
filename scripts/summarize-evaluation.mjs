@@ -46,6 +46,7 @@ function snapshotIdentity(scanner) {
     scanner.binding?.scope ?? null,
     scanner.binding?.rulesSha256 ?? null,
     scanner.binding?.knowledgeSha256 ?? null,
+    scanner.binding?.asOf ?? null,
   ]);
 }
 
@@ -88,7 +89,9 @@ function summarize(mode, output, inputs) {
       );
       if (
         result.origin !== expectedOrigin ||
-        (mode === "--holdout" && !labels.binding)
+        (mode === "--holdout" &&
+          (!labels.binding ||
+            (labels.binding.knowledgeSha256 && !labels.binding.asOf)))
       )
         throw new Error(
           "Dataset origin or frozen holdout binding does not match the selected mode.",

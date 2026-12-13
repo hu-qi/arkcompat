@@ -1,0 +1,44 @@
+{
+  "issue": 4,
+  "base": "1089182dde7e35ed21e9cfdac79c1f2809058ee7",
+  "source": "a4dab0c99a9925280fefd1fdef5369ac7f8f13f7",
+  "scope": "Developer-only CLI expiry replay with simulated review metadata. No independently labeled data.",
+  "runs": [
+    {
+      "version": "base",
+      "before": {
+        "scope": "missing-port",
+        "casesSha256": "316cb0326cf6856a1167945b28d0846e73a9985a1e97d3387eb39e7985e8e6dc",
+        "knowledgeSha256": "df056d93fd64839b93a4cfc420b5dd07ac76488360a3e3840429cb814c091257"
+      },
+      "atExpiry": {
+        "scope": "missing-port",
+        "casesSha256": "316cb0326cf6856a1167945b28d0846e73a9985a1e97d3387eb39e7985e8e6dc",
+        "knowledgeSha256": "df056d93fd64839b93a4cfc420b5dd07ac76488360a3e3840429cb814c091257"
+      },
+      "beforeActual": "positive",
+      "atExpiryActual": "unknown",
+      "crossTimeScoreExit": 0,
+      "resultsWritten": true
+    },
+    {
+      "version": "source",
+      "before": {
+        "scope": "missing-port",
+        "casesSha256": "316cb0326cf6856a1167945b28d0846e73a9985a1e97d3387eb39e7985e8e6dc",
+        "knowledgeSha256": "df056d93fd64839b93a4cfc420b5dd07ac76488360a3e3840429cb814c091257",
+        "asOf": "2026-12-13T23:59:59Z"
+      },
+      "atExpiry": {
+        "scope": "missing-port",
+        "casesSha256": "316cb0326cf6856a1167945b28d0846e73a9985a1e97d3387eb39e7985e8e6dc",
+        "knowledgeSha256": "df056d93fd64839b93a4cfc420b5dd07ac76488360a3e3840429cb814c091257",
+        "asOf": "2027-05-12T00:00:00Z"
+      },
+      "beforeActual": "positive",
+      "atExpiryActual": "unknown",
+      "crossTimeScoreExit": 1,
+      "resultsWritten": false
+    }
+  ]
+}
