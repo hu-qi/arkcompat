@@ -10,6 +10,10 @@
     "@arkcompat/contracts": "workspace:*",
     "@arkcompat/core": "workspace:*",
     "@arkcompat/knowledge": "workspace:*",
-    "ajv": "8.20.0"
+    "ajv": "8.20.0",
+    "semver": "7.8.6"
+  },
+  "devDependencies": {
+    "@types/semver": "7.8.0"
   }
 }
