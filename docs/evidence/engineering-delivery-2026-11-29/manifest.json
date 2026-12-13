@@ -115,6 +115,10 @@
       "sha256": "788d45ac91b569e57e7b872ee9498467259be172c43321d0706b69e347d36360"
     },
     {
+      "path": "docs/evidence/web-schema-2026-12-14.json",
+      "sha256": "11d704dadc61ce4f66d61c18df41e383660107efb4c137d9b4576ed816a96803"
+    },
+    {
       "path": "docs/evidence/engineering-delivery-2026-11-29/source-kit.json",
       "sha256": "f79208d42f3839eae6cb6a42b1ce9958eb642f63d1285bf935f2be48e45205c9"
     },
@@ -169,10 +173,6 @@
     {
       "path": "docs/evidence/knowledge-time-2026-12-13.json",
       "sha256": "2c21ba8c747d69b4c2f439e988a3ccc9eb7f7a73d7f3f509bfe1cda182d47f3b"
-    },
-    {
-      "path": "docs/evidence/web-schema-2026-12-14.json",
-      "sha256": "11d704dadc61ce4f66d61c18df41e383660107efb4c137d9b4576ed816a96803"
     }
   ],
   "runtimeBindings": [
