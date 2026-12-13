@@ -19,6 +19,14 @@ Each input is strict version0.1.0 JSON, capped at2MiB UTF-8 and10000units. The [
 
 Labels carry a dataset ID, origin (`developer-fixture` or `external-unverified`), declared source/license/author/SDK/target context and a list of exact unit IDs, categories and expected positive/negative labels. Predictions carry the same dataset ID, recorded scanner/rule/knowledge versions and positive/negative/unknown judgments. These strings are **declared metadata**, not authenticated evidence. An external file cannot declare itself independently accepted through this schema.
 
+For replacement and missing-port evaluations, freeze the decision time with
+the case manifest and snapshot. Both predictors record the UTC argument
+in `binding.asOf`. A record can expire while its snapshot hash stays fixed.
+Labels with a binding must match the prediction time exactly. Legacy pairs
+that both omit the time remain readable by the scorer. Regenerate them
+with a frozen time before using `--holdout`. Summaries reject mixed times
+within a category.
+
 Formal label bundles should also pin `binding` to the independently frozen
 case and scanner/rule/knowledge digests. The binding has the same strict shape
 as the prediction binding. When present, `evaluate()` requires every field to
@@ -39,8 +47,8 @@ adjudicator notes are rejected by strict schemas.
 | Root dependency presence | `predict-dependencies <project> <cases.json>` | Case SHA-256 + scan-report SHA-256 |
 | Full dependency graph | `predict-dependency-graph <project> <cases.json>` | Case SHA-256 + scan-report SHA-256 |
 | Incompatible API | `predict-apis <project> <cases.json> <rules.json>` | Case + scan-report + rules SHA-256 |
-| Replacement mapping | `predict-replacements <cases.json> <snapshot.json> <as-of-utc>` | Case + canonical knowledge SHA-256 |
-| Missing port | `predict-missing-ports <cases.json> <snapshot.json> <as-of-utc>` | Case + canonical knowledge SHA-256 |
+| Replacement mapping | `predict-replacements <cases.json> <snapshot.json> <as-of-utc>` | Case + canonical knowledge SHA-256 + UTC `asOf` |
+| Missing port | `predict-missing-ports <cases.json> <snapshot.json> <as-of-utc>` | Case + canonical knowledge SHA-256 + UTC `asOf` |
 
 The evaluator rejects a label category that does not match the prediction
 binding scope. Missing or duplicate cases and unknown sites remain visible;

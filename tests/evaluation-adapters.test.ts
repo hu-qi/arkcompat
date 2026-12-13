@@ -435,6 +435,7 @@ it("binds replacement and missing-port predictions to canonical knowledge", () =
   ) {
     throw new Error("Expected replacement-mapping bindings.");
   }
+  expect(replacement.binding.asOf).toBe(asOf);
   expect(replacementFormatted.binding.knowledgeSha256).toBe(
     replacement.binding.knowledgeSha256,
   );
@@ -809,4 +810,51 @@ it("requires the entire proposed target range to fit the reviewed scope", () => 
       predictReplacements(manifest([invalid]), curatedText, asOf),
     ).toThrow("Invalid replacement prediction inputs.");
   }
+});
+
+it("rejects a prediction replayed at knowledge expiry against earlier labels", () => {
+  const manifest = JSON.stringify({
+    schemaVersion: "0.1.0",
+    datasetId: "expiry-replay",
+    target: {
+      os: "HarmonyOS",
+      release: "6.0.0",
+      runtime: "arkts",
+      apiLevel: 20,
+    },
+    cases: [{ id: "sharp", package: "sharp", version: "0.35.5" }],
+  });
+  const reviewed = reviewedSnapshotText();
+  const before = predictMissingPorts(manifest, reviewed, asOf);
+  const expired = predictMissingPorts(
+    manifest,
+    reviewed,
+    "2027-05-12T00:00:00Z",
+  );
+  expect(before.predictions[0]?.actual).toBe("positive");
+  expect(expired.predictions[0]?.actual).toBe("unknown");
+  const labels = {
+    schemaVersion: "0.1.0",
+    datasetId: before.datasetId,
+    origin: "developer-fixture",
+    provenance: {
+      source: "fixture",
+      license: "MIT",
+      labelAuthor: "fixture",
+      sdk: "none",
+      target: "6.0.0",
+    },
+    binding: before.binding,
+    cases: [{ id: "sharp", category: "missing-port", expected: "positive" }],
+  };
+  const pinned = JSON.stringify(labels);
+  expect(evaluate(pinned, JSON.stringify(before)).total.labeled).toBe(1);
+  expect(() => evaluate(pinned, JSON.stringify(expired))).toThrow();
+  const invalid = { ...before.binding, asOf: "2027-02-29T00:00:00Z" };
+  expect(() =>
+    evaluate(
+      JSON.stringify({ ...labels, binding: invalid }),
+      JSON.stringify({ ...before, binding: invalid }),
+    ),
+  ).toThrow();
 });

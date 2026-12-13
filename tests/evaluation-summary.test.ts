@@ -171,3 +171,56 @@ it("requires the label-side binding to match the prediction when summarizing a h
   });
   await expect(readFile(rejected)).rejects.toMatchObject({ code: "ENOENT" });
 });
+
+it("keeps legacy knowledge pairs readable but requires a common decision time for holdout batches", async () => {
+  const { root, summary, labels, predictions } = await setup();
+  const source = JSON.parse(await readFile(labels, "utf8"));
+  const result = JSON.parse(await readFile(predictions, "utf8"));
+  async function pair(datasetId: string, asOf?: string) {
+    const binding = {
+      scope: "missing-port",
+      casesSha256: "a".repeat(64),
+      knowledgeSha256: "b".repeat(64),
+      asOf,
+    };
+    const left = join(root, datasetId + "-labels.json");
+    const right = join(root, datasetId + "-predictions.json");
+    await writeFile(
+      left,
+      JSON.stringify({
+        ...source,
+        datasetId,
+        origin: "external-unverified",
+        binding,
+        cases: source.cases.slice(-1),
+      }),
+    );
+    await writeFile(
+      right,
+      JSON.stringify({
+        ...result,
+        datasetId,
+        binding,
+        predictions: result.predictions.slice(-1),
+      }),
+    );
+    return [left, right];
+  }
+  const legacy = await pair("legacy");
+  expect(
+    spawnSync(process.execPath, [
+      "apps/evaluate/dist/index.js",
+      ...legacy,
+      join(root, "legacy-score"),
+    ]).status,
+  ).toBe(0);
+  expect(run("--holdout", summary, ...legacy).stderr).toContain(
+    "frozen holdout binding",
+  );
+  const first = await pair("early", "2026-12-13T09:00:00Z");
+  const second = await pair("late", "2026-12-14T09:00:00Z");
+  expect(run("--holdout", summary, ...first, ...second).stderr).toContain(
+    "Cannot combine",
+  );
+  expect(run("--holdout", summary, ...first).status).toBe(0);
+});
