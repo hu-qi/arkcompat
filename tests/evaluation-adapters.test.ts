@@ -501,11 +501,21 @@ it("rejects cross-category scoring and malformed inputs, and executes via evalua
       cases: [
         {
           id: "ax",
+          targetVersionRange: "2.2.15",
           requiredFeatures: ["http-get-post-requests"],
           package: "axios",
           version: "1.21.1",
           targetRegistry: "ohpm",
           targetName: "@ohos/axios",
+        },
+        {
+          id: "ax-outside",
+          package: "axios",
+          version: "1.21.1",
+          targetRegistry: "ohpm",
+          targetName: "@ohos/axios",
+          targetVersionRange: "3.0.0",
+          requiredFeatures: ["http-get-post-requests"],
         },
         {
           id: "ax-unscoped",
@@ -533,6 +543,7 @@ it("rejects cross-category scoring and malformed inputs, and executes via evalua
     ).predictions,
   ).toEqual([
     { id: "ax", actual: "positive" },
+    { id: "ax-outside", actual: "unknown" },
     { id: "ax-unscoped", actual: "unknown" },
   ]);
 
@@ -725,4 +736,77 @@ it("withholds partial replacements without explicit coverage of every required f
     tn: 1,
     coverage: 2 / 6,
   });
+});
+
+it("requires the entire proposed target range to fit the reviewed scope", () => {
+  const targets = [
+    "2.2.15",
+    "^2.2.15",
+    ">=2.3.0 <3.0.0",
+    "2.2.14",
+    "3.0.0",
+    "^2.2.14",
+    "2.2.15 || 3.0.0",
+    "2.3.0-beta.1",
+    ">=3.0.0-beta.1 <3.0.0",
+    "*",
+  ];
+  const manifest = (ranges: string[]) =>
+    JSON.stringify({
+      schemaVersion: "0.1.0",
+      datasetId: "target-range",
+      target: {
+        os: "HarmonyOS",
+        release: "6.0.0",
+        runtime: "arkts",
+        apiLevel: 20,
+      },
+      cases: ranges.map((targetVersionRange, index) => ({
+        id: "target-" + index,
+        package: "axios",
+        version: "1.21.1",
+        targetName: "@ohos/axios",
+        targetRegistry: "ohpm",
+        targetVersionRange,
+        requiredFeatures: ["http-get-post-requests"],
+      })),
+    });
+  const reviewed = reviewedSnapshotText();
+  const actual = predictReplacements(manifest(targets), reviewed, asOf);
+  expect(actual.predictions.map((p) => p.actual)).toEqual([
+    "positive",
+    "positive",
+    "positive",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+  ]);
+  expect(
+    predictReplacements(manifest(targets), curatedText, asOf).predictions.every(
+      (p) => p.actual === "unknown",
+    ),
+  ).toBe(true);
+  expect(
+    predictReplacements(manifest(["2.2.15"]), reviewed, asOf).binding
+      ?.casesSha256,
+  ).not.toEqual(
+    predictReplacements(manifest(["3.0.0"]), reviewed, asOf).binding
+      ?.casesSha256,
+  );
+  for (const invalid of [
+    "",
+    " ",
+    "latest",
+    ">3.0.0 <2.0.0",
+    "2.2.15 ||",
+    "x".repeat(257),
+  ]) {
+    expect(() =>
+      predictReplacements(manifest([invalid]), curatedText, asOf),
+    ).toThrow("Invalid replacement prediction inputs.");
+  }
 });
