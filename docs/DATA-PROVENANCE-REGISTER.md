@@ -18,7 +18,7 @@ All records below originated on **2026-11-12** and are held strictly in `review.
 
 | Record ID | Source Package (npm) | Target / Availability | License | Public Provenance | Review Gate |
 |---|---|---|---|---|---|
-| `npm.axios.to.ohos-axios.api20` | `axios` (`>=1.0.0 <2.0.0`, observed `1.21.1`) | `@ohos/axios` (`^2.2.15`, `ohpm-release`, `partial`) | `MIT` | OHPM OpenAPI (`2.2.15`), GitCode `CPF-ApplicationTPC/ohos_axios`, npm `1.21.1` | `candidate` (awaits independent HarmonyOS 6.0 API 20 runtime & feature-gap review) |
+| `npm.axios.to.ohos-axios.api20` | `axios` (`>=1.0.0 <2.0.0`, observed `1.21.1`) | `@ohos/axios` (`^2.2.15`, `ohpm-release`, `partial`) | `MIT` | OHPM OpenAPI (`2.2.15`), GitCode `CPF-ApplicationTPC/ohos_axios`, npm `1.21.1` | `candidate` ([typed cancelToken gap](../spikes/harmony-runtime/axios/README.md) observed, signal build passed, device and independent review pending) |
 | `npm.crypto-js.to.ohos-crypto-js.api20` | `crypto-js` (`>=4.0.0 <5.0.0`, observed `4.2.0`) | `@ohos/crypto-js` (`^2.0.6`, `ohpm-release`, `partial`) | `MIT` | OHPM OpenAPI (`2.0.6`), GitCode `CPF-ApplicationTPC/ohos_crypto_js`, npm `4.2.0` | `candidate` (awaits independent review) |
 | `npm.dayjs.pure-js.api20` | `dayjs` (`>=1.11.0 <2.0.0`, observed `1.11.23`) | `null` (`pure-js`, `partial`) | `MIT` | npm `1.11.23` (zero deps), OHPM `dayjs@1.11.13` | `candidate` (awaits ArkTS locale/plugin check) |
 | `npm.iabtechlabtcf-core.to.gitcode-ohos-iabtcf.api20` | `@iabtechlabtcf/core` (`1.5.21`) | `@ohos/ohos_iabtcf` (`1.0.0`, `gitcode-port`, `partial`) | `Apache-2.0` | GitCode `5419aba`, npm exact archive, local HAR and consumer HAP builds | `candidate` (runtime and review pending) |

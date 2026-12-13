@@ -28,7 +28,8 @@
         "docs/evidence/iab-upstream-2026-12-13.json",
         "docs/evidence/report-stability-2026-12-13.json",
         "docs/evidence/data-snapshot-gate-2026-11-25/local-verification.json",
-        "docs/evidence/report-stability-2026-12-12.json"
+        "docs/evidence/report-stability-2026-12-12.json",
+        "docs/evidence/partial-feature-evaluation-2026-12-13.json"
       ]
     },
     {
@@ -158,6 +159,10 @@
     {
       "path": "docs/evidence/report-stability-2026-12-12.json",
       "sha256": "0d95c233b6e619bb0e14f06b58e6aec296b10fc3dd2889a01d77e98e79604aa1"
+    },
+    {
+      "path": "docs/evidence/partial-feature-evaluation-2026-12-13.json",
+      "sha256": "9a3998a273edd9ba274209522d51557cb92e2f9eab2edbfb14d68d72e9abcea5"
     }
   ],
   "runtimeBindings": [
@@ -167,7 +172,7 @@
     },
     {
       "path": "packages",
-      "object": "9061a38732609979ff3e3070d4c6805ec595f08d"
+      "object": "355cf9948295ee7c38bab03a0f898ee1c7d3fe2f"
     },
     {
       "path": ".github/actions",
@@ -175,7 +180,7 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "object": "384ba0fe22fc5620e70fb8110f11cff64907b908"
+      "object": "884d301ce63e00cac9d8b623f66421a6fdd5ae91"
     },
     {
       "path": "data/knowledge",
