@@ -1,0 +1,47 @@
+{
+  "issue": 4,
+  "scope": "Developer controls using an embedded synthetic vendor list. No HTTP or independent review.",
+  "archiveSha256": "8ba1d11eaab8335e44ed30a2b217a40a661fbaee4f087ee941d4b173ce29c88b",
+  "gitcodeCommit": "5419aba74b8d1769e88417607f8afd09ef6f8156",
+  "harSha256": "0cb1499161f1d29e9a28372ea2a069aa856f0f9e9d2f9782a9539ad89ffac9af",
+  "sources": {
+    "Index.ets": "c035b0de0976acf06df5bd280eacc44ca858522a47fbaf88920fe44aab6a1108",
+    "Cases.ets": "ad563033d8333d6b32a02d80251c8083767b4f385c537e3e341b5e96e6567fe6",
+    "reference.mjs": "ccd9806e18c1bd6c193fc8985c1af7eb3f5f565ad1279efdf961ed0dfe07d4c0"
+  },
+  "node": {
+    "version": "v22.23.4",
+    "timeZones": [
+      "UTC",
+      "Asia/Shanghai",
+      "America/Los_Angeles"
+    ],
+    "missingList": "EncodingError",
+    "roundTrips": [
+      {
+        "ready": true,
+        "vendor": "Test vendor",
+        "listVersion": 42,
+        "purpose": false,
+        "consent": false,
+        "encodedSha256": "c762abb2fe47ecf289c2ca9e0c97d6aeb89560b3cd384248982dccd98a540013"
+      },
+      {
+        "ready": true,
+        "vendor": "Test vendor",
+        "listVersion": 42,
+        "purpose": true,
+        "consent": true,
+        "encodedSha256": "66e0f5aff3db23e6a81e08469d2b8824d4d7472a170c56eab44e02fcfca91ea4"
+      }
+    ]
+  },
+  "build": {
+    "minimumApi": 20,
+    "targetApi": 20,
+    "compileSdkVersion": "26.0.0.105",
+    "signedHapSha256": "60be5cb5e185479bb0fdfc9016be45cbc8f2ea8da0d53f19685770e5b3a71e36",
+    "abcSha256": "d3ceca5dda3b09ec6df7277f3198962ec7b41d3c95bea48e82f3e253f07d428b"
+  },
+  "phone": null
+}

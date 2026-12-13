@@ -32,3 +32,34 @@ A caller branching on TypeError for an unrecognized segment can take a different
 
 1. From a built checkout, run `node spikes/harmony-runtime/iab/codec/reference.mjs < core-1.5.21.tgz` with the original npm archive. The script checks the pinned digest before extracting the CommonJS library into a temporary directory. It runs the same probe with the import redirected to that library.
 2. Repeat the HAR procedure above using both .ets files in codec/ as the consumer pages. Follow the [dedicated debug device procedure](../PHONE.md) with the signed build. Compare all six lines of the app's Text output in order and restore the previous probe. The committed record contains the actual mismatch. The regression tests check recorded outputs and source digests without launching a phone.
+
+## Embedded vendor list and encoding controls
+
+The [encoding observations](../../../docs/evidence/iab-encoding-2026-12-13.json)
+record the Node reference and a separate signed HAP build. The `phone` field
+is null until a physical run is recorded. The earlier decoder observations do
+not cover encoding.
+
+The [probe](encode/Cases.ets) first encodes a model without a vendor list.
+The npm reference raises `EncodingError`. It then supplies an in-memory list
+with one synthetic vendor, one purpose, list version 42 and policy version 4.
+Both models use 2024-01-01 UTC as their creation and update time. The first
+leaves the two consent bits clear and the second sets both. The reference
+recovers both pairs of bits after encoding and decoding. UTC, Asia/Shanghai
+and America/Los_Angeles produced identical output on Node.
+
+1. Run `node spikes/harmony-runtime/iab/encode/reference.mjs < core-1.5.21.tgz`
+   with the same pinned archive as the decoder test. Set `TZ` to each zone
+   above for the repeat runs.
+2. Use the HAR build described above. Copy both files ending in `.ets` from
+   `encode/` into the consumer pages directory. Build the signed HAP with the
+   [dedicated debug procedure](../PHONE.md). Verify the HAR digest, API levels
+   and the compiled module before installation.
+3. Compare the first line as an exception name. Split each remaining line on
+   `|` into list readiness, vendor name, encoded string, decoded list version,
+   purpose consent and vendor consent. Hash the exact ASCII encoded string
+   without a newline using SHA-256. Compare both hashes and all fields.
+
+These checks cover a synthetic list supplied as an object. Remote list
+retrieval, cookies, timeouts, list updates and other policy versions remain
+outside this probe.
