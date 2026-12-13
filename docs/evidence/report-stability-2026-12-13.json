@@ -1,0 +1,30 @@
+{
+  "issue": 4,
+  "amends": "report-stability-2026-12-12.json",
+  "sourceCommit": "330c967b8b96debd6d10d945fd8a3730abe1d231",
+  "scope": "Candidate snapshot refresh only. No reviewed mapping, host rerun or formal acceptance.",
+  "assessmentDelta": [
+    "snapshots.knowledge.id",
+    "snapshots.knowledge.sha256",
+    "snapshots.knowledge.asOf"
+  ],
+  "commands": [
+    "pnpm verify:data-snapshots",
+    "pnpm exec vitest run tests/report-stability.test.ts tests/assessment.test.ts tests/data-snapshots.test.ts tests/evaluation-adapters.test.ts"
+  ],
+  "inputHashes": {
+    "fixtures/developer/source-api/package.json": "c895a5fd035bd0359784268cfd8086e675003807da76f00f5d9929a58dd3623e",
+    "fixtures/developer/source-api/src/imports.ts": "ff65581b74fd88a410b481d18e25dd09fb9b6de1514cf16f5f736694c8e9e7ce",
+    "fixtures/developer/source-api/src/loader.cjs": "a67140da0241386b963db836995437d9baaf75d8cbf0a3410013dd4424b08f96",
+    "data/knowledge/curated-provenance-snapshot.json": "054100a90fb203feede64d17ae892b2b94a92d44730b40e7a1c6a8198fb1091f",
+    "packages/contracts/scan-report.schema.json": "7c56bb38aaecd2d382665d2ced0f58290c0327e82d826754e5dce04b76a8ff85",
+    "packages/contracts/assessment-report.schema.json": "38a39846d61c88250dc73133d28e9b3ec79b182384f5b4c76e0d2616143c489e"
+  },
+  "outputHashes": {
+    "scanJson": "cae46fc36f65c59e92272e1ba3ed078f8811850464dc8dde66d5a8c05858e365",
+    "scanMarkdown": "fe5554e5e2ca69749c121113ef6f90ff3acd5269c7c573ee5fe3b86188c55ccb",
+    "scanSarif": "da6e66fd21c919e867da7f3e6e06e3ff55f352424de0ab014e03814604d6a204",
+    "assessmentJson": "79d6a241749163034d745d10fd9b4f7656d78b0d2a31755e09cbcf59b158c62c",
+    "assessmentMarkdown": "b25bd2c98483dd90d606dfd1b2b80d48357e76a6b26ff9cf45fa165d507dcdab"
+  }
+}

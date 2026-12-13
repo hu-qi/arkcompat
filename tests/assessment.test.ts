@@ -28,7 +28,7 @@ const curatedPath = "data/knowledge/curated-provenance-snapshot.json";
 const curatedText = await readFile(curatedPath, "utf8");
 const rulesPath = "data/rules/harmonyos-6.0-api20-rules.json";
 const rulesText = await readFile(rulesPath, "utf8");
-const asOf = "2026-12-12T23:59:59Z";
+const asOf = "2026-12-13T23:59:59Z";
 
 const dirs: string[] = [];
 afterEach(async () => {
@@ -104,7 +104,7 @@ it("excludes candidate records in assessReport while preserving schema validity"
         dayjs: "1.11.23",
         sharp: "0.35.5",
         zod: "4.6.7",
-        "@iabtcf/core": "1.5.6",
+        "@iabtechlabtcf/core": "1.5.21",
         unlisted: "^1.0.0",
       },
     },
@@ -137,7 +137,7 @@ it("excludes candidate records in assessReport while preserving schema validity"
   });
   expect(report.summary.apis.incompatible).toBeGreaterThanOrEqual(2);
   expect(report.snapshots.knowledge).toMatchObject({
-    id: "arkcompat-curated-public-candidates-2026-12-12",
+    id: "arkcompat-curated-public-candidates-2026-12-13",
     asOf,
   });
 });
@@ -148,7 +148,7 @@ it("classifies reviewed 5-way dependencies, lifecycle exclusions, and API rules 
     record.review = {
       state: "reviewed",
       reviewer: "independent-test-reviewer",
-      reviewedAt: "2026-12-12T15:56:24Z",
+      reviewedAt: "2026-12-13T02:55:26Z",
     };
   }
   const dir = await mkdtemp(join(tmpdir(), "arkcompat-kb-"));
@@ -161,7 +161,7 @@ it("classifies reviewed 5-way dependencies, lifecycle exclusions, and API rules 
       name: "full-assess",
       dependencies: {
         axios: "^1.20.0",
-        "@iabtcf/core": "1.5.6",
+        "@iabtechlabtcf/core": "1.5.21",
         dayjs: "1.11.23",
         sharp: "0.35.5",
         zod: "4.6.7",
@@ -210,7 +210,9 @@ it("classifies reviewed 5-way dependencies, lifecycle exclusions, and API rules 
   );
   expect(axiosDep.location?.path).toBe("package.json");
 
-  const tcfDep = report.dependencies.find((d) => d.name === "@iabtcf/core")!;
+  const tcfDep = report.dependencies.find(
+    (d) => d.name === "@iabtechlabtcf/core",
+  )!;
   expect(tcfDep.availability).toBe("gitcode-port");
   expect(tcfDep.replacement?.registry).toBe("gitcode");
 
