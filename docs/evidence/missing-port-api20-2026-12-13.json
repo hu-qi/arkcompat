@@ -1,0 +1,153 @@
+{
+  "issue": 4,
+  "asOf": "2026-12-13T09:02:53Z",
+  "devecocli": "1.3.10",
+  "deviceExecuted": false,
+  "sources": {
+    "Index.ets": "56ccd0b434cbd697f3cd48cace38a13bfb22f87d433258bbb044699a26694026",
+    "Sharp.js.txt": "a1f7be7e496e9f66fa31d50afcd0b50f18a1388ce32bbb4fec464b267bb42559",
+    "Zod.js.txt": "9255bad52d7614d644e416e1434c996708297383c143e8a6a57142d29c97de7b",
+    "attribute.js.txt": "82827213a8912faa0f6256a9906cb45ba10acb38c02bfdf90f4776eca2496efc",
+    "cases.json": "509ec47062612bfb1672e149d79c2f158e39fa297e05777e903e34cefaece8b5",
+    "check.d.ts.txt": "0ff7c8cc718db5fd0423e0634d388dd5d45dffea5f83142f8a5fef4af223df7a"
+  },
+  "npm": [
+    {
+      "name": "sharp",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "url": "https://registry.npmjs.org/sharp/-/sharp-0.35.5.tgz",
+      "integrity": "sha512-Ywn4OnzGukp7CDMrp08RQ50YKmuwG47brZgIVPTvBaaAfQlRlygrRqSrxdCiL9M+LlzLBiJ68IR1QqvzHyjC7g==",
+      "archiveSha256": "3b6bbbe6b308f5c383938ca4a31926cd5d79c4651ed8c5fda16a97da2014a9ac"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+      "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==",
+      "archiveSha256": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698"
+    }
+  ],
+  "ohpm": [
+    {
+      "url": "https://repo.harmonyos.com/ohpm/sharp",
+      "httpStatus": 404,
+      "result": "empty object",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "url": "https://repo.harmonyos.com/ohpm/zod",
+      "httpStatus": 404,
+      "result": "empty object",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "url": "https://repo.harmonyos.com/ohpm/@ohos%2Fsharp",
+      "httpStatus": 404,
+      "result": "empty object",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "url": "https://repo.harmonyos.com/ohpm/@ohos%2Fzod",
+      "httpStatus": 404,
+      "result": "empty object",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "url": "https://repo.harmonyos.com/ohpm/@ohos%2Faxios",
+      "httpStatus": 200,
+      "result": "@ohos/axios",
+      "sha256": "10eebcceaf205cfbca5dc1d8b191ad44865513594a96efde07504fba63a91560"
+    },
+    {
+      "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/sharp",
+      "httpStatus": 200,
+      "result": "success",
+      "sha256": "3d69dda1f160bff823fd7daea6e9d0bee367f8234c4af79cda0289f1d6ae4cdc"
+    },
+    {
+      "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/zod",
+      "httpStatus": 200,
+      "result": "success",
+      "sha256": "3d69dda1f160bff823fd7daea6e9d0bee367f8234c4af79cda0289f1d6ae4cdc"
+    },
+    {
+      "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/@ohos%2Faxios",
+      "httpStatus": 200,
+      "result": "@ohos/axios",
+      "sha256": "059bbd31f56313941856c174fd463b9226e0b6a964d7a30e3bbc79e9de2d3a2b"
+    }
+  ],
+  "catalogues": [
+    {
+      "url": "https://raw.gitcode.com/openharmony-tpc/tpc_resource/raw/8a664ca91262d51aac35175930152d4eed38850b/README.md",
+      "sha256": "f780e790ac41f5dc7ade537364af8f00a602759ae6b01ce7e88d0dbc56ed2ed8",
+      "matchingLines": {
+        "sharp": 0,
+        "zod": 0,
+        "libvips": 1,
+        "axios": 2
+      }
+    },
+    {
+      "url": "https://raw.gitcode.com/openharmony-tpc/openharmony_tpc_samples/raw/faf1e6bfc5aba90d48a0018d6fa410243d1e5b7b/README.md",
+      "sha256": "3993b2e129c2a2bed883fb001cb60c859d6ba691999fa0818cb5b64115bc8a3a",
+      "matchingLines": {
+        "sharp": 0,
+        "zod": 0,
+        "libvips": 0,
+        "axios": 0
+      }
+    }
+  ],
+  "controls": {
+    "Sharp": {
+      "compileSdkVersion": "26.0.0.105",
+      "minAPIVersion": 60000020,
+      "targetAPIVersion": 60000020,
+      "unsignedHapSha256": "73e2ad34eb362910bde9e0cd34b551c114051b2275b068ce838916085fe5c4f7",
+      "abcSha256": "c5c5138c78e65e1c8d8931abcd1f14db549aeb713ae58b3f42b533f7f3c3d459",
+      "abcMarkers": [
+        "control"
+      ]
+    },
+    "Zod": {
+      "compileSdkVersion": "26.0.0.105",
+      "minAPIVersion": 60000020,
+      "targetAPIVersion": 60000020,
+      "unsignedHapSha256": "600951c5bec3982aa02f9cc9a35736781656095a162ad9ad6af31f83567d48bf",
+      "abcSha256": "a6bfdc6b5131387f8946c785dfd04784704af3d1d5c5d90297724837eb1b1c66",
+      "abcMarkers": [
+        "control"
+      ]
+    }
+  },
+  "sharp": {
+    "diagnostic": "00305015 Unexpected token at package/dist/utility.mjs:14",
+    "attributeControl": "00308018 Unexpected token (1:35) in check.js",
+    "plainJsonImport": {
+      "compileSdkVersion": "26.0.0.105",
+      "minAPIVersion": 60000020,
+      "targetAPIVersion": 60000020,
+      "unsignedHapSha256": "3147a56dd69c136fa6925ae6afbf5717392cbd406ab92e8044eeefb18ad489da",
+      "abcSha256": "f10456d2cd928e1945194a37bcb8552563824f715f9a1ac4a60e48d8482ee4c2",
+      "abcMarkers": [
+        "control"
+      ]
+    }
+  },
+  "zod": {
+    "compileSdkVersion": "26.0.0.105",
+    "minAPIVersion": 60000020,
+    "targetAPIVersion": 60000020,
+    "unsignedHapSha256": "3417a2470a9330337e59bb606fa60e0d0cc39b5fa1def3c40929b8ab69e2f9c7",
+    "abcSha256": "fae798615f379f2bab1d9f9f073535b32687eef844ff13fe60c94a6311228255",
+    "abcMarkers": [
+      "safeParse",
+      "ZodString",
+      "ZodError",
+      "v4/classic"
+    ]
+  }
+}

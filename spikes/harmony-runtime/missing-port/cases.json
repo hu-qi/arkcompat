@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "api20-missing-port-controls",
+  "target": {
+    "os": "HarmonyOS",
+    "release": "6.0.0",
+    "runtime": "arkts",
+    "apiLevel": 20
+  },
+  "cases": [
+    {
+      "id": "sharp",
+      "package": "sharp",
+      "version": "0.35.5"
+    },
+    {
+      "id": "zod",
+      "package": "zod",
+      "version": "4.6.7"
+    }
+  ]
+}
