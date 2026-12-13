@@ -1,0 +1,35 @@
+{
+  "issue": 6,
+  "scope": "Local offline npm installs with scripts disabled, SDK stdio client, developer observation only",
+  "source": "expressjs/express",
+  "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+  "target": "HarmonyOS 6.0.0 ArkTS API 20",
+  "asOf": "2026-12-13T02:55:26Z",
+  "node": "v22.23.4",
+  "npm": "10.9.9",
+  "cliPackageSha256": "f24e7e9650477426cc467600232116d2fe0896e8665d084f0bc191807ff28612",
+  "mcpPackageSha256": "8bde20869aea70e1d13f4dea20becf529dcfc55aa02a95849d5cccb1226d7cd9",
+  "identicalMcpBuilds": 2,
+  "cliScanJsonSha256": "ecef584326641ca64fc2149664f58a4b5b004774174c15bbd7a88b83fd664c4b",
+  "scanStructuredContentEqualsParsedCli": true,
+  "findings": 639,
+  "explanationsCompared": [
+    "first",
+    "last"
+  ],
+  "queries": [
+    "axios@1.21.1",
+    "crypto-js@4.2.0",
+    "dayjs@1.11.23",
+    "@iabtechlabtcf/core@1.5.21",
+    "sharp@0.35.5",
+    "zod@4.6.7"
+  ],
+  "unknownWithEmptyMatchesAndNotReviewed": 6,
+  "rejected": [
+    "scan parent directory",
+    "query axios ^1.0.0",
+    "scan without report access"
+  ],
+  "limitations": "No public registry, third-party host certification or independent accuracy evaluation."
+}
