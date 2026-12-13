@@ -41,7 +41,8 @@
         "docs/evidence/engineering-delivery-2026-11-29/cli-mcp-parity.json",
         "docs/evidence/release-0.1.1-2026-11-24/deveco-host/manifest.json",
         "docs/evidence/release-0.1.1-2026-11-24/vscode-host.json",
-        "docs/evidence/release-0.1.1-2026-11-24/cursor-host.json"
+        "docs/evidence/release-0.1.1-2026-11-24/cursor-host.json",
+        "docs/evidence/web-schema-2026-12-14.json"
       ]
     },
     {
@@ -168,12 +169,16 @@
     {
       "path": "docs/evidence/knowledge-time-2026-12-13.json",
       "sha256": "2c21ba8c747d69b4c2f439e988a3ccc9eb7f7a73d7f3f509bfe1cda182d47f3b"
+    },
+    {
+      "path": "docs/evidence/web-schema-2026-12-14.json",
+      "sha256": "11d704dadc61ce4f66d61c18df41e383660107efb4c137d9b4576ed816a96803"
     }
   ],
   "runtimeBindings": [
     {
       "path": "apps",
-      "object": "e55f79f2e26e93e477388c4ca3c9c75c1ea9632e"
+      "object": "104bb358bcffcced84c991a86bcf738326dee38e"
     },
     {
       "path": "packages",
