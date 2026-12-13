@@ -77,7 +77,7 @@ function stageMcp(stage) {
   }
 }
 
-async function verifyMcp({ prefix }) {
+async function verifyMcp({ prefix, manifest, checks }) {
   const fixture = join(root, "fixtures/developer/yarn-berry-graph");
   const expected = JSON.parse(
     execFileSync(
@@ -146,6 +146,66 @@ async function verifyMcp({ prefix }) {
     assert.deepEqual(knowledge.structuredContent?.replacements, []);
   } finally {
     await client.close();
+  }
+
+  const installed = join(prefix, "node_modules", manifest.name);
+  const entry = checks.find((item) => item.kind === "knowledge");
+  const snapshotPath = join(installed, entry.path);
+  const snapshot = JSON.parse(readFileSync(snapshotPath, "utf8"));
+  const readme = readFileSync(join(installed, "README.md"), "utf8");
+  assert(readme.includes(entry.path));
+  assert(readme.includes(snapshot.generatedAt));
+  const limited = new Client({
+    name: "arkcompat-knowledge-smoke",
+    version: "0.1.0",
+  });
+  const limitedTransport = new StdioClientTransport({
+    command: join(prefix, "node_modules", ".bin", "arkcompat-mcp"),
+    args: [
+      "--workspace",
+      fixture,
+      "--knowledge-snapshot",
+      snapshotPath,
+      "--knowledge-as-of",
+      snapshot.generatedAt,
+    ],
+    cwd: prefix,
+    stderr: "pipe",
+  });
+  try {
+    await limited.connect(limitedTransport, { timeout: 10000 });
+    const denied = await limited.callTool(
+      {
+        name: "compat.scan",
+        arguments: { project: ".", target: expected.target },
+      },
+      undefined,
+      { timeout: 10000 },
+    );
+    assert.equal(denied.isError, true);
+    assert.match(denied.content[0].text, /Report access is disabled/);
+    const result = await limited.callTool(
+      {
+        name: "compat.query_knowledge",
+        arguments: {
+          package: "axios",
+          version: "1.21.1",
+          target: expected.target,
+        },
+      },
+      undefined,
+      { timeout: 10000 },
+    );
+    const data = result.structuredContent;
+    assert.equal(data?.status, "unknown");
+    assert.equal(data.snapshotId, entry.snapshotId);
+    assert.equal(data.contentHash, entry.canonicalSha256);
+    assert.deepEqual(data.matches, []);
+    assert.deepEqual(data.excluded, [
+      { id: "npm.axios.to.ohos-axios.api20", reasons: ["not-reviewed"] },
+    ]);
+  } finally {
+    await limited.close();
   }
 }
 

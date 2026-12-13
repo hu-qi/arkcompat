@@ -1,6 +1,6 @@
 # Experimental local MCP adapter · Issue #6 / M4
 
-Private version 0.1.0, source-run only. `compat.scan` calls the same `scanProject` as CLI; `compat.explain` returns its canonical finding/evidence/limitations unchanged. An operator may explicitly load one validated local knowledge snapshot for `compat.query_knowledge`; without that startup flag the tool returns unavailable/unknown. Loaded metadata queries return exact reviewed matches or exclusion reasons together with provenance, but they never generate migration advice, change scanner findings or assert compatibility. No remote model, registry request or package installation is made. Every scanner finding remains `unknown` and scan rules/knowledge snapshots remain `none`.
+Available from source and as a locally built [npm candidate](MCP-NPM.md). `compat.scan` calls the same `scanProject` as CLI; `compat.explain` returns its canonical finding/evidence/limitations unchanged. An operator may explicitly load one validated local knowledge snapshot for `compat.query_knowledge`; without that startup flag the tool returns unavailable/unknown. Loaded metadata queries return exact reviewed matches or exclusion reasons together with provenance, but they never generate migration advice, change scanner findings or assert compatibility. No remote model, registry request or package installation is made. Every scanner finding remains `unknown` and scan rules/knowledge snapshots remain `none`.
 
 ## Build and connect
 
@@ -126,8 +126,17 @@ production dependencies, MIT license, SBOM, notices and checksum inventory.
 The builder verifies the archive, installs it using an empty npm cache with
 lifecycle scripts disabled, and exercises the installed server's discovery,
 scan, explanation and default knowledge state through a real stdio client.
+A second client starts with the [packaged knowledge data](MCP-NPM.md) and
+report access disabled. It checks the snapshot ID and canonical hash,
+candidate exclusion and refusal to scan without a grant.
 
 The candidate declares `io.github.hu-qi/arkcompat` as its MCP Registry
 ownership identifier. Public npm installation, namespace ownership and MCP
 Registry listing remain separate release checks. Hosted CI retains reproducible
 tarballs as rehearsal artifacts.
+
+In a [local Express comparison](evidence/mcp-npm-express-2026-12-13.json),
+the installed server returned the same parsed report as the installed CLI
+(639 findings). Explanations for the first and last finding matched. All six
+exact package queries returned `unknown` with no matches and a `not-reviewed`
+exclusion. This comparison used the SDK client over stdio.

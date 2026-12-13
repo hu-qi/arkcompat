@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import {
+  copyFileSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -18,9 +19,22 @@ import {
   resolve,
   sep,
 } from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildDeterministicTar } from "./deterministic-tar.mjs";
 import { runtimeChecksums } from "./runtime-sbom.mjs";
 import { validateRuntimeProvenance } from "./validate-runtime-provenance.mjs";
+
+export function verifySnapshots(directory) {
+  const result = execFileSync(
+    process.execPath,
+    [
+      fileURLToPath(new URL("./verify-data-snapshots.mjs", import.meta.url)),
+      directory,
+    ],
+    { encoding: "utf8" },
+  );
+  return JSON.parse(result).checks;
+}
 
 export async function packageNpm({
   target,
@@ -47,6 +61,20 @@ export async function packageNpm({
   try {
     const stage = join(temporary, "package");
     await stageRuntime(stage);
+    const checks = verifySnapshots(root);
+    const files = checks
+      .filter((entry) => app === "cli" || entry.kind === "knowledge")
+      .map((entry) => entry.path);
+    if (app === "cli") files.push("data/snapshot-integrity.json");
+    for (const path of files) {
+      const destination = join(stage, path);
+      mkdirSync(dirname(destination), { recursive: true });
+      copyFileSync(join(root, path), destination);
+    }
+    copyFileSync(
+      join(root, "docs", app.toUpperCase() + "-NPM.md"),
+      join(stage, "README.md"),
+    );
     const manifestPath = join(stage, "package.json");
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
     delete manifest.private;
@@ -86,7 +114,7 @@ export async function packageNpm({
       ],
       { stdio: "inherit" },
     );
-    await verify({ prefix, stage, manifest });
+    await verify({ prefix, stage, manifest, checks });
 
     writeFileSync(output, archive, { flag: "wx" });
     console.log(`Verified and wrote ${basename(output)}.`);
