@@ -36,9 +36,10 @@ A caller branching on TypeError for an unrecognized segment can take a different
 ## Embedded vendor list and encoding controls
 
 The [encoding observations](../../../docs/evidence/iab-encoding-2026-12-13.json)
-record the Node reference and a separate signed HAP build. The `phone` field
-is null until a physical run is recorded. The earlier decoder observations do
-not cover encoding.
+compare Node with one physical API 26 phone running the signed API 20 build.
+All three outputs matched, including the missing-list error and the exact
+encoded strings for both consent states. The phone ran the restored Zod
+probe successfully after the comparison.
 
 The [probe](encode/Cases.ets) first encodes a model without a vendor list.
 The npm reference raises `EncodingError`. It then supplies an in-memory list
