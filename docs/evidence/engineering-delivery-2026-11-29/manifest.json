@@ -152,7 +152,7 @@
     },
     {
       "path": "docs/evidence/partial-feature-evaluation-2026-12-13.json",
-      "sha256": "d3dda0a726b470731f498a37ef049e10f8013ca636cf411bc25792ac0f21a5ad"
+      "sha256": "9a3998a273edd9ba274209522d51557cb92e2f9eab2edbfb14d68d72e9abcea5"
     }
   ],
   "runtimeBindings": [
@@ -162,7 +162,7 @@
     },
     {
       "path": "packages",
-      "object": "2588fca09f9e05a8395ecd1bcc6e392fec17d960"
+      "object": "355cf9948295ee7c38bab03a0f898ee1c7d3fe2f"
     },
     {
       "path": ".github/actions",
@@ -170,7 +170,7 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "object": "384ba0fe22fc5620e70fb8110f11cff64907b908"
+      "object": "884d301ce63e00cac9d8b623f66421a6fdd5ae91"
     },
     {
       "path": "data/knowledge",
