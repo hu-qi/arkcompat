@@ -1,0 +1,6 @@
+import { z } from './package/index.js'
+
+export function check() {
+  const schema = z.string().min(2)
+  return schema.safeParse('ok').success && !schema.safeParse('x').success ? 'pass' : 'fail'
+}
