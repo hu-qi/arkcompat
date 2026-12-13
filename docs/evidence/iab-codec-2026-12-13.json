@@ -1,0 +1,51 @@
+{
+  "issue": 4,
+  "scope": "Developer decoder probes, one physical phone, partial comparison only",
+  "upstream": "@iabtechlabtcf/core@1.5.21",
+  "archiveSha256": "8ba1d11eaab8335e44ed30a2b217a40a661fbaee4f087ee941d4b173ce29c88b",
+  "gitcodeCommit": "5419aba74b8d1769e88417607f8afd09ef6f8156",
+  "harSha256": "0cb1499161f1d29e9a28372ea2a069aa856f0f9e9d2f9782a9539ad89ffac9af",
+  "sources": {
+    "Cases.ets": "3e11a32540a960baf30dccdc81fc8a8804416b400fed45616f4362fe0110dfd4",
+    "Index.ets": "c035b0de0976acf06df5bd280eacc44ca858522a47fbaf88920fe44aab6a1108",
+    "reference.mjs": "5dca08c766e450f17aabe2acf1177232e9ec0d9e6a86656323c9ec02bfc64797"
+  },
+  "cases": [
+    "english",
+    "french",
+    "invalid-character",
+    "unknown-segment",
+    "truncated-core",
+    "empty"
+  ],
+  "node": {
+    "version": "v22.23.4",
+    "output": [
+      "2|42|7|EN|42|4|true|US|true|false|true|false|true",
+      "2|101|7|FR|42|4|true|FR|false|true|false|true|false",
+      "DecodingError",
+      "TypeError",
+      "DecodingError",
+      "DecodingError"
+    ]
+  },
+  "phone": {
+    "observedAt": "2026-12-13T09:24:38Z",
+    "signedHapSha256": "4c8bb2ecf743c3cea8b888a7b173650210038afcb53ffda57b48a58c460c864d",
+    "abcSha256": "bff23f82d3197e584e97e2a6b5e0070fd0ae468f0b47496494675576ef7cbc95",
+    "compileSdkVersion": "26.0.0.105",
+    "output": [
+      "2|42|7|EN|42|4|true|US|true|false|true|false|true",
+      "2|101|7|FR|42|4|true|FR|false|true|false|true|false",
+      "DecodingError",
+      "DecodingError",
+      "DecodingError",
+      "DecodingError"
+    ],
+    "apiLevel": 26,
+    "system": "HarmonyOS 7.0.0.130",
+    "minimumApi": 20,
+    "targetApi": 20,
+    "bundle": "org.arkcompat.zodprobe"
+  }
+}
