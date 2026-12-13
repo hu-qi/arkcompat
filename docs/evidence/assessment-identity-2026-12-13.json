@@ -1,0 +1,84 @@
+{
+  "issue": 4,
+  "syntheticAsOf": "2026-11-05T00:00:00Z",
+  "scope": "Offline developer controls with one simulated review of a synthetic record. No real review or accuracy claim. No host re-certification.",
+  "base": "779196314b2b224090d2b152388afa51e0c7a6c6",
+  "source": "9eb17ffc6c333f5144a6d49e6442656775f47c22",
+  "packagesTree": "47668f1626f17b33b4211933388334f89b932b0a",
+  "asOf": "2026-12-13T02:55:26Z",
+  "runs": [
+    {
+      "version": "base",
+      "archiveSha256": "f24e7e9650477426cc467600232116d2fe0896e8665d084f0bc191807ff28612",
+      "ohpm": {
+        "./synthetic-source": [
+          "recommended-substitute",
+          "synthetic-target"
+        ],
+        "entry/synthetic-source": [
+          "recommended-substitute",
+          "synthetic-target"
+        ]
+      },
+      "npm": {
+        "./alias": [
+          "unknown",
+          null
+        ],
+        "./conflict": [
+          "unknown",
+          null
+        ],
+        "./synthetic-source": [
+          "recommended-substitute",
+          "synthetic-target"
+        ]
+      },
+      "express": {
+        "scan": "ecef584326641ca64fc2149664f58a4b5b004774174c15bbd7a88b83fd664c4b",
+        "assess": "b0c21b2ad1822d480eee2767c47571174d1967322fbe56b65c784e271a4c30c9"
+      }
+    },
+    {
+      "version": "source",
+      "archiveSha256": "64bed108c3763f93b6e86b8d8390c7cd0e04ca18396b0dc09afa48466bce4af1",
+      "ohpm": {
+        "./synthetic-source": [
+          "unknown",
+          null
+        ],
+        "entry/synthetic-source": [
+          "unknown",
+          null
+        ]
+      },
+      "npm": {
+        "./alias": [
+          "recommended-substitute",
+          "synthetic-target"
+        ],
+        "./conflict": [
+          "unknown",
+          null
+        ],
+        "./synthetic-source": [
+          "unknown",
+          null
+        ]
+      },
+      "express": {
+        "scan": "ecef584326641ca64fc2149664f58a4b5b004774174c15bbd7a88b83fd664c4b",
+        "assess": "b0c21b2ad1822d480eee2767c47571174d1967322fbe56b65c784e271a4c30c9"
+      }
+    }
+  ],
+  "controls": {
+    "syntheticFixture": "fixtures/developer/knowledge/snapshot.json",
+    "simulatedReview": "In-memory copy only, reviewedAt = generatedAt, reviewer synthetic-test-only. No changes to distributed records.",
+    "ohpm": "Root and entry module declare synthetic-source 1.2.0 in oh-package.json5.",
+    "npm": "Lock v3 at 1.2.0. synthetic-source aliases other, alias points to synthetic-source, conflict declares other but locks synthetic-source. All selectors npm:<name>@^1.",
+    "expiredControl": "At 2026-12-13T02:55:26Z the synthetic record had expired and all five outcomes were unknown on both versions.",
+    "expressCommit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "expressSnapshot": "Bundled candidate data at asOf, HarmonyOS 6.0.0 ArkTS API 20."
+  }
+}
