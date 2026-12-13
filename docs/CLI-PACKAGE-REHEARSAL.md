@@ -158,10 +158,29 @@ npm install --prefix "$candidate_dir/consumer" --offline --ignore-scripts \
 ```
 
 The candidate contains the portable CLI's production dependencies, MIT license,
-SBOM, notices and checksum inventory. The build verifies the unpacked tarball,
+SBOM, notices, checksum inventory, [npm instructions](CLI-NPM.md) and the
+pinned rule and knowledge data. The build verifies the unpacked tarball,
 installs it with an empty npm cache and compares the installed command's output
-with the portable CLI on the Yarn Berry fixture. Hosted release-package jobs
+with the portable CLI on the Yarn Berry fixture. It also verifies the installed
+snapshot inventory and checks that an API 20 assessment reports both incompatible
+and unknown calls with the expected snapshot hashes. Hosted release-package jobs
 build twice, compare bytes and verify that an existing candidate cannot be
 overwritten. The workflow retains the resulting tarballs as rehearsal artifacts.
 Public registry installation and publisher authorization are checked separately
 before a beta release.
+
+### Express rehearsal
+
+The [2026-12-13 observations](evidence/cli-npm-express-2026-12-13.json) pin the
+[Express source archive](https://codeload.github.com/expressjs/express/tar.gz/43fca52d28a422c8be48fd489cbd4f2d6152bab6)
+and its license digest. Check the archive digest and extract it into a fresh
+directory. From the consumer directory above, run the installed README
+examples with `project` set to the extracted directory. Leave Express
+dependencies uninstalled. Use the first finding per rule for the three
+explanations. For the JSON assessment remove `--format markdown` and
+write to a separate file. Compare stdout including its final newline.
+
+The sample produced 639 inventory findings. With the bundled snapshots,
+12 of 187 API usages matched static incompatibility rules and 175 remained
+unknown. All 44 dependencies remained unknown. These counts describe the
+selected inputs and profile. They do not measure accuracy.

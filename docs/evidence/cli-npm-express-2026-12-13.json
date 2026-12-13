@@ -1,0 +1,64 @@
+{
+  "issue": 5,
+  "source": "expressjs/express",
+  "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+  "licenseSha256": "95a5762890e5c1c9808921cef095661fc482c5e1f0bba31446ac85595df6237c",
+  "target": "HarmonyOS 6.0.0 ArkTS API 20",
+  "asOf": "2026-12-13T02:55:26Z",
+  "node": "v22.23.4",
+  "npm": "10.9.9",
+  "packageSha256": "f24e7e9650477426cc467600232116d2fe0896e8665d084f0bc191807ff28612",
+  "outputSha256": {
+    "scanJson": "ecef584326641ca64fc2149664f58a4b5b004774174c15bbd7a88b83fd664c4b",
+    "scanMarkdown": "18e216c885c36dab2c0744ea789ab4e6ef3cac3026d829ff039a7049dfe59f6d",
+    "scanSarif": "f1f18995b3fea5dd61f2488336b9e38e614a8523c1c11e2298825c6902e8a6b9",
+    "inventory.dependency": "0eff615c7fceeb18fa02a5c0f7f177957d165505b59864c5f4cfc93afb8c1b23",
+    "inventory.module-reference": "819dae6d722ed21aad5252e5a7972bf4762f5322f03ae45bb44f3e5a78408be2",
+    "inventory.api-usage": "49907af1b58f1412f830051b9252a575baf57c96338707c1d712bfdc8593620f",
+    "assessmentJson": "b0c21b2ad1822d480eee2767c47571174d1967322fbe56b65c784e271a4c30c9",
+    "assessmentMarkdown": "090f0e58fad7840ebba4b0d582f95129eef2686857c676e8afe33fb1836c55a6"
+  },
+  "filesCompared": 216,
+  "findings": 639,
+  "assessment": {
+    "dependencies": {
+      "total": 44,
+      "ohpmRelease": 0,
+      "gitcodePort": 0,
+      "pureJs": 0,
+      "missingPort": 0,
+      "unknown": 44,
+      "recommendedSubstitutes": 0
+    },
+    "apis": {
+      "total": 187,
+      "incompatible": 12,
+      "conditional": 0,
+      "potentialRisk": 0,
+      "unknown": 175
+    }
+  },
+  "snapshots": {
+    "rules": {
+      "id": "harmonyos-6.0-api20-public-static-v1",
+      "sha256": "c7a3629690decb8d54b09cde5d12e3fc346b7b401bcae53e3a26605eb684c537"
+    },
+    "knowledge": {
+      "id": "arkcompat-curated-public-candidates-2026-12-13",
+      "sha256": "90920a1405639e64c6dec7c117e6a5727a0cc3655a66074ad4c8cee951d78c31",
+      "asOf": "2026-12-13T02:55:26Z"
+    }
+  },
+  "negativeCases": 4,
+  "scope": "CLI npm candidate rehearsal on macOS. Local static analysis of a pinned checkout. No independent accuracy or publication claim.",
+  "archiveSha256": "0907a1731d24be4424787c250d90b9178a60bacc9e4cf331e56ba0e84a032a76",
+  "observations": [
+    "Two builds were byte-identical and an attempted overwrite was rejected.",
+    "Installed offline with an empty cache and lifecycle scripts disabled in a path containing a space.",
+    "Executed the installed README commands against the Express archive. Compared the output digests below with the built workspace CLI. Explanation inputs used the first finding in each rule category.",
+    "Validated scan, explanation and assessment JSON against the repository schemas. Checked all finding IDs in Markdown and SARIF plus SARIF status, evidence and start line.",
+    "Project file paths and content digests matched before and after. No host root paths were observed in the eight reports.",
+    "Missing finding, missing rules, omitted as-of and invalid calendar date each returned exit 1, empty stdout and bounded diagnostics.",
+    "npm publish --dry-run --offline --ignore-scripts --registry=https://registry.npmjs.org/ --tag beta --access public accepted the archive locally. Authentication was unavailable."
+  ]
+}
