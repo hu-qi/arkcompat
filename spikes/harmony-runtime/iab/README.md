@@ -13,4 +13,4 @@ M2, issue #4. Check the exact upstream identity and whether an independent ArkTS
 3. Run `devecocli build --assemble-type assembleHar --modules library`. Copy `library/build/default/outputs/default/library.har` into the second project's `libs/iab.har` and compare SHA-256.
 4. Set `@ohos/ohos_iabtcf` to `file:../libs/iab.har` in `entry/oh-package.json5` dependencies. Replace `entry/src/main/ets/pages/Index.ets` with [the probe](Index.ets). Run `devecocli build --assemble-type assembleHap --modules entry`. Inspect the unsigned HAP's `module.json` and `ets/modules.abc` for the recorded API values and markers.
 
-Both builds succeeded. The malformed input `!` exercises the decoder only when the app runs. Device behavior, feature equivalence and OHPM distribution remain unverified.
+Both builds succeeded. The malformed input `!` exercises the decoder only when the app runs. A [later phone run](../PHONE.md) observed rejection on API 26. Valid decoding, feature equivalence and OHPM distribution remain unverified.
