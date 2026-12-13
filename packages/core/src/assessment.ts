@@ -10,6 +10,7 @@ import type {
   TargetProfile,
 } from "@arkcompat/contracts";
 import { valid } from "semver";
+import { effectiveDependencies } from "./declarations.js";
 import { registryRangeStatus } from "./registry-range.js";
 import { evaluateApiRules } from "./api-rules.js";
 
@@ -71,12 +72,15 @@ function resolveModulePackages(graph: DependencyGraph) {
       return { version: null, source: dep.name };
     // A lock node can be installed under an alias. Only trust a declaration
     // that agrees with the recorded package identity and version.
+    const rangeStatus = registryRangeStatus(dep.specifier, version);
+    const isTag =
+      rangeStatus === "unchecked" &&
+      /^[a-zA-Z][a-zA-Z0-9._-]*$/.test(dep.specifier) &&
+      !/\.(?:tgz|tar|tar\.gz)$/i.test(dep.specifier);
     const agrees = dep.specifier.startsWith("npm:")
       ? dep.specifier.startsWith("npm:" + node.name + "@") &&
-        registryRangeStatus(dep.specifier, version) === "satisfied"
-      : dep.name === node.name &&
-        (registryRangeStatus(dep.specifier, version) === "satisfied" ||
-          /^[a-zA-Z][a-zA-Z0-9._-]*$/.test(dep.specifier));
+        rangeStatus === "satisfied"
+      : dep.name === node.name && (rangeStatus === "satisfied" || isTag);
     return { version, source: agrees ? node.name : null };
   };
 }
@@ -115,7 +119,7 @@ function buildDependencyAssessment(
   dep: ScanReport["dependencies"][number],
   resolvedVersion: string | null,
   source: string | null,
-  ohpm: boolean,
+  exclusion: "ohpm-source" | "overridden-by-optional" | null,
   location: SourceLocation | null,
   target: TargetProfile,
   knowledge?: KnowledgeQueryProvider,
@@ -161,21 +165,22 @@ function buildDependencyAssessment(
       },
     };
   }
-  if (ohpm || source === null || resolvedVersion === null) {
-    const [reason, recommendedAction] = ohpm
-      ? [
-          "ohpm-source",
-          "This dependency is declared in an OHPM manifest. Check its HarmonyOS package directly before considering npm substitutions.",
-        ]
-      : source === null
-        ? [
-            "package-identity-conflict",
-            "Check the declared source, alias and lockfile resolution before using npm replacement records.",
-          ]
-        : [
-            "unresolved-exact-version",
-            "Generate or supply a supported lockfile so an exact resolved package version can be checked against reviewed records.",
-          ];
+  if (exclusion || source === null || resolvedVersion === null) {
+    const reason =
+      exclusion ??
+      (source === null
+        ? "package-identity-conflict"
+        : "unresolved-exact-version");
+    const recommendedAction = {
+      "overridden-by-optional":
+        "Use the matching optionalDependencies entry for this module.",
+      "ohpm-source":
+        "This dependency is declared in an OHPM manifest. Check its HarmonyOS package directly before considering npm substitutions.",
+      "package-identity-conflict":
+        "Check the declared source, alias and lockfile resolution before using npm replacement records.",
+      "unresolved-exact-version":
+        "Generate or supply a supported lockfile so an exact resolved package version can be checked against reviewed records.",
+    }[reason];
     return {
       assessment: {
         modulePath,
@@ -373,15 +378,23 @@ export function assessReport(
   ];
   for (const scope of moduleScopes) {
     const resolvePackage = resolveModulePackages(scope.graph);
+    const effective = new Set(effectiveDependencies(scope.declarations));
     for (const dep of scope.declarations) {
-      const { version, source } = resolvePackage(dep);
+      const overridden = !scope.ohpm && !effective.has(dep);
+      const { version, source } = overridden
+        ? { version: null, source: null }
+        : resolvePackage(dep);
       const location = findDependencyLocation(report, scope.modulePath, dep);
       const { assessment, snapshot } = buildDependencyAssessment(
         scope.modulePath,
         dep,
         version,
         source,
-        scope.ohpm,
+        scope.ohpm
+          ? "ohpm-source"
+          : overridden
+            ? "overridden-by-optional"
+            : null,
         location,
         report.target,
         options.knowledge,
