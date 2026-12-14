@@ -1,6 +1,6 @@
 # Contributing to ArkCompat
 
-ArkCompat welcomes focused, reproducible contributions to HarmonyOS compatibility tooling. This is an independent open-source project, not an official Huawei product.
+ArkCompat welcomes focused, reproducible contributions to HarmonyOS compatibility tooling. This is an independent open-source project, not affiliated with or endorsed by any vendor.
 
 ## Before contributing
 
