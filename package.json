@@ -19,6 +19,9 @@
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && node scripts/validate-docs.mjs",
     "web": "pnpm --filter @arkcompat/web start",
     "evaluate": "node apps/evaluate/dist/index.js",
+    "docs:dev": "vitepress dev site",
+    "docs:build": "vitepress build site",
+    "docs:preview": "vitepress preview site",
     "package:cli": "node scripts/package-cli.mjs",
     "package:deveco": "node scripts/package-deveco.mjs",
     "package:release": "node scripts/package-release.mjs",
@@ -38,6 +41,7 @@
     "prettier": "3.9.10",
     "typescript": "5.9.3",
     "typescript-eslint": "8.72.1",
+    "vitepress": "1.6.4",
     "vitest": "5.1.0"
   },
   "license": "MIT"
