@@ -3,9 +3,54 @@
 [![CI](https://github.com/hu-qi/arkcompat/actions/workflows/quality.yml/badge.svg)](https://github.com/hu-qi/arkcompat/actions/workflows/quality.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-ArkCompat 是一个本地运行的 HarmonyOS 迁移检查工具。它列出项目依赖，按目标运行环境检查 Node.js 和浏览器 API，标出需要复查的文件和行号。
+ArkCompat 是一款面向 HarmonyOS 的静态分析工具，用于检查 JavaScript、TypeScript 项目的依赖和 API 调用，定位迁移到 ArkTS 或 ArkWeb 时需要修改的代码。
 
-把 TypeScript 代码迁到 ArkTS，哪些地方还在用 Node.js 读文件？以仓库里的[示例项目](fixtures/developer/source-api)为例，针对 HarmonyOS 6.0.0、API 20 检查，能找到两处。
+## 特性
+
+- **依赖分析**　读取 npm、pnpm、Yarn 和 OHPM 的依赖声明与锁文件，检查声明版本与锁定版本是否一致。
+- **API 检查**　跟踪导入别名和调用位置，按目标运行时、系统版本和 API Level 匹配静态规则。
+- **报告导出**　生成 JSON、Markdown 或 SARIF 清单，供本地查看器、编辑器和 CI 使用。
+
+扫描在本地完成，不安装被扫项目的依赖，也不运行项目脚本。
+
+## 安装
+
+准备 Node.js 22.13+（22.x）或 24.x。下载 [便携 CLI v0.1.1](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-cli-portable.tar.gz)，在下载目录解压。
+
+```sh
+mkdir arkcompat-cli
+tar -xzf arkcompat-cli-portable.tar.gz -C arkcompat-cli
+cd arkcompat-cli
+node dist/index.js --version
+```
+
+[所有发布包及校验和](https://github.com/hu-qi/arkcompat/releases) · [编辑器插件](#集成) · [从源码构建](#参与开发)
+
+## 快速开始
+
+在解压后的 `arkcompat-cli` 目录运行以下命令，将 `../my-app` 换成包含 `package.json` 或 `oh-package.json5` 的项目目录。
+
+```sh
+node dist/index.js scan ../my-app \
+  --runtime arkts --release 6.0.0 --api-level 20 \
+  --format markdown > report.md
+```
+
+打开 `report.md` 查看依赖、导入和 API 调用的文件位置。**`scan` 只生成清单**，因此兼容性状态均为 `unknown`。要判断哪些调用命中了不兼容规则，请使用 `api-rules`。
+
+## 使用方法
+
+### 检查 API 兼容性
+
+下载 [HarmonyOS 6.0 / API 20 规则文件](https://raw.githubusercontent.com/hu-qi/arkcompat/v0.1.1/data/rules/harmonyos-6.0-api20-rules.json)，保留原文件名，放到 `arkcompat-cli` 目录。
+
+```sh
+node dist/index.js api-rules ../my-app \
+  --runtime arkts --release 6.0.0 --api-level 20 \
+  --rules harmonyos-6.0-api20-rules.json
+```
+
+以仓库中的 [source-api](fixtures/developer/source-api) 为例，以上规则在 ArkTS 下检查到 4 处调用。下表按源码位置整理了 JSON 输出。
 
 | 位置 | 源码调用 | 静态检查结果 |
 | --- | --- | --- |
@@ -14,11 +59,52 @@ ArkCompat 是一个本地运行的 HarmonyOS 迁移检查工具。它列出项�
 | [imports.ts:9](fixtures/developer/source-api/src/imports.ts#L9) | `client?.get?.(…)` | `unknown` · 没有匹配的规则 |
 | [loader.cjs:3](fixtures/developer/source-api/src/loader.cjs#L3) | `makePath(…)` | `unknown` · 没有匹配的规则 |
 
-第 8 行的 `read` 是 `readFile` 的[导入别名](fixtures/developer/source-api/src/imports.ts#L2)。搜 `fs.` 会漏掉它。第 10 行也有一个 `read()`，但它调用的是函数参数，所以没算进去。
+第 8 行的 `read` 是 [`readFile` 的导入别名](fixtures/developer/source-api/src/imports.ts#L2)。第 10 行的同名函数来自参数，扫描器不会把它归到 `node:fs/promises`。
 
-## 复现这次检查
+命中规则时，查看 `results` 中的 `ruleId` 和 `recommendedAction`。结果为 `unknown` 时，查看 `reason`。例如，`no-exact-rule` 表示没有匹配的规则，`missing-api-level` 表示缺少 API Level。静态规则仅覆盖部分 API，改写后仍需在目标环境验证。
 
-需要 Node.js 22.13+（22.x）或 24.x，以及 pnpm 10.34.9。下面的命令只安装 ArkCompat 自身的依赖。扫描时不会安装被扫项目的依赖，也不会运行它的脚本。
+### 查看报告
+
+`scan` 默认输出 JSON。将清单保存为文件，可在[本地 Web 查看器](docs/LOCAL-REPORT-VIEWER.md)中打开。
+
+```sh
+node dist/index.js scan ../my-app \
+  --runtime arkts --release 6.0.0 --api-level 20 > report.json
+```
+
+`scan` 退出码为 `0` 表示清单生成成功，不能据此判断项目兼容。致命错误返回 `1`，诊断写入 stderr，stdout 为空。
+
+### CLI 参考
+
+| 命令 | 用途 | 常用参数 |
+| --- | --- | --- |
+| `scan` | 列出依赖和源码调用 | `--format json\|markdown\|sarif` |
+| `api-rules` | 逐条检查 API 调用 | `--rules` |
+| `explain` | 查看清单中单条记录的依据 | `--finding-id` |
+| `assess` | 汇总清单、规则结果和候选替代库 | `--rules`、`--knowledge`、`--as-of` |
+
+以上命令均需指定项目目录、`--runtime` 和 `--release`。`--api-level` 需单独传入。CLI 接受 `arkts`、`arkweb` 和 `react-native`，示例规则只覆盖前两种运行时。运行 `node dist/index.js --help` 查看完整用法。
+
+## 集成
+
+| 入口 | 使用方式 |
+| --- | --- |
+| [VS Code / Cursor](docs/LOCAL-VSCODE.md) | 安装 [VSIX](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-vscode.vsix)，在用户设置中配置 `arkcompat.nodePath`，执行 `ArkCompat: Scan Local Workspace` |
+| [DevEco Studio](docs/DEVECO-FEASIBILITY.md) | 通过 `Install Plugin from Disk` 安装 [插件 ZIP](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-deveco.zip)。已测试环境为 macOS arm64、DevEco Studio 26.0.0.865 |
+| [Web](docs/LOCAL-REPORT-VIEWER.md) | 单独解压 [查看器](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-web.tar.gz)，运行 `node server.mjs`，在浏览器中打开 `http://127.0.0.1:4318` 并导入清单 |
+| [MCP](docs/LOCAL-MCP.md) | 从源码构建后启动本地服务，通过 `--workspace` 指定可访问目录 |
+| [GitHub Actions](docs/LOCAL-CI-ACTION.md) | 使用仓库中的复合 Action，通过 `report-path` 获取 JSON 清单 |
+
+## 文档
+
+- 依赖解析支持 [npm v2/v3](docs/NPM-LOCKFILES.md)、[pnpm v9](docs/PNPM-LOCKFILES.md)、[Yarn Classic v1](docs/YARN-LOCKFILES.md)、[Yarn Berry v8](docs/YARN-BERRY-LOCKFILES.md) 和 [OHPM v3](docs/OHPM-LOCKFILES.md) 锁文件。两种清单同时存在时，优先读取 `package.json`。[OHPM 工程说明](docs/OHPM-MANIFESTS.md)
+- [源码分析](docs/SOURCE-API-INVENTORY.md)与[静态规则](docs/LOCAL-API-RULES.md)说明了支持的语法和匹配方式。`.ets` 只支持部分语法分析，不执行 ArkTS 类型检查。
+- [替代库知识库](docs/KNOWLEDGE-SEMANTICS.md)目前只收录候选关系，使用前需核对版本、接口和运行环境。
+- [报告格式](docs/REPORT-FORMATS.md) · [扫描安全](docs/SCANNER-SECURITY.md) · [架构](docs/ARCHITECTURE.md) · [路线图](ROADMAP.md)
+
+## 参与开发
+
+从源码构建需要 pnpm 10.34.9。以下命令同时运行仓库检查。
 
 ```sh
 git clone https://github.com/hu-qi/arkcompat.git
@@ -26,62 +112,12 @@ cd arkcompat
 corepack enable
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm build
+pnpm check
 ```
 
-在仓库根目录运行 `api-rules`，指定[规则文件](data/rules/harmonyos-6.0-api20-rules.json)和目标环境。
+在仓库根目录使用 `node apps/cli/dist/index.js` 运行 CLI。将上面的项目路径改为 `fixtures/developer/source-api`，规则路径改为 `data/rules/harmonyos-6.0-api20-rules.json`，即可复现示例。
 
-```sh
-node apps/cli/dist/index.js api-rules fixtures/developer/source-api \
-  --runtime arkts --release 6.0.0 --api-level 20 \
-  --rules data/rules/harmonyos-6.0-api20-rules.json
-```
-
-上表摘自输出的 JSON。查看 `results` 里的 `ruleId` 和 `recommendedAction`，可以找到判定依据和改写建议。比如第 7 行命中 `arkts.node-fs-builtin`，规则建议从 `@kit.CoreFileKit` 查找对应的文件操作。改写后仍需在目标 SDK 和设备上验证。
-
-遇到 **`unknown`**，先看 `reason`。上表后两项是 `no-exact-rule`，需要自行核实。试着去掉 `--api-level 20` 再跑一次，4 项都会返回 `unknown`，原因是 `missing-api-level`。ArkCompat 不会从系统版本推算 API Level。
-
-## 扫描自己的项目
-
-把上面命令里的 `fixtures/developer/source-api` 换成项目目录，就能检查自己的代码。目标是 ArkWeb 时，把 `--runtime` 改成 `arkweb`。这份规则文件只覆盖 ArkTS 和 ArkWeb 的部分 API。
-
-如果想先盘点依赖和调用位置，用 `scan`。例如，项目和 ArkCompat 在同一级目录时，可以这样生成一份 Markdown 报告。
-
-```sh
-node apps/cli/dist/index.js scan ../my-app \
-  --runtime arkts --release 6.0.0 --api-level 20 \
-  --format markdown > report.md
-```
-
-`scan` 默认不加载规则或替代库数据，所以清单里的兼容性状态都是 `unknown`。退出码 `0` 表示报告生成成功。致命错误返回 `1`，诊断写入 stderr，stdout 为空。
-
-- **在浏览器里看报告**　去掉 `--format markdown`，把输出保存为 `report.json`。运行 `pnpm web`，在 [本地查看器](http://127.0.0.1:4318) 中打开文件。报告留在浏览器里。[查看器说明](docs/LOCAL-REPORT-VIEWER.md)
-- **在编辑器里定位调用**　从 [Releases](https://github.com/hu-qi/arkcompat/releases) 下载 VSIX 或插件 ZIP，按 [VS Code / Cursor](docs/LOCAL-VSCODE.md) 或 [DevEco Studio](docs/DEVECO-FEASIBILITY.md) 的说明安装。
-- **接入自动化**　[GitHub Actions](docs/LOCAL-CI-ACTION.md) 可保存扫描报告。其他工具可读取 [JSON 或 SARIF](docs/REPORT-FORMATS.md)，也可以通过 [MCP](docs/LOCAL-MCP.md) 查询。
-
-<details>
-<summary>其他 CLI 命令与下载方式</summary>
-
-只用命令行可以下载 [便携 CLI](https://github.com/hu-qi/arkcompat/releases)，解压后在包目录运行 `node dist/index.js --help`。需要自备 Node.js。上面的示例项目和规则文件请从源码仓库获取。
-
-- `explain` 按报告中的 `--finding-id` 查看单条记录的依据。请沿用扫描时的项目目录和目标参数。
-- `assess` 将依赖清单、可选的 API 规则和知识库数据汇总成 JSON 或 Markdown。
-- `ohpm-evidence` 整理 [OHPM 发布记录](docs/OHPM-RELEASE-EVIDENCE.md)，`knowledge-export` 校验并导出知识库快照。
-
-</details>
-
-## 扫描范围
-
-**依赖**　支持 [npm v2/v3](docs/NPM-LOCKFILES.md)、[pnpm v9](docs/PNPM-LOCKFILES.md)、[Yarn Classic v1](docs/YARN-LOCKFILES.md) 和 [Yarn Berry v8](docs/YARN-BERRY-LOCKFILES.md) 格式的锁文件。扫描 HarmonyOS 工程时可以直接指定含 [`oh-package.json5`](docs/OHPM-MANIFESTS.md) 的模块目录。若同一目录还有 `package.json`，优先读取后者。
-
-**源码**　扫描 JavaScript、TypeScript、JSX 和 TSX 的导入与调用。对 `.ets` 只做部分语法分析，无法代替 ArkTS 类型检查或 SDK 编译。具体限制见[源码分析说明](docs/SOURCE-API-INVENTORY.md)和[静态规则说明](docs/LOCAL-API-RULES.md)。
-
-**替代库**　当前[预览版](https://github.com/hu-qi/arkcompat/releases)的[知识库](docs/KNOWLEDGE-SEMANTICS.md)只收录候选关系。即使 OHPM 上有同名包，也要核对版本、接口和目标运行环境。
-
-## 参与开发
-
-反馈误报或漏报时，请附上最小代码片段、目标运行时、系统版本、API Level，以及预期和实际结果。提交前请移除私有代码、令牌和私有仓库地址。修改后运行 `pnpm check`。
-
-[贡献指南](CONTRIBUTING.md) · [架构](docs/ARCHITECTURE.md) · [扫描安全](docs/SCANNER-SECURITY.md) · [路线图](ROADMAP.md)
+请通过 [Issues](https://github.com/hu-qi/arkcompat/issues) 反馈问题。报告误报或漏报时，请附上脱敏后的最小示例、运行时、系统版本、API Level 和预期结果。提交改动前请阅读[贡献指南](CONTRIBUTING.md)。
 
 ## 许可证与商标
 
