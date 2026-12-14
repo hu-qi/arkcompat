@@ -258,3 +258,33 @@ it("preserves redaction, unknown findings and schema-valid CLI/source parity", a
     statuses: ["unknown"],
   });
 });
+
+it("tracks only unambiguous inline array selections at the call site", async () => {
+  const root = await fixture(`import fs from "node:fs";
+import { Client } from "client";
+const read = [null, fs.readFileSync][1];
+read("x");
+new ([Client] as const)[0]();
+[fs.readFileSync][index]();
+[...other, fs.readFileSync][0]();
+[, fs.readFileSync][0]();
+[fs.readFileSync][1]();
+const list = [fs.readFileSync];
+list[0] = local;
+list[0]();
+function shadow(fs) { [fs.readFileSync][0](); }
+[fs.readFileSync]["00"]();
+`);
+  const report = await scanProject(root, target);
+  expect(
+    report.apiUsages.map(({ module, path, kind, location }) => [
+      module,
+      path,
+      kind,
+      location.line,
+    ]),
+  ).toEqual([
+    ["node:fs", ["default", "readFileSync"], "call", 4],
+    ["client", ["Client"], "construct", 5],
+  ]);
+});

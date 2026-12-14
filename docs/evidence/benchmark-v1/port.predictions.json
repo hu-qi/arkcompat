@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-port",
+  "scannerVersion": "0.1.1",
+  "rulesSnapshot": "none",
+  "knowledgeSnapshot": "arkcompat-curated-public-candidates-2026-12-13",
+  "binding": {
+    "scope": "missing-port",
+    "casesSha256": "3111b3289e6d91c5b696a1afefb9c2a14a23b5ce12ea7bdf4c534d983eec12b7",
+    "knowledgeSha256": "90920a1405639e64c6dec7c117e6a5727a0cc3655a66074ad4c8cee951d78c31",
+    "asOf": "2026-12-13T23:59:59Z"
+  },
+  "predictions": [
+    {
+      "id": "port-1",
+      "actual": "unknown"
+    },
+    {
+      "id": "port-2",
+      "actual": "unknown"
+    },
+    {
+      "id": "port-3",
+      "actual": "unknown"
+    },
+    {
+      "id": "port-4",
+      "actual": "unknown"
+    },
+    {
+      "id": "port-5",
+      "actual": "unknown"
+    }
+  ]
+}

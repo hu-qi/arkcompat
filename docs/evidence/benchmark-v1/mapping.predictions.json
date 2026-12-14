@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-mapping",
+  "scannerVersion": "0.1.1",
+  "rulesSnapshot": "none",
+  "knowledgeSnapshot": "arkcompat-curated-public-candidates-2026-12-13",
+  "binding": {
+    "scope": "replacement-mapping",
+    "casesSha256": "b06f910b59ae12055a31e981413c3ba8267e163c26fde96250fc659f9b91606e",
+    "knowledgeSha256": "90920a1405639e64c6dec7c117e6a5727a0cc3655a66074ad4c8cee951d78c31",
+    "asOf": "2026-12-13T23:59:59Z"
+  },
+  "predictions": [
+    {
+      "id": "map-1",
+      "actual": "unknown"
+    },
+    {
+      "id": "map-2",
+      "actual": "unknown"
+    },
+    {
+      "id": "map-3",
+      "actual": "unknown"
+    },
+    {
+      "id": "map-4",
+      "actual": "unknown"
+    },
+    {
+      "id": "map-5",
+      "actual": "unknown"
+    },
+    {
+      "id": "map-6",
+      "actual": "unknown"
+    }
+  ]
+}

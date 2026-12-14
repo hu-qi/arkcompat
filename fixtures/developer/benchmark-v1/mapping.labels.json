@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-mapping",
+  "origin": "developer-fixture",
+  "provenance": {
+    "source": "data/knowledge/curated-provenance-snapshot.json candidate hypotheses only",
+    "license": "MIT",
+    "labelAuthor": "Codex developer baseline",
+    "sdk": "not-runtime-verified",
+    "target": "HarmonyOS 6.0.0 ArkTS API 20"
+  },
+  "cases": [
+    {
+      "id": "map-1",
+      "category": "replacement-mapping",
+      "expected": "positive"
+    },
+    {
+      "id": "map-2",
+      "category": "replacement-mapping",
+      "expected": "negative"
+    },
+    {
+      "id": "map-3",
+      "category": "replacement-mapping",
+      "expected": "positive"
+    },
+    {
+      "id": "map-4",
+      "category": "replacement-mapping",
+      "expected": "negative"
+    },
+    {
+      "id": "map-5",
+      "category": "replacement-mapping",
+      "expected": "positive"
+    },
+    {
+      "id": "map-6",
+      "category": "replacement-mapping",
+      "expected": "negative"
+    }
+  ]
+}

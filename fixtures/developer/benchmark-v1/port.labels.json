@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-port",
+  "origin": "developer-fixture",
+  "provenance": {
+    "source": "data/knowledge/curated-provenance-snapshot.json candidate hypotheses only",
+    "license": "MIT",
+    "labelAuthor": "Codex developer baseline",
+    "sdk": "not-runtime-verified",
+    "target": "HarmonyOS 6.0.0 ArkTS API 20"
+  },
+  "cases": [
+    {
+      "id": "port-1",
+      "category": "missing-port",
+      "expected": "negative"
+    },
+    {
+      "id": "port-2",
+      "category": "missing-port",
+      "expected": "negative"
+    },
+    {
+      "id": "port-3",
+      "category": "missing-port",
+      "expected": "negative"
+    },
+    {
+      "id": "port-4",
+      "category": "missing-port",
+      "expected": "negative"
+    },
+    {
+      "id": "port-5",
+      "category": "missing-port",
+      "expected": "positive"
+    }
+  ]
+}

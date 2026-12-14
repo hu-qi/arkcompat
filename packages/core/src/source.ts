@@ -517,6 +517,21 @@ export function analyzeSource(
         : undefined;
     }
     if (ts.isElementAccessExpression(value)) {
+      // Only a fresh literal has no intervening writes or escaped references.
+      const array = unwrap(value.expression);
+      if (ts.isArrayLiteralExpression(array)) {
+        const index = unwrap(value.argumentExpression);
+        if (
+          !(ts.isNumericLiteral(index) || ts.isStringLiteralLike(index)) ||
+          !/^(0|[1-9]\d*)$/.test(index.text) ||
+          array.elements.some(ts.isSpreadElement)
+        )
+          return undefined;
+        const selected = array.elements[Number(index.text)];
+        return selected && !ts.isOmittedExpression(selected)
+          ? access(selected, aliases)
+          : undefined;
+      }
       const base = access(value.expression, aliases);
       if (!base) return undefined;
       const member = value.argumentExpression;

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-yarn",
+  "origin": "developer-fixture",
+  "provenance": {
+    "source": "fixtures/developer/yarn-berry-graph manifest and lockfile",
+    "license": "MIT",
+    "labelAuthor": "Codex developer baseline",
+    "sdk": "not-runtime-verified",
+    "target": "HarmonyOS 6.0.0 ArkTS API 20"
+  },
+  "cases": [
+    {
+      "id": "yarn-1",
+      "category": "dependency-graph",
+      "expected": "positive"
+    },
+    {
+      "id": "yarn-2",
+      "category": "dependency-graph",
+      "expected": "positive"
+    },
+    {
+      "id": "yarn-3",
+      "category": "dependency-graph",
+      "expected": "positive"
+    },
+    {
+      "id": "yarn-4",
+      "category": "dependency-graph",
+      "expected": "positive"
+    },
+    {
+      "id": "yarn-5",
+      "category": "dependency-graph",
+      "expected": "negative"
+    },
+    {
+      "id": "yarn-6",
+      "category": "dependency-graph",
+      "expected": "negative"
+    },
+    {
+      "id": "yarn-7",
+      "category": "dependency-graph",
+      "expected": "negative"
+    },
+    {
+      "id": "yarn-8",
+      "category": "dependency-graph",
+      "expected": "negative"
+    }
+  ]
+}

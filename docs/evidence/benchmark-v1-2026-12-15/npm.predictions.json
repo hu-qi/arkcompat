@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-npm",
+  "scannerVersion": "0.1.1",
+  "rulesSnapshot": "none",
+  "knowledgeSnapshot": "none",
+  "binding": {
+    "scope": "dependency-graph",
+    "casesSha256": "8a6a5bb663d8191452bfdca3b4244e1d75b810dc1f3acc04e9f01c39c920cc26",
+    "scanReportSha256": "536d9574748fc36724fca54156c7df0ebeae8f6a24cd4635bad4f6c8fc8dec53"
+  },
+  "predictions": [
+    {
+      "id": "npm-1",
+      "actual": "positive"
+    },
+    {
+      "id": "npm-2",
+      "actual": "positive"
+    },
+    {
+      "id": "npm-3",
+      "actual": "positive"
+    },
+    {
+      "id": "npm-4",
+      "actual": "positive"
+    },
+    {
+      "id": "npm-5",
+      "actual": "negative"
+    },
+    {
+      "id": "npm-6",
+      "actual": "negative"
+    },
+    {
+      "id": "npm-7",
+      "actual": "negative"
+    },
+    {
+      "id": "npm-8",
+      "actual": "negative"
+    }
+  ]
+}

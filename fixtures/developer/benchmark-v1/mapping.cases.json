@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-mapping",
+  "target": {
+    "os": "HarmonyOS",
+    "release": "6.0.0",
+    "runtime": "arkts",
+    "apiLevel": 20
+  },
+  "cases": [
+    {
+      "id": "map-1",
+      "package": "axios",
+      "version": "1.21.1",
+      "targetRegistry": "ohpm",
+      "targetName": "@ohos/axios",
+      "targetVersionRange": "2.2.15",
+      "requiredFeatures": [
+        "http-get-post-requests"
+      ]
+    },
+    {
+      "id": "map-2",
+      "package": "axios",
+      "version": "1.21.1",
+      "targetRegistry": "ohpm",
+      "targetName": "@ohos/axios",
+      "targetVersionRange": "2.2.15",
+      "requiredFeatures": [
+        "node-http-agent-sockets"
+      ]
+    },
+    {
+      "id": "map-3",
+      "package": "crypto-js",
+      "version": "4.2.0",
+      "targetRegistry": "ohpm",
+      "targetName": "@ohos/crypto-js",
+      "targetVersionRange": "2.0.6",
+      "requiredFeatures": [
+        "hmac-sha256"
+      ]
+    },
+    {
+      "id": "map-4",
+      "package": "crypto-js",
+      "version": "4.2.0",
+      "targetRegistry": "ohpm",
+      "targetName": "@ohos/crypto-js",
+      "targetVersionRange": "2.0.6",
+      "requiredFeatures": [
+        "node-crypto-randombytes-fallback"
+      ]
+    },
+    {
+      "id": "map-5",
+      "package": "@iabtechlabtcf/core",
+      "version": "1.5.21",
+      "targetRegistry": "gitcode",
+      "targetName": "@ohos/ohos_iabtcf",
+      "targetVersionRange": "1.0.0",
+      "requiredFeatures": [
+        "tc-string-codec"
+      ]
+    },
+    {
+      "id": "map-6",
+      "package": "@iabtechlabtcf/core",
+      "version": "1.5.21",
+      "targetRegistry": "gitcode",
+      "targetName": "@ohos/ohos_iabtcf",
+      "targetVersionRange": "1.0.0",
+      "requiredFeatures": [
+        "published-ohpm-har-distribution"
+      ]
+    }
+  ]
+}
