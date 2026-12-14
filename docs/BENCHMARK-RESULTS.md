@@ -31,9 +31,9 @@ pnpm install --frozen-lockfile --ignore-scripts
 pnpm build
 out=$(mktemp -d)
 node scripts/benchmark-developer.mjs "$out/result"
-diff -ru docs/evidence/benchmark-v1 "$out/result"
+git diff --no-index -- docs/evidence/benchmark-v1 "$out/result"
 ```
 
-[运行脚本](../scripts/benchmark-developer.mjs)先核对[输入 SHA-256](../fixtures/developer/benchmark-v1/inputs.json)，分开读取 cases 和 labels。五组预测均由实际 CLI 产生，评分阶段才将标签传给汇总器。输出为五份逐项预测和一份 summary.json。diff 无输出且退出码为 0 表示逐字节一致。汇总 SHA-256 为 `d9ed952a49a1f86dbfbf22675f78a12b18077ee65be4fba6b3011b3b19cce655`。
+[运行脚本](../scripts/benchmark-developer.mjs)先核对[输入 SHA-256](../fixtures/developer/benchmark-v1/inputs.json)，分开读取 cases 和 labels。五组预测均由实际 CLI 产生，评分阶段才将标签传给汇总器。输出为五份逐项预测和一份 summary.json。git diff 无输出且退出码为 0 表示逐字节一致。汇总 SHA-256 为 `d9ed952a49a1f86dbfbf22675f78a12b18077ee65be4fba6b3011b3b19cce655`。
 
 本次交付的复核条件为输入可追溯、四项完整计数、保留漏报及弃权、[自动复跑](../tests/benchmark-developer.test.ts)一致。独立评测仍需授权数据、非作者标注与复核、冻结版本及隔离标签，再按[独立汇总流程](EVALUATION-HARNESS.md#combine-evaluator-owned-datasets)运行并裁定。不得将本集改标为独立集。
