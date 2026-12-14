@@ -32,7 +32,9 @@
         "docs/evidence/partial-feature-evaluation-2026-12-13.json",
         "docs/evidence/knowledge-time-2026-12-13.json",
         "docs/evidence/assessment-identity-2026-12-13.json",
-        "docs/evidence/assessment-optional-2026-12-14.json"
+        "docs/evidence/assessment-optional-2026-12-14.json",
+        "docs/evidence/benchmark-v1-2026-12-15/summary.json",
+        "docs/CANDIDATE-REVIEW-2026-12-15.md"
       ]
     },
     {
@@ -183,6 +185,14 @@
     {
       "path": "docs/evidence/assessment-optional-2026-12-14.json",
       "sha256": "067fbc19ce205e6c5a7dc270ddaca05d46b13f45f6330fd39f88a374beff170d"
+    },
+    {
+      "path": "docs/evidence/benchmark-v1-2026-12-15/summary.json",
+      "sha256": "b49821cb77ad7f84b84e597632cb633cb7795dc5de70cb3ed376421d667c09a7"
+    },
+    {
+      "path": "docs/CANDIDATE-REVIEW-2026-12-15.md",
+      "sha256": "ef37ee644a7b14a036374f94df85050b817813bc3595b01c897a3c1917f45999"
     }
   ],
   "runtimeBindings": [
@@ -192,7 +202,7 @@
     },
     {
       "path": "packages",
-      "object": "76920003c744562e91092289d9f1a40d2f26a11b"
+      "object": "160b31c5a5fb05a10c0363592168a4328244bf4b"
     },
     {
       "path": ".github/actions",
