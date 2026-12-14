@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-yarn",
+  "target": {
+    "os": "HarmonyOS",
+    "release": "6.0.0",
+    "runtime": "arkts",
+    "apiLevel": 20
+  },
+  "cases": [
+    {
+      "id": "yarn-1",
+      "modulePath": ".",
+      "name": "a",
+      "kind": "direct",
+      "resolvedVersion": "1.0.0",
+      "section": "dependencies"
+    },
+    {
+      "id": "yarn-2",
+      "modulePath": ".",
+      "name": "alias",
+      "kind": "direct",
+      "resolvedVersion": "2.1.0",
+      "section": "dependencies"
+    },
+    {
+      "id": "yarn-3",
+      "modulePath": ".",
+      "name": "shared",
+      "kind": "direct",
+      "resolvedVersion": "1.2.0",
+      "section": "dependencies"
+    },
+    {
+      "id": "yarn-4",
+      "modulePath": ".",
+      "name": "shared",
+      "kind": "transitive",
+      "resolvedVersion": "1.2.0"
+    },
+    {
+      "id": "yarn-5",
+      "modulePath": ".",
+      "name": "a",
+      "kind": "direct",
+      "resolvedVersion": "1.1.0",
+      "section": "dependencies"
+    },
+    {
+      "id": "yarn-6",
+      "modulePath": ".",
+      "name": "shared",
+      "kind": "transitive",
+      "resolvedVersion": "1.1.0"
+    },
+    {
+      "id": "yarn-7",
+      "modulePath": ".",
+      "name": "a",
+      "kind": "transitive",
+      "resolvedVersion": "1.0.0"
+    },
+    {
+      "id": "yarn-8",
+      "modulePath": ".",
+      "name": "absent",
+      "kind": "direct",
+      "resolvedVersion": "1.0.0",
+      "section": "dependencies"
+    }
+  ]
+}

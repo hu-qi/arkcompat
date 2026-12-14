@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-api",
+  "origin": "developer-fixture",
+  "provenance": {
+    "source": "benchmark-v1/api/main.js source inspection against API 20 static policy",
+    "license": "MIT",
+    "labelAuthor": "Codex developer baseline",
+    "sdk": "not-runtime-verified",
+    "target": "HarmonyOS 6.0.0 ArkTS API 20"
+  },
+  "cases": [
+    {
+      "id": "site-6",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-7",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-8",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-9",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-10",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-11",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-12",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-13",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-14",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-15",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-16",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-18",
+      "category": "incompatible-api",
+      "expected": "positive"
+    },
+    {
+      "id": "site-20",
+      "category": "incompatible-api",
+      "expected": "negative"
+    },
+    {
+      "id": "site-21",
+      "category": "incompatible-api",
+      "expected": "negative"
+    },
+    {
+      "id": "site-22",
+      "category": "incompatible-api",
+      "expected": "negative"
+    }
+  ]
+}

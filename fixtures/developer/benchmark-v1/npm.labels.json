@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-npm",
+  "origin": "developer-fixture",
+  "provenance": {
+    "source": "fixtures/developer/npm-graph manifest and lockfile",
+    "license": "MIT",
+    "labelAuthor": "Codex developer baseline",
+    "sdk": "not-runtime-verified",
+    "target": "HarmonyOS 6.0.0 ArkTS API 20"
+  },
+  "cases": [
+    {
+      "id": "npm-1",
+      "category": "dependency-graph",
+      "expected": "positive"
+    },
+    {
+      "id": "npm-2",
+      "category": "dependency-graph",
+      "expected": "positive"
+    },
+    {
+      "id": "npm-3",
+      "category": "dependency-graph",
+      "expected": "positive"
+    },
+    {
+      "id": "npm-4",
+      "category": "dependency-graph",
+      "expected": "positive"
+    },
+    {
+      "id": "npm-5",
+      "category": "dependency-graph",
+      "expected": "negative"
+    },
+    {
+      "id": "npm-6",
+      "category": "dependency-graph",
+      "expected": "negative"
+    },
+    {
+      "id": "npm-7",
+      "category": "dependency-graph",
+      "expected": "negative"
+    },
+    {
+      "id": "npm-8",
+      "category": "dependency-graph",
+      "expected": "negative"
+    }
+  ]
+}

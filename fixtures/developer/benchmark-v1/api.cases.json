@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-api",
+  "target": {
+    "os": "HarmonyOS",
+    "release": "6.0.0",
+    "runtime": "arkts",
+    "apiLevel": 20
+  },
+  "cases": [
+    {
+      "id": "site-6",
+      "path": "main.js",
+      "line": 6,
+      "column": 1,
+      "module": "node:fs",
+      "apiPath": [
+        "default",
+        "readFileSync"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-7",
+      "path": "main.js",
+      "line": 7,
+      "column": 1,
+      "module": "node:fs/promises",
+      "apiPath": [
+        "readFile"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-8",
+      "path": "main.js",
+      "line": 8,
+      "column": 1,
+      "module": "node:child_process",
+      "apiPath": [
+        "spawn"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-9",
+      "path": "main.js",
+      "line": 9,
+      "column": 1,
+      "module": "node:http",
+      "apiPath": [
+        "default",
+        "get"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-10",
+      "path": "main.js",
+      "line": 10,
+      "column": 1,
+      "module": "node:net",
+      "apiPath": [
+        "default",
+        "connect"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-11",
+      "path": "main.js",
+      "line": 11,
+      "column": 1,
+      "module": "globalThis",
+      "apiPath": [
+        "window",
+        "alert"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-12",
+      "path": "main.js",
+      "line": 12,
+      "column": 1,
+      "module": "globalThis",
+      "apiPath": [
+        "document",
+        "createElement"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-13",
+      "path": "main.js",
+      "line": 13,
+      "column": 1,
+      "module": "globalThis",
+      "apiPath": [
+        "localStorage",
+        "getItem"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-14",
+      "path": "main.js",
+      "line": 14,
+      "column": 1,
+      "module": "globalThis",
+      "apiPath": [
+        "XMLHttpRequest"
+      ],
+      "kind": "construct"
+    },
+    {
+      "id": "site-15",
+      "path": "main.js",
+      "line": 15,
+      "column": 1,
+      "module": "globalThis",
+      "apiPath": [
+        "Buffer",
+        "from"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-16",
+      "path": "main.js",
+      "line": 16,
+      "column": 1,
+      "module": "globalThis",
+      "apiPath": [
+        "process",
+        "cwd"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-18",
+      "path": "main.js",
+      "line": 18,
+      "column": 1,
+      "module": "node:fs",
+      "apiPath": [
+        "default",
+        "readFileSync"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-20",
+      "path": "main.js",
+      "line": 20,
+      "column": 3,
+      "module": "globalThis",
+      "apiPath": [
+        "window",
+        "alert"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-21",
+      "path": "main.js",
+      "line": 21,
+      "column": 3,
+      "module": "globalThis",
+      "apiPath": [
+        "document",
+        "createElement"
+      ],
+      "kind": "call"
+    },
+    {
+      "id": "site-22",
+      "path": "main.js",
+      "line": 22,
+      "column": 3,
+      "module": "node:fs",
+      "apiPath": [
+        "default",
+        "readFileSync"
+      ],
+      "kind": "call"
+    }
+  ]
+}

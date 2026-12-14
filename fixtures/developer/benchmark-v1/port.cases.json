@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-port",
+  "target": {
+    "os": "HarmonyOS",
+    "release": "6.0.0",
+    "runtime": "arkts",
+    "apiLevel": 20
+  },
+  "cases": [
+    {
+      "id": "port-1",
+      "package": "axios",
+      "version": "1.21.1"
+    },
+    {
+      "id": "port-2",
+      "package": "crypto-js",
+      "version": "4.2.0"
+    },
+    {
+      "id": "port-3",
+      "package": "@iabtechlabtcf/core",
+      "version": "1.5.21"
+    },
+    {
+      "id": "port-4",
+      "package": "dayjs",
+      "version": "1.11.13"
+    },
+    {
+      "id": "port-5",
+      "package": "sharp",
+      "version": "0.35.5"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "data/knowledge/curated-provenance-snapshot.json": "054100a90fb203feede64d17ae892b2b94a92d44730b40e7a1c6a8198fb1091f",
+  "data/rules/harmonyos-6.0-api20-rules.json": "c7a3629690decb8d54b09cde5d12e3fc346b7b401bcae53e3a26605eb684c537",
+  "fixtures/developer/benchmark-v1/api/main.js": "e1eda9901ac42377ebbdc26a2c0d972903b56c0f9a06fa96dda2f0b404e62854",
+  "fixtures/developer/benchmark-v1/api/package.json": "5bbbec757633dcbc268e91dd63a59bd3c09b9626ea5cedd3b6656379ed0cb643",
+  "fixtures/developer/benchmark-v1/api.cases.json": "20c078f675bf3cb79b2a6b30dee3fe102a8ebe7734bb1a76450be5dd0fb89ab2",
+  "fixtures/developer/benchmark-v1/api.labels.json": "cd46e2664477ac411d7306d6a79d895d8937440911b92089369b736f2b14d2ac",
+  "fixtures/developer/benchmark-v1/mapping.cases.json": "b06f910b59ae12055a31e981413c3ba8267e163c26fde96250fc659f9b91606e",
+  "fixtures/developer/benchmark-v1/mapping.labels.json": "ed49cf72a1338ff2514d1903dfa1674bd3eade0d3268f8a308526f0a9a67e8d5",
+  "fixtures/developer/benchmark-v1/npm.cases.json": "8a6a5bb663d8191452bfdca3b4244e1d75b810dc1f3acc04e9f01c39c920cc26",
+  "fixtures/developer/benchmark-v1/npm.labels.json": "46b1f123948c215f6f52c4a57aca524e99f1d8df1ca27d8cf4e68692e2506e7e",
+  "fixtures/developer/benchmark-v1/port.cases.json": "3111b3289e6d91c5b696a1afefb9c2a14a23b5ce12ea7bdf4c534d983eec12b7",
+  "fixtures/developer/benchmark-v1/port.labels.json": "0dddddb51a4210348eed7d52b70d028fafad6664c9fab58edbb01e160f0b24a5",
+  "fixtures/developer/benchmark-v1/yarn.cases.json": "ebae390deed8760922ecc625ef7238b35ca8761a344cc030ec30e1f172c5baa9",
+  "fixtures/developer/benchmark-v1/yarn.labels.json": "135e578c87ef2ae9d56816f015891ad4dcc89c32db03dfc4a0039b5eb1c23906",
+  "fixtures/developer/npm-graph/package-lock.json": "1df3129b3f9a63b78a91fea6d578e4208f3514ac69fee7a2c7b686cad89895ab",
+  "fixtures/developer/npm-graph/package.json": "064cb0591be355602107c6dddf5d0147b55eab3e5f40b5752908cc809f31bcfd",
+  "fixtures/developer/npm-graph/src/main.ts": "7ab926063dd02e9b859bfccfc4aff7f5268e32259ffb5584c5bf8db9af8bf092",
+  "fixtures/developer/yarn-berry-graph/package.json": "2fbd936045680855948aba2ffdcb716fc1c428cfd8c1b9d044f5ac126862c9ce",
+  "fixtures/developer/yarn-berry-graph/yarn.lock": "e03e4ce066449d7ca874f55ba886456759f98d987367ca26920a23d8fa8523db"
+}

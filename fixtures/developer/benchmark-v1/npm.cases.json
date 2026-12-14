@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-npm",
+  "target": {
+    "os": "HarmonyOS",
+    "release": "6.0.0",
+    "runtime": "arkts",
+    "apiLevel": 20
+  },
+  "cases": [
+    {
+      "id": "npm-1",
+      "modulePath": ".",
+      "name": "alpha",
+      "kind": "direct",
+      "resolvedVersion": "1.0.0",
+      "section": "dependencies"
+    },
+    {
+      "id": "npm-2",
+      "modulePath": ".",
+      "name": "beta",
+      "kind": "direct",
+      "resolvedVersion": "1.0.0",
+      "section": "dependencies"
+    },
+    {
+      "id": "npm-3",
+      "modulePath": ".",
+      "name": "shared",
+      "kind": "transitive",
+      "resolvedVersion": "1.0.0"
+    },
+    {
+      "id": "npm-4",
+      "modulePath": ".",
+      "name": "shared",
+      "kind": "transitive",
+      "resolvedVersion": "2.0.0"
+    },
+    {
+      "id": "npm-5",
+      "modulePath": ".",
+      "name": "alpha",
+      "kind": "direct",
+      "resolvedVersion": "1.0.1",
+      "section": "dependencies"
+    },
+    {
+      "id": "npm-6",
+      "modulePath": ".",
+      "name": "shared",
+      "kind": "direct",
+      "resolvedVersion": "2.0.0",
+      "section": "dependencies"
+    },
+    {
+      "id": "npm-7",
+      "modulePath": ".",
+      "name": "shared",
+      "kind": "transitive",
+      "resolvedVersion": "3.0.0"
+    },
+    {
+      "id": "npm-8",
+      "modulePath": ".",
+      "name": "beta",
+      "kind": "transitive",
+      "resolvedVersion": "1.0.0"
+    }
+  ]
+}
