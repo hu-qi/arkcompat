@@ -2,3 +2,5 @@ node_modules/
 dist/
 coverage/
 *.tsbuildinfo
+site/.vitepress/dist/
+site/.vitepress/cache/
