@@ -16,7 +16,10 @@ it("replays all five developer datasets and preserves the frozen evidence", asyn
       ),
     ]) {
       expect(await readFile(join(out, file), "utf8")).toBe(
-        await readFile(join("docs/evidence/benchmark-v1", file), "utf8"),
+        await readFile(
+          join("docs/evidence/benchmark-v1-2026-12-15", file),
+          "utf8",
+        ),
       );
     }
   } finally {
