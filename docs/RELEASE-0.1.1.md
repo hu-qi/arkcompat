@@ -1,6 +1,6 @@
 # ArkCompat v0.1.1 — engineering preview patch
 
-ArkCompat is an independent community project, not an official or certified Huawei product. This patch delivers the merged release fixes from PR #123 and consistent **0.1.1** producer/package/plugin identity. It is an engineering preview; **formal acceptance remains 0/5** and work-package completion remains **2/8 (25%)**.
+ArkCompat is an independent community project. This patch delivers the merged release fixes from PR #123 and consistent **0.1.1** producer/package/plugin identity. It is an engineering preview; **formal acceptance remains 0/5** and work-package completion remains **2/8 (25%)**.
 
 ## Changes since v0.1.0
 
