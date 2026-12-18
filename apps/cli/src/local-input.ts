@@ -4,7 +4,11 @@ import { open } from "node:fs/promises";
 export async function readLocalUtf8(
   path: string,
   byteLimit: number,
-  label: "API rule snapshot" | "knowledge snapshot" | "OHPM metadata capture",
+  label:
+    | "API rule snapshot"
+    | "knowledge snapshot"
+    | "OHPM metadata capture"
+    | "report JSON",
 ) {
   let file;
   try {

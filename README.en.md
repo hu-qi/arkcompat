@@ -102,6 +102,8 @@ Each command above requires a project directory, `--runtime` and `--release`. Su
 - Supported lockfile formats include [npm v2/v3](docs/NPM-LOCKFILES.md), [pnpm v9](docs/PNPM-LOCKFILES.md), [Yarn Classic v1](docs/YARN-LOCKFILES.md), [Yarn Berry v8](docs/YARN-BERRY-LOCKFILES.md) and [OHPM v3](docs/OHPM-LOCKFILES.md). If both manifests are present, `package.json` takes precedence. See [OHPM projects](docs/OHPM-MANIFESTS.md).
 - [Source analysis](docs/SOURCE-API-INVENTORY.md) and [static rules](docs/LOCAL-API-RULES.md) describe supported syntax and matching behavior. The scanner handles a subset of `.ets` syntax and skips ArkTS type checking.
 - The [replacement catalog](docs/KNOWLEDGE-SEMANTICS.md) contains candidates only. Check versions, APIs and runtime support before adopting a replacement.
+- [API version selection and migration guide](docs/API-VERSION-GUIDE.md) covers HarmonyOS 6.0 / API 20 floor vs. 7.0 / API 26 evaluation targets.
+- [Testing methodology and regression matrix](docs/TESTING-METHODOLOGY.md) documents black-box/white-box checks, negative fixtures, and custom rule/knowledge workflows.
 - [Report formats](docs/REPORT-FORMATS.md) · [Scanner security](docs/SCANNER-SECURITY.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
 
 ## Contributing

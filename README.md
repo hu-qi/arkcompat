@@ -102,6 +102,8 @@ node dist/index.js scan ../my-app \
 - 依赖解析支持 [npm v2/v3](docs/NPM-LOCKFILES.md)、[pnpm v9](docs/PNPM-LOCKFILES.md)、[Yarn Classic v1](docs/YARN-LOCKFILES.md)、[Yarn Berry v8](docs/YARN-BERRY-LOCKFILES.md) 和 [OHPM v3](docs/OHPM-LOCKFILES.md) 锁文件。两种清单同时存在时，优先读取 `package.json`。[OHPM 工程说明](docs/OHPM-MANIFESTS.md)
 - [源码分析](docs/SOURCE-API-INVENTORY.md)与[静态规则](docs/LOCAL-API-RULES.md)说明了支持的语法和匹配方式。`.ets` 只支持部分语法分析，不执行 ArkTS 类型检查。
 - [替代库知识库](docs/KNOWLEDGE-SEMANTICS.md)目前只收录候选关系，使用前需核对版本、接口和运行环境。
+- [API 版本选型与迁移指导](docs/API-VERSION-GUIDE.md)说明了 HarmonyOS 6.0 / API 20 基线与最新 7.0 / API 26 目标的选型与核查清单。
+- [系统测试方法论与回归矩阵](docs/TESTING-METHODOLOGY.md)说明了黑白盒回归、负例边界及自定义规则/知识库校验流程。
 - [报告格式](docs/REPORT-FORMATS.md) · [扫描安全](docs/SCANNER-SECURITY.md) · [架构](docs/ARCHITECTURE.md) · [路线图](ROADMAP.md)
 
 ## 参与开发
