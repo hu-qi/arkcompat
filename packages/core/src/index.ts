@@ -84,6 +84,7 @@ const lockfiles = new Set([
   "oh-package-lock.json5",
 ]);
 const maxFileBytes = 1024 * 1024;
+const maxLockfileBytes = 8 * 1024 * 1024;
 const maxTotalBytes = 32 * maxFileBytes;
 
 export interface ScanProjectOptions {
@@ -175,7 +176,7 @@ export async function scanProject(
   assertDeadline();
   let totalBytes = 0;
   let visitedEntries = 0;
-  async function read(path: string) {
+  async function read(path: string, fileLimit = maxFileBytes) {
     assertDeadline();
     const label = relative(root, path).split(sep).join("/");
     let file;
@@ -187,12 +188,12 @@ export async function scanProject(
       const stat = await file.stat();
       if (
         !stat.isFile() ||
-        stat.size > maxFileBytes ||
+        stat.size > fileLimit ||
         totalBytes + stat.size > maxTotalBytes
       )
         throw new Error("limit");
       // Bounded read even if a file grows while being scanned.
-      const buffer = Buffer.alloc(maxFileBytes + 1);
+      const buffer = Buffer.alloc(fileLimit + 1);
       let length = 0;
       while (length < buffer.length) {
         assertDeadline();
@@ -207,7 +208,7 @@ export async function scanProject(
       }
       assertDeadline();
       totalBytes += length;
-      if (length > maxFileBytes || totalBytes > maxTotalBytes)
+      if (length > fileLimit || totalBytes > maxTotalBytes)
         throw new Error("limit");
       return buffer.subarray(0, length).toString("utf8");
     } catch (error) {
@@ -273,7 +274,7 @@ export async function scanProject(
     ohpm && rootEntries.includes("build-profile.json5")
       ? readOhpmProfile(await read(join(root, "build-profile.json5")))
       : undefined;
-  const text = source ? await read(join(root, source)) : null;
+  const text = source ? await read(join(root, source), maxLockfileBytes) : null;
   assertDeadline();
   const ohpmLock =
     source === "oh-package-lock.json5"
