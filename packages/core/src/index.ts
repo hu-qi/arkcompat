@@ -16,6 +16,21 @@ export { formatReport } from "./reports.js";
 export type { ReportFormat } from "./reports.js";
 export { formatAssessmentReport } from "./reports.js";
 export type { AssessmentReportFormat } from "./reports.js";
+export {
+  buildAssessmentSummary,
+  buildScanSummary,
+  formatReportSummary,
+  formatSummaryMarkdown,
+  reportInputByteLimit,
+  summarizeReportJson,
+} from "./summary.js";
+export type {
+  AssessmentSummary,
+  CountEntry,
+  ReportSummary,
+  ScanSummary,
+  SummaryOutputFormat,
+} from "./summary.js";
 import { readOhpmProfile, scanOhpmModules } from "./ohpm-modules.js";
 import { readOhpmLock, publicOhpmSpecifier } from "./ohpm-lock.js";
 import { scanNpmWorkspaces } from "./npm-workspaces.js";
