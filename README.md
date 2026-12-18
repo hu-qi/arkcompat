@@ -95,6 +95,99 @@ node dist/index.js scan ../my-app \
 - **文件体积限制是多少？**　源码与清单单文件上限为 **1 MiB**，根锁文件上限为 **8 MiB**，整仓总读取预算为 **32 MiB**，且拒绝符号链接与脚本执行。
 - **候选记录为何不直接显示为推荐替代？**　知识快照中 `review.state: "candidate"` 的记录未经人工核验与目标运行时验证，引擎默认将其排除在 `recommended-substitute` 之外，并在摘要中单独统计 `candidateHits`。
 
+## 架构与工作原理
+
+### 设计原则
+
+- **单一引擎，多个薄入口**　依赖解析、源码分析、规则匹配、知识查询和报告生成只在 `@arkcompat/core` 实现。CLI、VS Code/Cursor、DevEco、Web、MCP 与 GitHub Actions 只负责参数校验、结果展示和进程桥接，不各自实现兼容性判断。
+- **证据优先，未知即未知**　扫描只产出可追溯的清单。没有规则或知识证据时状态保持 `unknown`，不会因为同名 OHPM 包缺失就推断不兼容；每条结果都携带目标环境（运行时、系统版本、API Level）和证据层级。当前静态结果固定为 `rule-static`，不等于构建通过或真机验证。
+- **本地优先，不执行被扫代码**　只读取文件，不安装依赖，不运行 `preinstall`、`install`、`postinstall`、`prepare` 等生命周期脚本，也不执行被扫源码；不发起网络请求，不默认上传源码或调用远程模型。
+- **确定性**　相同输入与固定快照必须产生语义一致的结果；JSON 是唯一事实来源，Markdown 和 SARIF 只是它的投影；知识快照导出按 ID 和键的固定顺序规范化。
+- **边界显式**　动态语法、不支持的锁文件结构、解析不完整的模块等都以 limitation 或明确的 `unknown` 原因暴露，而不是静默跳过或猜测。
+
+### 总体架构
+
+```text
+输入                                       核心引擎                              输出
+manifest + lockfile + 源码  ──┐
+目标环境 profile            ──┼──►  @arkcompat/core  ──►  canonical JSON ──►  CLI
+规则快照 / 知识快照          ──┘     ├─ 依赖解析             (schema 0.12.0)   ├─ VS Code / Cursor
+                                    ├─ 源码 API 清单        ├─ Markdown       ├─ DevEco Studio
+                                    ├─ 静态规则匹配         └─ SARIF          ├─ Web 查看器
+                                    ├─ assess 评估                            ├─ MCP
+                                    └─ explain 解释                           └─ CI Action
+
+@arkcompat/contracts   类型与 JSON Schema，供所有模块共享
+@arkcompat/knowledge   快照校验、查询、规范化导出，被 core / Web / MCP 复用
+```
+
+### 数据流
+
+1. **清单（`scan`）**　读取项目清单、锁文件和源码，输出包含依赖图、模块引用、API 调用位置和全部 limitations 的 canonical JSON。此时所有发现的状态都是 `unknown`。
+2. **规则检查（`api-rules`）**　在同一份扫描结果上显式套用本地规则快照，得到带 `ruleId`、`recommendedAction` 和未知原因的逐条静态结果。
+3. **评估（`assess`）**　合并清单、规则结果与知识候选，并按 `--as-of` 决策时间查询知识快照。
+4. **解释与投影（`explain` / `formatReport`）**　`explain` 通过 64 位 `finding-id` 重跑同一扫描并关联证据；报告适配器把 canonical JSON 投影为 Markdown 或 SARIF，不改变任何结论。
+
+### 核心模块
+
+| 模块 | 职责 | 关键行为 |
+| --- | --- | --- |
+| 依赖解析 | 读取声明与锁文件，构建直接/传递依赖和 workspace 关系 | 支持 npm v2/v3、pnpm v9、Yarn Classic v1、Yarn Berry v8、OHPM v3；处理别名、`npm:` alias、peer/optional/link；对标准 semver 声明校验锁定版本并显式标注 `mismatch` 或未解析 |
+| 源码分析 | 从 JS/TS/ETS 提取导入绑定与 API 调用位置 | 固定 TypeScript 5.9.3 Compiler API；只分析传入的源码文本，不加载项目 `tsconfig`、外部声明或注册表；用词法符号区分导入与同名局部变量 |
+| 规则引擎 | 按目标环境匹配版本化规则 | 规则快照 0.1.0（精确匹配）或 0.2.0（semver 区间、`pathMatch`、`kind`、`classification`、`priority`）；重叠规则按优先级裁决，同优先级冲突返回 `ambiguous-rule` |
+| 知识库 | 校验、查询和导出 NPM↔OHPM 候选关系 | 需显式指定快照和决策时间；精确 semver 与目标 profile 匹配；过期、未评审、不匹配的记录按原因排除，多条同时命中则整体保留为 `ambiguous-match` |
+| 报告与解释 | 生成稳定的 JSON/Markdown/SARIF 与单条解释 | canonical JSON 为唯一事实源；Markdown 转义不可信文本，SARIF 对路径做 URI 编码且不输出绝对路径或源码片段 |
+
+### 各环节的工作方式
+
+**依赖解析**　两种清单同时存在时优先读取 `package.json`。锁文件无法解析或覆盖不全时，报告中保留 `declarations-only` 等覆盖度标识，不声称传递依赖完整。
+
+**源码 API 清单**　跟踪默认、具名、命名空间导入、CommonJS `require`、`await import()`、TS `import =`、静态成员访问、可选调用和最多 32 层的 `const` 别名；记录访问路径（如 `["default","get"]`、`["*","readFile"]`、`["readFile"]`），不序列化参数或源码片段。被局部参数遮蔽的同名导入不会计入；动态键、可变别名、跨文件 dataflow 等无法确定来源的写法输出显式 limitation 并保持 `unknown`。`.ets` 文件通过同长度 `struct`→`class` 归一化和受限的导入文本回退做部分分析，不执行 ArkTS 类型检查，ArkUI DSL 语法通过 limitation 披露。
+
+**静态规则匹配**　规则按模块 specifier、成员路径（`exact` / `prefix` / `module`）、调用类型（`call` / `construct` / `any`）以及运行时、系统版本区间和 API Level 范围匹配。缺少目标上下文、没有匹配规则、同优先级规则重叠都有不同的 `unknown` 原因。每条结果保留全部观察项和完整分母；快照大小限制为 1 MiB、1,000 条规则，输出附带快照 ID 与输入 UTF-8 的 SHA-256。静态命中只说明命中了规则，改写后仍需在目标环境验证。
+
+**知识库与评估**　内置的真实来源记录目前均为 `candidate` 且未激活，因此不会从内置数据产生替代推荐；只有经过评审的合成记录会用于测试推荐逻辑。来自 `oh-package.json5` 的依赖不会被套用同名 npm 记录（原因 `ohpm-source`）。匹配到记录也只是元数据，不代表已验证的功能等价或可用替代。
+
+**报告与安全边界**　Markdown 与 SARIF 是清单发现的定向投影：SARIF 结果一律为 informational/note，不引入风险或错误分级；凭据 URL 在 JSON、Markdown 和 SARIF 中均被脱敏。扫描把项目数据当作不可信输入：跳过内部符号链接和特殊文件；固定上限（单文件 1 MiB、总输入 32 MiB、目录深度 64、访问条目 10,000）越界时 fail closed，返回非零退出码且不输出部分报告；致命错误只向 stderr 写入稳定诊断，不回显私有路径或源码。协作式超时只在异步边界检查，不会中断已开始的同步解析。
+
+### 仓库结构
+
+```text
+arkcompat/
+├── packages/
+│   ├── contracts/   类型与 JSON Schema（scan / api-rules / knowledge / assessment / explanation）
+│   ├── core/        扫描编排、依赖解析、源码分析、规则、评估、报告与解释
+│   ├── knowledge/   知识快照校验、查询、规范化导出与 OHPM 证据投影
+│   └── evaluation/  评测预测与指标计算
+├── apps/
+│   ├── cli/         命令行入口（scan / api-rules / explain / assess 等）
+│   ├── vscode/      VS Code / Cursor 扩展
+│   ├── deveco/      DevEco Studio 插件
+│   ├── web/         本地报告与知识查看器
+│   ├── mcp/         本地 stdio MCP 服务
+│   └── evaluate/    评测命令行入口
+├── data/
+│   ├── rules/       版本化静态规则快照
+│   └── knowledge/   候选替代库与来源快照
+├── fixtures/
+│   └── developer/   按锁文件格式、规则、知识、源码语法等分类的回归样例（非独立准确率基准）
+├── tests/           单元、集成、一致性、安全与稳定性测试
+├── docs/            PRD、架构、决策、质量门禁、交付说明与证据记录
+├── scripts/         文档校验、数据快照与证据校验、打包发布、评测汇总脚本
+├── schemas/
+│   └── cyclonedx/   运行时 SBOM 的 CycloneDX 1.5 schema
+├── site/            VitePress 文档站点
+├── spikes/          DevEco 插件与 HarmonyOS 运行时可行性调研（不作为产品代码）
+├── .github/
+│   ├── actions/     可复用的 arkcompat-scan 复合 Action
+│   ├── workflows/   quality / docs / publish 工作流
+│   └── ISSUE_TEMPLATE/
+├── package.json · pnpm-workspace.yaml · tsconfig.base.json · eslint.config.mjs · vitest.config.mjs
+└── AGENTS.md · README.md · ROADMAP.md · CONTRIBUTING.md · LICENSE
+```
+
+`dist/`、`coverage/`、`node_modules/` 为构建与生成产物，不在此列出。`fixtures/` 中的样例只用于回归与格式验证，不构成真实项目准确率。当前能力边界、未实现项与验证证据见 [工程交付说明](docs/ENGINEERING-DELIVERY.md) 和 [能力差异矩阵](docs/CAPABILITY-GAP-MATRIX.md)。
+
 ## 集成
 
 | 入口 | 使用方式 |
