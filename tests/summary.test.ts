@@ -349,4 +349,225 @@ it("supports CLI scan/assess --format summary and offline summarize command", as
   );
   expect(badLink.status).toBe(1);
   expect(badLink.stderr).toContain("report JSON");
+
+  const badArgCount = spawnSync(
+    process.execPath,
+    ["apps/cli/dist/index.js", "summarize", reportPath, "--extra"],
+    { encoding: "utf8" },
+  );
+  expect(badArgCount.status).toBe(1);
+});
+
+it("covers assessment summary fallbacks, sorting, limitations and unsupported formats", async () => {
+  const root = await makeFixture({ dependencies: {} }, "");
+  const scan = await scanProject(root, {
+    os: "HarmonyOS",
+    release: "6.0.0",
+    runtime: "arkts",
+  });
+  scan.apiUsages = [
+    {
+      module: "z-mod",
+      path: ["a"],
+      kind: "call",
+      optional: false,
+      location: { path: "main.ts", line: 1, column: 1 },
+    },
+    {
+      module: "a-mod",
+      path: ["b"],
+      kind: "call",
+      optional: false,
+      location: { path: "main.ts", line: 2, column: 1 },
+    },
+  ];
+  delete scan.modules;
+  scan.target.runtime = "invalid" as TargetProfile["runtime"];
+  const scanSummary = buildScanSummary(scan);
+  expect(scanSummary.modules.total).toBe(0);
+  expect(scanSummary.source.topApiModules.map((e) => e.key)).toEqual([
+    "a-mod",
+    "z-mod",
+  ]);
+  expect(formatReportSummary(scanSummary, "markdown")).toContain(
+    "--runtime arkts",
+  );
+  expect(() => formatReportSummary(scanSummary, "html" as "markdown")).toThrow(
+    /Unsupported summary format/,
+  );
+  expect(formatReportSummary(scanSummary, "json")).toContain('"kind": "scan"');
+
+  const noSnapshotAssessment: AssessmentReport = {
+    schemaVersion: "0.1.0",
+    scannerVersion: "0.1.1",
+    target: { os: "HarmonyOS", release: "6.0.0", runtime: "arkts" },
+    snapshots: { rules: "none", knowledge: "none" },
+    dependencies: [],
+    apiAssessments: [],
+    summary: {
+      dependencies: {
+        total: 0,
+        ohpmRelease: 0,
+        gitcodePort: 0,
+        pureJs: 0,
+        missingPort: 0,
+        unknown: 0,
+        recommendedSubstitutes: 0,
+      },
+      apis: {
+        total: 0,
+        incompatible: 0,
+        conditional: 0,
+        potentialRisk: 0,
+        unknown: 0,
+      },
+    },
+    limitations: [{ code: "demo-limit", path: "main.ts" }],
+  };
+  const noSnapSummary = summarizeReportJson(
+    JSON.stringify(noSnapshotAssessment),
+  );
+  expect(noSnapSummary.kind).toBe("assessment");
+  expect(noSnapSummary.nextSteps.some((s) => s.includes("--rules"))).toBe(true);
+  expect(noSnapSummary.nextSteps.some((s) => s.includes("--knowledge"))).toBe(
+    true,
+  );
+  expect(noSnapSummary.nextSteps.some((s) => s.includes("--api-level"))).toBe(
+    true,
+  );
+  const noSnapMd = formatReportSummary(noSnapSummary, "markdown");
+  expect(noSnapMd).toContain("demo\\-limit");
+
+  const completeAssessment: AssessmentReport = {
+    ...noSnapshotAssessment,
+    target,
+    snapshots: {
+      rules: { id: "r", sha256: "a".repeat(64) },
+      knowledge: {
+        id: "k",
+        sha256: "b".repeat(64),
+        asOf: "2026-12-19T00:00:00Z",
+      },
+    },
+    dependencies: [
+      {
+        modulePath: ".",
+        name: "pkg-b",
+        section: "dependencies",
+        specifier: "1.0.0",
+        resolvedVersion: "1.0.0",
+        availability: "ohpm-release",
+        classification: "recommended-substitute",
+        replacement: {
+          mappingId: "m1",
+          registry: "ohpm",
+          name: "@ohos/b",
+          versionRange: "^1.0.0",
+          relation: "full",
+          includedFeatures: [],
+          excludedFeatures: [],
+          reviewer: "r1",
+          reviewedAt: "2026-12-19T00:00:00Z",
+          provenanceUrls: [],
+        },
+        excludedRecordReasons: [],
+        location: null,
+        recommendedAction: "ok",
+      },
+      {
+        modulePath: ".",
+        name: "pkg-a",
+        section: "dependencies",
+        specifier: "1.0.0",
+        resolvedVersion: "1.0.0",
+        availability: "ohpm-release",
+        classification: "recommended-substitute",
+        replacement: {
+          mappingId: "m2",
+          registry: "ohpm",
+          name: "@ohos/a2",
+          versionRange: "^1.0.0",
+          relation: "full",
+          includedFeatures: [],
+          excludedFeatures: [],
+          reviewer: "r1",
+          reviewedAt: "2026-12-19T00:00:00Z",
+          provenanceUrls: [],
+        },
+        excludedRecordReasons: [],
+        location: null,
+        recommendedAction: "ok",
+      },
+      {
+        modulePath: ".",
+        name: "pkg-a",
+        section: "dependencies",
+        specifier: "1.0.0",
+        resolvedVersion: "1.0.0",
+        availability: "ohpm-release",
+        classification: "recommended-substitute",
+        replacement: {
+          mappingId: "m3",
+          registry: "ohpm",
+          name: "@ohos/a1",
+          versionRange: "^1.0.0",
+          relation: "full",
+          includedFeatures: [],
+          excludedFeatures: [],
+          reviewer: "r1",
+          reviewedAt: "2026-12-19T00:00:00Z",
+          provenanceUrls: [],
+        },
+        excludedRecordReasons: [],
+        location: null,
+        recommendedAction: "ok",
+      },
+    ],
+    apiAssessments: [
+      {
+        location: { path: "main.ts", line: 1, column: 1 },
+        module: "mystery",
+        path: ["fn"],
+        kind: "call",
+        optional: false,
+        status: "unknown",
+        recommendedAction: "check",
+      },
+    ],
+    summary: {
+      dependencies: {
+        total: 3,
+        ohpmRelease: 3,
+        gitcodePort: 0,
+        pureJs: 0,
+        missingPort: 0,
+        unknown: 0,
+        recommendedSubstitutes: 3,
+      },
+      apis: {
+        total: 1,
+        incompatible: 0,
+        conditional: 0,
+        potentialRisk: 0,
+        unknown: 1,
+      },
+    },
+    limitations: [],
+  };
+  const completeSummary = buildAssessmentSummary(completeAssessment);
+  expect(
+    completeSummary.dependencies.topSubstitutes.map((s) => s.substitute),
+  ).toEqual([
+    "ohpm:@ohos/a1 (^1.0.0)",
+    "ohpm:@ohos/a2 (^1.0.0)",
+    "ohpm:@ohos/b (^1.0.0)",
+  ]);
+  expect(completeSummary.apis.unknownByReason).toEqual([
+    { key: "unspecified", count: 1 },
+  ]);
+  expect(completeSummary.nextSteps[0]).toContain("Static assessment complete");
+  expect(() => summarizeReportJson('{"schemaVersion":"0.1.0"}')).toThrow(
+    /Unsupported report format/,
+  );
+  expect(summarizeReportJson(JSON.stringify(scan)).kind).toBe("scan");
 });
