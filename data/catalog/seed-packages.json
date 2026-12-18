@@ -1,0 +1,1572 @@
+{
+  "schemaVersion": "0.1.0",
+  "description": "Curated seed list of widely used npm packages for OHPM/npm sample catalog indexing. Membership does not imply compatibility or replacement validity.",
+  "packages": [
+    {
+      "npm": "axios",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/axios"
+      ]
+    },
+    {
+      "npm": "node-fetch",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/node-fetch",
+        "@ohos/axios"
+      ]
+    },
+    {
+      "npm": "got",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/got"
+      ]
+    },
+    {
+      "npm": "ky",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/ky"
+      ]
+    },
+    {
+      "npm": "superagent",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/superagent"
+      ]
+    },
+    {
+      "npm": "undici",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/undici"
+      ]
+    },
+    {
+      "npm": "ofetch",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/ofetch"
+      ]
+    },
+    {
+      "npm": "cross-fetch",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/cross-fetch"
+      ]
+    },
+    {
+      "npm": "isomorphic-fetch",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/isomorphic-fetch"
+      ]
+    },
+    {
+      "npm": "form-data",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/form-data"
+      ]
+    },
+    {
+      "npm": "ws",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/ws"
+      ]
+    },
+    {
+      "npm": "socket.io-client",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/socket.io-client",
+        "@ohos/socketio"
+      ]
+    },
+    {
+      "npm": "mqtt",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/mqtt"
+      ]
+    },
+    {
+      "npm": "graphql",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/graphql"
+      ]
+    },
+    {
+      "npm": "graphql-request",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/graphql-request"
+      ]
+    },
+    {
+      "npm": "qs",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/qs"
+      ]
+    },
+    {
+      "npm": "query-string",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/query-string"
+      ]
+    },
+    {
+      "npm": "url-parse",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/url-parse"
+      ]
+    },
+    {
+      "npm": "http-proxy",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/http-proxy"
+      ]
+    },
+    {
+      "npm": "mime-types",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/mime-types",
+        "@ohos/mime"
+      ]
+    },
+    {
+      "npm": "crypto-js",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/crypto-js"
+      ]
+    },
+    {
+      "npm": "jsencrypt",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/jsencrypt"
+      ]
+    },
+    {
+      "npm": "node-forge",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/node-forge"
+      ]
+    },
+    {
+      "npm": "elliptic",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/elliptic"
+      ]
+    },
+    {
+      "npm": "tweetnacl",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/tweetnacl"
+      ]
+    },
+    {
+      "npm": "bcryptjs",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/bcryptjs"
+      ]
+    },
+    {
+      "npm": "jsonwebtoken",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/jsonwebtoken"
+      ]
+    },
+    {
+      "npm": "jose",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/jose"
+      ]
+    },
+    {
+      "npm": "jwt-decode",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/jwt-decode",
+        "@ohos/jwt_decode"
+      ]
+    },
+    {
+      "npm": "spark-md5",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/spark-md5",
+        "@ohos/sparkmd5"
+      ]
+    },
+    {
+      "npm": "js-sha256",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/js-sha256"
+      ]
+    },
+    {
+      "npm": "js-sha1",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/js-sha1"
+      ]
+    },
+    {
+      "npm": "js-md5",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/js-md5"
+      ]
+    },
+    {
+      "npm": "crc-32",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/crc-32"
+      ]
+    },
+    {
+      "npm": "sm-crypto",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/sm-crypto"
+      ]
+    },
+    {
+      "npm": "gm-crypt",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/gm-crypt"
+      ]
+    },
+    {
+      "npm": "argon2",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/argon2"
+      ]
+    },
+    {
+      "npm": "otplib",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/otplib"
+      ]
+    },
+    {
+      "npm": "uuid",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/uuid"
+      ]
+    },
+    {
+      "npm": "nanoid",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/nanoid"
+      ]
+    },
+    {
+      "npm": "dayjs",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "@ohos/dayjs"
+      ]
+    },
+    {
+      "npm": "moment",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "@ohos/moment"
+      ]
+    },
+    {
+      "npm": "date-fns",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "@ohos/date-fns"
+      ]
+    },
+    {
+      "npm": "luxon",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "@ohos/luxon"
+      ]
+    },
+    {
+      "npm": "ms",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "@ohos/ms"
+      ]
+    },
+    {
+      "npm": "cron-parser",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "@ohos/cron-parser"
+      ]
+    },
+    {
+      "npm": "lunar-javascript",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "@ohos/lunar-javascript"
+      ]
+    },
+    {
+      "npm": "tz-lookup",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "@ohos/tz-lookup"
+      ]
+    },
+    {
+      "npm": "js-joda",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "@ohos/js-joda"
+      ]
+    },
+    {
+      "npm": "chrono-node",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "@ohos/chrono-node"
+      ]
+    },
+    {
+      "npm": "lodash",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/lodash"
+      ]
+    },
+    {
+      "npm": "lodash-es",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/lodash-es",
+        "@ohos/lodash"
+      ]
+    },
+    {
+      "npm": "ramda",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/ramda"
+      ]
+    },
+    {
+      "npm": "underscore",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/underscore"
+      ]
+    },
+    {
+      "npm": "immutable",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/immutable"
+      ]
+    },
+    {
+      "npm": "immer",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/immer"
+      ]
+    },
+    {
+      "npm": "deepmerge",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/deepmerge"
+      ]
+    },
+    {
+      "npm": "clone-deep",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/clone-deep"
+      ]
+    },
+    {
+      "npm": "rfdc",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/rfdc"
+      ]
+    },
+    {
+      "npm": "semver",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/semver"
+      ]
+    },
+    {
+      "npm": "eventemitter3",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/eventemitter3"
+      ]
+    },
+    {
+      "npm": "mitt",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/mitt"
+      ]
+    },
+    {
+      "npm": "rxjs",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/rxjs"
+      ]
+    },
+    {
+      "npm": "bluebird",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/bluebird"
+      ]
+    },
+    {
+      "npm": "p-limit",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/p-limit"
+      ]
+    },
+    {
+      "npm": "p-queue",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/p-queue"
+      ]
+    },
+    {
+      "npm": "p-retry",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/p-retry"
+      ]
+    },
+    {
+      "npm": "async",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/async"
+      ]
+    },
+    {
+      "npm": "fp-ts",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/fp-ts"
+      ]
+    },
+    {
+      "npm": "debug",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/debug"
+      ]
+    },
+    {
+      "npm": "ulid",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/ulid"
+      ]
+    },
+    {
+      "npm": "hashids",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/hashids"
+      ]
+    },
+    {
+      "npm": "shortid",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/shortid"
+      ]
+    },
+    {
+      "npm": "debounce",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/debounce"
+      ]
+    },
+    {
+      "npm": "throttle-debounce",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/throttle-debounce"
+      ]
+    },
+    {
+      "npm": "bignumber.js",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/bignumber.js",
+        "@ohos/bignumberjs"
+      ]
+    },
+    {
+      "npm": "decimal.js",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/decimal.js",
+        "@ohos/decimaljs"
+      ]
+    },
+    {
+      "npm": "big.js",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/big.js"
+      ]
+    },
+    {
+      "npm": "numeral",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/numeral"
+      ]
+    },
+    {
+      "npm": "mathjs",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/mathjs"
+      ]
+    },
+    {
+      "npm": "currency.js",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/currency.js"
+      ]
+    },
+    {
+      "npm": "i18next",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/i18next"
+      ]
+    },
+    {
+      "npm": "pinyin-pro",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/pinyin-pro",
+        "@ohos/pinyin"
+      ]
+    },
+    {
+      "npm": "color",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/color"
+      ]
+    },
+    {
+      "npm": "chroma-js",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/chroma-js"
+      ]
+    },
+    {
+      "npm": "tinycolor2",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/tinycolor2"
+      ]
+    },
+    {
+      "npm": "colord",
+      "category": "math-i18n",
+      "ohpmCandidates": [
+        "@ohos/colord"
+      ]
+    },
+    {
+      "npm": "zod",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "@ohos/zod"
+      ]
+    },
+    {
+      "npm": "ajv",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "@ohos/ajv"
+      ]
+    },
+    {
+      "npm": "yup",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "@ohos/yup"
+      ]
+    },
+    {
+      "npm": "joi",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "@ohos/joi"
+      ]
+    },
+    {
+      "npm": "validator",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "@ohos/validator"
+      ]
+    },
+    {
+      "npm": "class-transformer",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "@ohos/class-transformer"
+      ]
+    },
+    {
+      "npm": "class-validator",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "@ohos/class-validator"
+      ]
+    },
+    {
+      "npm": "reflect-metadata",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "@ohos/reflect-metadata"
+      ]
+    },
+    {
+      "npm": "superstruct",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "@ohos/superstruct"
+      ]
+    },
+    {
+      "npm": "valibot",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "@ohos/valibot"
+      ]
+    },
+    {
+      "npm": "protobufjs",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/protobufjs"
+      ]
+    },
+    {
+      "npm": "json5",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/json5"
+      ]
+    },
+    {
+      "npm": "js-yaml",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/js-yaml"
+      ]
+    },
+    {
+      "npm": "yaml",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/yaml"
+      ]
+    },
+    {
+      "npm": "fast-xml-parser",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/fast-xml-parser"
+      ]
+    },
+    {
+      "npm": "xml2js",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/xml2js"
+      ]
+    },
+    {
+      "npm": "papaparse",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/papaparse"
+      ]
+    },
+    {
+      "npm": "csv-parse",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/csv-parse"
+      ]
+    },
+    {
+      "npm": "marked",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/marked"
+      ]
+    },
+    {
+      "npm": "markdown-it",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/markdown-it"
+      ]
+    },
+    {
+      "npm": "handlebars",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/handlebars"
+      ]
+    },
+    {
+      "npm": "mustache",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/mustache"
+      ]
+    },
+    {
+      "npm": "ejs",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/ejs"
+      ]
+    },
+    {
+      "npm": "htmlparser2",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/htmlparser2"
+      ]
+    },
+    {
+      "npm": "cheerio",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/cheerio"
+      ]
+    },
+    {
+      "npm": "dompurify",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/dompurify"
+      ]
+    },
+    {
+      "npm": "turndown",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/turndown"
+      ]
+    },
+    {
+      "npm": "superjson",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/superjson"
+      ]
+    },
+    {
+      "npm": "msgpackr",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/msgpackr"
+      ]
+    },
+    {
+      "npm": "bson",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/bson"
+      ]
+    },
+    {
+      "npm": "js-toml",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/js-toml"
+      ]
+    },
+    {
+      "npm": "ini",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/ini"
+      ]
+    },
+    {
+      "npm": "diff",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/diff"
+      ]
+    },
+    {
+      "npm": "jsonpath-plus",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/jsonpath-plus"
+      ]
+    },
+    {
+      "npm": "fast-json-patch",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/fast-json-patch"
+      ]
+    },
+    {
+      "npm": "ajv-formats",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/ajv-formats"
+      ]
+    },
+    {
+      "npm": "jszip",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/jszip"
+      ]
+    },
+    {
+      "npm": "pako",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/pako"
+      ]
+    },
+    {
+      "npm": "fflate",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/fflate"
+      ]
+    },
+    {
+      "npm": "lz-string",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/lz-string"
+      ]
+    },
+    {
+      "npm": "lz4js",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/lz4js"
+      ]
+    },
+    {
+      "npm": "base64-js",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/base64-js"
+      ]
+    },
+    {
+      "npm": "js-base64",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/js-base64",
+        "@ohos/base64"
+      ]
+    },
+    {
+      "npm": "iconv-lite",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/iconv-lite"
+      ]
+    },
+    {
+      "npm": "text-encoding",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/text-encoding"
+      ]
+    },
+    {
+      "npm": "buffer",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/buffer"
+      ]
+    },
+    {
+      "npm": "adm-zip",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/adm-zip"
+      ]
+    },
+    {
+      "npm": "tar",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/tar"
+      ]
+    },
+    {
+      "npm": "ieee754",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/ieee754"
+      ]
+    },
+    {
+      "npm": "chardet",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "@ohos/chardet"
+      ]
+    },
+    {
+      "npm": "lottie-web",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/lottie"
+      ]
+    },
+    {
+      "npm": "echarts",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/echarts"
+      ]
+    },
+    {
+      "npm": "chart.js",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/chart.js",
+        "@ohos/mpchart"
+      ]
+    },
+    {
+      "npm": "d3",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/d3"
+      ]
+    },
+    {
+      "npm": "qrcode",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/qrcode"
+      ]
+    },
+    {
+      "npm": "jsbarcode",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/jsbarcode"
+      ]
+    },
+    {
+      "npm": "pdf-lib",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/pdf-lib"
+      ]
+    },
+    {
+      "npm": "pdfjs-dist",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/pdfjs-dist"
+      ]
+    },
+    {
+      "npm": "xlsx",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/xlsx"
+      ]
+    },
+    {
+      "npm": "mammoth",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/mammoth"
+      ]
+    },
+    {
+      "npm": "docx",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/docx"
+      ]
+    },
+    {
+      "npm": "sharp",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/sharp"
+      ]
+    },
+    {
+      "npm": "jimp",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/jimp"
+      ]
+    },
+    {
+      "npm": "canvas",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/canvas"
+      ]
+    },
+    {
+      "npm": "three",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/three"
+      ]
+    },
+    {
+      "npm": "leaflet",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/leaflet"
+      ]
+    },
+    {
+      "npm": "highlight.js",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/highlight.js"
+      ]
+    },
+    {
+      "npm": "prismjs",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/prismjs"
+      ]
+    },
+    {
+      "npm": "swiper",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/swiper"
+      ]
+    },
+    {
+      "npm": "hammerjs",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/hammerjs"
+      ]
+    },
+    {
+      "npm": "fuse.js",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/fuse.js"
+      ]
+    },
+    {
+      "npm": "minisearch",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/minisearch"
+      ]
+    },
+    {
+      "npm": "lunr",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/lunr"
+      ]
+    },
+    {
+      "npm": "flexsearch",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/flexsearch"
+      ]
+    },
+    {
+      "npm": "sql.js",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/sql.js"
+      ]
+    },
+    {
+      "npm": "dexie",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/dexie"
+      ]
+    },
+    {
+      "npm": "localforage",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/localforage"
+      ]
+    },
+    {
+      "npm": "idb",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/idb"
+      ]
+    },
+    {
+      "npm": "better-sqlite3",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/better-sqlite3"
+      ]
+    },
+    {
+      "npm": "ioredis",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/ioredis"
+      ]
+    },
+    {
+      "npm": "pg",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/pg"
+      ]
+    },
+    {
+      "npm": "mysql2",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/mysql2"
+      ]
+    },
+    {
+      "npm": "mongoose",
+      "category": "search-storage",
+      "ohpmCandidates": [
+        "@ohos/mongoose"
+      ]
+    },
+    {
+      "npm": "redux",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "@ohos/redux"
+      ]
+    },
+    {
+      "npm": "zustand",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "@ohos/zustand"
+      ]
+    },
+    {
+      "npm": "mobx",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "@ohos/mobx"
+      ]
+    },
+    {
+      "npm": "xstate",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "@ohos/xstate"
+      ]
+    },
+    {
+      "npm": "inversify",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "@ohos/inversify"
+      ]
+    },
+    {
+      "npm": "vue",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "@ohos/vue"
+      ]
+    },
+    {
+      "npm": "pinia",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "@ohos/pinia"
+      ]
+    },
+    {
+      "npm": "react",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "@ohos/react"
+      ]
+    },
+    {
+      "npm": "preact",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "@ohos/preact"
+      ]
+    },
+    {
+      "npm": "@tanstack/react-query",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "@ohos/react-query"
+      ]
+    },
+    {
+      "npm": "pino",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/pino"
+      ]
+    },
+    {
+      "npm": "winston",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/winston"
+      ]
+    },
+    {
+      "npm": "log4js",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/log4js"
+      ]
+    },
+    {
+      "npm": "dotenv",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/dotenv"
+      ]
+    },
+    {
+      "npm": "fs-extra",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/fs-extra"
+      ]
+    },
+    {
+      "npm": "chokidar",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/chokidar"
+      ]
+    },
+    {
+      "npm": "glob",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/glob"
+      ]
+    },
+    {
+      "npm": "minimatch",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/minimatch"
+      ]
+    },
+    {
+      "npm": "picomatch",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/picomatch"
+      ]
+    },
+    {
+      "npm": "path-to-regexp",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/path-to-regexp"
+      ]
+    },
+    {
+      "npm": "commander",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/commander"
+      ]
+    },
+    {
+      "npm": "yargs",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/yargs"
+      ]
+    },
+    {
+      "npm": "chalk",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/chalk"
+      ]
+    },
+    {
+      "npm": "ora",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/ora"
+      ]
+    },
+    {
+      "npm": "express",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/express"
+      ]
+    },
+    {
+      "npm": "fastify",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/fastify"
+      ]
+    },
+    {
+      "npm": "koa",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/koa"
+      ]
+    },
+    {
+      "npm": "hono",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/hono"
+      ]
+    },
+    {
+      "npm": "cors",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/cors"
+      ]
+    },
+    {
+      "npm": "helmet",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/helmet"
+      ]
+    },
+    {
+      "npm": "compression",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/compression"
+      ]
+    },
+    {
+      "npm": "multer",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/multer"
+      ]
+    },
+    {
+      "npm": "acorn",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/acorn"
+      ]
+    },
+    {
+      "npm": "typescript",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/typescript"
+      ]
+    },
+    {
+      "npm": "esbuild",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/esbuild"
+      ]
+    },
+    {
+      "npm": "simple-git",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "@ohos/simple-git"
+      ]
+    },
+    {
+      "npm": "@iabtcf/core",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "@ohos/iabtcf-core",
+        "@ohos/iabtcf"
+      ]
+    },
+    {
+      "npm": "js-cookie",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/js-cookie"
+      ]
+    },
+    {
+      "npm": "tough-cookie",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/tough-cookie"
+      ]
+    },
+    {
+      "npm": "jsrsasign",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/jsrsasign"
+      ]
+    },
+    {
+      "npm": "js-beautify",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/js-beautify"
+      ]
+    },
+    {
+      "npm": "json-bigint",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/json-bigint"
+      ]
+    },
+    {
+      "npm": "js-sdsl",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/js-sdsl"
+      ]
+    },
+    {
+      "npm": "lru-cache",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/lru-cache"
+      ]
+    },
+    {
+      "npm": "node-rsa",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/node-rsa"
+      ]
+    },
+    {
+      "npm": "p-map",
+      "category": "utility",
+      "ohpmCandidates": [
+        "@ohos/p-map"
+      ]
+    },
+    {
+      "npm": "js-sha512",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/js-sha512"
+      ]
+    },
+    {
+      "npm": "sjcl",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "@ohos/sjcl"
+      ]
+    },
+    {
+      "npm": "stompjs",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/stompjs"
+      ]
+    },
+    {
+      "npm": "velocityjs",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/velocityjs"
+      ]
+    },
+    {
+      "npm": "xml-js",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@ohos/xml-js"
+      ]
+    },
+    {
+      "npm": "zrender",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "@ohos/zrender"
+      ]
+    }
+  ]
+}
