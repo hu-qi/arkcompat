@@ -13,7 +13,7 @@ import { join, resolve } from "node:path";
 import { afterEach, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
-import { scanProject } from "@arkcompat/core";
+import { buildScanSummary, scanProject } from "@arkcompat/core";
 import type { KnowledgeSnapshot, TargetProfile } from "@arkcompat/contracts";
 import { WorkspaceScanner } from "../apps/mcp/src/scanner.js";
 
@@ -101,7 +101,13 @@ it("negotiates real stdio tools and preserves complete core/CLI report parity", 
     "compat.explain",
     "compat.query_knowledge",
     "compat.scan",
+    "compat.summarize",
   ]);
+  const preSummary = await client.callTool({
+    name: "compat.summarize",
+    arguments: {},
+  });
+  expect(preSummary.isError).toBe(true);
   const result = await client.callTool({
     name: "compat.scan",
     arguments: { project: "project", target },
@@ -137,6 +143,11 @@ it("negotiates real stdio tools and preserves complete core/CLI report parity", 
     snapshots: report.snapshots,
     coverage: report.coverage,
   });
+  const summarized = await client.callTool({
+    name: "compat.summarize",
+    arguments: {},
+  });
+  expect(summarized.structuredContent).toEqual(buildScanSummary(report));
   await expect(
     access(join(root, "project/SHOULD_NOT_EXIST")),
   ).rejects.toThrow();
@@ -455,4 +466,35 @@ it("preserves Berry schema0.6 findings and graph across MCP/core and Web project
     web: report,
     coverage: "yarn-berry-lockfile-partial",
   });
+});
+
+it("supports exclude filtering on compat.scan and rejects invalid exclude patterns", async () => {
+  const root = await fixture();
+  await mkdir(join(root, "project/test"));
+  await writeFile(
+    join(root, "project/test/mock.ts"),
+    'import * as http from "node:http"; export { http };',
+  );
+  const { client } = await connect(root);
+  const filtered = await client.callTool({
+    name: "compat.scan",
+    arguments: { project: "project", target, exclude: ["test"] },
+  });
+  const expected = await scanProject(join(root, "project"), target, {
+    exclude: ["test"],
+  });
+  expect(filtered.structuredContent).toEqual(expected);
+  expect(
+    (
+      filtered.structuredContent as {
+        findings: { location?: { file?: string } }[];
+      }
+    ).findings.some((f) => f.location?.file?.startsWith("test/")),
+  ).toBe(false);
+
+  const invalid = await client.callTool({
+    name: "compat.scan",
+    arguments: { project: "project", target, exclude: ["../escape"] },
+  });
+  expect(invalid.isError).toBe(true);
 });

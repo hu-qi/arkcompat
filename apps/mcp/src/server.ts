@@ -62,10 +62,11 @@ export function createServer(
             .max(Number.MAX_SAFE_INTEGER)
             .optional(),
         }),
+        exclude: z.array(z.string().min(1).max(128)).max(32).optional(),
       }),
       annotations,
     },
-    ({ project, target }, ctx) =>
+    ({ project, target, exclude }, ctx) =>
       respond(() =>
         scanner.scan(
           project,
@@ -78,6 +79,7 @@ export function createServer(
               : { apiLevel: target.apiLevel }),
           },
           ctx.mcpReq.signal,
+          exclude,
         ),
       ),
   );
@@ -92,6 +94,16 @@ export function createServer(
       annotations,
     },
     ({ findingId }) => respond(() => scanner.explain(findingId)),
+  );
+  server.registerTool(
+    "compat.summarize",
+    {
+      description:
+        "Return a deterministic executive summary (dependency counts, graph nodes/edges, top API hits, files) from the last successful scan. Each accepted scan clears the previous cache.",
+      inputSchema: z.strictObject({}),
+      annotations,
+    },
+    () => respond(() => scanner.summarize()),
   );
   server.registerTool(
     "compat.query_knowledge",

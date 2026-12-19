@@ -118,7 +118,7 @@ export interface ScanProjectOptions {
   exclude?: string[];
 }
 
-function normalizeExcludes(patterns?: string[]): {
+export function normalizeExcludes(patterns?: string[]): {
   segmentExcludes: Set<string>;
   prefixExcludes: string[];
 } {
