@@ -31,6 +31,21 @@ export type {
   ScanSummary,
   SummaryOutputFormat,
 } from "./summary.js";
+export {
+  catalogInputByteLimit,
+  formatCatalogLookup,
+  isValidPackageName,
+  lookupCatalogDependencies,
+  lookupCatalogPackage,
+  parseCatalogIndex,
+} from "./catalog.js";
+export type {
+  CatalogEntry,
+  CatalogIndex,
+  CatalogLookupResult,
+  CatalogMatchItem,
+  CatalogOhpmCandidate,
+} from "./catalog.js";
 import { readOhpmProfile, scanOhpmModules } from "./ohpm-modules.js";
 import { readOhpmLock, publicOhpmSpecifier } from "./ohpm-lock.js";
 import { scanNpmWorkspaces } from "./npm-workspaces.js";

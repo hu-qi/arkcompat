@@ -14,10 +14,22 @@ ArkCompat 将**三方库替代关系知识库**划分为严格隔离的两层，
 - 引擎的判定逻辑始终遵循：**识别风险 → 检索候选 → 核验功能与版本差异 → 人工审阅激活**。
 - 同名 OHPM 包**不存在**只记为 `no-same-name-ohpm-observed`，**不得**等同于 `missing-port`（可能存在不同包名或官方 Kit 替代能力）。
 
-## 2. 自动化批量采集工具
+## 2. 自动化批量采集与离线检索
 
 工具脚本：[`scripts/collect-ohpm-catalog.mjs`](../scripts/collect-ohpm-catalog.mjs)  
 种子清单：[`data/catalog/seed-packages.json`](../data/catalog/seed-packages.json)
+
+### 离线检索项目依赖或单个包
+
+```sh
+# 查询整个工程声明的依赖有哪些命中 OHPM 候选（不安装依赖、不联网）
+node apps/cli/dist/index.js catalog <project> \
+  --catalog data/catalog/ohpm-npm-sample-index.json
+
+# 查询单个 npm 包
+node apps/cli/dist/index.js catalog pako \
+  --catalog data/catalog/ohpm-npm-sample-index.json
+```
 
 ### 采集方式
 

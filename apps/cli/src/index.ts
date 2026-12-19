@@ -1,14 +1,21 @@
 #!/usr/bin/env node
+import { stat } from "node:fs/promises";
 import {
   apiRuleSnapshotByteLimit,
   assessReport,
   buildAssessmentSummary,
   buildScanSummary,
+  catalogInputByteLimit,
   evaluateApiRules,
   explainFinding,
   formatAssessmentReport,
+  formatCatalogLookup,
   formatReport,
   formatReportSummary,
+  isValidPackageName,
+  lookupCatalogDependencies,
+  lookupCatalogPackage,
+  parseCatalogIndex,
   reportInputByteLimit,
   scanProject,
   summarizeReportJson,
@@ -24,7 +31,7 @@ import type { TargetProfile } from "@arkcompat/contracts";
 import { readLocalUtf8 } from "./local-input.js";
 
 const usage =
-  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
+  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat catalog <project-or-package> --catalog <index.json> [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
 const assessUsage =
   "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc>] [--format <json|markdown|summary>]\n       arkcompat --version";
 const fullUsage = `${usage}\n${assessUsage}`;
@@ -81,6 +88,70 @@ async function main(args: string[]) {
     }
     const text = await readLocalUtf8(path, reportInputByteLimit, "report JSON");
     console.log(formatReportSummary(summarizeReportJson(text), format));
+    return;
+  }
+  if (args[0] === "catalog") {
+    const [, subject, ...rest] = args;
+    if (!subject || subject.startsWith("--")) throw new Error(fullUsage);
+    const catalogOpts = new Map<string, string>();
+    for (let i = 0; i < rest.length; i += 2) {
+      const flag = rest[i]!;
+      const value = rest[i + 1];
+      if (
+        (flag !== "--catalog" && flag !== "--format") ||
+        !value ||
+        value.startsWith("--") ||
+        catalogOpts.has(flag)
+      ) {
+        throw new Error(fullUsage);
+      }
+      catalogOpts.set(flag, value);
+    }
+    const catalogPath = catalogOpts.get("--catalog");
+    const format = catalogOpts.get("--format") ?? "markdown";
+    if (!catalogPath || (format !== "markdown" && format !== "json")) {
+      throw new Error(fullUsage);
+    }
+    const catalog = parseCatalogIndex(
+      await readLocalUtf8(catalogPath, catalogInputByteLimit, "catalog index"),
+    );
+    let isDir = false;
+    try {
+      isDir = (await stat(subject)).isDirectory();
+    } catch {
+      isDir = false;
+    }
+    if (isDir) {
+      const scan = await scanProject(subject, {
+        os: "HarmonyOS",
+        release: "7.0.0",
+        runtime: "arkts",
+      });
+      const allDeps = [
+        ...scan.dependencies,
+        ...(scan.modules ?? []).flatMap((m) => m.dependencies),
+      ];
+      console.log(
+        formatCatalogLookup(
+          lookupCatalogDependencies(catalog, allDeps),
+          format,
+        ),
+      );
+      return;
+    }
+    if (
+      subject.startsWith(".") ||
+      subject.startsWith("/") ||
+      subject.includes("\\") ||
+      !isValidPackageName(subject)
+    ) {
+      throw new Error(
+        `Invalid catalog target: expected an existing project directory or valid package name (${subject}).`,
+      );
+    }
+    console.log(
+      formatCatalogLookup(lookupCatalogPackage(catalog, subject), format),
+    );
     return;
   }
   if (args[0] === "knowledge-export") {
