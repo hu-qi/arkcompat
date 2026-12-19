@@ -1,50 +1,50 @@
 {
   "schemaVersion": "0.1.0",
-  "generatedAt": "2026-12-19T01:34:15.728Z",
+  "generatedAt": "2026-12-19T04:57:26.148Z",
   "mode": "public-registry-metadata",
   "summary": {
-    "totalSeeds": 311,
-    "npmObserved": 309,
-    "npmNotFound": 2,
-    "ohpmCandidateObserved": 80,
-    "noSameNameOhpmObserved": 229,
-    "lookupErrors": 2,
+    "totalSeeds": 406,
+    "npmObserved": 387,
+    "npmNotFound": 19,
+    "ohpmCandidateObserved": 116,
+    "noSameNameOhpmObserved": 290,
+    "lookupErrors": 0,
     "reviewedMappings": 0,
     "categories": {
       "compression-encoding": {
-        "total": 25,
+        "total": 32,
         "ohpmCandidateObserved": 16,
-        "noSameNameOhpmObserved": 9,
+        "noSameNameOhpmObserved": 16,
         "lookupError": 0
       },
       "crypto": {
-        "total": 32,
-        "ohpmCandidateObserved": 6,
-        "noSameNameOhpmObserved": 25,
-        "lookupError": 1
+        "total": 42,
+        "ohpmCandidateObserved": 8,
+        "noSameNameOhpmObserved": 34,
+        "lookupError": 0
       },
       "date-time": {
-        "total": 14,
+        "total": 20,
         "ohpmCandidateObserved": 1,
-        "noSameNameOhpmObserved": 13,
+        "noSameNameOhpmObserved": 19,
         "lookupError": 0
       },
       "harmony-ecosystem": {
-        "total": 3,
-        "ohpmCandidateObserved": 3,
+        "total": 19,
+        "ohpmCandidateObserved": 19,
         "noSameNameOhpmObserved": 0,
         "lookupError": 0
       },
       "http": {
-        "total": 30,
-        "ohpmCandidateObserved": 6,
-        "noSameNameOhpmObserved": 24,
+        "total": 39,
+        "ohpmCandidateObserved": 12,
+        "noSameNameOhpmObserved": 27,
         "lookupError": 0
       },
       "logging-node": {
-        "total": 27,
+        "total": 32,
         "ohpmCandidateObserved": 1,
-        "noSameNameOhpmObserved": 26,
+        "noSameNameOhpmObserved": 31,
         "lookupError": 0
       },
       "math-i18n": {
@@ -54,9 +54,9 @@
         "lookupError": 0
       },
       "parsing-format": {
-        "total": 48,
-        "ohpmCandidateObserved": 15,
-        "noSameNameOhpmObserved": 33,
+        "total": 66,
+        "ohpmCandidateObserved": 25,
+        "noSameNameOhpmObserved": 41,
         "lookupError": 0
       },
       "search-storage": {
@@ -66,27 +66,27 @@
         "lookupError": 0
       },
       "state-framework": {
-        "total": 10,
+        "total": 15,
         "ohpmCandidateObserved": 1,
-        "noSameNameOhpmObserved": 8,
-        "lookupError": 1
+        "noSameNameOhpmObserved": 14,
+        "lookupError": 0
       },
       "ui-media": {
-        "total": 21,
-        "ohpmCandidateObserved": 3,
-        "noSameNameOhpmObserved": 18,
+        "total": 24,
+        "ohpmCandidateObserved": 4,
+        "noSameNameOhpmObserved": 20,
         "lookupError": 0
       },
       "utility": {
-        "total": 50,
-        "ohpmCandidateObserved": 15,
-        "noSameNameOhpmObserved": 35,
+        "total": 65,
+        "ohpmCandidateObserved": 16,
+        "noSameNameOhpmObserved": 49,
         "lookupError": 0
       },
       "validation-schema": {
-        "total": 17,
+        "total": 18,
         "ohpmCandidateObserved": 4,
-        "noSameNameOhpmObserved": 13,
+        "noSameNameOhpmObserved": 14,
         "lookupError": 0
       }
     }
@@ -146,6 +146,266 @@
     },
     {
       "npm": {
+        "name": "@microsoft/signalr",
+        "version": "11.0.0",
+        "license": "MIT",
+        "repository": "https://github.com/dotnet/aspnetcore",
+        "sourceUrl": "https://registry.npmjs.org/%40microsoft%2Fsignalr/latest",
+        "status": "observed"
+      },
+      "category": "http",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/signalr",
+          "version": "1.0.0",
+          "license": "MIT License",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/SignalR",
+          "publishTime": "2025-09-26T07:24:25.050Z",
+          "downloads": 134,
+          "likes": 0,
+          "popularity": 21,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fsignalr",
+          "status": "observed"
+        },
+        {
+          "name": "signalr",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/signalr",
+          "status": "not-found"
+        },
+        {
+          "name": "@microsoft/signalr",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40microsoft%2Fsignalr",
+          "status": "not-found"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@msgpack/msgpack",
+        "version": "3.1.3",
+        "license": "ISC",
+        "repository": "https://github.com/msgpack/msgpack-javascript",
+        "sourceUrl": "https://registry.npmjs.org/%40msgpack%2Fmsgpack/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "@msgpack/msgpack",
+          "version": "3.1.1",
+          "license": "ISC",
+          "repository": "https://github.com/msgpack/msgpack-javascript",
+          "publishTime": "2025-05-16T08:39:51.094Z",
+          "downloads": 1876,
+          "likes": 0,
+          "popularity": 76,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40msgpack%2Fmsgpack",
+          "status": "observed"
+        },
+        {
+          "name": "@ohos/msgpack",
+          "version": "1.0.2",
+          "license": "ISC License",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/ohos_msgpack",
+          "publishTime": "2026-06-11T08:25:50.555Z",
+          "downloads": 2383,
+          "likes": 0,
+          "popularity": 81,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fmsgpack",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/axios",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Faxios/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/axios",
+          "version": "2.2.15",
+          "license": "MIT",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_axios",
+          "publishTime": "2026-08-26T10:03:18.589Z",
+          "downloads": 232387,
+          "likes": 335,
+          "popularity": 10822,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Faxios",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/crypto-js",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fcrypto-js/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/crypto-js",
+          "version": "2.0.6",
+          "license": "MIT",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_crypto_js",
+          "publishTime": "2026-07-28T03:20:37.963Z",
+          "downloads": 264138,
+          "likes": 27,
+          "popularity": 10291,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fcrypto-js",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/danmakuflamemaster",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fdanmakuflamemaster/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/danmakuflamemaster",
+          "version": "2.1.3",
+          "license": "Apache-2.0",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_danmaku_flame_master",
+          "publishTime": "2026-08-18T08:26:14.203Z",
+          "downloads": 12043,
+          "likes": 4,
+          "popularity": 603,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fdanmakuflamemaster",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/disklrucache",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fdisklrucache/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/disklrucache",
+          "version": "2.0.4",
+          "license": "Apache License 2.0",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_disklrucache",
+          "publishTime": "2026-07-29T00:44:04.326Z",
+          "downloads": 39006,
+          "likes": 3,
+          "popularity": 1923,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fdisklrucache",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/gif-drawable",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fgif-drawable/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/gif-drawable",
+          "version": "2.1.3",
+          "license": "Apache License 2.0",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_gif-drawable",
+          "publishTime": "2026-11-25T05:22:14.550Z",
+          "downloads": 14348,
+          "likes": 0,
+          "popularity": 1615,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fgif-drawable",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/gpu_transform",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fgpu_transform/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/gpu_transform",
+          "version": "1.0.4",
+          "license": "Apache License 2.0",
+          "repository": "https://gitee.com/openharmony-tpc/ImageKnife",
+          "publishTime": "2024-07-18T09:11:40.838Z",
+          "downloads": 72949,
+          "likes": 2,
+          "popularity": 2594,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fgpu_transform",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "@ohos/hamock",
         "version": null,
         "license": null,
@@ -161,10 +421,38 @@
           "license": "Apache-2.0",
           "repository": null,
           "publishTime": "2024-02-02T08:37:39.051Z",
-          "downloads": 445441,
+          "downloads": 445455,
           "likes": 5,
-          "popularity": 6446,
+          "popularity": 6460,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fhamock",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/httpclient",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fhttpclient/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/httpclient",
+          "version": "2.0.6",
+          "license": "Apache License 2.0",
+          "repository": "https://gitcode.com/openharmony-tpc/httpclient",
+          "publishTime": "2026-01-23T10:26:36.759Z",
+          "downloads": 57441,
+          "likes": 29,
+          "popularity": 2624,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fhttpclient",
           "status": "observed"
         }
       ],
@@ -189,10 +477,262 @@
           "license": "Apache-2.0",
           "repository": "https://gitee.com/openharmony/testfwk_arkxtest",
           "publishTime": "2026-10-21T10:43:14.585Z",
-          "downloads": 2537168,
+          "downloads": 2537287,
           "likes": 10,
-          "popularity": 38817,
+          "popularity": 38936,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fhypium",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/ijkplayer",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fijkplayer/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/ijkplayer",
+          "version": "2.0.13",
+          "license": "LGPLv2.1 or later",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_ijkplayer",
+          "publishTime": "2026-10-28T06:09:27.441Z",
+          "downloads": 47669,
+          "likes": 24,
+          "popularity": 2283,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fijkplayer",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/imageknife",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fimageknife/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/imageknife",
+          "version": "3.2.10",
+          "license": "Apache License 2.0",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/ImageKnife",
+          "publishTime": "2026-07-28T09:01:27.134Z",
+          "downloads": 164842,
+          "likes": 114,
+          "popularity": 7124,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fimageknife",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/lottie",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Flottie/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/lottie",
+          "version": "2.0.38",
+          "license": "MIT",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/lottieArkTS",
+          "publishTime": "2026-10-26T02:22:03.372Z",
+          "downloads": 388789,
+          "likes": 56,
+          "popularity": 22887,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Flottie",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/mmkv",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fmmkv/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/mmkv",
+          "version": "2.0.4",
+          "license": "BSD 3-Clause Modification",
+          "repository": "https://gitee.com/openharmony-tpc/MMKV",
+          "publishTime": "2024-08-03T01:56:29.263Z",
+          "downloads": 42525,
+          "likes": 10,
+          "popularity": 1294,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fmmkv",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/pulltorefresh",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fpulltorefresh/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/pulltorefresh",
+          "version": "3.0.3",
+          "license": "Apache License 2.0",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_pull_to_refresh",
+          "publishTime": "2026-10-26T02:29:05.296Z",
+          "downloads": 137488,
+          "likes": 58,
+          "popularity": 7265,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fpulltorefresh",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/retrofit",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fretrofit/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/retrofit",
+          "version": "2.0.5",
+          "license": "Apache License 2.0",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/retrofit",
+          "publishTime": "2026-10-26T08:56:58.067Z",
+          "downloads": 6601,
+          "likes": 12,
+          "popularity": 762,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fretrofit",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/svg",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fsvg/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/svg",
+          "version": "2.2.6",
+          "license": "Apache License 2.0",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_svg",
+          "publishTime": "2026-10-28T04:58:57.498Z",
+          "downloads": 34085,
+          "likes": 2,
+          "popularity": 1815,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fsvg",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/videocompressor",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fvideocompressor/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/videocompressor",
+          "version": "1.0.8",
+          "license": "Apache-2.0",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_videocompressor",
+          "publishTime": "2026-07-28T09:00:07.459Z",
+          "downloads": 35952,
+          "likes": 6,
+          "popularity": 4314,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fvideocompressor",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@ohos/zxing",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/%40ohos%2Fzxing/latest",
+        "status": "not-found"
+      },
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        {
+          "name": "@ohos/zxing",
+          "version": "2.1.6",
+          "license": "Apache License 2.0",
+          "repository": "https://gitcode.com/CPF-ApplicationTPC/zxing",
+          "publishTime": "2026-10-28T01:28:59.441Z",
+          "downloads": 32836,
+          "likes": 20,
+          "popularity": 1883,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fzxing",
           "status": "observed"
         }
       ],
@@ -217,14 +757,42 @@
           "license": "Apache-2.0",
           "repository": "https://gitee.com/tongyuyan/harmony-utils",
           "publishTime": "2026-07-01T07:51:46.008Z",
-          "downloads": 81760,
+          "downloads": 81762,
           "likes": 677,
-          "popularity": 4573,
+          "popularity": 4575,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40pura%2Fharmony-utils",
           "status": "observed"
         }
       ],
       "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "@reduxjs/toolkit",
+        "version": "2.16.0",
+        "license": "MIT",
+        "repository": "https://github.com/reduxjs/redux-toolkit",
+        "sourceUrl": "https://registry.npmjs.org/%40reduxjs%2Ftoolkit/latest",
+        "status": "observed"
+      },
+      "category": "state-framework",
+      "ohpmCandidates": [
+        {
+          "name": "@reduxjs/toolkit",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40reduxjs%2Ftoolkit",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -277,7 +845,7 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Freact-query",
-          "status": "error:timeout"
+          "status": "not-found"
         },
         {
           "name": "@tanstack/react-query",
@@ -292,7 +860,7 @@
           "status": "not-found"
         }
       ],
-      "classification": "lookup-error",
+      "classification": "no-same-name-ohpm-observed",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -446,6 +1014,46 @@
     },
     {
       "npm": {
+        "name": "aes-js",
+        "version": "3.1.2",
+        "license": "MIT",
+        "repository": "git://github.com/ricmoo/aes-js",
+        "sourceUrl": "https://registry.npmjs.org/aes-js/latest",
+        "status": "observed"
+      },
+      "category": "crypto",
+      "ohpmCandidates": [
+        {
+          "name": "aes-js",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/aes-js",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/aes-js",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Faes-js",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "ajv",
         "version": "8.20.0",
         "license": "MIT",
@@ -526,6 +1134,86 @@
     },
     {
       "npm": {
+        "name": "amqplib",
+        "version": "2.4.4",
+        "license": "MIT",
+        "repository": "https://github.com/amqp-node/amqplib",
+        "sourceUrl": "https://registry.npmjs.org/amqplib/latest",
+        "status": "observed"
+      },
+      "category": "http",
+      "ohpmCandidates": [
+        {
+          "name": "amqplib",
+          "version": "0.8.0",
+          "license": "MIT",
+          "repository": "https://github.com/squaremo/amqp.node",
+          "publishTime": "2025-06-03T02:14:04.512Z",
+          "downloads": 36,
+          "likes": 0,
+          "popularity": 20,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/amqplib",
+          "status": "observed"
+        },
+        {
+          "name": "@ohos/amqplib",
+          "version": "1.0.2",
+          "license": "MIT",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/amqplib",
+          "publishTime": "2026-01-23T10:25:58.738Z",
+          "downloads": 1048,
+          "likes": 0,
+          "popularity": 78,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Famqplib",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "archiver",
+        "version": "8.0.0",
+        "license": "MIT",
+        "repository": "https://github.com/archiverjs/node-archiver",
+        "sourceUrl": "https://registry.npmjs.org/archiver/latest",
+        "status": "observed"
+      },
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        {
+          "name": "archiver",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/archiver",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/archiver",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Farchiver",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "argon2",
         "version": "0.45.3",
         "license": "MIT",
@@ -566,6 +1254,74 @@
     },
     {
       "npm": {
+        "name": "art-template",
+        "version": "4.13.4",
+        "license": "MIT",
+        "repository": "git://github.com/goofychris/art-template",
+        "sourceUrl": "https://registry.npmjs.org/art-template/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "art-template",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/art-template",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "asn1js",
+        "version": "4.1.0",
+        "license": "BSD-3-Clause",
+        "repository": "https://github.com/PeculiarVentures/ASN1.js",
+        "sourceUrl": "https://registry.npmjs.org/asn1js/latest",
+        "status": "observed"
+      },
+      "category": "crypto",
+      "ohpmCandidates": [
+        {
+          "name": "asn1js",
+          "version": "3.0.6",
+          "license": "BSD-3-Clause",
+          "repository": "git://github.com/PeculiarVentures/asn1.js",
+          "publishTime": "2025-05-14T07:45:05.225Z",
+          "downloads": 328,
+          "likes": 1,
+          "popularity": 33,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/asn1js",
+          "status": "observed"
+        },
+        {
+          "name": "@ohos/asn1js",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fasn1js",
+          "status": "not-found"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "async",
         "version": "3.2.6",
         "license": "MIT",
@@ -597,6 +1353,34 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/async",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "async-retry",
+        "version": "1.3.3",
+        "license": "MIT",
+        "repository": "https://github.com/vercel/async-retry",
+        "sourceUrl": "https://registry.npmjs.org/async-retry/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "async-retry",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/async-retry",
           "status": "not-found"
         }
       ],
@@ -661,9 +1445,9 @@
           "license": "MIT",
           "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_axios",
           "publishTime": "2026-08-26T10:03:18.589Z",
-          "downloads": 232380,
+          "downloads": 232387,
           "likes": 335,
-          "popularity": 10815,
+          "popularity": 10822,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Faxios",
           "status": "observed"
         },
@@ -793,9 +1577,9 @@
           "license": "MIT",
           "repository": "git://github.com/beatgammit/base64-js",
           "publishTime": "2023-04-20T02:34:05.286Z",
-          "downloads": 55787,
+          "downloads": 55789,
           "likes": 0,
-          "popularity": 2104,
+          "popularity": 2106,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/base64-js",
           "status": "observed"
         }
@@ -965,14 +1749,42 @@
           "license": "MIT",
           "repository": "https://github.com/MikeMcl/bignumber.js",
           "publishTime": "2025-05-14T07:47:14.968Z",
-          "downloads": 110358,
+          "downloads": 110366,
           "likes": 2,
-          "popularity": 5804,
+          "popularity": 5812,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/bignumber.js",
           "status": "observed"
         }
       ],
       "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "blakejs",
+        "version": "1.2.1",
+        "license": "MIT",
+        "repository": "https://github.com/dcposch/blakejs",
+        "sourceUrl": "https://registry.npmjs.org/blakejs/latest",
+        "status": "observed"
+      },
+      "category": "crypto",
+      "ohpmCandidates": [
+        {
+          "name": "blakejs",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/blakejs",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -1053,6 +1865,46 @@
         }
       ],
       "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "box2d",
+        "version": "1.0.0",
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/box2d/latest",
+        "status": "observed"
+      },
+      "category": "ui-media",
+      "ohpmCandidates": [
+        {
+          "name": "box2d",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/box2d",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/box2d",
+          "version": "2.0.2",
+          "license": "MIT",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/box2d",
+          "publishTime": "2025-08-20T02:46:34.587Z",
+          "downloads": 772,
+          "likes": 1,
+          "popularity": 86,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fbox2d",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -1205,9 +2057,9 @@
           "license": "MIT",
           "repository": "git://github.com/feross/buffer",
           "publishTime": "2023-09-23T01:30:11.181Z",
-          "downloads": 21178,
+          "downloads": 21180,
           "likes": 0,
-          "popularity": 1996,
+          "popularity": 1998,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/buffer",
           "status": "observed"
         }
@@ -1405,9 +2257,9 @@
           "license": "Apache License 2.0",
           "repository": "https://gitcode.com/openharmony-tpc/ohos_mpchart",
           "publishTime": "2026-10-26T02:19:51.392Z",
-          "downloads": 66220,
+          "downloads": 66226,
           "likes": 51,
-          "popularity": 3620,
+          "popularity": 3626,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fmpchart",
           "status": "observed"
         },
@@ -1617,9 +2469,9 @@
           "license": "MIT",
           "repository": "https://github.com/typestack/class-transformer",
           "publishTime": "2024-06-14T03:19:32.276Z",
-          "downloads": 72969,
+          "downloads": 72973,
           "likes": 6,
-          "popularity": 2744,
+          "popularity": 2748,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/class-transformer",
           "status": "observed"
         }
@@ -2070,6 +2922,46 @@
     },
     {
       "npm": {
+        "name": "compressing",
+        "version": "2.1.6",
+        "license": "MIT",
+        "repository": "https://github.com/node-modules/compressing",
+        "sourceUrl": "https://registry.npmjs.org/compressing/latest",
+        "status": "observed"
+      },
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        {
+          "name": "compressing",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/compressing",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/compressing",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fcompressing",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "compression",
         "version": "1.8.2",
         "license": "MIT",
@@ -2101,6 +2993,114 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/compression",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "consola",
+        "version": "3.4.2",
+        "license": "MIT",
+        "repository": "https://github.com/unjs/consola",
+        "sourceUrl": "https://registry.npmjs.org/consola/latest",
+        "status": "observed"
+      },
+      "category": "logging-node",
+      "ohpmCandidates": [
+        {
+          "name": "consola",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/consola",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "content-type",
+        "version": "3.1.1",
+        "license": "MIT",
+        "repository": "https://github.com/jshttp/content-type",
+        "sourceUrl": "https://registry.npmjs.org/content-type/latest",
+        "status": "observed"
+      },
+      "category": "http",
+      "ohpmCandidates": [
+        {
+          "name": "content-type",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/content-type",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/content-type",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fcontent-type",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "cookie",
+        "version": "2.0.2",
+        "license": "MIT",
+        "repository": "https://github.com/jshttp/cookie",
+        "sourceUrl": "https://registry.npmjs.org/cookie/latest",
+        "status": "observed"
+      },
+      "category": "http",
+      "ohpmCandidates": [
+        {
+          "name": "cookie",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/cookie",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/cookie",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fcookie",
           "status": "not-found"
         }
       ],
@@ -2190,6 +3190,46 @@
     },
     {
       "npm": {
+        "name": "crc",
+        "version": "4.3.2",
+        "license": "MIT",
+        "repository": "https://github.com/alexgorbatchev/crc",
+        "sourceUrl": "https://registry.npmjs.org/crc/latest",
+        "status": "observed"
+      },
+      "category": "crypto",
+      "ohpmCandidates": [
+        {
+          "name": "crc",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/crc",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/crc",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fcrc",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "crc-32",
         "version": "1.2.2",
         "license": "Apache-2.0",
@@ -2221,6 +3261,34 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/crc-32",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "cron",
+        "version": "5.0.0",
+        "license": "MIT",
+        "repository": "https://github.com/kelektiv/node-cron",
+        "sourceUrl": "https://registry.npmjs.org/cron/latest",
+        "status": "observed"
+      },
+      "category": "date-time",
+      "ohpmCandidates": [
+        {
+          "name": "cron",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/cron",
           "status": "not-found"
         }
       ],
@@ -2365,9 +3433,9 @@
           "license": "MIT",
           "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_crypto_js",
           "publishTime": "2026-07-28T03:20:37.963Z",
-          "downloads": 264119,
+          "downloads": 264138,
           "likes": 27,
-          "popularity": 10272,
+          "popularity": 10291,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fcrypto-js",
           "status": "observed"
         },
@@ -2385,6 +3453,62 @@
         }
       ],
       "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "crypto-random-string",
+        "version": "6.0.0",
+        "license": "MIT",
+        "repository": "https://github.com/sindresorhus/crypto-random-string",
+        "sourceUrl": "https://registry.npmjs.org/crypto-random-string/latest",
+        "status": "observed"
+      },
+      "category": "crypto",
+      "ohpmCandidates": [
+        {
+          "name": "crypto-random-string",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/crypto-random-string",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "css-select",
+        "version": "7.0.0",
+        "license": "BSD-2-Clause",
+        "repository": "git://github.com/fb55/css-select",
+        "sourceUrl": "https://registry.npmjs.org/css-select/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "css-select",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/css-select",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -2670,6 +3794,34 @@
     },
     {
       "npm": {
+        "name": "date-fns-tz",
+        "version": "3.2.0",
+        "license": "MIT",
+        "repository": "https://github.com/marnusw/date-fns-tz",
+        "sourceUrl": "https://registry.npmjs.org/date-fns-tz/latest",
+        "status": "observed"
+      },
+      "category": "date-time",
+      "ohpmCandidates": [
+        {
+          "name": "date-fns-tz",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/date-fns-tz",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "dayjs",
         "version": "1.11.23",
         "license": "MIT",
@@ -2697,9 +3849,9 @@
           "license": "MIT",
           "repository": "https://github.com/iamkun/dayjs",
           "publishTime": "2024-09-05T07:58:26.922Z",
-          "downloads": 89459,
+          "downloads": 89463,
           "likes": 10,
-          "popularity": 3381,
+          "popularity": 3385,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/dayjs",
           "status": "observed"
         }
@@ -2882,6 +4034,34 @@
     },
     {
       "npm": {
+        "name": "delay",
+        "version": "7.0.0",
+        "license": "MIT",
+        "repository": "https://github.com/sindresorhus/delay",
+        "sourceUrl": "https://registry.npmjs.org/delay/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "delay",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/delay",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "dexie",
         "version": "4.4.7",
         "license": "Apache-2.0",
@@ -3002,6 +4182,34 @@
     },
     {
       "npm": {
+        "name": "domhandler",
+        "version": "6.0.1",
+        "license": "BSD-2-Clause",
+        "repository": "git://github.com/fb55/domhandler",
+        "sourceUrl": "https://registry.npmjs.org/domhandler/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "domhandler",
+          "version": "6.0.0",
+          "license": "BSD-2-Clause",
+          "repository": "git://github.com/fb55/domhandler",
+          "publishTime": "2026-11-16T08:48:43.938Z",
+          "downloads": 4254,
+          "likes": 0,
+          "popularity": 391,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/domhandler",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "dompurify",
         "version": "3.5.1",
         "license": "(MPL-2.0 OR Apache-2.0)",
@@ -3037,6 +4245,34 @@
         }
       ],
       "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "domutils",
+        "version": "4.1.2",
+        "license": "BSD-2-Clause",
+        "repository": "git://github.com/fb55/domutils",
+        "sourceUrl": "https://registry.npmjs.org/domutils/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "domutils",
+          "version": "4.0.2",
+          "license": "BSD-2-Clause",
+          "repository": "git://github.com/fb55/domutils",
+          "publishTime": "2026-11-17T03:51:13.798Z",
+          "downloads": 5366,
+          "likes": 0,
+          "popularity": 516,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/domutils",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -3197,6 +4433,86 @@
         }
       ],
       "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "entities",
+        "version": "9.0.0",
+        "license": "BSD-2-Clause",
+        "repository": "https://github.com/fb55/entities",
+        "sourceUrl": "https://registry.npmjs.org/entities/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "entities",
+          "version": "8.0.0",
+          "license": "BSD-2-Clause",
+          "repository": "https://github.com/fb55/entities",
+          "publishTime": "2026-11-16T08:49:30.023Z",
+          "downloads": 8588,
+          "likes": 0,
+          "popularity": 836,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/entities",
+          "status": "observed"
+        },
+        {
+          "name": "@ohos/entities",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fentities",
+          "status": "not-found"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "epubjs",
+        "version": "0.3.93",
+        "license": "BSD-2-Clause",
+        "repository": "https://github.com/futurepress/epub.js",
+        "sourceUrl": "https://registry.npmjs.org/epubjs/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "epubjs",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/epubjs",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/epublib",
+          "version": "2.0.5",
+          "license": "LGPL-3.0",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/epublib",
+          "publishTime": "2025-04-02T09:17:20.436Z",
+          "downloads": 1013,
+          "likes": 1,
+          "popularity": 50,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fepublib",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -3442,6 +4758,46 @@
     },
     {
       "npm": {
+        "name": "eventsource",
+        "version": "5.1.7",
+        "license": "MIT",
+        "repository": "git://git@github.com/EventSource/eventsource",
+        "sourceUrl": "https://registry.npmjs.org/eventsource/latest",
+        "status": "observed"
+      },
+      "category": "http",
+      "ohpmCandidates": [
+        {
+          "name": "eventsource",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/eventsource",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/eventsource",
+          "version": "2.0.6",
+          "license": "MIT",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/eventsource",
+          "publishTime": "2026-07-28T03:17:04.982Z",
+          "downloads": 1827,
+          "likes": 0,
+          "popularity": 177,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Feventsource",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "express",
         "version": "5.3.0",
         "license": "MIT",
@@ -3642,6 +4998,62 @@
     },
     {
       "npm": {
+        "name": "fast-json-stable-stringify",
+        "version": "2.1.0",
+        "license": "MIT",
+        "repository": "git://github.com/epoberezkin/fast-json-stable-stringify",
+        "sourceUrl": "https://registry.npmjs.org/fast-json-stable-stringify/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "fast-json-stable-stringify",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/fast-json-stable-stringify",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "fast-sha256",
+        "version": "1.3.0",
+        "license": "Unlicense",
+        "repository": "https://github.com/dchest/fast-sha256-js",
+        "sourceUrl": "https://registry.npmjs.org/fast-sha256/latest",
+        "status": "observed"
+      },
+      "category": "crypto",
+      "ohpmCandidates": [
+        {
+          "name": "fast-sha256",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/fast-sha256",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "fast-xml-builder",
         "version": "1.3.2",
         "license": "MIT",
@@ -3829,11 +5241,63 @@
           "license": "MIT",
           "repository": null,
           "publishTime": "2025-03-26T07:12:08.058Z",
-          "downloads": 5999,
+          "downloads": 6000,
           "likes": 0,
-          "popularity": 433,
+          "popularity": 434,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/fflate",
           "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "flatbuffers",
+        "version": "25.9.23",
+        "license": "Apache-2.0",
+        "repository": "https://github.com/google/flatbuffers",
+        "sourceUrl": "https://registry.npmjs.org/flatbuffers/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "flatbuffers",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/flatbuffers",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/flatbuffers",
+          "version": "1.0.1",
+          "license": "Apache-2.0",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/ohos_flatbuffers",
+          "publishTime": "2025-04-10T06:50:00.823Z",
+          "downloads": 480,
+          "likes": 0,
+          "popularity": 51,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fflatbuffers",
+          "status": "observed"
+        },
+        {
+          "name": "@ohos/ohos_flatbuffers",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fohos_flatbuffers",
+          "status": "not-found"
         }
       ],
       "classification": "ohpm-release-candidate",
@@ -4442,6 +5906,34 @@
     },
     {
       "npm": {
+        "name": "he",
+        "version": "2.0.0",
+        "license": "MIT",
+        "repository": "https://github.com/mathiasbynens/he",
+        "sourceUrl": "https://registry.npmjs.org/he/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "he",
+          "version": "1.2.0",
+          "license": "MIT",
+          "repository": "https://github.com/mathiasbynens/he",
+          "publishTime": "2023-06-19T06:05:55.633Z",
+          "downloads": 4501,
+          "likes": 0,
+          "popularity": 406,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/he",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "helmet",
         "version": "9.0.0",
         "license": "MIT",
@@ -4642,6 +6134,34 @@
     },
     {
       "npm": {
+        "name": "humanize-duration",
+        "version": "3.36.1",
+        "license": "Unlicense",
+        "repository": "https://github.com/EvanHahn/HumanizeDuration.js",
+        "sourceUrl": "https://registry.npmjs.org/humanize-duration/latest",
+        "status": "observed"
+      },
+      "category": "date-time",
+      "ohpmCandidates": [
+        {
+          "name": "humanize-duration",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/humanize-duration",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "i18next",
         "version": "27.2.15",
         "license": "MIT",
@@ -4789,9 +6309,9 @@
           "license": "BSD-3-Clause",
           "repository": "git://github.com/feross/ieee754",
           "publishTime": "2023-10-30T03:00:49.912Z",
-          "downloads": 21194,
+          "downloads": 21196,
           "likes": 0,
-          "popularity": 2008,
+          "popularity": 2010,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/ieee754",
           "status": "observed"
         }
@@ -4922,6 +6442,34 @@
     },
     {
       "npm": {
+        "name": "invariant",
+        "version": "2.2.4",
+        "license": "MIT",
+        "repository": "https://github.com/zertosh/invariant",
+        "sourceUrl": "https://registry.npmjs.org/invariant/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "invariant",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/invariant",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "inversify",
         "version": "8.3.1",
         "license": "MIT",
@@ -4949,9 +6497,9 @@
           "license": "MIT",
           "repository": "https://github.com/inversify/InversifyJS",
           "publishTime": "2025-07-18T11:30:23.137Z",
-          "downloads": 16072,
+          "downloads": 16076,
           "likes": 2,
-          "popularity": 849,
+          "popularity": 853,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/inversify",
           "status": "observed"
         }
@@ -5074,6 +6622,34 @@
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fis-plain-object",
           "status": "not-found"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "is-url",
+        "version": "1.2.4",
+        "license": "MIT",
+        "repository": "https://github.com/segmentio/is-url",
+        "sourceUrl": "https://registry.npmjs.org/is-url/latest",
+        "status": "observed"
+      },
+      "category": "http",
+      "ohpmCandidates": [
+        {
+          "name": "is-url",
+          "version": "0.0.1",
+          "license": "MIT",
+          "repository": "https://gitee.com/ArkTSCentralRepository/is-url",
+          "publishTime": "2026-07-13T01:58:01.850Z",
+          "downloads": 30,
+          "likes": 0,
+          "popularity": 19,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/is-url",
+          "status": "observed"
         }
       ],
       "classification": "ohpm-release-candidate",
@@ -5242,6 +6818,34 @@
     },
     {
       "npm": {
+        "name": "jotai",
+        "version": "3.1.0",
+        "license": "MIT",
+        "repository": "https://github.com/pmndrs/jotai",
+        "sourceUrl": "https://registry.npmjs.org/jotai/latest",
+        "status": "observed"
+      },
+      "category": "state-framework",
+      "ohpmCandidates": [
+        {
+          "name": "jotai",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/jotai",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "js-base64",
         "version": "3.9.10",
         "license": "BSD-3-Clause",
@@ -5269,9 +6873,9 @@
           "license": "Apache License 2.0",
           "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_base64",
           "publishTime": "2026-10-27T02:46:12.876Z",
-          "downloads": 12747,
+          "downloads": 12749,
           "likes": 0,
-          "popularity": 746,
+          "popularity": 748,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fbase64",
           "status": "observed"
         },
@@ -5695,7 +7299,7 @@
     {
       "npm": {
         "name": "js-yaml",
-        "version": "5.6.0",
+        "version": "5.6.1",
         "license": "MIT",
         "repository": "https://github.com/nodeca/js-yaml",
         "sourceUrl": "https://registry.npmjs.org/js-yaml/latest",
@@ -5841,14 +7445,42 @@
           "license": "MIT",
           "repository": "git@github.com:sidorares/json-bigint",
           "publishTime": "2023-12-29T07:40:39.175Z",
-          "downloads": 53582,
+          "downloads": 53585,
           "likes": 2,
-          "popularity": 2418,
+          "popularity": 2421,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/json-bigint",
           "status": "observed"
         }
       ],
       "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "json-schema",
+        "version": "0.4.0",
+        "license": "(AFL-2.1 OR BSD-3-Clause)",
+        "repository": "ssh://git@github.com/kriszyp/json-schema",
+        "sourceUrl": "https://registry.npmjs.org/json-schema/latest",
+        "status": "observed"
+      },
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        {
+          "name": "json-schema",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/json-schema",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -6014,6 +7646,34 @@
     },
     {
       "npm": {
+        "name": "jsonpointer",
+        "version": "5.0.1",
+        "license": "MIT",
+        "repository": "https://github.com/janl/node-jsonpointer",
+        "sourceUrl": "https://registry.npmjs.org/jsonpointer/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "jsonpointer",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/jsonpointer",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "jsonschema",
         "version": "1.5.0",
         "license": "MIT",
@@ -6069,9 +7729,9 @@
           "license": "The MIT License",
           "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_jsonwebtoken",
           "publishTime": "2026-10-26T08:54:05.644Z",
-          "downloads": 10696,
+          "downloads": 10697,
           "likes": 1,
-          "popularity": 933,
+          "popularity": 934,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fjsonwebtoken",
           "status": "observed"
         },
@@ -6174,6 +7834,74 @@
     },
     {
       "npm": {
+        "name": "jszip-utils",
+        "version": "0.1.0",
+        "license": "(MIT OR GPL-3.0)",
+        "repository": "https://github.com/Stuk/jszip-utils",
+        "sourceUrl": "https://registry.npmjs.org/jszip-utils/latest",
+        "status": "observed"
+      },
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        {
+          "name": "jszip-utils",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/jszip-utils",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "jwks-rsa",
+        "version": "4.1.0",
+        "license": "MIT",
+        "repository": "https://github.com/auth0/node-jwks-rsa",
+        "sourceUrl": "https://registry.npmjs.org/jwks-rsa/latest",
+        "status": "observed"
+      },
+      "category": "crypto",
+      "ohpmCandidates": [
+        {
+          "name": "jwks-rsa",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/jwks-rsa",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/jwks-rsa",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fjwks-rsa",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "jwt-decode",
         "version": "4.0.0",
         "license": "MIT",
@@ -6226,6 +7954,46 @@
     },
     {
       "npm": {
+        "name": "jwt-simple",
+        "version": "0.6.1",
+        "license": "MIT",
+        "repository": "ssh://git@github.com/hokaccha/node-jwt-simple",
+        "sourceUrl": "https://registry.npmjs.org/jwt-simple/latest",
+        "status": "observed"
+      },
+      "category": "crypto",
+      "ohpmCandidates": [
+        {
+          "name": "jwt-simple",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/jwt-simple",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/jwt-simple",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fjwt-simple",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "kind-of",
         "version": "6.0.3",
         "license": "MIT",
@@ -6257,6 +8025,62 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fkind-of",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "klasa",
+        "version": "0.5.0",
+        "license": "MIT",
+        "repository": "https://github.com/dirigeants/klasa",
+        "sourceUrl": "https://registry.npmjs.org/klasa/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "klasa",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/klasa",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "kleur",
+        "version": "4.1.5",
+        "license": "MIT",
+        "repository": "https://github.com/lukeed/kleur",
+        "sourceUrl": "https://registry.npmjs.org/kleur/latest",
+        "status": "observed"
+      },
+      "category": "logging-node",
+      "ohpmCandidates": [
+        {
+          "name": "kleur",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/kleur",
           "status": "not-found"
         }
       ],
@@ -6493,9 +8317,9 @@
           "license": "MIT",
           "repository": null,
           "publishTime": "2023-09-23T01:48:22.000Z",
-          "downloads": 28935,
+          "downloads": 28939,
           "likes": 1,
-          "popularity": 1725,
+          "popularity": 1729,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/lodash",
           "status": "observed"
         }
@@ -6878,6 +8702,34 @@
     },
     {
       "npm": {
+        "name": "loglevel",
+        "version": "1.9.2",
+        "license": "MIT",
+        "repository": "git://github.com/pimterry/loglevel",
+        "sourceUrl": "https://registry.npmjs.org/loglevel/latest",
+        "status": "observed"
+      },
+      "category": "logging-node",
+      "ohpmCandidates": [
+        {
+          "name": "loglevel",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/loglevel",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "lottie-web",
         "version": "5.13.0",
         "license": "MIT",
@@ -6893,9 +8745,9 @@
           "license": "MIT",
           "repository": "https://gitcode.com/CPF-ApplicationTPC/lottieArkTS",
           "publishTime": "2026-10-26T02:22:03.372Z",
-          "downloads": 388763,
+          "downloads": 388789,
           "likes": 56,
-          "popularity": 22861,
+          "popularity": 22887,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Flottie",
           "status": "observed"
         },
@@ -7410,6 +9262,74 @@
     },
     {
       "npm": {
+        "name": "mem",
+        "version": "10.0.0",
+        "license": "MIT",
+        "repository": "https://github.com/sindresorhus/mem",
+        "sourceUrl": "https://registry.npmjs.org/mem/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "mem",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/mem",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "mime",
+        "version": "4.1.2",
+        "license": "MIT",
+        "repository": "https://github.com/broofa/mime",
+        "sourceUrl": "https://registry.npmjs.org/mime/latest",
+        "status": "observed"
+      },
+      "category": "http",
+      "ohpmCandidates": [
+        {
+          "name": "mime",
+          "version": "4.0.7",
+          "license": "MIT",
+          "repository": "https://github.com/broofa/mime",
+          "publishTime": "2025-05-16T07:41:01.892Z",
+          "downloads": 26989,
+          "likes": 0,
+          "popularity": 3000,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/mime",
+          "status": "observed"
+        },
+        {
+          "name": "@ohos/mime",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fmime",
+          "status": "not-found"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "mime-types",
         "version": "3.0.2",
         "license": "MIT",
@@ -7573,6 +9493,34 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/mitt",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "mnemonist",
+        "version": "0.40.8",
+        "license": "MIT",
+        "repository": "https://github.com/yomguithereal/mnemonist",
+        "sourceUrl": "https://registry.npmjs.org/mnemonist/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "mnemonist",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/mnemonist",
           "status": "not-found"
         }
       ],
@@ -7757,9 +9705,9 @@
           "license": "EPL-2.0",
           "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_mqtt",
           "publishTime": "2026-11-02T09:33:09.360Z",
-          "downloads": 48602,
+          "downloads": 48606,
           "likes": 31,
-          "popularity": 3870,
+          "popularity": 3874,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fmqtt",
           "status": "observed"
         },
@@ -7817,6 +9765,58 @@
         }
       ],
       "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "msgpack-lite",
+        "version": "0.2.4",
+        "license": "MIT",
+        "repository": "https://github.com/kawanet/msgpack-lite",
+        "sourceUrl": "https://registry.npmjs.org/msgpack-lite/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "msgpack-lite",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/msgpack-lite",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/msgpack",
+          "version": "1.0.2",
+          "license": "ISC License",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/ohos_msgpack",
+          "publishTime": "2026-06-11T08:25:50.555Z",
+          "downloads": 2383,
+          "likes": 0,
+          "popularity": 81,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fmsgpack",
+          "status": "observed"
+        },
+        {
+          "name": "@ohos/ohos_msgpack",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fohos_msgpack",
+          "status": "not-found"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -7982,6 +9982,90 @@
     },
     {
       "npm": {
+        "name": "nacl-fast",
+        "version": "0.1.0",
+        "license": "Unlicense",
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/nacl-fast/latest",
+        "status": "observed"
+      },
+      "category": "crypto",
+      "ohpmCandidates": [
+        {
+          "name": "nacl-fast",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/nacl-fast",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "nanocolors",
+        "version": "0.2.13",
+        "license": "MIT",
+        "repository": "https://github.com/ai/nanocolors",
+        "sourceUrl": "https://registry.npmjs.org/nanocolors/latest",
+        "status": "observed"
+      },
+      "category": "logging-node",
+      "ohpmCandidates": [
+        {
+          "name": "nanocolors",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/nanocolors",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "nanoevents",
+        "version": "10.0.0",
+        "license": "MIT",
+        "repository": "https://github.com/ai/nanoevents",
+        "sourceUrl": "https://registry.npmjs.org/nanoevents/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "nanoevents",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/nanoevents",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "nanoid",
         "version": "6.0.2",
         "license": "MIT",
@@ -8022,6 +10106,114 @@
     },
     {
       "npm": {
+        "name": "nanostores",
+        "version": "1.5.5",
+        "license": "MIT",
+        "repository": "https://github.com/nanostores/nanostores",
+        "sourceUrl": "https://registry.npmjs.org/nanostores/latest",
+        "status": "observed"
+      },
+      "category": "state-framework",
+      "ohpmCandidates": [
+        {
+          "name": "nanostores",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/nanostores",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "node-asn1",
+        "version": null,
+        "license": null,
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/node-asn1/latest",
+        "status": "not-found"
+      },
+      "category": "crypto",
+      "ohpmCandidates": [
+        {
+          "name": "asn1",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/asn1",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/asn1",
+          "version": "1.0.1",
+          "license": "MIT",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/asn1Demo",
+          "publishTime": "2025-08-19T05:09:16.909Z",
+          "downloads": 535,
+          "likes": 1,
+          "popularity": 29,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fasn1",
+          "status": "observed"
+        },
+        {
+          "name": "node-asn1",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/node-asn1",
+          "status": "not-found"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "node-cron",
+        "version": "4.6.0",
+        "license": "ISC",
+        "repository": "https://github.com/node-cron/node-cron",
+        "sourceUrl": "https://registry.npmjs.org/node-cron/latest",
+        "status": "observed"
+      },
+      "category": "date-time",
+      "ohpmCandidates": [
+        {
+          "name": "node-cron",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/node-cron",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "node-fetch",
         "version": "3.3.2",
         "license": "MIT",
@@ -8049,9 +10241,9 @@
           "license": "MIT",
           "repository": "https://gitcode.com/CPF-ApplicationTPC/ohos_axios",
           "publishTime": "2026-08-26T10:03:18.589Z",
-          "downloads": 232380,
+          "downloads": 232387,
           "likes": 335,
-          "popularity": 10815,
+          "popularity": 10822,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Faxios",
           "status": "observed"
         },
@@ -8185,6 +10377,34 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/numeral",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "nunjucks",
+        "version": "3.2.4",
+        "license": "BSD-2-Clause",
+        "repository": "https://github.com/mozilla/nunjucks",
+        "sourceUrl": "https://registry.npmjs.org/nunjucks/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "nunjucks",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/nunjucks",
           "status": "not-found"
         }
       ],
@@ -8394,6 +10614,34 @@
     },
     {
       "npm": {
+        "name": "p-all",
+        "version": "5.0.1",
+        "license": "MIT",
+        "repository": "https://github.com/sindresorhus/p-all",
+        "sourceUrl": "https://registry.npmjs.org/p-all/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "p-all",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/p-all",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "p-limit",
         "version": "7.3.3",
         "license": "MIT",
@@ -8554,6 +10802,62 @@
     },
     {
       "npm": {
+        "name": "p-series",
+        "version": "3.0.0",
+        "license": "MIT",
+        "repository": "https://github.com/sindresorhus/p-series",
+        "sourceUrl": "https://registry.npmjs.org/p-series/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "p-series",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/p-series",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "p-timeout",
+        "version": "8.1.0",
+        "license": "MIT",
+        "repository": "https://github.com/sindresorhus/p-timeout",
+        "sourceUrl": "https://registry.npmjs.org/p-timeout/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "p-timeout",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/p-timeout",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "paho-mqtt",
         "version": "1.1.0",
         "license": "EPL-1.0",
@@ -8621,9 +10925,9 @@
           "license": "(MIT AND Zlib)",
           "repository": null,
           "publishTime": "2023-04-27T03:40:07.101Z",
-          "downloads": 221559,
+          "downloads": 221570,
           "likes": 2,
-          "popularity": 3487,
+          "popularity": 3498,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/pako",
           "status": "observed"
         }
@@ -8665,6 +10969,34 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/papaparse",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "parse5",
+        "version": "8.1.1",
+        "license": "MIT",
+        "repository": "git://github.com/inikulin/parse5",
+        "sourceUrl": "https://registry.npmjs.org/parse5/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "parse5",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/parse5",
           "status": "not-found"
         }
       ],
@@ -8834,6 +11166,46 @@
     },
     {
       "npm": {
+        "name": "pdfmake",
+        "version": "0.3.16",
+        "license": "MIT",
+        "repository": "git://github.com/bpampuch/pdfmake",
+        "sourceUrl": "https://registry.npmjs.org/pdfmake/latest",
+        "status": "observed"
+      },
+      "category": "ui-media",
+      "ohpmCandidates": [
+        {
+          "name": "pdfmake",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/pdfmake",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/pdfmake",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fpdfmake",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "pg",
         "version": "8.23.1",
         "license": "MIT",
@@ -8865,6 +11237,34 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/pg",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "picocolors",
+        "version": "1.1.1",
+        "license": "ISC",
+        "repository": "https://github.com/alexeyraspopov/picocolors",
+        "sourceUrl": "https://registry.npmjs.org/picocolors/latest",
+        "status": "observed"
+      },
+      "category": "logging-node",
+      "ohpmCandidates": [
+        {
+          "name": "picocolors",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/picocolors",
           "status": "not-found"
         }
       ],
@@ -9046,6 +11446,98 @@
     },
     {
       "npm": {
+        "name": "polka",
+        "version": "0.5.2",
+        "license": "MIT",
+        "repository": "https://github.com/lukeed/polka",
+        "sourceUrl": "https://registry.npmjs.org/polka/latest",
+        "status": "observed"
+      },
+      "category": "http",
+      "ohpmCandidates": [
+        {
+          "name": "polka",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/polka",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/polka",
+          "version": "1.0.5",
+          "license": "MIT",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/ohos_polka",
+          "publishTime": "2026-07-07T02:58:48.469Z",
+          "downloads": 7048,
+          "likes": 13,
+          "popularity": 804,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fpolka",
+          "status": "observed"
+        },
+        {
+          "name": "@ohos/ohos_polka",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fohos_polka",
+          "status": "not-found"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "postcss",
+        "version": "8.5.35",
+        "license": "MIT",
+        "repository": "https://github.com/postcss/postcss",
+        "sourceUrl": "https://registry.npmjs.org/postcss/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "postcss",
+          "version": "8.5.3",
+          "license": "MIT",
+          "repository": null,
+          "publishTime": "2025-06-03T02:15:39.892Z",
+          "downloads": 104,
+          "likes": 0,
+          "popularity": 49,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/postcss",
+          "status": "observed"
+        },
+        {
+          "name": "@ohos/postcss",
+          "version": "1.0.2",
+          "license": "MIT",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/postcss",
+          "publishTime": "2025-04-07T09:00:55.589Z",
+          "downloads": 1937,
+          "likes": 0,
+          "popularity": 128,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fpostcss",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "preact",
         "version": "11.3.0",
         "license": "MIT",
@@ -9077,6 +11569,34 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/preact",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "pretty-ms",
+        "version": "10.0.0",
+        "license": "MIT",
+        "repository": "https://github.com/sindresorhus/pretty-ms",
+        "sourceUrl": "https://registry.npmjs.org/pretty-ms/latest",
+        "status": "observed"
+      },
+      "category": "date-time",
+      "ohpmCandidates": [
+        {
+          "name": "pretty-ms",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/pretty-ms",
           "status": "not-found"
         }
       ],
@@ -9141,9 +11661,9 @@
           "license": "BSD 3-Clause",
           "repository": "https://gitcode.com/CPF-ApplicationTPC/protobuf",
           "publishTime": "2026-07-29T00:42:14.878Z",
-          "downloads": 74416,
+          "downloads": 74418,
           "likes": 3,
-          "popularity": 4964,
+          "popularity": 4966,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fprotobufjs",
           "status": "observed"
         },
@@ -9161,6 +11681,34 @@
         }
       ],
       "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "pug",
+        "version": "3.0.4",
+        "license": "MIT",
+        "repository": "https://github.com/pugjs/pug.git#master",
+        "sourceUrl": "https://registry.npmjs.org/pug/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "pug",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/pug",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -9197,6 +11745,46 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/qrcode",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "qrcode-generator",
+        "version": "2.0.4",
+        "license": "MIT",
+        "repository": "https://github.com/kazuhikoarase/qrcode-generator",
+        "sourceUrl": "https://registry.npmjs.org/qrcode-generator/latest",
+        "status": "observed"
+      },
+      "category": "ui-media",
+      "ohpmCandidates": [
+        {
+          "name": "qrcode-generator",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/qrcode-generator",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/qrcode",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fqrcode",
           "status": "not-found"
         }
       ],
@@ -9321,6 +11909,34 @@
         }
       ],
       "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "quick-lru",
+        "version": "8.0.0",
+        "license": "MIT",
+        "repository": "https://github.com/sindresorhus/quick-lru",
+        "sourceUrl": "https://registry.npmjs.org/quick-lru/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "quick-lru",
+          "version": "0.0.1",
+          "license": "MIT",
+          "repository": "https://gitee.com/ArkTSCentralRepository/quick-lru",
+          "publishTime": "2026-07-14T00:59:29.185Z",
+          "downloads": 38,
+          "likes": 0,
+          "popularity": 22,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/quick-lru",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -9526,6 +12142,34 @@
     },
     {
       "npm": {
+        "name": "redux-toolkit",
+        "version": "1.1.2",
+        "license": null,
+        "repository": "https://github.com/yeatszhang/redux-toolkit",
+        "sourceUrl": "https://registry.npmjs.org/redux-toolkit/latest",
+        "status": "observed"
+      },
+      "category": "state-framework",
+      "ohpmCandidates": [
+        {
+          "name": "redux-toolkit",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/redux-toolkit",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "reflect-metadata",
         "version": "0.2.2",
         "license": "Apache-2.0",
@@ -9553,9 +12197,9 @@
           "license": "Apache-2.0",
           "repository": "https://github.com/rbuckton/reflect-metadata",
           "publishTime": "2025-05-14T03:31:46.405Z",
-          "downloads": 116378,
+          "downloads": 116385,
           "likes": 4,
-          "popularity": 4517,
+          "popularity": 4524,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/reflect-metadata",
           "status": "observed"
         }
@@ -9637,6 +12281,34 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fremark-parse",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "retry",
+        "version": "0.13.1",
+        "license": "MIT",
+        "repository": "git://github.com/tim-kos/node-retry",
+        "sourceUrl": "https://registry.npmjs.org/retry/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "retry",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/retry",
           "status": "not-found"
         }
       ],
@@ -9833,9 +12505,9 @@
           "license": "Apache-2.0",
           "repository": "https://github.com/reactivex/rxjs",
           "publishTime": "2025-05-14T03:32:59.104Z",
-          "downloads": 48717,
+          "downloads": 48721,
           "likes": 3,
-          "popularity": 3296,
+          "popularity": 3300,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/rxjs",
           "status": "observed"
         }
@@ -9953,9 +12625,9 @@
           "license": "ISC License",
           "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/protobuf_format/sax",
           "publishTime": "2025-05-14T07:47:19.443Z",
-          "downloads": 25106,
+          "downloads": 25109,
           "likes": 0,
-          "popularity": 2773,
+          "popularity": 2776,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fsax",
           "status": "observed"
         }
@@ -10381,9 +13053,9 @@
           "license": "MIT",
           "repository": null,
           "publishTime": "2023-04-27T03:40:33.477Z",
-          "downloads": 12400,
+          "downloads": 12403,
           "likes": 0,
-          "popularity": 1469,
+          "popularity": 1472,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/snappyjs",
           "status": "observed"
         },
@@ -10433,9 +13105,9 @@
           "license": "MIT License",
           "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/socketio",
           "publishTime": "2026-08-17T06:18:07.242Z",
-          "downloads": 4016,
+          "downloads": 4017,
           "likes": 4,
-          "popularity": 227,
+          "popularity": 228,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fsocketio",
           "status": "observed"
         },
@@ -10453,6 +13125,34 @@
         }
       ],
       "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "spacetime",
+        "version": "7.19.0",
+        "license": "Apache-2.0",
+        "repository": "https://github.com/spencermountain/spacetime",
+        "sourceUrl": "https://registry.npmjs.org/spacetime/latest",
+        "status": "observed"
+      },
+      "category": "date-time",
+      "ohpmCandidates": [
+        {
+          "name": "spacetime",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/spacetime",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -10501,10 +13201,10 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/spark-md5",
-          "status": "error:timeout"
+          "status": "not-found"
         }
       ],
-      "classification": "lookup-error",
+      "classification": "no-same-name-ohpm-observed",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -10937,9 +13637,9 @@
           "license": "(Unlicense OR Apache-2.0)",
           "repository": "https://github.com/inexorabletash/text-encoding",
           "publishTime": "2023-04-27T03:40:43.861Z",
-          "downloads": 10495,
+          "downloads": 10496,
           "likes": 0,
-          "popularity": 1100,
+          "popularity": 1101,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/text-encoding",
           "status": "observed"
         }
@@ -11070,6 +13770,62 @@
     },
     {
       "npm": {
+        "name": "tiny-inflate",
+        "version": "1.0.3",
+        "license": "MIT",
+        "repository": "git://github.com/devongovett/tiny-inflate",
+        "sourceUrl": "https://registry.npmjs.org/tiny-inflate/latest",
+        "status": "observed"
+      },
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        {
+          "name": "tiny-inflate",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/tiny-inflate",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "tiny-invariant",
+        "version": "1.3.3",
+        "license": "MIT",
+        "repository": "https://github.com/alexreardon/tiny-invariant",
+        "sourceUrl": "https://registry.npmjs.org/tiny-invariant/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "tiny-invariant",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/tiny-invariant",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "tiny-pinyin",
         "version": "1.3.2",
         "license": "MIT",
@@ -11101,6 +13857,34 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Ftiny-pinyin",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "tiny-warning",
+        "version": "1.0.3",
+        "license": "MIT",
+        "repository": "https://github.com/alexreardon/tiny-warning",
+        "sourceUrl": "https://registry.npmjs.org/tiny-warning/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "tiny-warning",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/tiny-warning",
           "status": "not-found"
         }
       ],
@@ -11185,6 +13969,46 @@
         }
       ],
       "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "togeojson",
+        "version": "0.16.0",
+        "license": "BSD-2-Clause",
+        "repository": "git://github.com/mapbox/togeojson",
+        "sourceUrl": "https://registry.npmjs.org/togeojson/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "togeojson",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/togeojson",
+          "status": "not-found"
+        },
+        {
+          "name": "@ohos/togeojson",
+          "version": "1.0.0",
+          "license": "BSD-2-Clause License",
+          "repository": "https://gitcode.com/openharmony-tpc/openharmony_tpc_samples/tree/master/togeojson",
+          "publishTime": "2025-07-15T02:36:17.114Z",
+          "downloads": 143,
+          "likes": 1,
+          "popularity": 26,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Ftogeojson",
+          "status": "observed"
+        }
+      ],
+      "classification": "ohpm-release-candidate",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -11710,6 +14534,34 @@
     },
     {
       "npm": {
+        "name": "url-join",
+        "version": "6.0.1",
+        "license": "MIT",
+        "repository": "git://github.com/jfromaniello/url-join",
+        "sourceUrl": "https://registry.npmjs.org/url-join/latest",
+        "status": "observed"
+      },
+      "category": "http",
+      "ohpmCandidates": [
+        {
+          "name": "url-join",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/url-join",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "url-parse",
         "version": "1.5.10",
         "license": "MIT",
@@ -11737,9 +14589,9 @@
           "license": "MIT",
           "repository": "https://github.com/unshiftio/url-parse",
           "publishTime": "2023-09-23T01:00:43.912Z",
-          "downloads": 2427,
+          "downloads": 2428,
           "likes": 0,
-          "popularity": 190,
+          "popularity": 191,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/url-parse",
           "status": "observed"
         }
@@ -11830,6 +14682,34 @@
     },
     {
       "npm": {
+        "name": "uzip",
+        "version": "0.20201231.0",
+        "license": "MIT",
+        "repository": null,
+        "sourceUrl": "https://registry.npmjs.org/uzip/latest",
+        "status": "observed"
+      },
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        {
+          "name": "uzip",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/uzip",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "valibot",
         "version": "1.6.0",
         "license": "MIT",
@@ -11897,14 +14777,42 @@
           "license": "MIT",
           "repository": "https://github.com/validatorjs/validator.js",
           "publishTime": "2025-05-14T03:30:01.349Z",
-          "downloads": 26039,
+          "downloads": 26040,
           "likes": 0,
-          "popularity": 1112,
+          "popularity": 1113,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/validator",
           "status": "observed"
         }
       ],
       "classification": "ohpm-release-candidate",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "valtio",
+        "version": "2.3.2",
+        "license": "MIT",
+        "repository": "https://github.com/pmndrs/valtio",
+        "sourceUrl": "https://registry.npmjs.org/valtio/latest",
+        "status": "observed"
+      },
+      "category": "state-framework",
+      "ohpmCandidates": [
+        {
+          "name": "valtio",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/valtio",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
       "reviewState": "candidate",
       "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
     },
@@ -11981,6 +14889,34 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/vue",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "warning",
+        "version": "4.0.3",
+        "license": "MIT",
+        "repository": "https://github.com/BerkeleyTrue/warning",
+        "sourceUrl": "https://registry.npmjs.org/warning/latest",
+        "status": "observed"
+      },
+      "category": "utility",
+      "ohpmCandidates": [
+        {
+          "name": "warning",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/warning",
           "status": "not-found"
         }
       ],
@@ -12230,6 +15166,34 @@
     },
     {
       "npm": {
+        "name": "xmlbuilder2",
+        "version": "5.1.4",
+        "license": "MIT",
+        "repository": "https://github.com/oozcitak/xmlbuilder2",
+        "sourceUrl": "https://registry.npmjs.org/xmlbuilder2/latest",
+        "status": "observed"
+      },
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        {
+          "name": "xmlbuilder2",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/xmlbuilder2",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
         "name": "xmldom",
         "version": "0.6.0",
         "license": "MIT",
@@ -12337,9 +15301,9 @@
           "license": "ISC",
           "repository": null,
           "publishTime": "2025-06-26T10:02:00.188Z",
-          "downloads": 1659,
+          "downloads": 1660,
           "likes": 0,
-          "popularity": 313,
+          "popularity": 314,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/yaml",
           "status": "observed"
         }
@@ -12381,6 +15345,62 @@
           "likes": null,
           "popularity": null,
           "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/yargs",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "yauzl",
+        "version": "3.4.0",
+        "license": "MIT",
+        "repository": "https://github.com/thejoshwolfe/yauzl",
+        "sourceUrl": "https://registry.npmjs.org/yauzl/latest",
+        "status": "observed"
+      },
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        {
+          "name": "yauzl",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/yauzl",
+          "status": "not-found"
+        }
+      ],
+      "classification": "no-same-name-ohpm-observed",
+      "reviewState": "candidate",
+      "evidenceNote": "Auto-collected public registry metadata only. Does not establish API equivalence, runtime compatibility, or absence of a HarmonyOS port."
+    },
+    {
+      "npm": {
+        "name": "yazl",
+        "version": "3.3.1",
+        "license": "MIT",
+        "repository": "https://github.com/thejoshwolfe/yazl",
+        "sourceUrl": "https://registry.npmjs.org/yazl/latest",
+        "status": "observed"
+      },
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        {
+          "name": "yazl",
+          "version": null,
+          "license": null,
+          "repository": null,
+          "publishTime": null,
+          "downloads": null,
+          "likes": null,
+          "popularity": null,
+          "sourceUrl": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/yazl",
           "status": "not-found"
         }
       ],

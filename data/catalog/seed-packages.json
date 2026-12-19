@@ -2497,6 +2497,701 @@
       "ohpmCandidates": [
         "@pura/harmony-utils"
       ]
+    },
+    {
+      "npm": "amqplib",
+      "category": "http",
+      "ohpmCandidates": [
+        "amqplib",
+        "@ohos/amqplib"
+      ]
+    },
+    {
+      "npm": "eventsource",
+      "category": "http",
+      "ohpmCandidates": [
+        "eventsource",
+        "@ohos/eventsource"
+      ]
+    },
+    {
+      "npm": "jwks-rsa",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "jwks-rsa",
+        "@ohos/jwks-rsa"
+      ]
+    },
+    {
+      "npm": "flatbuffers",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "flatbuffers",
+        "@ohos/flatbuffers",
+        "@ohos/ohos_flatbuffers"
+      ]
+    },
+    {
+      "npm": "polka",
+      "category": "http",
+      "ohpmCandidates": [
+        "polka",
+        "@ohos/polka",
+        "@ohos/ohos_polka"
+      ]
+    },
+    {
+      "npm": "postcss",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "postcss",
+        "@ohos/postcss"
+      ]
+    },
+    {
+      "npm": "togeojson",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "togeojson",
+        "@ohos/togeojson"
+      ]
+    },
+    {
+      "npm": "@microsoft/signalr",
+      "category": "http",
+      "ohpmCandidates": [
+        "@ohos/signalr",
+        "signalr",
+        "@microsoft/signalr"
+      ]
+    },
+    {
+      "npm": "msgpack-lite",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "msgpack-lite",
+        "@ohos/msgpack",
+        "@ohos/ohos_msgpack"
+      ]
+    },
+    {
+      "npm": "@msgpack/msgpack",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "@msgpack/msgpack",
+        "@ohos/msgpack"
+      ]
+    },
+    {
+      "npm": "node-asn1",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "asn1",
+        "@ohos/asn1",
+        "node-asn1"
+      ]
+    },
+    {
+      "npm": "asn1js",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "asn1js",
+        "@ohos/asn1js"
+      ]
+    },
+    {
+      "npm": "box2d",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "box2d",
+        "@ohos/box2d"
+      ]
+    },
+    {
+      "npm": "pdfmake",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "pdfmake",
+        "@ohos/pdfmake"
+      ]
+    },
+    {
+      "npm": "epubjs",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "epubjs",
+        "@ohos/epublib"
+      ]
+    },
+    {
+      "npm": "qrcode-generator",
+      "category": "ui-media",
+      "ohpmCandidates": [
+        "qrcode-generator",
+        "@ohos/qrcode"
+      ]
+    },
+    {
+      "npm": "archiver",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "archiver",
+        "@ohos/archiver"
+      ]
+    },
+    {
+      "npm": "compressing",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "compressing",
+        "@ohos/compressing"
+      ]
+    },
+    {
+      "npm": "crc",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "crc",
+        "@ohos/crc"
+      ]
+    },
+    {
+      "npm": "crypto-random-string",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "crypto-random-string"
+      ]
+    },
+    {
+      "npm": "mime",
+      "category": "http",
+      "ohpmCandidates": [
+        "mime",
+        "@ohos/mime"
+      ]
+    },
+    {
+      "npm": "content-type",
+      "category": "http",
+      "ohpmCandidates": [
+        "content-type",
+        "@ohos/content-type"
+      ]
+    },
+    {
+      "npm": "cookie",
+      "category": "http",
+      "ohpmCandidates": [
+        "cookie",
+        "@ohos/cookie"
+      ]
+    },
+    {
+      "npm": "jwt-simple",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "jwt-simple",
+        "@ohos/jwt-simple"
+      ]
+    },
+    {
+      "npm": "aes-js",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "aes-js",
+        "@ohos/aes-js"
+      ]
+    },
+    {
+      "npm": "nacl-fast",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "nacl-fast"
+      ]
+    },
+    {
+      "npm": "fast-sha256",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "fast-sha256"
+      ]
+    },
+    {
+      "npm": "blakejs",
+      "category": "crypto",
+      "ohpmCandidates": [
+        "blakejs"
+      ]
+    },
+    {
+      "npm": "tiny-inflate",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "tiny-inflate"
+      ]
+    },
+    {
+      "npm": "uzip",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "uzip"
+      ]
+    },
+    {
+      "npm": "yauzl",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "yauzl"
+      ]
+    },
+    {
+      "npm": "yazl",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "yazl"
+      ]
+    },
+    {
+      "npm": "jszip-utils",
+      "category": "compression-encoding",
+      "ohpmCandidates": [
+        "jszip-utils"
+      ]
+    },
+    {
+      "npm": "nunjucks",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "nunjucks"
+      ]
+    },
+    {
+      "npm": "pug",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "pug"
+      ]
+    },
+    {
+      "npm": "art-template",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "art-template"
+      ]
+    },
+    {
+      "npm": "entities",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "entities",
+        "@ohos/entities"
+      ]
+    },
+    {
+      "npm": "he",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "he"
+      ]
+    },
+    {
+      "npm": "domhandler",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "domhandler"
+      ]
+    },
+    {
+      "npm": "domutils",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "domutils"
+      ]
+    },
+    {
+      "npm": "css-select",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "css-select"
+      ]
+    },
+    {
+      "npm": "parse5",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "parse5"
+      ]
+    },
+    {
+      "npm": "xmlbuilder2",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "xmlbuilder2"
+      ]
+    },
+    {
+      "npm": "fast-json-stable-stringify",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "fast-json-stable-stringify"
+      ]
+    },
+    {
+      "npm": "jsonpointer",
+      "category": "parsing-format",
+      "ohpmCandidates": [
+        "jsonpointer"
+      ]
+    },
+    {
+      "npm": "json-schema",
+      "category": "validation-schema",
+      "ohpmCandidates": [
+        "json-schema"
+      ]
+    },
+    {
+      "npm": "url-join",
+      "category": "http",
+      "ohpmCandidates": [
+        "url-join"
+      ]
+    },
+    {
+      "npm": "is-url",
+      "category": "http",
+      "ohpmCandidates": [
+        "is-url"
+      ]
+    },
+    {
+      "npm": "retry",
+      "category": "utility",
+      "ohpmCandidates": [
+        "retry"
+      ]
+    },
+    {
+      "npm": "async-retry",
+      "category": "utility",
+      "ohpmCandidates": [
+        "async-retry"
+      ]
+    },
+    {
+      "npm": "p-all",
+      "category": "utility",
+      "ohpmCandidates": [
+        "p-all"
+      ]
+    },
+    {
+      "npm": "p-series",
+      "category": "utility",
+      "ohpmCandidates": [
+        "p-series"
+      ]
+    },
+    {
+      "npm": "p-timeout",
+      "category": "utility",
+      "ohpmCandidates": [
+        "p-timeout"
+      ]
+    },
+    {
+      "npm": "delay",
+      "category": "utility",
+      "ohpmCandidates": [
+        "delay"
+      ]
+    },
+    {
+      "npm": "mem",
+      "category": "utility",
+      "ohpmCandidates": [
+        "mem"
+      ]
+    },
+    {
+      "npm": "quick-lru",
+      "category": "utility",
+      "ohpmCandidates": [
+        "quick-lru"
+      ]
+    },
+    {
+      "npm": "mnemonist",
+      "category": "utility",
+      "ohpmCandidates": [
+        "mnemonist"
+      ]
+    },
+    {
+      "npm": "tiny-invariant",
+      "category": "utility",
+      "ohpmCandidates": [
+        "tiny-invariant"
+      ]
+    },
+    {
+      "npm": "tiny-warning",
+      "category": "utility",
+      "ohpmCandidates": [
+        "tiny-warning"
+      ]
+    },
+    {
+      "npm": "invariant",
+      "category": "utility",
+      "ohpmCandidates": [
+        "invariant"
+      ]
+    },
+    {
+      "npm": "warning",
+      "category": "utility",
+      "ohpmCandidates": [
+        "warning"
+      ]
+    },
+    {
+      "npm": "klasa",
+      "category": "utility",
+      "ohpmCandidates": [
+        "klasa"
+      ]
+    },
+    {
+      "npm": "nanocolors",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "nanocolors"
+      ]
+    },
+    {
+      "npm": "picocolors",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "picocolors"
+      ]
+    },
+    {
+      "npm": "kleur",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "kleur"
+      ]
+    },
+    {
+      "npm": "loglevel",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "loglevel"
+      ]
+    },
+    {
+      "npm": "consola",
+      "category": "logging-node",
+      "ohpmCandidates": [
+        "consola"
+      ]
+    },
+    {
+      "npm": "nanoevents",
+      "category": "utility",
+      "ohpmCandidates": [
+        "nanoevents"
+      ]
+    },
+    {
+      "npm": "jotai",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "jotai"
+      ]
+    },
+    {
+      "npm": "valtio",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "valtio"
+      ]
+    },
+    {
+      "npm": "nanostores",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "nanostores"
+      ]
+    },
+    {
+      "npm": "redux-toolkit",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "redux-toolkit"
+      ]
+    },
+    {
+      "npm": "@reduxjs/toolkit",
+      "category": "state-framework",
+      "ohpmCandidates": [
+        "@reduxjs/toolkit"
+      ]
+    },
+    {
+      "npm": "date-fns-tz",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "date-fns-tz"
+      ]
+    },
+    {
+      "npm": "spacetime",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "spacetime"
+      ]
+    },
+    {
+      "npm": "cron",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "cron"
+      ]
+    },
+    {
+      "npm": "node-cron",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "node-cron"
+      ]
+    },
+    {
+      "npm": "pretty-ms",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "pretty-ms"
+      ]
+    },
+    {
+      "npm": "humanize-duration",
+      "category": "date-time",
+      "ohpmCandidates": [
+        "humanize-duration"
+      ]
+    },
+    {
+      "npm": "@ohos/imageknife",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/imageknife"
+      ]
+    },
+    {
+      "npm": "@ohos/httpclient",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/httpclient"
+      ]
+    },
+    {
+      "npm": "@ohos/ijkplayer",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/ijkplayer"
+      ]
+    },
+    {
+      "npm": "@ohos/videocompressor",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/videocompressor"
+      ]
+    },
+    {
+      "npm": "@ohos/zxing",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/zxing"
+      ]
+    },
+    {
+      "npm": "@ohos/retrofit",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/retrofit"
+      ]
+    },
+    {
+      "npm": "@ohos/disklrucache",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/disklrucache"
+      ]
+    },
+    {
+      "npm": "@ohos/mmkv",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/mmkv"
+      ]
+    },
+    {
+      "npm": "@ohos/svg",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/svg"
+      ]
+    },
+    {
+      "npm": "@ohos/gif-drawable",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/gif-drawable"
+      ]
+    },
+    {
+      "npm": "@ohos/gpu_transform",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/gpu_transform"
+      ]
+    },
+    {
+      "npm": "@ohos/pulltorefresh",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/pulltorefresh"
+      ]
+    },
+    {
+      "npm": "@ohos/danmakuflamemaster",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/danmakuflamemaster"
+      ]
+    },
+    {
+      "npm": "@ohos/lottie",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/lottie"
+      ]
+    },
+    {
+      "npm": "@ohos/axios",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/axios"
+      ]
+    },
+    {
+      "npm": "@ohos/crypto-js",
+      "category": "harmony-ecosystem",
+      "ohpmCandidates": [
+        "@ohos/crypto-js"
+      ]
     }
   ]
 }
