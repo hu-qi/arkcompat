@@ -8,7 +8,8 @@ export async function readLocalUtf8(
     | "API rule snapshot"
     | "knowledge snapshot"
     | "OHPM metadata capture"
-    | "report JSON",
+    | "report JSON"
+    | "catalog index",
 ) {
   let file;
   try {
