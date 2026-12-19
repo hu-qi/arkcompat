@@ -80,12 +80,19 @@ node dist/index.js scan ../my-app \
 
 | 命令 | 用途 | 常用参数 |
 | --- | --- | --- |
-| `scan` | 列出依赖和源码调用 | `--format json\|markdown\|sarif` |
+| `scan` | 列出依赖和源码调用 | `--format json\|markdown\|sarif\|summary` |
 | `api-rules` | 逐条检查 API 调用 | `--rules` |
 | `explain` | 查看清单中单条记录的依据 | `--finding-id` |
-| `assess` | 汇总清单、规则结果和候选替代库 | `--rules`、`--knowledge`、`--as-of` |
+| `assess` | 汇总清单、规则结果和候选替代库 | `--rules`、`--knowledge`、`--as-of`、`--format json\|markdown\|summary` |
+| `summarize` | 离线将既有 `report.json` 汇总为可读摘要 | `--format markdown\|json` |
 
-以上命令均需指定项目目录、`--runtime` 和 `--release`。`--api-level` 需单独传入。CLI 接受 `arkts`、`arkweb` 和 `react-native`，示例规则只覆盖前两种运行时。运行 `node dist/index.js --help` 查看完整用法。
+以上命令均需指定项目目录、`--runtime` 和 `--release`（`summarize` 仅需报告文件路径）。`--api-level` 需单独传入（建议优先对比 API 20 与 API 26，详见 [API 版本选型与迁移指导](docs/API-VERSION-GUIDE.md)）。CLI 接受 `arkts`、`arkweb` 和 `react-native`，示例规则只覆盖前两种运行时。运行 `node dist/index.js --help` 查看完整用法。
+
+### 常见排障与边界说明
+
+- **为什么扫描结果大量显示 `unknown`？**　`scan` 仅产出清单，不会自动套用规则或知识库；请使用 `assess` 并显式传入 `--rules`、`--knowledge` 和 `--as-of`（可加 `--format summary` 直接查看前置汇总与原因分布）。对于已存在的超大 `report.json`，直接运行 `summarize <report.json>` 即可秒级生成摘要。
+- **文件体积限制是多少？**　源码与清单单文件上限为 **1 MiB**，根锁文件上限为 **8 MiB**，整仓总读取预算为 **32 MiB**，且拒绝符号链接与脚本执行。
+- **候选记录为何不直接显示为推荐替代？**　知识快照中 `review.state: "candidate"` 的记录未经人工核验与目标运行时验证，引擎默认将其排除在 `recommended-substitute` 之外，并在摘要中单独统计 `candidateHits`。
 
 ## 集成
 
@@ -101,9 +108,10 @@ node dist/index.js scan ../my-app \
 
 - 依赖解析支持 [npm v2/v3](docs/NPM-LOCKFILES.md)、[pnpm v9](docs/PNPM-LOCKFILES.md)、[Yarn Classic v1](docs/YARN-LOCKFILES.md)、[Yarn Berry v8](docs/YARN-BERRY-LOCKFILES.md) 和 [OHPM v3](docs/OHPM-LOCKFILES.md) 锁文件。两种清单同时存在时，优先读取 `package.json`。[OHPM 工程说明](docs/OHPM-MANIFESTS.md)
 - [源码分析](docs/SOURCE-API-INVENTORY.md)与[静态规则](docs/LOCAL-API-RULES.md)说明了支持的语法和匹配方式。`.ets` 只支持部分语法分析，不执行 ArkTS 类型检查。
-- [替代库知识库](docs/KNOWLEDGE-SEMANTICS.md)目前只收录候选关系，使用前需核对版本、接口和运行环境。
-- [API 版本选型与迁移指导](docs/API-VERSION-GUIDE.md)说明了 HarmonyOS 6.0 / API 20 基线与最新 7.0 / API 26 目标的选型与核查清单。
+- [替代库知识库](docs/KNOWLEDGE-SEMANTICS.md)目前只收录候选关系，使用前需核对版本、接口和运行环境。扩充流程见[样本采集与知识库扩充指南](docs/KNOWLEDGE-EXPANSION-GUIDE.md)与[实测索引报告](docs/CATALOG-REPORT-2026-12-19.md)。
+- [API 版本选型与迁移指导](docs/API-VERSION-GUIDE.md)说明了 HarmonyOS 6.0 / API 20 基线与最新 7.0 / API 26 目标的选型、SemVer 变更与核查清单。
 - [系统测试方法论与回归矩阵](docs/TESTING-METHODOLOGY.md)说明了黑白盒回归、负例边界及自定义规则/知识库校验流程。
+- [真实开源项目扫描实测报告](docs/REAL-WORLD-SCAN-REPORT-2026-12-19.md)记录了对多个真实开源仓库的离线扫描结果与局限性。
 - [报告格式](docs/REPORT-FORMATS.md) · [扫描安全](docs/SCANNER-SECURITY.md) · [架构](docs/ARCHITECTURE.md) · [路线图](ROADMAP.md)
 
 ## 参与开发
