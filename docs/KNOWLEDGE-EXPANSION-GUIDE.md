@@ -8,7 +8,8 @@ ArkCompat 将**三方库替代关系知识库**划分为严格隔离的两层，
 
 | 层级 | 文件位置 | 数据来源 | 评审状态 | 是否可作为 `recommended-substitute` |
 | --- | --- | --- | --- | --- |
-| **样本索引层（Catalog Index）** | `data/catalog/ohpm-npm-sample-index.json` | 自动化脚本采集 npm 与 OHPM 公开元信息 | `candidate`（未核验） | **否**（仅作发现、优先级排序与候选池） |
+| **OHPM 全量注册表索引** | `data/catalog/ohpm-registry-index.json` | OHPM 公开页面列表与 `detail` 图谱（5,311 包 / 832 组织） | `candidate`（未核验） | **否**（覆盖 OHPM 全量发现与关键词/包名检索） |
+| **npm↔OHPM 交叉样本索引** | `data/catalog/ohpm-npm-sample-index.json` | 自动化脚本采集 npm 与 OHPM 公开元信息（1,016 组） | `candidate`（未核验） | **否**（仅作发现、优先级排序与候选池） |
 | **已审阅知识快照层（Knowledge Snapshot）** | `data/knowledge/curated-provenance-snapshot.json`（及后续增量快照） | 经人工比对 API 差异、版本范围与目标运行时验证的证据记录 | `candidate` / `reviewed` | 仅 `review.state: "reviewed"` 且在有效期内才允许推荐 |
 
 - 引擎的判定逻辑始终遵循：**识别风险 → 检索候选 → 核验功能与版本差异 → 人工审阅激活**。
@@ -16,18 +17,24 @@ ArkCompat 将**三方库替代关系知识库**划分为严格隔离的两层，
 
 ## 2. 自动化批量采集与离线检索
 
-工具脚本：[`scripts/collect-ohpm-catalog.mjs`](../scripts/collect-ohpm-catalog.mjs)  
+图谱发现脚本：[`scripts/discover-ohpm-registry.mjs`](../scripts/discover-ohpm-registry.mjs)  
+交叉样本脚本：[`scripts/collect-ohpm-catalog.mjs`](../scripts/collect-ohpm-catalog.mjs)  
 种子清单：[`data/catalog/seed-packages.json`](../data/catalog/seed-packages.json)
 
 ### 离线检索项目依赖或单个包
 
 ```sh
-# 查询整个工程声明的依赖（含 `--transitive` 传递依赖）有哪些命中 OHPM 候选（不安装依赖、不联网）
+# 查询整个工程声明的依赖（含 `--transitive` 传递依赖）同时比对交叉索引与全量 5,311 OHPM 注册表（不安装、不联网）
 node apps/cli/dist/index.js catalog <project> \
   --catalog data/catalog/ohpm-npm-sample-index.json \
+  --ohpm-registry data/catalog/ohpm-registry-index.json \
   --transitive
 
-# 查询单个 npm 包
+# 单独查询全部 5,311 个 OHPM 包索引（支持精确匹配、@ohos/* 推算与关键词过滤）
+node apps/cli/dist/index.js catalog @pura/harmony-utils \
+  --ohpm-registry data/catalog/ohpm-registry-index.json
+
+# 查询单个 npm 包（交叉样本索引）
 node apps/cli/dist/index.js catalog pako \
   --catalog data/catalog/ohpm-npm-sample-index.json
 ```

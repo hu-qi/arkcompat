@@ -301,13 +301,14 @@ export function lookupCatalogDependencies(
   return summarizeQueries(catalog, "project", false, queries);
 }
 
-/** Match direct and optionally transitive lockfile dependencies from a ScanReport against the catalog. */
-export function lookupCatalogScan(
-  catalog: CatalogIndex,
+function collectScanQueries(
   scan: ScanReport,
-  options: { includeTransitive?: boolean } = {},
-): CatalogLookupResult {
-  const includeTransitive = options.includeTransitive ?? false;
+  includeTransitive: boolean,
+): {
+  name: string;
+  specifier: string | null;
+  scope: "direct" | "transitive";
+}[] {
   const direct = new Map<string, string>();
   const allDirect = [
     ...scan.dependencies,
@@ -320,7 +321,7 @@ export function lookupCatalogScan(
   const queries: {
     name: string;
     specifier: string | null;
-    scope: CatalogMatchItem["scope"];
+    scope: "direct" | "transitive";
   }[] = [...direct.entries()].map(([name, specifier]) => ({
     name,
     specifier,
@@ -344,7 +345,22 @@ export function lookupCatalogScan(
   }
 
   queries.sort((a, b) => a.name.localeCompare(b.name));
-  return summarizeQueries(catalog, "project", includeTransitive, queries);
+  return queries;
+}
+
+/** Match direct and optionally transitive lockfile dependencies from a ScanReport against the catalog. */
+export function lookupCatalogScan(
+  catalog: CatalogIndex,
+  scan: ScanReport,
+  options: { includeTransitive?: boolean } = {},
+): CatalogLookupResult {
+  const includeTransitive = options.includeTransitive ?? false;
+  return summarizeQueries(
+    catalog,
+    "project",
+    includeTransitive,
+    collectScanQueries(scan, includeTransitive),
+  );
 }
 
 /** Render a catalog lookup result as Markdown or JSON. */
@@ -407,6 +423,345 @@ export function formatCatalogLookup(
   if (result.notInCatalog.length > 0) {
     lines.push("", "## Not In Catalog", "");
     lines.push(result.notInCatalog.map(escapeMarkdown).join(", "));
+  }
+  return lines.join("\n");
+}
+
+export const ohpmRegistryInputByteLimit = 16 * 1024 * 1024;
+const OHPM_NAME_RE = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/i;
+
+export interface OhpmRegistryPackage {
+  name: string;
+  org: string | null;
+  packageType: string;
+  version: string | null;
+  license: string | null;
+  repository: string | null;
+  publishTime: string | null;
+  downloads: number | null;
+  likes: number | null;
+  popularity: number | null;
+  keywords: string[];
+  dependencies: string[];
+  dependentsCount: number | null;
+  sourceUrl: string;
+  reviewState: "candidate";
+}
+
+export interface OhpmRegistryIndex {
+  schemaVersion: "0.1.0";
+  generatedAt: string;
+  mode: string;
+  coverageBoundary: string;
+  summary: {
+    totalDiscovered: number;
+    reportedRegistryTotal: number | null;
+    coveragePercentOfReported: number | null;
+    reviewedMappings: 0;
+  };
+  packages: OhpmRegistryPackage[];
+}
+
+export interface OhpmRegistryMatchItem {
+  queryName: string;
+  specifier: string | null;
+  scope: "direct" | "transitive" | "query";
+  matchType: "exact" | "ohos-scoped" | "keyword";
+  packages: {
+    name: string;
+    org: string | null;
+    version: string | null;
+    downloads: number | null;
+    likes: number | null;
+    license: string | null;
+    dependentsCount: number | null;
+  }[];
+}
+
+export interface OhpmRegistryLookupResult {
+  kind: "ohpm-registry-lookup";
+  mode: "query" | "project";
+  includeTransitive: boolean;
+  generatedAt: string;
+  disclaimer: string;
+  registrySummary: {
+    totalDiscovered: number;
+    reportedRegistryTotal: number | null;
+    coveragePercentOfReported: number | null;
+    reviewedMappings: 0;
+  };
+  counts: {
+    queried: number;
+    matched: number;
+    exactMatches: number;
+    ohosScopedMatches: number;
+    keywordMatches: number;
+    unmatched: number;
+    reviewedMappings: 0;
+  };
+  matches: OhpmRegistryMatchItem[];
+  unmatched: string[];
+}
+
+/** Validate an OHPM package query identifier without throwing on mixed case. */
+export function isValidOhpmQuery(name: string): boolean {
+  return (
+    name.length > 0 &&
+    name.length <= 214 &&
+    !name.includes("..") &&
+    OHPM_NAME_RE.test(name)
+  );
+}
+
+/** Parse and validate a bounded full OHPM registry index JSON string. */
+export function parseOhpmRegistryIndex(rawJson: string): OhpmRegistryIndex {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawJson);
+  } catch {
+    throw new Error("Invalid OHPM registry JSON: failed to parse input.");
+  }
+  if (
+    !isRecord(parsed) ||
+    parsed.schemaVersion !== "0.1.0" ||
+    typeof parsed.generatedAt !== "string" ||
+    !Array.isArray(parsed.packages) ||
+    !isRecord(parsed.summary) ||
+    typeof parsed.summary.totalDiscovered !== "number"
+  ) {
+    throw new Error("Unsupported OHPM registry format: expected schema 0.1.0.");
+  }
+  for (const pkg of parsed.packages) {
+    if (
+      !isRecord(pkg) ||
+      typeof pkg.name !== "string" ||
+      pkg.reviewState !== "candidate"
+    ) {
+      throw new Error("Invalid package entry in OHPM registry index.");
+    }
+  }
+  return parsed as unknown as OhpmRegistryIndex;
+}
+
+function summarizeOhpmPackage(pkg: OhpmRegistryPackage) {
+  return {
+    name: pkg.name,
+    org: pkg.org ?? null,
+    version: pkg.version ?? null,
+    downloads: pkg.downloads ?? null,
+    likes: pkg.likes ?? null,
+    license: pkg.license ?? null,
+    dependentsCount: pkg.dependentsCount ?? null,
+  };
+}
+
+function buildOhpmMap(
+  index: OhpmRegistryIndex,
+): Map<string, OhpmRegistryPackage> {
+  const map = new Map<string, OhpmRegistryPackage>();
+  for (const pkg of index.packages) {
+    map.set(pkg.name.toLowerCase(), pkg);
+  }
+  return map;
+}
+
+function runOhpmQueries(
+  index: OhpmRegistryIndex,
+  mode: "query" | "project",
+  includeTransitive: boolean,
+  allowKeywordFallback: boolean,
+  queries: {
+    name: string;
+    specifier: string | null;
+    scope: OhpmRegistryMatchItem["scope"];
+  }[],
+): OhpmRegistryLookupResult {
+  const byLower = buildOhpmMap(index);
+  const matches: OhpmRegistryMatchItem[] = [];
+  const unmatched: string[] = [];
+
+  for (const query of queries) {
+    const lower = query.name.toLowerCase();
+    const exact = byLower.get(lower);
+    if (exact) {
+      matches.push({
+        queryName: query.name,
+        specifier: query.specifier,
+        scope: query.scope,
+        matchType: "exact",
+        packages: [summarizeOhpmPackage(exact)],
+      });
+      continue;
+    }
+
+    if (!lower.startsWith("@")) {
+      const scoped = byLower.get(`@ohos/${lower}`);
+      if (scoped) {
+        matches.push({
+          queryName: query.name,
+          specifier: query.specifier,
+          scope: query.scope,
+          matchType: "ohos-scoped",
+          packages: [summarizeOhpmPackage(scoped)],
+        });
+        continue;
+      }
+    }
+
+    if (allowKeywordFallback) {
+      const keywordHits = index.packages
+        .filter(
+          (pkg) =>
+            pkg.name.toLowerCase().includes(lower) ||
+            (Array.isArray(pkg.keywords) &&
+              pkg.keywords.some((k) => k.toLowerCase().includes(lower))),
+        )
+        .sort(
+          (a, b) =>
+            (b.downloads ?? -1) - (a.downloads ?? -1) ||
+            a.name.localeCompare(b.name),
+        )
+        .slice(0, 10)
+        .map(summarizeOhpmPackage);
+      if (keywordHits.length > 0) {
+        matches.push({
+          queryName: query.name,
+          specifier: query.specifier,
+          scope: query.scope,
+          matchType: "keyword",
+          packages: keywordHits,
+        });
+        continue;
+      }
+    }
+
+    unmatched.push(query.name);
+  }
+
+  matches.sort((a, b) => {
+    const dlA = a.packages[0]?.downloads ?? -1;
+    const dlB = b.packages[0]?.downloads ?? -1;
+    return dlB - dlA || a.queryName.localeCompare(b.queryName);
+  });
+  unmatched.sort((a, b) => a.localeCompare(b));
+
+  return {
+    kind: "ohpm-registry-lookup",
+    mode,
+    includeTransitive,
+    generatedAt: index.generatedAt,
+    disclaimer: DISCLAIMER,
+    registrySummary: {
+      totalDiscovered: index.summary.totalDiscovered,
+      reportedRegistryTotal: index.summary.reportedRegistryTotal ?? null,
+      coveragePercentOfReported:
+        index.summary.coveragePercentOfReported ?? null,
+      reviewedMappings: 0,
+    },
+    counts: {
+      queried: queries.length,
+      matched: matches.length,
+      exactMatches: matches.filter((m) => m.matchType === "exact").length,
+      ohosScopedMatches: matches.filter((m) => m.matchType === "ohos-scoped")
+        .length,
+      keywordMatches: matches.filter((m) => m.matchType === "keyword").length,
+      unmatched: unmatched.length,
+      reviewedMappings: 0,
+    },
+    matches,
+    unmatched,
+  };
+}
+
+/** Query a single package or keyword against the OHPM registry index. */
+export function lookupOhpmRegistryPackage(
+  index: OhpmRegistryIndex,
+  query: string,
+): OhpmRegistryLookupResult {
+  if (!isValidOhpmQuery(query)) {
+    throw new Error(`Invalid OHPM package query: ${query}`);
+  }
+  return runOhpmQueries(index, "query", false, true, [
+    { name: query, specifier: null, scope: "query" },
+  ]);
+}
+
+/** Match declared and optionally transitive project dependencies against the OHPM registry index. */
+export function lookupOhpmRegistryScan(
+  index: OhpmRegistryIndex,
+  scan: ScanReport,
+  options: { includeTransitive?: boolean } = {},
+): OhpmRegistryLookupResult {
+  const includeTransitive = options.includeTransitive ?? false;
+  return runOhpmQueries(
+    index,
+    "project",
+    includeTransitive,
+    false,
+    collectScanQueries(scan, includeTransitive),
+  );
+}
+
+/** Render an OHPM registry lookup result as Markdown or JSON. */
+export function formatOhpmRegistryLookup(
+  result: OhpmRegistryLookupResult,
+  format: "markdown" | "json" = "markdown",
+): string {
+  if (format === "json") return JSON.stringify(result, null, 2);
+  if (format !== "markdown") throw new Error("Unsupported catalog format");
+
+  const coverageText = result.registrySummary.reportedRegistryTotal
+    ? `${result.registrySummary.totalDiscovered} / ${result.registrySummary.reportedRegistryTotal} (${result.registrySummary.coveragePercentOfReported ?? "?"}%)`
+    : String(result.registrySummary.totalDiscovered);
+
+  const lines: string[] = [
+    "# ArkCompat OHPM Registry Lookup",
+    "",
+    `> **Candidate-only metadata**: ${escapeMarkdown(result.disclaimer)}`,
+    "",
+    "## Summary",
+    "",
+    "| Metric | Value |",
+    "| --- | ---: |",
+    `| Mode | ${result.mode}${result.includeTransitive ? " (direct \\+ transitive)" : ""} |`,
+    `| Registry coverage | ${escapeMarkdown(coverageText)} |`,
+    `| Queried packages | ${result.counts.queried} |`,
+    `| Matched in OHPM registry | ${result.counts.matched} |`,
+    `| Exact matches | ${result.counts.exactMatches} |`,
+    `| @ohos/* scoped matches | ${result.counts.ohosScopedMatches} |`,
+    `| Keyword matches | ${result.counts.keywordMatches} |`,
+    `| Unmatched | ${result.counts.unmatched} |`,
+    `| Reviewed substitutes | ${result.counts.reviewedMappings} |`,
+    "",
+    "## OHPM Registry Matches (Unreviewed)",
+    "",
+  ];
+
+  if (!result.matches.length) {
+    lines.push("No OHPM packages matched in this registry snapshot.");
+  } else {
+    lines.push(
+      "| Query | Scope | Match | OHPM Package(s) | Top Downloads | License |",
+      "| --- | --- | --- | --- | ---: | --- |",
+    );
+    for (const item of result.matches) {
+      const pkgs = item.packages
+        .map((p) => `${p.name}@${p.version ?? "unknown"}`)
+        .join(", ");
+      const top = item.packages[0];
+      const dl =
+        top?.downloads === null || top?.downloads === undefined
+          ? "-"
+          : String(top.downloads);
+      lines.push(
+        `| ${escapeMarkdown(item.queryName)} | ${item.scope} | ${item.matchType} | ${escapeMarkdown(pkgs)} | ${dl} | ${escapeMarkdown(top?.license ?? "-")} |`,
+      );
+    }
+  }
+
+  if (result.unmatched.length > 0) {
+    lines.push("", "## Unmatched Queries", "");
+    lines.push(result.unmatched.map(escapeMarkdown).join(", "));
   }
   return lines.join("\n");
 }
