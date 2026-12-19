@@ -34,11 +34,17 @@ export type {
 export {
   catalogInputByteLimit,
   formatCatalogLookup,
+  formatOhpmRegistryLookup,
+  isValidOhpmQuery,
   isValidPackageName,
   lookupCatalogDependencies,
   lookupCatalogPackage,
   lookupCatalogScan,
+  lookupOhpmRegistryPackage,
+  lookupOhpmRegistryScan,
+  ohpmRegistryInputByteLimit,
   parseCatalogIndex,
+  parseOhpmRegistryIndex,
 } from "./catalog.js";
 export type {
   CatalogEntry,
@@ -46,6 +52,10 @@ export type {
   CatalogLookupResult,
   CatalogMatchItem,
   CatalogOhpmCandidate,
+  OhpmRegistryIndex,
+  OhpmRegistryLookupResult,
+  OhpmRegistryMatchItem,
+  OhpmRegistryPackage,
 } from "./catalog.js";
 import { readOhpmProfile, scanOhpmModules } from "./ohpm-modules.js";
 import { readOhpmLock, publicOhpmSpecifier } from "./ohpm-lock.js";

@@ -9,7 +9,8 @@ export async function readLocalUtf8(
     | "knowledge snapshot"
     | "OHPM metadata capture"
     | "report JSON"
-    | "catalog index",
+    | "catalog index"
+    | "OHPM registry index",
 ) {
   let file;
   try {

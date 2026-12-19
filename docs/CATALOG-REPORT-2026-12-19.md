@@ -1,16 +1,34 @@
 # OHPM / npm 样本采集实测索引报告 · 2026-12-19
 
-> 关联问题：[Issue #160](https://github.com/hu-qi/arkcompat/issues/160) · 采集脚本：[`scripts/collect-ohpm-catalog.mjs`](../scripts/collect-ohpm-catalog.mjs) · 数据文件：[`data/catalog/ohpm-npm-sample-index.json`](../data/catalog/ohpm-npm-sample-index.json)
+> 关联问题：[Issue #160](https://github.com/hu-qi/arkcompat/issues/160) · 全量图谱脚本：[`scripts/discover-ohpm-registry.mjs`](../scripts/discover-ohpm-registry.mjs) · 样本采集脚本：[`scripts/collect-ohpm-catalog.mjs`](../scripts/collect-ohpm-catalog.mjs)  
+> 数据文件：[`data/catalog/ohpm-registry-index.json`](../data/catalog/ohpm-registry-index.json)（5,311/5,311 OHPM 全量索引） · [`data/catalog/ohpm-npm-sample-index.json`](../data/catalog/ohpm-npm-sample-index.json)（1,016 组 npm↔OHPM 交叉样本）
 >
-> **诚实口径声明**：本文统计反映 2026-12-19 对公开 npm 与 OHPM 注册中心（**同时探测无前缀裸包名、`@ohos/*` 与公开 OpenHarmony-TPC / 社区常用包**）的元信息存在性探测。所有条目均为 `reviewState: "candidate"`，**不构成**已审阅替代关系（`reviewedMappings: 0`），未命中也**不证明**缺失 HarmonyOS 移植版本。
+> **诚实口径声明**：本文统计反映 2026-12-19 对公开 OHPM 注册中心与 npm 官方源的元信息存在性探测。所有条目均为 `reviewState: "candidate"`，**不构成**已审阅替代关系（`reviewedMappings: 0`），未命中也**不证明**缺失 HarmonyOS 移植版本。
 
-## 1. 采集汇总
+## 0. OHPM 公开注册中心全量索引（5,311 / 5,311 · 100%）
+
+通过合规浏览 `ohpm.openharmony.cn` 全部分页清单（532 页）并调用公开 `GET /oh-package/openapi/v1/detail/<pkg>` 进行广度优先依赖图遍历，已完整收录站点公布的 **5,311** 个公开 OHPM 包元数据：
+
+| 指标 | 数值 | 说明 |
+| --- | ---: | --- |
+| OHPM 站点公布总量 | **5,311** | `ohpm.openharmony.cn/#/cn/result` 532 页实测总数 |
+| 已收录 OHPM 包总数 | **5,311（100.00%）** | [`data/catalog/ohpm-registry-index.json`](../data/catalog/ohpm-registry-index.json) |
+| 作用域分布 | **4,129** 作用域 / **1,182** 无前缀 | 覆盖 **832** 个组织/发布者 |
+| 依赖/被依赖关系边 | **8,438** | 自动抽取 `dependencies` / `devDependencies` / `dependent` |
+| 查询错误数 | **0** | 无超时/解析失败；未绕过 `POST /search` 防重放控制 |
+| 已人工审阅并验证映射 | **0** | 全部保持 `reviewState: "candidate"` |
+
+主要活跃组织分布：`@hxa-atpc`（1,373）、`@ohos`（325）、`@bingtang`（220）、`@expo-harmony`（73）、`@hw-agconnect`（70）、`@ohos-rs`（45）、`@abner`（44）、`@nutpi`（43）、`@star_union`（36）、`@types`（35）。主要声明许可证：`Apache-2.0`（2,963）、`MIT`（1,634）、`ISC`（126）、`Apache License 2.0`（101）。
+
+将上述 5,311 个 OHPM 包中的无前缀包与 `@ohos/*` 包名自动交叉回查 `registry.npmjs.org` 后，新增 **610** 个双方均实测存在的交叉候选，推动下节 npm↔OHPM 样本清单扩充至 **1,016** 组、**726** 组命中。
+
+## 1. npm ↔ OHPM 样本采集汇总（1,016 组交叉索引）
 
 | 指标 | 数值 |
 | --- | ---: |
-| 种子包总数 | **406** |
-| npm 元信息成功观测 | **387**（OHPM 专属包 19 个） |
-| 命中 OHPM 候选包 | **116**（较首轮 16 个提升 **7.25 倍**） |
+| 种子包总数 | **1,016**（首轮 222 → 次轮 406 → 本轮交叉扩充至 1,016） |
+| npm 元信息成功观测 | **997**（OHPM 专属包 19 个） |
+| 命中 OHPM 候选包 | **726**（较首轮 16 个提升 **45.3 倍**） |
 | 未观测到同名/预设候选 | **290** |
 | 查询超时/错误 | **0**（0 错误） |
 | 已人工审阅并验证的映射 | **0** |
@@ -26,6 +44,7 @@
 | `http` | 39 | 12 | 27 | 0 |
 | `logging-node` | 32 | 1 | 31 | 0 |
 | `math-i18n` | 21 | 8 | 13 | 0 |
+| `ohpm-crosslinked` | 610 | 610 | 0 | 0 |
 | `parsing-format` | 66 | 25 | 41 | 0 |
 | `search-storage` | 13 | 1 | 12 | 0 |
 | `state-framework` | 15 | 1 | 14 | 0 |
@@ -156,15 +175,21 @@
 
 ## 4. 关键发现与局限性
 
-1. **裸包名与 OpenHarmony-TPC 生态互补**：同时探测无前缀裸包名、`@ohos/*` 与公开 `CPF-ApplicationTPC` 移植清单后，样本达到 **406 个**，命中 **116 组** OHPM 候选且 **0 次超时/错误**。
+1. **全量 OHPM 样本已就位**：通过分页采集 + `detail` 依赖图发现，已覆盖站点公布的 **5,311 / 5,311（100%）** 个 OHPM 公开包；交叉验证 npm 后，`ohpm-npm-sample-index.json` 达到 **1,016 组**种子、**726 组**命中且 **0 错误**。
 2. **多候选并存需人工裁决**：例如 `sax`、`htmlparser2`、`postcss` 等在 OHPM 上同时存在多组移植或裸包名，须通过 API 差异核查与运行测试确定推荐优先级。
-3. **非验证结论**：所有候选晋升为 `reviewed` 前必须完成功能覆盖核对与目标运行时验证；详见[知识库扩充指南](KNOWLEDGE-EXPANSION-GUIDE.md)。
+3. **非验证结论与边界说明**：所有候选晋升为 `reviewed` 前必须完成功能覆盖核对与目标运行时验证；全仓持续增量同步（例如直接通过 `POST /openapi/v1/search`）仍受公开网关 `204020` 防重放控制限制，规范的官方授权数据源同步流程见 [DECISIONS.md](DECISIONS.md)（D-04）与[知识库扩充指南](KNOWLEDGE-EXPANSION-GUIDE.md)。
 
 ## 5. 复现命令
 
 ```sh
+# 1. 复现 OHPM 全量图谱发现（或加 --resume data/catalog/ohpm-registry-index.json 增量续抓）
+node scripts/discover-ohpm-registry.mjs \
+  --output data/catalog/ohpm-registry-index.json \
+  --concurrency 12 --timeout-ms 10000
+
+# 2. 复现 npm ↔ OHPM 交叉索引采集
 node scripts/collect-ohpm-catalog.mjs \
   --input data/catalog/seed-packages.json \
   --output data/catalog/ohpm-npm-sample-index.json \
-  --concurrency 6 --timeout-ms 12000
+  --concurrency 12 --timeout-ms 10000
 ```

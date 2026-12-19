@@ -10,17 +10,25 @@ import {
   explainFinding,
   formatAssessmentReport,
   formatCatalogLookup,
+  formatOhpmRegistryLookup,
   formatReport,
   formatReportSummary,
+  isValidOhpmQuery,
   isValidPackageName,
   lookupCatalogPackage,
   lookupCatalogScan,
+  lookupOhpmRegistryPackage,
+  lookupOhpmRegistryScan,
+  ohpmRegistryInputByteLimit,
   parseCatalogIndex,
+  parseOhpmRegistryIndex,
   reportInputByteLimit,
   scanProject,
   summarizeReportJson,
 } from "@arkcompat/core";
 import type {
+  CatalogLookupResult,
+  OhpmRegistryLookupResult,
   AssessmentReportFormat,
   ReportFormat,
   SummaryOutputFormat,
@@ -30,8 +38,30 @@ import type { TargetProfile } from "@arkcompat/contracts";
 
 import { readLocalUtf8 } from "./local-input.js";
 
+function renderCatalogOutput(
+  format: "markdown" | "json",
+  catRes: CatalogLookupResult | null,
+  regRes: OhpmRegistryLookupResult | null,
+): string {
+  if (catRes && regRes) {
+    return format === "json"
+      ? JSON.stringify(
+          {
+            kind: "combined-catalog-lookup",
+            catalogLookup: catRes,
+            ohpmRegistryLookup: regRes,
+          },
+          null,
+          2,
+        )
+      : `${formatCatalogLookup(catRes, "markdown")}\n\n---\n\n${formatOhpmRegistryLookup(regRes, "markdown")}`;
+  }
+  if (catRes) return formatCatalogLookup(catRes, format);
+  return formatOhpmRegistryLookup(regRes!, format);
+}
+
 const usage =
-  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat catalog <project-or-package> --catalog <index.json> [--transitive] [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
+  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat catalog <project-or-package> [--catalog <index.json>] [--ohpm-registry <ohpm-registry-index.json>] [--transitive] [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
 const assessUsage =
   "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc>] [--format <json|markdown|summary>]\n       arkcompat --version";
 const fullUsage = `${usage}\n${assessUsage}`;
@@ -104,7 +134,9 @@ async function main(args: string[]) {
       }
       const value = rest[++i];
       if (
-        (flag !== "--catalog" && flag !== "--format") ||
+        (flag !== "--catalog" &&
+          flag !== "--ohpm-registry" &&
+          flag !== "--format") ||
         !value ||
         value.startsWith("--") ||
         catalogOpts.has(flag)
@@ -114,13 +146,32 @@ async function main(args: string[]) {
       catalogOpts.set(flag, value);
     }
     const catalogPath = catalogOpts.get("--catalog");
+    const ohpmRegistryPath = catalogOpts.get("--ohpm-registry");
     const format = catalogOpts.get("--format") ?? "markdown";
-    if (!catalogPath || (format !== "markdown" && format !== "json")) {
+    if (
+      (!catalogPath && !ohpmRegistryPath) ||
+      (format !== "markdown" && format !== "json")
+    ) {
       throw new Error(fullUsage);
     }
-    const catalog = parseCatalogIndex(
-      await readLocalUtf8(catalogPath, catalogInputByteLimit, "catalog index"),
-    );
+    const catalog = catalogPath
+      ? parseCatalogIndex(
+          await readLocalUtf8(
+            catalogPath,
+            catalogInputByteLimit,
+            "catalog index",
+          ),
+        )
+      : null;
+    const ohpmRegistry = ohpmRegistryPath
+      ? parseOhpmRegistryIndex(
+          await readLocalUtf8(
+            ohpmRegistryPath,
+            ohpmRegistryInputByteLimit,
+            "OHPM registry index",
+          ),
+        )
+      : null;
     let isDir = false;
     try {
       isDir = (await stat(subject)).isDirectory();
@@ -133,12 +184,13 @@ async function main(args: string[]) {
         release: "7.0.0",
         runtime: "arkts",
       });
-      console.log(
-        formatCatalogLookup(
-          lookupCatalogScan(catalog, scan, { includeTransitive }),
-          format,
-        ),
-      );
+      const catRes = catalog
+        ? lookupCatalogScan(catalog, scan, { includeTransitive })
+        : null;
+      const regRes = ohpmRegistry
+        ? lookupOhpmRegistryScan(ohpmRegistry, scan, { includeTransitive })
+        : null;
+      console.log(renderCatalogOutput(format, catRes, regRes));
       return;
     }
     if (includeTransitive) {
@@ -146,19 +198,26 @@ async function main(args: string[]) {
         "--transitive requires a project directory rather than a single package name.",
       );
     }
-    if (
-      subject.startsWith(".") ||
-      subject.startsWith("/") ||
-      subject.includes("\\") ||
-      !isValidPackageName(subject)
-    ) {
+    const validTarget =
+      !subject.startsWith(".") &&
+      !subject.startsWith("/") &&
+      !subject.includes("\\") &&
+      (catalog && !ohpmRegistry
+        ? isValidPackageName(subject)
+        : isValidOhpmQuery(subject));
+    if (!validTarget) {
       throw new Error(
         `Invalid catalog target: expected an existing project directory or valid package name (${subject}).`,
       );
     }
-    console.log(
-      formatCatalogLookup(lookupCatalogPackage(catalog, subject), format),
-    );
+    const catRes =
+      catalog && isValidPackageName(subject)
+        ? lookupCatalogPackage(catalog, subject)
+        : null;
+    const regRes = ohpmRegistry
+      ? lookupOhpmRegistryPackage(ohpmRegistry, subject)
+      : null;
+    console.log(renderCatalogOutput(format, catRes, regRes));
     return;
   }
   if (args[0] === "knowledge-export") {

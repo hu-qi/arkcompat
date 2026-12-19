@@ -5,10 +5,15 @@ import { join } from "node:path";
 import { afterEach, expect, it } from "vitest";
 import {
   formatCatalogLookup,
+  formatOhpmRegistryLookup,
+  isValidOhpmQuery,
   lookupCatalogDependencies,
   lookupCatalogPackage,
   lookupCatalogScan,
+  lookupOhpmRegistryPackage,
+  lookupOhpmRegistryScan,
   parseCatalogIndex,
+  parseOhpmRegistryIndex,
   scanProject,
 } from "@arkcompat/core";
 
@@ -458,4 +463,291 @@ it("includes transitive lockfile nodes with separate direct/transitive breakdown
   expect(formatCatalogLookup(withTransitive, "markdown")).toContain(
     "project (direct \\+ transitive)",
   );
+});
+
+it("parses full OHPM registry index and supports exact, @ohos scoped, keyword, and project transitive queries", async () => {
+  const realRegistryRaw = await readFile(
+    "data/catalog/ohpm-registry-index.json",
+    "utf8",
+  );
+  const registry = parseOhpmRegistryIndex(realRegistryRaw);
+  expect(registry.summary.totalDiscovered).toBeGreaterThanOrEqual(5000);
+  expect(registry.summary.reviewedMappings).toBe(0);
+
+  const exact = lookupOhpmRegistryPackage(registry, "@pura/harmony-utils");
+  expect(exact.counts.exactMatches).toBe(1);
+  expect(exact.matches[0]?.packages[0]?.name).toBe("@pura/harmony-utils");
+
+  const scoped = lookupOhpmRegistryPackage(registry, "imageknife");
+  expect(scoped.counts.ohosScopedMatches).toBe(1);
+  expect(scoped.matches[0]?.packages[0]?.name).toBe("@ohos/imageknife");
+
+  const kw = lookupOhpmRegistryPackage(registry, "harmony");
+  expect(kw.counts.matched).toBe(1);
+  expect(["exact", "keyword"]).toContain(kw.matches[0]?.matchType);
+
+  const miss = lookupOhpmRegistryPackage(registry, "zzz-no-such-ohpm-pkg-xyz");
+  expect(miss.counts.unmatched).toBe(1);
+  expect(formatOhpmRegistryLookup(miss, "markdown")).toContain(
+    "No OHPM packages matched",
+  );
+  expect(formatOhpmRegistryLookup(exact, "markdown")).toContain(
+    "@pura/harmony\\-utils",
+  );
+  expect(formatOhpmRegistryLookup(exact, "json")).toContain(
+    '"kind": "ohpm-registry-lookup"',
+  );
+  expect(() =>
+    formatOhpmRegistryLookup(exact, "xml" as unknown as "json"),
+  ).toThrow(/Unsupported catalog format/);
+
+  expect(isValidOhpmQuery("@MapLibre/maplibre")).toBe(true);
+  expect(isValidOhpmQuery("pkg..bad")).toBe(false);
+  expect(() => lookupOhpmRegistryPackage(registry, "../escape")).toThrow(
+    /Invalid OHPM package query/,
+  );
+  expect(() => parseOhpmRegistryIndex("bad-json")).toThrow(
+    /Invalid OHPM registry JSON/,
+  );
+  expect(() => parseOhpmRegistryIndex('{"schemaVersion":"9.9.9"}')).toThrow(
+    /Unsupported OHPM registry format/,
+  );
+  expect(() =>
+    parseOhpmRegistryIndex(
+      JSON.stringify({
+        schemaVersion: "0.1.0",
+        generatedAt: "2026-12-19T00:00:00Z",
+        summary: { totalDiscovered: 1 },
+        packages: [{ name: "a", reviewState: "reviewed" }],
+      }),
+    ),
+  ).toThrow(/Invalid package entry in OHPM registry index/);
+
+  const root = await mkdtemp(join(tmpdir(), "arkcompat-ohpm-reg-cli-"));
+  roots.push(root);
+  await writeFile(
+    join(root, "oh-package.json5"),
+    JSON.stringify({
+      name: "demo-ohos-app",
+      version: "1.0.0",
+      dependencies: {
+        "@pura/harmony-utils": "^1.0.0",
+        lodash: "^4.17.21",
+        "nonexistent-ohpm-lib": "^0.0.1",
+      },
+    }),
+  );
+  await writeFile(
+    join(root, "package-lock.json"),
+    JSON.stringify({
+      name: "demo-ohos-app",
+      lockfileVersion: 3,
+      packages: {
+        "": { dependencies: { lodash: "^4.17.21" } },
+        "node_modules/@ohos/axios": { version: "2.2.15" },
+      },
+    }),
+  );
+
+  const scan = await scanProject(root, {
+    os: "HarmonyOS",
+    release: "7.0.0",
+    runtime: "arkts",
+  });
+  const projRes = lookupOhpmRegistryScan(registry, scan, {
+    includeTransitive: true,
+  });
+  expect(projRes.counts.exactMatches).toBeGreaterThanOrEqual(2);
+  expect(projRes.unmatched).toContain("nonexistent-ohpm-lib");
+  expect(formatOhpmRegistryLookup(projRes, "markdown")).toContain(
+    "project (direct \\+ transitive)",
+  );
+
+  const syntheticReg = parseOhpmRegistryIndex(
+    JSON.stringify({
+      schemaVersion: "0.1.0",
+      generatedAt: "2026-12-19T00:00:00Z",
+      mode: "offline-fixtures",
+      coverageBoundary: "synthetic",
+      summary: { totalDiscovered: 2, reviewedMappings: 0 },
+      packages: [
+        {
+          name: "alpha",
+          keywords: ["util"],
+          dependencies: [],
+          sourceUrl: "https://example.invalid/alpha",
+          reviewState: "candidate",
+        },
+        {
+          name: "beta",
+          org: "org",
+          packageType: "OHPM",
+          version: "1.0.0",
+          license: "MIT",
+          downloads: null,
+          likes: null,
+          keywords: ["util"],
+          dependencies: [],
+          dependentsCount: null,
+          sourceUrl: "https://example.invalid/beta",
+          reviewState: "candidate",
+        },
+      ],
+    }),
+  );
+  const modScan = structuredClone(scan);
+  const sampleDep = modScan.dependencies[0]!;
+  const sampleNode = modScan.dependencyGraph.nodes[0]!;
+  modScan.modules = [
+    {
+      kind: "ohpm",
+      coverage: "ohpm-lockfile-partial",
+      path: "entry",
+      dependencies: [
+        {
+          ...sampleDep,
+          name: "alpha",
+          specifier: "1.0.0",
+        },
+      ],
+      dependencyGraph: {
+        ...modScan.dependencyGraph,
+        nodes: [
+          { ...sampleNode, id: "beta@1.0.0", name: "beta", version: "1.0.0" },
+        ],
+        edges: [],
+      },
+    },
+  ];
+  const modRes = lookupOhpmRegistryScan(syntheticReg, modScan, {
+    includeTransitive: true,
+  });
+  expect(modRes.counts.matched).toBe(2);
+  const modMd = formatOhpmRegistryLookup(modRes, "markdown");
+  expect(modMd).toContain("unknown");
+  expect(modMd).toContain("| - | \\- |");
+  const kwMulti = lookupOhpmRegistryPackage(syntheticReg, "util");
+  expect(kwMulti.counts.keywordMatches).toBe(1);
+});
+
+it("supports CLI --ohpm-registry standalone and combined with --catalog", async () => {
+  execFileSync("pnpm", ["build"], { stdio: "pipe" });
+  const standalone = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "apps/cli/dist/index.js",
+        "catalog",
+        "@ohos/axios",
+        "--ohpm-registry",
+        "data/catalog/ohpm-registry-index.json",
+        "--format",
+        "json",
+      ],
+      { encoding: "utf8" },
+    ),
+  ) as {
+    kind: string;
+    counts: { exactMatches: number };
+    matches: { packages: { name: string }[] }[];
+  };
+  expect(standalone.kind).toBe("ohpm-registry-lookup");
+  expect(standalone.counts.exactMatches).toBe(1);
+  expect(standalone.matches[0]?.packages[0]?.name).toBe("@ohos/axios");
+
+  const combined = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "apps/cli/dist/index.js",
+        "catalog",
+        "axios",
+        "--catalog",
+        "data/catalog/ohpm-npm-sample-index.json",
+        "--ohpm-registry",
+        "data/catalog/ohpm-registry-index.json",
+        "--format",
+        "json",
+      ],
+      { encoding: "utf8" },
+    ),
+  ) as {
+    kind: string;
+    catalogLookup: { counts: { ohpmCandidateObserved: number } };
+    ohpmRegistryLookup: { counts: { matched: number } };
+  };
+  expect(combined.kind).toBe("combined-catalog-lookup");
+  expect(combined.catalogLookup.counts.ohpmCandidateObserved).toBe(1);
+  expect(combined.ohpmRegistryLookup.counts.matched).toBe(1);
+
+  const combinedMd = execFileSync(
+    process.execPath,
+    [
+      "apps/cli/dist/index.js",
+      "catalog",
+      "axios",
+      "--catalog",
+      "data/catalog/ohpm-npm-sample-index.json",
+      "--ohpm-registry",
+      "data/catalog/ohpm-registry-index.json",
+      "--format",
+      "markdown",
+    ],
+    { encoding: "utf8" },
+  );
+  expect(combinedMd).toContain("# ArkCompat OHPM Catalog Lookup");
+  expect(combinedMd).toContain("# ArkCompat OHPM Registry Lookup");
+
+  const dir = await mkdtemp(join(tmpdir(), "arkcompat-cli-ohpm-dir-"));
+  roots.push(dir);
+  await writeFile(
+    join(dir, "oh-package.json5"),
+    JSON.stringify({
+      name: "demo-cli-ohpm",
+      version: "1.0.0",
+      dependencies: { "@pura/harmony-utils": "^1.0.0", axios: "^1.6.0" },
+    }),
+  );
+  const dirCombined = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "apps/cli/dist/index.js",
+        "catalog",
+        dir,
+        "--catalog",
+        "data/catalog/ohpm-npm-sample-index.json",
+        "--ohpm-registry",
+        "data/catalog/ohpm-registry-index.json",
+        "--format",
+        "json",
+      ],
+      { encoding: "utf8" },
+    ),
+  ) as {
+    kind: string;
+    catalogLookup: { counts: { ohpmCandidateObserved: number } };
+    ohpmRegistryLookup: { counts: { matched: number } };
+  };
+  expect(dirCombined.kind).toBe("combined-catalog-lookup");
+  expect(dirCombined.catalogLookup.counts.ohpmCandidateObserved).toBe(2);
+  expect(dirCombined.ohpmRegistryLookup.counts.matched).toBe(2);
+
+  const dirRegOnly = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "apps/cli/dist/index.js",
+        "catalog",
+        dir,
+        "--ohpm-registry",
+        "data/catalog/ohpm-registry-index.json",
+        "--format",
+        "json",
+      ],
+      { encoding: "utf8" },
+    ),
+  ) as { kind: string; counts: { matched: number } };
+  expect(dirRegOnly.kind).toBe("ohpm-registry-lookup");
+  expect(dirRegOnly.counts.matched).toBe(2);
 });
