@@ -37,6 +37,7 @@ export {
   isValidPackageName,
   lookupCatalogDependencies,
   lookupCatalogPackage,
+  lookupCatalogScan,
   parseCatalogIndex,
 } from "./catalog.js";
 export type {
