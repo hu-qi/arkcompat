@@ -1,6 +1,8 @@
 import { lstat, realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, sep } from "node:path";
 import { Worker } from "node:worker_threads";
+import { buildScanSummary, normalizeExcludes } from "@arkcompat/core";
+import type { ScanSummary } from "@arkcompat/core";
 import type { ScanReport, TargetProfile } from "@arkcompat/contracts";
 
 const pathError =
@@ -66,6 +68,7 @@ export class WorkspaceScanner {
     project: string,
     target: TargetProfile,
     signal?: AbortSignal,
+    exclude?: string[],
   ): Promise<ScanReport> {
     if (this.busy) throw new Error("A scan is already running.");
     this.busy = true;
@@ -75,6 +78,7 @@ export class WorkspaceScanner {
         throw new Error(
           "Report access is disabled; the operator must enable --allow-report-access.",
         );
+      if (exclude?.length) normalizeExcludes(exclude);
       const path = await this.projectPath(project);
       if (signal?.aborted) throw new Error("Scan cancelled.");
       const report = await new Promise<ScanReport>((resolve, reject) => {
@@ -84,6 +88,7 @@ export class WorkspaceScanner {
             workerData: {
               path,
               target,
+              exclude,
               maxReportBytes: this.limits.maxReportBytes ?? 2 * 1024 * 1024,
             },
             resourceLimits: {
@@ -147,5 +152,11 @@ export class WorkspaceScanner {
       snapshots: this.report.snapshots,
       coverage: this.report.coverage,
     };
+  }
+
+  summarize(): ScanSummary {
+    if (!this.report)
+      throw new Error("Summary is unavailable; scan this workspace first.");
+    return buildScanSummary(this.report);
   }
 }

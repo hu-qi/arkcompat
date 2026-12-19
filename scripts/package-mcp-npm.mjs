@@ -113,7 +113,12 @@ async function verifyMcp({ prefix, manifest, checks }) {
     const tools = await client.listTools(undefined, { timeout: 10000 });
     assert.deepEqual(
       tools.tools.map(({ name }) => name).sort(),
-      ["compat.explain", "compat.query_knowledge", "compat.scan"],
+      [
+        "compat.explain",
+        "compat.query_knowledge",
+        "compat.scan",
+        "compat.summarize",
+      ],
       "Installed MCP server did not register the expected tools.",
     );
     const scan = await call("compat.scan", {
@@ -135,6 +140,12 @@ async function verifyMcp({ prefix, manifest, checks }) {
         coverage: expected.coverage,
       },
       "Installed MCP explanation differs from CLI.",
+    );
+    const summarized = await call("compat.summarize", {});
+    assert.equal(
+      summarized.structuredContent?.kind,
+      "scan-summary",
+      "Installed MCP summarize did not return a scan summary.",
     );
     const knowledge = await call("compat.query_knowledge", {
       package: "undeclared-probe",
