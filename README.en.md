@@ -80,12 +80,19 @@ Exit code `0` means `scan` generated the inventory successfully. Compatibility r
 
 | Command | Purpose | Common options |
 | --- | --- | --- |
-| `scan` | List dependencies and API calls | `--format json\|markdown\|sarif` |
+| `scan` | List dependencies and API calls | `--format json\|markdown\|sarif\|summary` |
 | `api-rules` | Evaluate individual calls against static rules | `--rules` |
 | `explain` | Inspect the evidence for an inventory entry | `--finding-id` |
-| `assess` | Combine the inventory with rule results and candidate replacements | `--rules`, `--knowledge`, `--as-of` |
+| `assess` | Combine the inventory with rule results and candidate replacements | `--rules`, `--knowledge`, `--as-of`, `--format json\|markdown\|summary` |
+| `summarize` | Produce an offline executive summary from an existing `report.json` | `--format markdown\|json` |
 
-Each command above requires a project directory, `--runtime` and `--release`. Supply `--api-level` separately. The CLI accepts `arkts`, `arkweb` and `react-native`. The example rules cover only ArkTS and ArkWeb. Run `node dist/index.js --help` for all options.
+Each command above requires a project directory, `--runtime` and `--release` (`summarize` takes only the report JSON path). Supply `--api-level` separately (see the [API version guide](docs/API-VERSION-GUIDE.md) for API 20 vs. API 26). The CLI accepts `arkts`, `arkweb` and `react-native`. The example rules cover only ArkTS and ArkWeb. Run `node dist/index.js --help` for all options.
+
+### Troubleshooting and limits
+
+- **Why are most entries `unknown`?** `scan` builds an inventory only. Use `assess` with explicit `--rules`, `--knowledge`, and `--as-of` (and `--format summary` for an executive overview). For an existing large `report.json`, run `summarize <report.json>`.
+- **What are the file size limits?** Source files and manifests are capped at **1 MiB**, root lockfiles at **8 MiB**, and total project reads at **32 MiB** (symlinks and script execution are always rejected).
+- **Why are candidate hits not listed as `recommended-substitute`?** Unreviewed `candidate` entries require human review and runtime evidence before promotion; summaries report them separately as `candidateHits`.
 
 ## Integrations
 
@@ -101,9 +108,10 @@ Each command above requires a project directory, `--runtime` and `--release`. Su
 
 - Supported lockfile formats include [npm v2/v3](docs/NPM-LOCKFILES.md), [pnpm v9](docs/PNPM-LOCKFILES.md), [Yarn Classic v1](docs/YARN-LOCKFILES.md), [Yarn Berry v8](docs/YARN-BERRY-LOCKFILES.md) and [OHPM v3](docs/OHPM-LOCKFILES.md). If both manifests are present, `package.json` takes precedence. See [OHPM projects](docs/OHPM-MANIFESTS.md).
 - [Source analysis](docs/SOURCE-API-INVENTORY.md) and [static rules](docs/LOCAL-API-RULES.md) describe supported syntax and matching behavior. The scanner handles a subset of `.ets` syntax and skips ArkTS type checking.
-- The [replacement catalog](docs/KNOWLEDGE-SEMANTICS.md) contains candidates only. Check versions, APIs and runtime support before adopting a replacement.
-- [API version selection and migration guide](docs/API-VERSION-GUIDE.md) covers HarmonyOS 6.0 / API 20 floor vs. 7.0 / API 26 evaluation targets.
+- The [replacement catalog](docs/KNOWLEDGE-SEMANTICS.md) contains candidates only. Check versions, APIs and runtime support before adopting a replacement. See the [knowledge expansion guide](docs/KNOWLEDGE-EXPANSION-GUIDE.md) and [catalog index report](docs/CATALOG-REPORT-2026-12-19.md).
+- [API version selection and migration guide](docs/API-VERSION-GUIDE.md) covers HarmonyOS 6.0 / API 20 floor vs. 7.0 / API 26 evaluation targets and SemVer versioning changes.
 - [Testing methodology and regression matrix](docs/TESTING-METHODOLOGY.md) documents black-box/white-box checks, negative fixtures, and custom rule/knowledge workflows.
+- [Real-world OSS scan report](docs/REAL-WORLD-SCAN-REPORT-2026-12-19.md) records offline scan results and limitations across real open-source repositories.
 - [Report formats](docs/REPORT-FORMATS.md) · [Scanner security](docs/SCANNER-SECURITY.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
 
 ## Contributing

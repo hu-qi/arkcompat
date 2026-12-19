@@ -56,7 +56,26 @@ node apps/cli/dist/index.js api-rules <project> \
 
 > **诚实边界说明**：上述命令复用的是现有 16 条公开静态边界规则（Node.js 内置模块与浏览器 DOM 全局对象）。**尚未**录入针对 API 20→API 26 之间新增/废弃 ArkTS 系统 Kit API 的增量规则；在获得官方 API Diff 清单与核查证据前，不得臆测或伪造具体 API 变更规则。
 
-## 3. 从 API 20 迁往 API 26 的建议核查清单
+## 3. 从 API 20 演进到 API 22 / API 26 的关键官方变更点（2026-12-19 核查）
+
+依据华为开发者联盟公开文档（见第 5 节参考入口），从 API 20 升级至最新 API 26（HarmonyOS 7）需重点关注：
+
+1. **版本号格式全面切换为语义化版本（SemVer）**：自 API 26（HarmonyOS 7）起，开发套件版本号从 `6.0.0(20)` 格式切换为 `X.Y.Z`（如 `26.0.0`、`26.0.1`），`build-profile.json5` 示例：
+
+```json
+{
+  "compileSdkVersion": "26.0.0",
+  "targetSdkVersion": "26.0.0",
+  "compatibleSdkVersion": "5.0.0(12)"
+}
+```
+
+2. **API 22（HarmonyOS 6.0.2）版本声明规范化**：引入 `@Available` 注解机制与更严格的 C API 弱引用保护，帮助在跨版本兼容中显式声明可用版本边界。
+3. **API 行为变更与版本隔离**：当 `targetSdkVersion` 提升到 `26.0.0` 后，部分系统 API 会启用新行为；官方建议在 DevEco Studio 中配合 **`Tools > API Change Assistant`** 扫描受影响接口。
+4. **受限权限收紧示例**：例如默认浏览器备选列表场景须显式申请受限权限 `ohos.permission.DEFAULT_WEB_BROWSER` 并通过相应审核。
+5. **废弃接口（`deprecated`）管理**：官方 API 文档以 `deprecated` 上标标注起始废弃版本，开发阶段应同步结合 Code Linter 与 API Change Assistant 排查并制定替换计划。
+
+## 4. 从 API 20 迁往 API 26 的建议核查清单
 
 1. **确认应用目标版本**：在迁移立项时结合华为开发者联盟最新官方公告与 AppGallery Connect 审核提示确认 `targetSdkVersion` 与 DevEco Studio 版本。
 2. **双版本静态扫描**：分别以 API 20 与 API 26 运行 `assess`，记录 `incompatible` / `conditional` / `unknown` 分布差异。
@@ -64,7 +83,7 @@ node apps/cli/dist/index.js api-rules <project> \
 4. **规则快照演进规范**：新增 API 26 专用规则时，新建独立规则快照文件并附带官方文档 URL、文档修订标识、核查日期与 `data/snapshot-integrity.json` 摘要，禁止静默修改已发布快照。
 5. **运行时与上架验证**：静态扫描通过后，仍须在目标 API 版本的 DevEco Studio 模拟器/真机上完成构建、签名、核心路径测试与上架前兼容性检查。
 
-## 4. 官方参考入口
+## 5. 官方参考入口
 
 - [HarmonyOS 开发者文档中心](https://developer.huawei.com/consumer/cn/doc/)
 - [ArkTS 概览](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/arkts-overview)
