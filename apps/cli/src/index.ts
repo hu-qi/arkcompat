@@ -24,9 +24,9 @@ import type { TargetProfile } from "@arkcompat/contracts";
 import { readLocalUtf8 } from "./local-input.js";
 
 const usage =
-  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
+  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
 const assessUsage =
-  "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc>] [--format <json|markdown|summary>]\n       arkcompat --version";
+  "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc>] [--format <json|markdown|summary>]\n       arkcompat --version";
 const fullUsage = `${usage}\n${assessUsage}`;
 async function main(args: string[]) {
   if (args.length === 1 && (args[0] === "--help" || args[0] === "-h")) {
@@ -108,9 +108,10 @@ async function main(args: string[]) {
   )
     throw new Error(fullUsage);
   const options = new Map<string, string>();
+  const excludePatterns: string[] = [];
   const allowedFlags =
     command === "api-rules"
-      ? ["--runtime", "--release", "--api-level", "--rules"]
+      ? ["--runtime", "--release", "--api-level", "--rules", "--exclude"]
       : command === "explain"
         ? ["--runtime", "--release", "--api-level", "--finding-id"]
         : command === "assess"
@@ -122,6 +123,7 @@ async function main(args: string[]) {
               "--knowledge",
               "--as-of",
               "--format",
+              "--exclude",
             ]
           : [
               "--runtime",
@@ -129,17 +131,23 @@ async function main(args: string[]) {
               "--api-level",
               "--timeout-ms",
               "--format",
+              "--exclude",
             ];
   for (let i = 0; i < flags.length; i += 2) {
     const flag = flags[i]!;
     const value = flags[i + 1];
     if (
       !allowedFlags.includes(flag) ||
-      !value ||
-      value.startsWith("--") ||
-      options.has(flag)
+      value === undefined ||
+      value.startsWith("--")
     )
       throw new Error(fullUsage);
+    if (flag === "--exclude") {
+      if (!value) throw new Error(fullUsage);
+      excludePatterns.push(...value.split(","));
+      continue;
+    }
+    if (!value || options.has(flag)) throw new Error(fullUsage);
     options.set(flag, value);
   }
   const runtime = options.get("--runtime");
@@ -176,6 +184,10 @@ async function main(args: string[]) {
       throw new Error(fullUsage);
     timeoutMs = parsed;
   }
+  const scanOptions = {
+    ...(timeoutMs === undefined ? {} : { timeoutMs }),
+    ...(excludePatterns.length ? { exclude: excludePatterns } : {}),
+  };
   if (command === "assess") {
     const rulesPath = options.get("--rules");
     const knowledgePath = options.get("--knowledge");
@@ -195,7 +207,7 @@ async function main(args: string[]) {
       const { loadKnowledgeStore } = await import("@arkcompat/knowledge");
       knowledge = await loadKnowledgeStore(knowledgePath, asOf);
     }
-    const scan = await scanProject(project, target);
+    const scan = await scanProject(project, target, scanOptions);
     const report = assessReport(scan, {
       ...(rulesText === undefined ? {} : { rulesText }),
       ...(knowledge === undefined ? {} : { knowledge }),
@@ -219,7 +231,7 @@ async function main(args: string[]) {
     );
     console.log(
       JSON.stringify(
-        evaluateApiRules(await scanProject(project, target), text),
+        evaluateApiRules(await scanProject(project, target, scanOptions), text),
         null,
         2,
       ),
@@ -240,11 +252,7 @@ async function main(args: string[]) {
     return;
   }
   const format = options.get("--format") ?? "json";
-  const report = await scanProject(
-    project,
-    target,
-    timeoutMs === undefined ? {} : { timeoutMs },
-  );
+  const report = await scanProject(project, target, scanOptions);
   console.log(
     format === "summary"
       ? formatReportSummary(buildScanSummary(report), "markdown")

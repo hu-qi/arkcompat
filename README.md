@@ -80,10 +80,10 @@ node dist/index.js scan ../my-app \
 
 | 命令 | 用途 | 常用参数 |
 | --- | --- | --- |
-| `scan` | 列出依赖和源码调用 | `--format json\|markdown\|sarif\|summary` |
-| `api-rules` | 逐条检查 API 调用 | `--rules` |
+| `scan` | 列出依赖和源码调用 | `--exclude`、`--format json\|markdown\|sarif\|summary` |
+| `api-rules` | 逐条检查 API 调用 | `--rules`、`--exclude` |
 | `explain` | 查看清单中单条记录的依据 | `--finding-id` |
-| `assess` | 汇总清单、规则结果和候选替代库 | `--rules`、`--knowledge`、`--as-of`、`--format json\|markdown\|summary` |
+| `assess` | 汇总清单、规则结果和候选替代库 | `--rules`、`--knowledge`、`--as-of`、`--exclude`、`--format json\|markdown\|summary` |
 | `summarize` | 离线将既有 `report.json` 汇总为可读摘要 | `--format markdown\|json` |
 
 以上命令均需指定项目目录、`--runtime` 和 `--release`（`summarize` 仅需报告文件路径）。`--api-level` 需单独传入（建议优先对比 API 20 与 API 26，详见 [API 版本选型与迁移指导](docs/API-VERSION-GUIDE.md)）。CLI 接受 `arkts`、`arkweb` 和 `react-native`，示例规则只覆盖前两种运行时。运行 `node dist/index.js --help` 查看完整用法。

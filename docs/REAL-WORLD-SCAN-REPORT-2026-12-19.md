@@ -44,14 +44,27 @@
 - **`expressjs/express`**：无锁文件；暴露 **130 处 `mutable-module-binding-not-analyzed`**，表明传统 CommonJS `var` 可变绑定是保守静态分析覆盖瓶颈。
 - **`brix/crypto-js`**：无锁文件；核心算法为纯 JS 实现，仅命中 2 处 `globalThis`。
 
-## 3. 实测总结的改进优先级
+## 3. 生产目录聚焦实测（`--exclude` 降噪前后对比）
 
-1. **已闭环**：大锁文件（> 1 MiB）扫描中止问题（[Issue #170](https://github.com/hu-qi/arkcompat/issues/170) / [PR #171](https://github.com/hu-qi/arkcompat/pull/171)）。
+针对第 1 节暴露的“全仓扫描把测试与构建脚本计入 `incompatible`”问题，新增 `--exclude test,tests,scripts,fixtures,spikes,__tests__`（[PR #175](https://github.com/hu-qi/arkcompat/pull/175)）后对 5 个项目复测：
+
+| 项目 | 全仓 `API 调用 / incompatible / conditional` | 排除测试与脚本后 `API 调用 / incompatible / conditional` | `incompatible` 降噪幅度 |
+| --- | --- | --- | ---: |
+| `arkcompat` | `4,856 / 1,064 / 15` | `582 / 72 / 1` | **-93.2%** |
+| `axios/axios` | `10,651 / 314 / 4` | `627 / 31 / 0` | **-90.1%** |
+| `iamkun/dayjs` | `3,425 / 4 / 0` | `195 / 0 / 0` | **-100%**（4 处 `fs` 均在测试/脚本中） |
+| `colinhacks/zod` | `27,521 / 141 / 5` | `3,381 / 87 / 1` | **-38.3%** |
+| `markedjs/marked` | `1,346 / 113 / 7` | `217 / 79 / 4` | **-30.1%** |
+
+被排除目录均在报告 `limitations` 中以 `user-excluded-path-not-analyzed` 显式保留，不静默隐匿。
+
+## 4. 实测总结的改进优先级
+
+1. **已闭环**：大锁文件（> 1 MiB）扫描中止问题（[Issue #170](https://github.com/hu-qi/arkcompat/issues/170) / [PR #171](https://github.com/hu-qi/arkcompat/pull/171)）与生产/测试目录分层 `--exclude` 降噪。
 2. **规则与知识库覆盖面**：各项目 `unknown` 占比高（如 `zod` 99.5%、`dayjs` 99.9%、`commander` 99.6%）主因是当前仅含 16 条 Node/DOM 静态规则与 6 条候选映射；样本索引扩充见 [Issue #160](https://github.com/hu-qi/arkcompat/issues/160)。
-3. **生产源码与测试/脚本分层**：增加 `--exclude` 能力以便开发者区分“构建/测试脚本里的 `node:fs`”与“业务运行时风险”。
-4. **ArkTS `.ets` 与 CommonJS 解析增强**：`ohos_axios` 暴露的 `ets-arkui-dsl` / `module-alias-dataflow` 与 `express` 暴露的 `mutable-module-binding` 值得作为后续专项迭代。
+3. **ArkTS `.ets` 与 CommonJS 解析增强**：`ohos_axios` 暴露的 `ets-arkui-dsl` / `module-alias-dataflow` 与 `express` 暴露的 `mutable-module-binding` 值得作为后续专项迭代。
 
-## 4. 复现命令
+## 5. 复现命令
 
 ```sh
 # 浅克隆目标仓库（不安装依赖、不执行脚本）
