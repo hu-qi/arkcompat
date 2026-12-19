@@ -89,6 +89,37 @@ const maxTotalBytes = 32 * maxFileBytes;
 
 export interface ScanProjectOptions {
   timeoutMs?: number;
+  exclude?: string[];
+}
+
+function normalizeExcludes(patterns?: string[]): {
+  segmentExcludes: Set<string>;
+  prefixExcludes: string[];
+} {
+  const segmentExcludes = new Set<string>();
+  const prefixExcludes: string[] = [];
+  if (!patterns?.length) return { segmentExcludes, prefixExcludes };
+  if (patterns.length > 32) {
+    throw new Error("Invalid exclude option: at most 32 patterns allowed");
+  }
+  for (const raw of patterns) {
+    const trimmed = raw.trim().replace(/\/+$/, "");
+    if (
+      !trimmed ||
+      trimmed.length > 128 ||
+      trimmed.startsWith("/") ||
+      trimmed.includes("\\") ||
+      /[*?[\]{}\u0000-\u001f]/.test(trimmed) ||
+      trimmed.split("/").some((part) => !part || part === "." || part === "..")
+    ) {
+      throw new Error(
+        `Invalid exclude pattern: expected a relative directory name or path (${raw})`,
+      );
+    }
+    if (trimmed.includes("/")) prefixExcludes.push(trimmed);
+    else segmentExcludes.add(trimmed);
+  }
+  return { segmentExcludes, prefixExcludes };
 }
 
 class ScanDeadlineError extends Error {
@@ -158,6 +189,7 @@ export async function scanProject(
 ): Promise<ScanReport> {
   validateTarget(inputTarget);
   const timeoutMs = options.timeoutMs;
+  const userExcludes = normalizeExcludes(options.exclude);
   if (
     timeoutMs !== undefined &&
     (!Number.isSafeInteger(timeoutMs) || timeoutMs < 0)
@@ -410,8 +442,20 @@ export async function scanProject(
         continue;
       }
       if (entry.isDirectory()) {
-        if (!entry.name.startsWith(".") && !excluded.has(entry.name))
-          await walk(full, depth + 1);
+        if (entry.name.startsWith(".") || excluded.has(entry.name)) continue;
+        if (
+          userExcludes.segmentExcludes.has(entry.name) ||
+          userExcludes.prefixExcludes.some(
+            (prefix) => path === prefix || path.startsWith(prefix + "/"),
+          )
+        ) {
+          limitations.push({
+            code: "user-excluded-path-not-analyzed",
+            path,
+          });
+          continue;
+        }
+        await walk(full, depth + 1);
       } else if (entry.isFile()) {
         if (
           dir !== root &&
