@@ -7,7 +7,9 @@ import {
   formatCatalogLookup,
   lookupCatalogDependencies,
   lookupCatalogPackage,
+  lookupCatalogScan,
   parseCatalogIndex,
+  scanProject,
 } from "@arkcompat/core";
 
 const roots: string[] = [];
@@ -361,4 +363,99 @@ it("supports CLI catalog lookup for both project directories and package names",
     { encoding: "utf8" },
   );
   expect(badCat.status).toBe(1);
+
+  const transPkgErr = spawnSync(
+    process.execPath,
+    [
+      "apps/cli/dist/index.js",
+      "catalog",
+      "axios",
+      "--catalog",
+      "data/catalog/ohpm-npm-sample-index.json",
+      "--transitive",
+    ],
+    { encoding: "utf8" },
+  );
+  expect(transPkgErr.status).toBe(1);
+  expect(transPkgErr.stderr).toContain(
+    "--transitive requires a project directory",
+  );
+});
+
+it("includes transitive lockfile nodes with separate direct/transitive breakdown when --transitive is enabled", async () => {
+  const root = await mkdtemp(join(tmpdir(), "arkcompat-cat-trans-"));
+  roots.push(root);
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({
+      name: "trans-app",
+      dependencies: { zod: "^3.0.0" },
+    }),
+  );
+  await writeFile(
+    join(root, "package-lock.json"),
+    JSON.stringify({
+      name: "trans-app",
+      lockfileVersion: 3,
+      packages: {
+        "": { name: "trans-app", dependencies: { zod: "^3.0.0" } },
+        "node_modules/zod": { version: "3.24.0" },
+        "node_modules/pako": { version: "2.1.0" },
+        "node_modules/dayjs": { version: "1.11.13" },
+      },
+    }),
+  );
+
+  const catalog = parseCatalogIndex(realCatalogRaw);
+  const scan = await scanProject(root, {
+    os: "HarmonyOS",
+    release: "7.0.0",
+    runtime: "arkts",
+  });
+  const directOnly = lookupCatalogScan(catalog, scan);
+  expect(directOnly.counts.ohpmCandidateObserved).toBe(0);
+  expect(directOnly.scopeBreakdown).toEqual({
+    direct: { queried: 1, ohpmCandidateObserved: 0 },
+    transitive: { queried: 0, ohpmCandidateObserved: 0 },
+  });
+
+  const withTransitive = lookupCatalogScan(catalog, scan, {
+    includeTransitive: true,
+  });
+  expect(withTransitive.includeTransitive).toBe(true);
+  expect(withTransitive.scopeBreakdown).toEqual({
+    direct: { queried: 1, ohpmCandidateObserved: 0 },
+    transitive: { queried: 2, ohpmCandidateObserved: 2 },
+  });
+  expect(withTransitive.ohpmHits.map((h) => [h.packageName, h.scope])).toEqual([
+    ["pako", "transitive"],
+    ["dayjs", "transitive"],
+  ]);
+
+  const cliTrans = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "apps/cli/dist/index.js",
+        "catalog",
+        root,
+        "--catalog",
+        "data/catalog/ohpm-npm-sample-index.json",
+        "--transitive",
+        "--format",
+        "json",
+      ],
+      { encoding: "utf8" },
+    ),
+  ) as {
+    includeTransitive: boolean;
+    counts: { ohpmCandidateObserved: number };
+    scopeBreakdown: { transitive: { ohpmCandidateObserved: number } };
+  };
+  expect(cliTrans.includeTransitive).toBe(true);
+  expect(cliTrans.counts.ohpmCandidateObserved).toBe(2);
+  expect(cliTrans.scopeBreakdown.transitive.ohpmCandidateObserved).toBe(2);
+  expect(formatCatalogLookup(withTransitive, "markdown")).toContain(
+    "project (direct \\+ transitive)",
+  );
 });

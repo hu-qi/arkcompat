@@ -22,9 +22,10 @@ ArkCompat 将**三方库替代关系知识库**划分为严格隔离的两层，
 ### 离线检索项目依赖或单个包
 
 ```sh
-# 查询整个工程声明的依赖有哪些命中 OHPM 候选（不安装依赖、不联网）
+# 查询整个工程声明的依赖（含 `--transitive` 传递依赖）有哪些命中 OHPM 候选（不安装依赖、不联网）
 node apps/cli/dist/index.js catalog <project> \
-  --catalog data/catalog/ohpm-npm-sample-index.json
+  --catalog data/catalog/ohpm-npm-sample-index.json \
+  --transitive
 
 # 查询单个 npm 包
 node apps/cli/dist/index.js catalog pako \

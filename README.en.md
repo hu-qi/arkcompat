@@ -85,7 +85,7 @@ Exit code `0` means `scan` generated the inventory successfully. Compatibility r
 | `explain` | Inspect the evidence for an inventory entry | `--finding-id` |
 | `assess` | Combine the inventory with rule results and candidate replacements | `--rules`, `--knowledge`, `--as-of`, `--exclude`, `--format json\|markdown\|summary` |
 | `summarize` | Produce an offline executive summary from an existing `report.json` | `--format markdown\|json` |
-| `catalog` | Query project dependencies or a package against the OHPM sample catalog | `--catalog`, `--format markdown\|json` |
+| `catalog` | Query project dependencies or a package against the OHPM sample catalog | `--catalog`, `--transitive`, `--format markdown\|json` |
 
 Each command above requires a project directory, `--runtime` and `--release` (`summarize` takes only the report JSON path). Supply `--api-level` separately (see the [API version guide](docs/API-VERSION-GUIDE.md) for API 20 vs. API 26). The CLI accepts `arkts`, `arkweb` and `react-native`. The example rules cover only ArkTS and ArkWeb. Run `node dist/index.js --help` for all options.
 

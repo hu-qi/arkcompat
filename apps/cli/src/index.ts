@@ -13,8 +13,8 @@ import {
   formatReport,
   formatReportSummary,
   isValidPackageName,
-  lookupCatalogDependencies,
   lookupCatalogPackage,
+  lookupCatalogScan,
   parseCatalogIndex,
   reportInputByteLimit,
   scanProject,
@@ -31,7 +31,7 @@ import type { TargetProfile } from "@arkcompat/contracts";
 import { readLocalUtf8 } from "./local-input.js";
 
 const usage =
-  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat catalog <project-or-package> --catalog <index.json> [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
+  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat catalog <project-or-package> --catalog <index.json> [--transitive] [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
 const assessUsage =
   "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc>] [--format <json|markdown|summary>]\n       arkcompat --version";
 const fullUsage = `${usage}\n${assessUsage}`;
@@ -94,9 +94,15 @@ async function main(args: string[]) {
     const [, subject, ...rest] = args;
     if (!subject || subject.startsWith("--")) throw new Error(fullUsage);
     const catalogOpts = new Map<string, string>();
-    for (let i = 0; i < rest.length; i += 2) {
+    let includeTransitive = false;
+    for (let i = 0; i < rest.length; i++) {
       const flag = rest[i]!;
-      const value = rest[i + 1];
+      if (flag === "--transitive") {
+        if (includeTransitive) throw new Error(fullUsage);
+        includeTransitive = true;
+        continue;
+      }
+      const value = rest[++i];
       if (
         (flag !== "--catalog" && flag !== "--format") ||
         !value ||
@@ -127,17 +133,18 @@ async function main(args: string[]) {
         release: "7.0.0",
         runtime: "arkts",
       });
-      const allDeps = [
-        ...scan.dependencies,
-        ...(scan.modules ?? []).flatMap((m) => m.dependencies),
-      ];
       console.log(
         formatCatalogLookup(
-          lookupCatalogDependencies(catalog, allDeps),
+          lookupCatalogScan(catalog, scan, { includeTransitive }),
           format,
         ),
       );
       return;
+    }
+    if (includeTransitive) {
+      throw new Error(
+        "--transitive requires a project directory rather than a single package name.",
+      );
     }
     if (
       subject.startsWith(".") ||

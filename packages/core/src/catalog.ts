@@ -1,4 +1,4 @@
-import type { DeclaredDependency } from "@arkcompat/contracts";
+import type { DeclaredDependency, ScanReport } from "@arkcompat/contracts";
 
 export const catalogInputByteLimit = 8 * 1024 * 1024;
 const PACKAGE_NAME_RE = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/;
@@ -47,6 +47,7 @@ export interface CatalogIndex {
 export interface CatalogMatchItem {
   packageName: string;
   specifier: string | null;
+  scope: "direct" | "transitive" | "package";
   category: string;
   classification: CatalogEntry["classification"];
   reviewState: "candidate";
@@ -62,6 +63,7 @@ export interface CatalogMatchItem {
 export interface CatalogLookupResult {
   kind: "catalog-lookup";
   mode: "package" | "project";
+  includeTransitive: boolean;
   generatedAt: string;
   disclaimer: string;
   counts: {
@@ -72,6 +74,10 @@ export interface CatalogLookupResult {
     lookupErrors: number;
     notInCatalog: number;
     reviewedMappings: 0;
+  };
+  scopeBreakdown: {
+    direct: { queried: number; ohpmCandidateObserved: number };
+    transitive: { queried: number; ohpmCandidateObserved: number };
   };
   ohpmHits: CatalogMatchItem[];
   noSameNameOhpm: string[];
@@ -155,6 +161,7 @@ function buildIndexMap(catalog: CatalogIndex): Map<string, CatalogEntry> {
 function toMatchItem(
   entry: CatalogEntry,
   specifier: string | null,
+  scope: CatalogMatchItem["scope"],
 ): CatalogMatchItem {
   const observed = entry.ohpmCandidates
     .filter((c) => c.status === "observed")
@@ -173,6 +180,7 @@ function toMatchItem(
   return {
     packageName: entry.npm.name,
     specifier,
+    scope,
     category: entry.category,
     classification: entry.classification,
     reviewState: "candidate",
@@ -183,7 +191,12 @@ function toMatchItem(
 function summarizeQueries(
   catalog: CatalogIndex,
   mode: "package" | "project",
-  queries: { name: string; specifier: string | null }[],
+  includeTransitive: boolean,
+  queries: {
+    name: string;
+    specifier: string | null;
+    scope: CatalogMatchItem["scope"];
+  }[],
 ): CatalogLookupResult {
   const byName = buildIndexMap(catalog);
   const ohpmHits: CatalogMatchItem[] = [];
@@ -198,7 +211,7 @@ function summarizeQueries(
       continue;
     }
     if (entry.classification === "ohpm-release-candidate") {
-      ohpmHits.push(toMatchItem(entry, query.specifier));
+      ohpmHits.push(toMatchItem(entry, query.specifier, query.scope));
     } else if (entry.classification === "no-same-name-ohpm-observed") {
       noSameNameOhpm.push(query.name);
     } else {
@@ -215,9 +228,19 @@ function summarizeQueries(
   lookupErrorPackages.sort((a, b) => a.localeCompare(b));
   notInCatalog.sort((a, b) => a.localeCompare(b));
 
+  const directQueries = queries.filter((q) => q.scope === "direct").length;
+  const transitiveQueries = queries.filter(
+    (q) => q.scope === "transitive",
+  ).length;
+  const directHits = ohpmHits.filter((h) => h.scope === "direct").length;
+  const transitiveHits = ohpmHits.filter(
+    (h) => h.scope === "transitive",
+  ).length;
+
   return {
     kind: "catalog-lookup",
     mode,
+    includeTransitive,
     generatedAt: catalog.generatedAt,
     disclaimer: DISCLAIMER,
     counts: {
@@ -229,6 +252,13 @@ function summarizeQueries(
       lookupErrors: lookupErrorPackages.length,
       notInCatalog: notInCatalog.length,
       reviewedMappings: 0,
+    },
+    scopeBreakdown: {
+      direct: { queried: directQueries, ohpmCandidateObserved: directHits },
+      transitive: {
+        queried: transitiveQueries,
+        ohpmCandidateObserved: transitiveHits,
+      },
     },
     ohpmHits,
     noSameNameOhpm,
@@ -245,8 +275,8 @@ export function lookupCatalogPackage(
   if (!isValidPackageName(packageName)) {
     throw new Error(`Invalid package name: ${packageName}`);
   }
-  return summarizeQueries(catalog, "package", [
-    { name: packageName, specifier: null },
+  return summarizeQueries(catalog, "package", false, [
+    { name: packageName, specifier: null, scope: "package" },
   ]);
 }
 
@@ -262,9 +292,59 @@ export function lookupCatalogDependencies(
     }
   }
   const queries = [...unique.entries()]
-    .map(([name, specifier]) => ({ name, specifier }))
+    .map(([name, specifier]) => ({
+      name,
+      specifier,
+      scope: "direct" as const,
+    }))
     .sort((a, b) => a.name.localeCompare(b.name));
-  return summarizeQueries(catalog, "project", queries);
+  return summarizeQueries(catalog, "project", false, queries);
+}
+
+/** Match direct and optionally transitive lockfile dependencies from a ScanReport against the catalog. */
+export function lookupCatalogScan(
+  catalog: CatalogIndex,
+  scan: ScanReport,
+  options: { includeTransitive?: boolean } = {},
+): CatalogLookupResult {
+  const includeTransitive = options.includeTransitive ?? false;
+  const direct = new Map<string, string>();
+  const allDirect = [
+    ...scan.dependencies,
+    ...(scan.modules ?? []).flatMap((m) => m.dependencies),
+  ];
+  for (const dep of allDirect) {
+    if (!direct.has(dep.name)) direct.set(dep.name, dep.specifier);
+  }
+
+  const queries: {
+    name: string;
+    specifier: string | null;
+    scope: CatalogMatchItem["scope"];
+  }[] = [...direct.entries()].map(([name, specifier]) => ({
+    name,
+    specifier,
+    scope: "direct",
+  }));
+
+  if (includeTransitive) {
+    const transitive = new Map<string, string | null>();
+    const allNodes = [
+      ...scan.dependencyGraph.nodes,
+      ...(scan.modules ?? []).flatMap((m) => m.dependencyGraph.nodes),
+    ];
+    for (const node of allNodes) {
+      if (!node.name || direct.has(node.name) || transitive.has(node.name))
+        continue;
+      transitive.set(node.name, node.version);
+    }
+    for (const [name, version] of transitive.entries()) {
+      queries.push({ name, specifier: version, scope: "transitive" });
+    }
+  }
+
+  queries.sort((a, b) => a.name.localeCompare(b.name));
+  return summarizeQueries(catalog, "project", includeTransitive, queries);
 }
 
 /** Render a catalog lookup result as Markdown or JSON. */
@@ -284,7 +364,7 @@ export function formatCatalogLookup(
     "",
     "| Metric | Count |",
     "| --- | ---: |",
-    `| Mode | ${result.mode} |`,
+    `| Mode | ${result.mode}${result.includeTransitive ? " (direct \\+ transitive)" : ""} |`,
     `| Catalog generatedAt | ${escapeMarkdown(result.generatedAt)} |`,
     `| Queried packages | ${result.counts.queried} |`,
     `| Matched in catalog | ${result.counts.matchedInCatalog} |`,
@@ -302,8 +382,8 @@ export function formatCatalogLookup(
     lines.push("No OHPM candidates matched in this catalog snapshot.");
   } else {
     lines.push(
-      "| Package | Specifier | Category | OHPM Candidate(s) | Top Downloads | License |",
-      "| --- | --- | --- | --- | ---: | --- |",
+      "| Package | Scope | Specifier | Category | OHPM Candidate(s) | Top Downloads | License |",
+      "| --- | --- | --- | --- | --- | ---: | --- |",
     );
     for (const hit of result.ohpmHits) {
       const cands = hit.ohpmCandidates
@@ -315,7 +395,7 @@ export function formatCatalogLookup(
           ? "-"
           : String(top.downloads);
       lines.push(
-        `| ${escapeMarkdown(hit.packageName)} | ${escapeMarkdown(hit.specifier ?? "-")} | ${escapeMarkdown(hit.category)} | ${escapeMarkdown(cands)} | ${dl} | ${escapeMarkdown(top?.license ?? "-")} |`,
+        `| ${escapeMarkdown(hit.packageName)} | ${hit.scope} | ${escapeMarkdown(hit.specifier ?? "-")} | ${escapeMarkdown(hit.category)} | ${escapeMarkdown(cands)} | ${dl} | ${escapeMarkdown(top?.license ?? "-")} |`,
       );
     }
   }
