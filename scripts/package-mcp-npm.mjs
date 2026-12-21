@@ -144,8 +144,18 @@ async function verifyMcp({ prefix, manifest, checks }) {
     const summarized = await call("compat.summarize", {});
     assert.equal(
       summarized.structuredContent?.kind,
-      "scan-summary",
+      "scan",
       "Installed MCP summarize did not return a scan summary.",
+    );
+    assert.equal(
+      summarized.structuredContent?.schemaVersion,
+      expected.schemaVersion,
+      "Installed MCP summarize schemaVersion differs from CLI report.",
+    );
+    assert.equal(
+      summarized.structuredContent?.findings?.total,
+      expected.findings.length,
+      "Installed MCP summarize findings count differs from CLI report.",
     );
     const knowledge = await call("compat.query_knowledge", {
       package: "undeclared-probe",
