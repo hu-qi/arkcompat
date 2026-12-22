@@ -21,8 +21,8 @@ export function publicModuleSpecifier(value: string): string {
   return value;
 }
 export function publicSpecifier(value: string): string {
-  // Redact relative/home paths in dependency declarations and lockfile edges.
-  if (/^(\.\.?(\/|$)|~(\/|$))/.test(value)) return "[local-reference]";
+  // Redact relative/home paths (POSIX and Windows separators) in declarations and lockfile edges.
+  if (/^(\.\.?([\\/]|$)|~([\\/]|$))/.test(value)) return "[local-reference]";
   return publicModuleSpecifier(value);
 }
 export function dependencies(

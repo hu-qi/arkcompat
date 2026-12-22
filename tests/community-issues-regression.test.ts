@@ -256,6 +256,13 @@ it("#16: CJS module.exports.<member> / exports.<member> overwritten with non-mod
     "b.js",
   );
   expect(case2.apiUsages).toEqual([]);
+
+  // Object literal export followed by non-module root overwrite must invalidate member bindings.
+  const case3 = analyzeSource(
+    `const fs = require("fs");\nmodule.exports = { readFileSync: fs.readFileSync };\nmodule.exports = () => "local";\nmodule.exports.readFileSync("foo");`,
+    "c.js",
+  );
+  expect(case3.apiUsages).toEqual([]);
 });
 
 it("#17: knowledge selector rejects empty || semver branches", () => {
@@ -449,12 +456,106 @@ it("#24: npmGraph marks URL/git/tarball non-registry dependencies unsupported", 
     specifier: "[redacted-url]",
     resolution: "unsupported",
   });
+
+  // Tag specifier backed by non-registry resolved tarball URL must also be unsupported.
+  const tagLock = JSON.stringify({
+    lockfileVersion: 3,
+    packages: {
+      "": { dependencies: { remote: "latest" } },
+      "node_modules/remote": {
+        version: "1.0.0",
+        resolved: "https://example.invalid/pkg.tgz",
+      },
+    },
+  });
+  const tagResult = npmGraph(tagLock, "package-lock.json", [
+    {
+      name: "remote",
+      specifier: "latest",
+      section: "dependencies",
+      status: "unknown",
+    },
+  ]);
+  expect(tagResult.graph.edges[0]?.resolution).toBe("unsupported");
+
+  // Standard npm registry resolved URL remains locked.
+  const registryLock = JSON.stringify({
+    lockfileVersion: 3,
+    packages: {
+      "": { dependencies: { lodash: "^4.17.0" } },
+      "node_modules/lodash": {
+        version: "4.17.21",
+        resolved: "https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz",
+      },
+    },
+  });
+  const registryResult = npmGraph(registryLock, "package-lock.json", [
+    {
+      name: "lodash",
+      specifier: "^4.17.0",
+      section: "dependencies",
+      status: "unknown",
+    },
+  ]);
+  expect(registryResult.graph.edges[0]?.resolution).toBe("locked");
+
+  // pnpmGraph also rejects non-registry protocols like patch: or https: even when version parses.
+  const pnpmNonReg = `lockfileVersion: '9.0'
+importers:
+  .:
+    dependencies:
+      patched:
+        specifier: patch:foo@1.0.0
+        version: 1.0.0
+packages:
+  patched@1.0.0: {}
+snapshots:
+  patched@1.0.0: {}
+`;
+  const pnpmRes = pnpmGraph(pnpmNonReg, [
+    {
+      name: "patched",
+      specifier: "patch:foo@1.0.0",
+      section: "dependencies",
+      status: "unknown",
+    },
+  ]);
+  expect(pnpmRes.graph.edges[0]?.resolution).toBe("unsupported");
 });
 
 it("#25: publicSpecifier redacts relative and home paths", () => {
   expect(publicSpecifier("../private-secret/lib")).toBe("[local-reference]");
   expect(publicSpecifier("./local-pkg")).toBe("[local-reference]");
   expect(publicSpecifier("~/secret-pkg")).toBe("[local-reference]");
+  expect(publicSpecifier("..\\private-secret\\lib")).toBe("[local-reference]");
+  expect(publicSpecifier(".\\local-pkg")).toBe("[local-reference]");
+  expect(publicSpecifier("~\\secret-pkg")).toBe("[local-reference]");
+});
+
+it("#12 negative: Yarn Berry workspace rejects malformed dependenciesMeta.optional", async () => {
+  const root = await tmpProject();
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({ name: "root", version: "1.0.0", private: true }),
+  );
+  await writeFile(
+    join(root, "yarn.lock"),
+    `__metadata:
+  version: 8
+  cacheKey: fixture
+
+"root@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "root@workspace:."
+  dependenciesMeta:
+    native:
+      optional: "yes"
+  linkType: soft
+`,
+  );
+  await expect(scanProject(root, target)).rejects.toThrow(
+    "invalid optional dependency metadata",
+  );
 });
 
 it("#26: pnpm-workspace.yaml without lockfile or packageManager is still detected as pnpm workspace", async () => {
