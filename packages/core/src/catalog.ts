@@ -765,3 +765,130 @@ export function formatOhpmRegistryLookup(
   }
   return lines.join("\n");
 }
+
+export interface UnreviewedOhpmCandidateHint {
+  packageName: string;
+  section: DeclaredDependency["section"];
+  specifier: string;
+  matchType: "exact" | "ohos-scoped";
+  candidate: {
+    name: string;
+    version: string | null;
+    downloads: number | null;
+    license: string | null;
+    repository: string | null;
+  };
+}
+
+export interface UnknownOhpmGapResult {
+  totalUnknownRuntimeDeps: number;
+  totalUnknownToolingDeps: number;
+  candidateHits: UnreviewedOhpmCandidateHint[];
+  runtimeGapLeads: string[];
+  toolingGapLeads: string[];
+}
+
+/**
+ * Match unknown dependencies from an AssessmentReport against the offline OHPM
+ * registry without promoting unreviewed entries to reviewed substitutes.
+ */
+export function matchUnknownDependenciesInOhpmRegistry(
+  index: OhpmRegistryIndex,
+  dependencies: readonly {
+    name: string;
+    section: DeclaredDependency["section"];
+    specifier: string;
+    availability: string;
+  }[],
+): UnknownOhpmGapResult {
+  const byLower = buildOhpmMap(index);
+  const candidateHits: UnreviewedOhpmCandidateHint[] = [];
+  const runtimeGapLeads = new Set<string>();
+  const toolingGapLeads = new Set<string>();
+  let totalUnknownRuntimeDeps = 0;
+  let totalUnknownToolingDeps = 0;
+
+  for (const dep of dependencies) {
+    if (dep.availability !== "unknown") continue;
+    const isTooling = dep.section === "devDependencies";
+    if (isTooling) totalUnknownToolingDeps++;
+    else totalUnknownRuntimeDeps++;
+
+    const lower = dep.name.toLowerCase();
+    const exact = byLower.get(lower);
+    const scoped = !lower.startsWith("@")
+      ? byLower.get(`@ohos/${lower}`)
+      : undefined;
+    const hit = exact ?? scoped;
+    if (hit) {
+      candidateHits.push({
+        packageName: dep.name,
+        section: dep.section,
+        specifier: dep.specifier,
+        matchType: exact ? "exact" : "ohos-scoped",
+        candidate: {
+          name: hit.name,
+          version: hit.version ?? null,
+          downloads: hit.downloads ?? null,
+          license: hit.license ?? null,
+          repository: hit.repository ?? null,
+        },
+      });
+    } else if (isTooling) {
+      toolingGapLeads.add(dep.name);
+    } else {
+      runtimeGapLeads.add(dep.name);
+    }
+  }
+
+  candidateHits.sort(
+    (a, b) =>
+      (a.section === "devDependencies" ? 1 : 0) -
+        (b.section === "devDependencies" ? 1 : 0) ||
+      (b.candidate.downloads ?? -1) - (a.candidate.downloads ?? -1) ||
+      a.packageName.localeCompare(b.packageName),
+  );
+
+  return {
+    totalUnknownRuntimeDeps,
+    totalUnknownToolingDeps,
+    candidateHits,
+    runtimeGapLeads: [...runtimeGapLeads].sort((a, b) => a.localeCompare(b)),
+    toolingGapLeads: [...toolingGapLeads].sort((a, b) => a.localeCompare(b)),
+  };
+}
+
+/** Render unreviewed OHPM candidate hints and gap leads as Markdown. */
+export function formatUnknownOhpmGapMarkdown(
+  gap: UnknownOhpmGapResult,
+): string {
+  const lines: string[] = [
+    "## OHPM Registry Candidates for Unknown Dependencies (Unreviewed)",
+    "",
+  ];
+  if (!gap.candidateHits.length) {
+    lines.push("No unreviewed OHPM registry matches found for unknown deps.");
+  } else {
+    lines.push(
+      "| Dependency | Section | Match | OHPM Candidate | Downloads | License |",
+      "| --- | --- | --- | --- | ---: | --- |",
+    );
+    for (const item of gap.candidateHits) {
+      const dl =
+        item.candidate.downloads === null
+          ? "-"
+          : String(item.candidate.downloads);
+      lines.push(
+        `| ${escapeMarkdown(item.packageName)} | ${escapeMarkdown(item.section)} | ${item.matchType} | ${escapeMarkdown(`${item.candidate.name}@${item.candidate.version ?? "unknown"}`)} | ${dl} | ${escapeMarkdown(item.candidate.license ?? "-")} |`,
+      );
+    }
+  }
+  lines.push("", "## Adaptation Gap Leads (Not Found in OHPM Registry)", "");
+  lines.push(
+    `- Runtime dependencies (${gap.runtimeGapLeads.length}): ${gap.runtimeGapLeads.length ? gap.runtimeGapLeads.map(escapeMarkdown).join(", ") : "none"}`,
+  );
+  lines.push(
+    `- Tooling devDependencies (${gap.toolingGapLeads.length}): ${gap.toolingGapLeads.length ? gap.toolingGapLeads.map(escapeMarkdown).join(", ") : "none"}`,
+  );
+  return lines.join("\n");
+}
