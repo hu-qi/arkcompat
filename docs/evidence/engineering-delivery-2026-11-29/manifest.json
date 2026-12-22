@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "engineering-delivery",
   "formalAcceptanceClaim": false,
-  "version": "0.1.1",
+  "version": "0.2.0",
   "releaseCommit": "f3c57e0e5f19832a9acf8111669f21377f9af46b",
   "groups": [
     {
@@ -196,11 +196,11 @@
   "runtimeBindings": [
     {
       "path": "apps",
-      "object": "cefe85ac9ad7afe09d706068bef6ed66426ad9e0"
+      "object": "e6b603174afc68fe934c4e91f2981db2bc0da1ea"
     },
     {
       "path": "packages",
-      "object": "4a391680cde4837498fa703a8cdadc548d1a4933"
+      "object": "408167708f3991ff44ce8e298ef44c617551e13b"
     },
     {
       "path": ".github/actions",
