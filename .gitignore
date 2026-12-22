@@ -7,3 +7,5 @@ site/.vitepress/cache/
 .atomcode/
 report.json
 deliverables/
+.DS_Store
+IMPLEMENTATION_PLAN.md

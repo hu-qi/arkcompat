@@ -16,8 +16,8 @@ snapshot's creation time. Use a fresh UTC time when checking current validity.
   "command": "/opt/arkcompat/node_modules/.bin/arkcompat-mcp",
   "args": [
     "--workspace", "/path/to/project",
-    "--knowledge-snapshot", "/opt/arkcompat/node_modules/@arkcompat/mcp/data/knowledge/curated-provenance-snapshot.json",
-    "--knowledge-as-of", "2026-12-13T02:55:26Z"
+    "--knowledge-snapshot", "/opt/arkcompat/node_modules/@arkcompat/mcp/data/knowledge/package-compatibility.json",
+    "--knowledge-as-of", "2026-12-22T00:00:00Z"
   ]
 }
 ```
