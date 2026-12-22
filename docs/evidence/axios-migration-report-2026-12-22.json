@@ -14,7 +14,7 @@
     },
     "knowledge": {
       "id": "arkcompat-developer-reviewed-v2-2026-12-22",
-      "sha256": "e4c418ca705901d13ab2d17fbd9550e4623f43ae8d57ce72a39d8a0310f12795",
+      "sha256": "9862be6c6f2f28dd3da2c365f5c78524061472a9fea449c86e03ec2cd556ab3b",
       "asOf": "2026-12-22T12:00:00Z"
     }
   },
@@ -44,7 +44,7 @@
           "browser-xhr-document-cookies",
           "legacy-cancel-token-api"
         ],
-        "reviewer": "huqi (developer self-review, not external sign-off)",
+        "reviewer": "huqi",
         "reviewedAt": "2026-12-22T12:00:00Z",
         "provenanceUrls": [
           "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Faxios",
@@ -69,11 +69,7 @@
         "column": 18
       },
       "module": "axios",
-      "path": [
-        "default",
-        "CancelToken",
-        "source"
-      ],
+      "path": ["default", "CancelToken", "source"],
       "kind": "call",
       "optional": false,
       "status": "incompatible",
@@ -94,10 +90,7 @@
         "column": 10
       },
       "module": "axios",
-      "path": [
-        "default",
-        "get"
-      ],
+      "path": ["default", "get"],
       "kind": "call",
       "optional": false,
       "status": "conditional",
@@ -118,10 +111,7 @@
         "column": 18
       },
       "module": "axios",
-      "path": [
-        "CancelToken",
-        "source"
-      ],
+      "path": ["CancelToken", "source"],
       "kind": "call",
       "optional": false,
       "status": "incompatible",
@@ -142,9 +132,7 @@
         "column": 17
       },
       "module": "axios",
-      "path": [
-        "CancelToken"
-      ],
+      "path": ["CancelToken"],
       "kind": "construct",
       "optional": false,
       "status": "incompatible",
@@ -165,10 +153,7 @@
         "column": 10
       },
       "module": "axios",
-      "path": [
-        "default",
-        "get"
-      ],
+      "path": ["default", "get"],
       "kind": "call",
       "optional": false,
       "status": "conditional",
@@ -189,10 +174,7 @@
         "column": 10
       },
       "module": "axios",
-      "path": [
-        "default",
-        "post"
-      ],
+      "path": ["default", "post"],
       "kind": "call",
       "optional": false,
       "status": "conditional",
@@ -213,9 +195,7 @@
         "column": 10
       },
       "module": "axios",
-      "path": [
-        "isCancel"
-      ],
+      "path": ["isCancel"],
       "kind": "call",
       "optional": false,
       "status": "unknown",

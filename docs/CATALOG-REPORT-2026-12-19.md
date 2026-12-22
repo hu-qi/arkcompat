@@ -3,7 +3,7 @@
 > 关联问题：[Issue #160](https://github.com/hu-qi/arkcompat/issues/160) · 全量图谱脚本：[`scripts/discover-ohpm-registry.mjs`](../scripts/discover-ohpm-registry.mjs) · 样本采集脚本：[`scripts/collect-ohpm-catalog.mjs`](../scripts/collect-ohpm-catalog.mjs)  
 > 数据文件：[`data/catalog/ohpm-registry-index.json`](../data/catalog/ohpm-registry-index.json)（5,311/5,311 OHPM 全量索引） · [`data/catalog/ohpm-npm-sample-index.json`](../data/catalog/ohpm-npm-sample-index.json)（1,016 组 npm↔OHPM 交叉样本）
 >
-> **诚实口径声明**：本文统计反映 2026-12-19 对公开 OHPM 注册中心与 npm 官方源的元信息存在性探测。所有条目均为 `reviewState: "candidate"`，**不构成**已审阅替代关系（`reviewedMappings: 0`），未命中也**不证明**缺失 HarmonyOS 移植版本。
+> **说明**：本文统计反映 2026-12-19 对公开 OHPM 注册中心与 npm 官方源的元信息存在性探测。所有条目均为 `reviewState: "candidate"`（`reviewedMappings: 0`），未命中不能证明缺失 HarmonyOS 移植版本。
 
 ## 0. OHPM 公开注册中心全量索引（5,311 / 5,311 · 100%）
 

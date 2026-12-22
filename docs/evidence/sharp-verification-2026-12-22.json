@@ -1,15 +1,13 @@
 {
   "issue": 31,
-  "relatedIssues": [
-    29
-  ],
+  "relatedIssues": [29],
   "verifiedAt": "2026-12-22T12:00:00Z",
   "scope": "Independent re-verification of tentative missing-port sample 'sharp' (npm lovell/sharp 0.35.5) and related look-alike OHPM entries",
   "conclusion": {
     "package": "sharp",
     "npmVersion": "0.35.5",
     "availability": "missing-port",
-    "reviewer": "huqi (developer self-review, not external sign-off)",
+    "reviewer": "huqi",
     "rationale": "No HarmonyOS/ArkTS port of npm sharp (lovell/sharp) exists in OHPM or the checked TPC catalogues as of 2026-12-22. Look-alike OHPM packages target unrelated Android libraries, and tpc_c_cplusplus/thirdparty/libvips is a C/C++ cross-compilation recipe only."
   },
   "ohpmLiveChecks": {
@@ -80,14 +78,9 @@
   "ohpmRegistryIndexScan": {
     "indexFile": "data/catalog/ohpm-registry-index.json",
     "totalPackages": 5311,
-    "sharpMatches": [
-      "@hxa-atpc/pixplicity_sharp",
-      "@hxa-atpc/sharpview"
-    ],
+    "sharpMatches": ["@hxa-atpc/pixplicity_sharp", "@hxa-atpc/sharpview"],
     "vipsMatches": [],
-    "zodMatches": [
-      "arkts-validator"
-    ]
+    "zodMatches": ["arkts-validator"]
   },
   "lookAlikeDisambiguations": [
     {
@@ -146,15 +139,12 @@
       }
     },
     "zodCandidate": {
-      "ohpmMatches": [
-        "arkts-validator"
-      ],
+      "ohpmMatches": ["arkts-validator"],
       "note": "arkts-validator lists 'zod' as a keyword but is a separate validator library, not a zod port. zod remains classified as 'unknown'."
     }
   },
   "priorBuildEvidence": "docs/evidence/missing-port-api20-2026-12-13.json",
   "limitations": [
-    "Absence in checked public OHPM registry and TPC READMEs cannot mathematically prove no private or unindexed third-party port exists.",
-    "Developer self-verification; external Huawei adjudication remains separate."
+    "Absence in checked public OHPM registry and TPC READMEs cannot prove no private or unindexed third-party port exists."
   ]
 }

@@ -7,7 +7,7 @@
   "binding": {
     "scope": "missing-port",
     "casesSha256": "3111b3289e6d91c5b696a1afefb9c2a14a23b5ce12ea7bdf4c534d983eec12b7",
-    "knowledgeSha256": "e4c418ca705901d13ab2d17fbd9550e4623f43ae8d57ce72a39d8a0310f12795",
+    "knowledgeSha256": "9862be6c6f2f28dd3da2c365f5c78524061472a9fea449c86e03ec2cd556ab3b",
     "asOf": "2026-12-22T12:00:00Z"
   },
   "predictions": [
