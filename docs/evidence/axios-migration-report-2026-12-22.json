@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "0.1.0",
+  "scannerVersion": "0.1.1",
+  "target": {
+    "os": "HarmonyOS",
+    "release": "6.0.0",
+    "runtime": "arkts",
+    "apiLevel": 20
+  },
+  "snapshots": {
+    "rules": {
+      "id": "harmonyos-6.0-api20-public-static-v2-axios",
+      "sha256": "043fc9eab256636acd8cfbef8a7b52112b341aa643f09232863e44fb65a5d61f"
+    },
+    "knowledge": {
+      "id": "arkcompat-developer-reviewed-v2-2026-12-22",
+      "sha256": "e4c418ca705901d13ab2d17fbd9550e4623f43ae8d57ce72a39d8a0310f12795",
+      "asOf": "2026-12-22T12:00:00Z"
+    }
+  },
+  "dependencies": [
+    {
+      "modulePath": ".",
+      "name": "axios",
+      "section": "dependencies",
+      "specifier": "^1.21.1",
+      "resolvedVersion": "1.21.1",
+      "availability": "ohpm-release",
+      "classification": "recommended-substitute",
+      "replacement": {
+        "mappingId": "npm.axios.to.ohos-axios.api20",
+        "registry": "ohpm",
+        "name": "@ohos/axios",
+        "versionRange": "^2.2.15",
+        "relation": "partial",
+        "includedFeatures": [
+          "http-get-post-requests",
+          "interceptors",
+          "json-transform",
+          "abort-signal-cancellation"
+        ],
+        "excludedFeatures": [
+          "node-http-agent-sockets",
+          "browser-xhr-document-cookies",
+          "legacy-cancel-token-api"
+        ],
+        "reviewer": "huqi (developer self-review, not external sign-off)",
+        "reviewedAt": "2026-12-22T12:00:00Z",
+        "provenanceUrls": [
+          "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Faxios",
+          "https://gitcode.com/CPF-ApplicationTPC/ohos_axios",
+          "https://registry.npmjs.org/axios/1.21.1"
+        ]
+      },
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 6,
+        "column": 5
+      },
+      "recommendedAction": "Evaluate reviewed ohpm substitute @ohos/axios (^2.2.15) for HarmonyOS 6.0.0 (arkts, API 20). Partial equivalence only; excluded features: node-http-agent-sockets, browser-xhr-document-cookies, legacy-cancel-token-api."
+    }
+  ],
+  "apiAssessments": [
+    {
+      "location": {
+        "path": "src/client.ts",
+        "line": 4,
+        "column": 18
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "CancelToken",
+        "source"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "incompatible",
+      "ruleId": "arkts.axios-default-cancel-token",
+      "severity": "high",
+      "rationale": "Verified on axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15): legacy cancelToken is missing from target request config types (DevEco diagnostic 10505001: Property 'cancelToken' does not exist on type 'AxiosRequestConfig<any>'.).",
+      "recommendedAction": "Migrate axios.CancelToken.source() / cancelToken option to AbortController and signal (pre-aborted signal verified offline; live abort transport still requires target-device test).",
+      "source": {
+        "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/axios-api20-build-2026-12-13.json",
+        "revision": "axios-1.21.1-to-ohos-axios-2.2.15-api20-2026-12-13",
+        "title": "Axios offline adapter comparison and cancelToken typecheck failure (10505001)"
+      }
+    },
+    {
+      "location": {
+        "path": "src/client.ts",
+        "line": 5,
+        "column": 10
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "get"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "conditional",
+      "ruleId": "arkts.axios-default-get-conditional",
+      "severity": "low",
+      "rationale": "Applies to axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15). 11/11 offline adapter events matched (mock GET, interceptors, JSON transform, pre-aborted signal). Real network/HTTPS/TLS, Node http.Agent, browser XHR cookies, and API 20 device transport remain unverified.",
+      "recommendedAction": "Keep direct axios.get call when not passing cancelToken/httpAgent/browser cookie options; verify live network transport and target API 20 device behavior.",
+      "source": {
+        "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/axios-api20-build-2026-12-13.json",
+        "revision": "axios-1.21.1-to-ohos-axios-2.2.15-api20-2026-12-13",
+        "title": "Axios 11/11 offline adapter event parity (GET/POST/interceptors/JSON/signal)"
+      }
+    },
+    {
+      "location": {
+        "path": "src/client.ts",
+        "line": 9,
+        "column": 18
+      },
+      "module": "axios",
+      "path": [
+        "CancelToken",
+        "source"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "incompatible",
+      "ruleId": "arkts.axios-named-cancel-token",
+      "severity": "high",
+      "rationale": "Verified on axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15): named CancelToken / CancelToken.source() conflicts with target AxiosRequestConfig types lacking cancelToken (DevEco diagnostic 10505001).",
+      "recommendedAction": "Replace named CancelToken / new CancelToken(...) with AbortController and pass signal in AxiosRequestConfig; verify live cancellation on target HarmonyOS runtime.",
+      "source": {
+        "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/axios-api20-build-2026-12-13.json",
+        "revision": "axios-1.21.1-to-ohos-axios-2.2.15-api20-2026-12-13",
+        "title": "Axios offline adapter comparison and cancelToken typecheck failure (10505001)"
+      }
+    },
+    {
+      "location": {
+        "path": "src/client.ts",
+        "line": 10,
+        "column": 17
+      },
+      "module": "axios",
+      "path": [
+        "CancelToken"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "incompatible",
+      "ruleId": "arkts.axios-named-cancel-token",
+      "severity": "high",
+      "rationale": "Verified on axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15): named CancelToken / CancelToken.source() conflicts with target AxiosRequestConfig types lacking cancelToken (DevEco diagnostic 10505001).",
+      "recommendedAction": "Replace named CancelToken / new CancelToken(...) with AbortController and pass signal in AxiosRequestConfig; verify live cancellation on target HarmonyOS runtime.",
+      "source": {
+        "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/axios-api20-build-2026-12-13.json",
+        "revision": "axios-1.21.1-to-ohos-axios-2.2.15-api20-2026-12-13",
+        "title": "Axios offline adapter comparison and cancelToken typecheck failure (10505001)"
+      }
+    },
+    {
+      "location": {
+        "path": "src/client.ts",
+        "line": 11,
+        "column": 10
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "get"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "conditional",
+      "ruleId": "arkts.axios-default-get-conditional",
+      "severity": "low",
+      "rationale": "Applies to axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15). 11/11 offline adapter events matched (mock GET, interceptors, JSON transform, pre-aborted signal). Real network/HTTPS/TLS, Node http.Agent, browser XHR cookies, and API 20 device transport remain unverified.",
+      "recommendedAction": "Keep direct axios.get call when not passing cancelToken/httpAgent/browser cookie options; verify live network transport and target API 20 device behavior.",
+      "source": {
+        "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/axios-api20-build-2026-12-13.json",
+        "revision": "axios-1.21.1-to-ohos-axios-2.2.15-api20-2026-12-13",
+        "title": "Axios 11/11 offline adapter event parity (GET/POST/interceptors/JSON/signal)"
+      }
+    },
+    {
+      "location": {
+        "path": "src/client.ts",
+        "line": 16,
+        "column": 10
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "post"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "conditional",
+      "ruleId": "arkts.axios-default-post-conditional",
+      "severity": "low",
+      "rationale": "Applies to axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15). 11/11 offline adapter events matched (mock POST, JSON body serialization, interceptors, pre-aborted signal). Real network/HTTPS/TLS, streaming, and API 20 device transport remain unverified.",
+      "recommendedAction": "Keep direct axios.post call when not passing cancelToken/httpAgent/browser cookie options; verify live JSON/HTTPS POST and target API 20 device behavior.",
+      "source": {
+        "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/axios-api20-build-2026-12-13.json",
+        "revision": "axios-1.21.1-to-ohos-axios-2.2.15-api20-2026-12-13",
+        "title": "Axios 11/11 offline adapter event parity (GET/POST/interceptors/JSON/signal)"
+      }
+    },
+    {
+      "location": {
+        "path": "src/client.ts",
+        "line": 20,
+        "column": 10
+      },
+      "module": "axios",
+      "path": [
+        "isCancel"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    }
+  ],
+  "summary": {
+    "dependencies": {
+      "total": 1,
+      "ohpmRelease": 1,
+      "gitcodePort": 0,
+      "pureJs": 0,
+      "missingPort": 0,
+      "unknown": 0,
+      "recommendedSubstitutes": 1
+    },
+    "apis": {
+      "total": 7,
+      "incompatible": 3,
+      "conditional": 3,
+      "potentialRisk": 0,
+      "unknown": 1
+    }
+  },
+  "limitations": [
+    {
+      "code": "compatibility-not-evaluated"
+    },
+    {
+      "code": "commonjs-exports-not-analyzed"
+    },
+    {
+      "code": "unlisted-global-apis-not-analyzed"
+    },
+    {
+      "code": "module-mutations-and-returned-values-not-analyzed"
+    },
+    {
+      "code": "gitignore-not-applied"
+    },
+    {
+      "code": "excluded-directories-not-analyzed"
+    },
+    {
+      "code": "dependency-ranges-partially-validated"
+    },
+    {
+      "code": "lockfile-install-state-not-verified"
+    }
+  ]
+}
