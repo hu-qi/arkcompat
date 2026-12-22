@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { constants } from "node:fs";
-import { open } from "node:fs/promises";
+import { lstat, open } from "node:fs/promises";
 import { Ajv } from "ajv";
 import { minVersion, satisfies, validRange } from "semver";
 import type {
@@ -86,6 +86,7 @@ function selector(value: string) {
   return (
     value.length <= 256 &&
     cleanText(value) &&
+    value.split("||").every((part) => Boolean(part.trim())) &&
     validRange(value) !== null &&
     minVersion(value) !== null
   );
@@ -171,12 +172,17 @@ export async function readKnowledgeSnapshot(
 ): Promise<KnowledgeSnapshot> {
   let file;
   try {
-    file = await open(
-      path,
-      constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
-    );
+    const flags =
+      constants.O_RDONLY |
+      (constants.O_NOFOLLOW ?? 0) |
+      (constants.O_NONBLOCK ?? 0);
+    const pre = constants.O_NOFOLLOW === undefined ? await lstat(path) : null;
+    if (pre && (pre.isSymbolicLink() || !pre.isFile())) throw new Error();
+    file = await open(path, flags);
     const stat = await file.stat();
     if (!stat.isFile() || stat.size > knowledgeSnapshotByteLimit)
+      throw new Error();
+    if (pre && (pre.dev !== stat.dev || pre.ino !== stat.ino))
       throw new Error();
     const bytes = Buffer.alloc(knowledgeSnapshotByteLimit + 1);
     let length = 0;
