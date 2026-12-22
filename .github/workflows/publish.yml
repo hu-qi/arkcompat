@@ -1,0 +1,27 @@
+name: Publish npm packages
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm build
+      # The packager refuses output inside the workspace; each runner is fresh.
+      - run: node scripts/package-cli-npm.mjs /tmp/arkcompat-cli.tgz
+      - run: npm publish /tmp/arkcompat-cli.tgz --access public
