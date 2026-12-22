@@ -8,9 +8,7 @@
     {
       "id": "E1",
       "complete": true,
-      "evidence": [
-        "docs/ENGINEERING-DELIVERY.md"
-      ]
+      "evidence": ["docs/ENGINEERING-DELIVERY.md"]
     },
     {
       "id": "E2",
@@ -192,7 +190,7 @@
     },
     {
       "path": "docs/CANDIDATE-REVIEW-2026-12-15.md",
-      "sha256": "ef37ee644a7b14a036374f94df85050b817813bc3595b01c897a3c1917f45999"
+      "sha256": "cef405268330d7277b8b81fe8382b589a4e59fe55e4f306b16e2a256a4767add"
     }
   ],
   "runtimeBindings": [
