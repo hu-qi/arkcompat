@@ -1,7 +1,15 @@
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "**/node_modules/**", "coverage/**"] },
+  {
+    ignores: [
+      "**/dist/**",
+      "**/node_modules/**",
+      "coverage/**",
+      ".atomcode/**",
+      ".github/modernize/**",
+    ],
+  },
   ...tseslint.configs.recommended,
   {
     files: ["fixtures/developer/source-api/src/loader.cjs"],

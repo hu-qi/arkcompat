@@ -1,7 +1,7 @@
 # ArkCompat assessment report
 
 Target: HarmonyOS 6\.0\.0 / arkts / API 20
-Scanner: 0\.1\.1; schema: 0\.1\.0; rules: harmonyos\-6\.0\-api20\-public\-static\-v2\-axios \(043fc9eab256\); knowledge: arkcompat\-developer\-reviewed\-v2\-2026\-12\-22 \(e4c418ca7059, asOf 2026\-12\-22T12:00:00Z\)
+Scanner: 0\.1\.1; schema: 0\.1\.0; rules: harmonyos\-6\.0\-api20\-public\-static\-v2\-axios \(043fc9eab256\); knowledge: arkcompat\-developer\-reviewed\-v2\-2026\-12\-22 \(9862be6c6f2f, asOf 2026\-12\-22T12:00:00Z\)
 
 ## Dependency assessments
 

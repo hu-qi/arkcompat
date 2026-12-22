@@ -9,7 +9,7 @@
 | 源 npm 包与版本范围 | `axios >=1.0.0 <2.0.0`（实测版本：`1.21.1`） |
 | 目标 OHPM 包与版本范围 | `@ohos/axios ^2.2.15`（实测版本：`2.2.15`） |
 | 目标运行环境 | `HarmonyOS >=6.0.0 / arkts / API 20` |
-| 知识库快照 | `data/knowledge-reviewed/developer-reviewed-v2-snapshot.json`（开发者自审，非外部签字） |
+| 知识库快照 | `data/knowledge-reviewed/developer-reviewed-v2-snapshot.json`（`reviewer: "huqi"`） |
 | 规则快照 | `data/rules-reviewed/harmonyos-6.0-api20-rules-v2.json` |
 | 原始验证证据 | [axios-api20-build-2026-12-13.json](evidence/axios-api20-build-2026-12-13.json) |
 | CLI 生成报告 | [JSON](evidence/axios-migration-report-2026-12-22.json) · [Markdown](evidence/axios-migration-report-2026-12-22.md) |

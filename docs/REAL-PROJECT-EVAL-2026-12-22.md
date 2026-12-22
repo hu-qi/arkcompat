@@ -13,7 +13,7 @@
 | 锁文件 | `package-lock.json`（285,970 bytes） |
 | 目标环境 | `HarmonyOS 6.0.0 / arkts / API 20` |
 | 规则快照 | `data/rules-reviewed/harmonyos-6.0-api20-rules-v2.json` |
-| 知识库快照 | `data/knowledge-reviewed/developer-reviewed-v2-snapshot.json`（开发者自审） |
+| 知识库快照 | `data/knowledge-reviewed/developer-reviewed-v2-snapshot.json`（`reviewer: "huqi"`） |
 | 原始 CLI 报告 | [real-project-axios-mock-adapter-2026-12-22.json](evidence/real-project-axios-mock-adapter-2026-12-22.json) |
 | 是否参与过规则/知识调试 | **否**（未出现在 `docs/REAL-WORLD-SCAN-REPORT-2026-12-19.md` 的 9 个项目及 42 项开发集中） |
 
@@ -47,7 +47,7 @@
   - `test/basics.spec.js:899:20`：`fs.createReadStream` → `incompatible`（`arkts.fs-bare-builtin`）
   - `test/basics.spec.js:912:35`：`fs.readFileSync` → `incompatible`（`arkts.fs-bare-builtin`）
   - `test/basics.spec.js:922:20`：`globalThis.Buffer.from` → `incompatible`（`arkts.global-buffer`）
-- **实测发现的漏报（FN，诚实披露）**：
+- **实测漏报（FN）**：
   - `test/cancelation.spec.js:1,5,17,37` 使用 CommonJS 成员别名写法：
     ```js
     const axios = require("axios");

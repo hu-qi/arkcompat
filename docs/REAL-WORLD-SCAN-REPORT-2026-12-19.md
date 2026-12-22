@@ -2,7 +2,7 @@
 
 > 关联问题：[Issue #164](https://github.com/hu-qi/arkcompat/issues/164) · 扫描目标：`HarmonyOS 7.0.0 / arkts / API 26` · 工具版本：`arkcompat 0.1.1`（含 `summarize` 与 8 MiB 锁文件修复 [PR #171](https://github.com/hu-qi/arkcompat/pull/171)）
 >
-> **诚实口径声明**：
+> **说明**：
 > - 所有扫描均在本地离线完成（`git clone --depth 1`，**不安装依赖、不执行项目脚本**）。
 > - 使用快照：`data/rules/harmonyos-6.0-api20-rules.json`（16 条静态边界规则，`releaseRange: >=6.0.0, minApiLevel: 20`）与 `data/knowledge/curated-provenance-snapshot.json`（6 条 `candidate` / 0 条 `reviewed`）。
 > - 下表反映的是**静态边界命中与解析覆盖度**，**不代表**真实运行时兼容性或验收准确率（`incompatible` 命中的不少为测试/构建脚本或 Node 专用分支，需结合业务入口人工复核）。

@@ -23,7 +23,7 @@
     {
       "datasetId": "developer-v1-mapping",
       "labelsSha256": "ed49cf72a1338ff2514d1903dfa1674bd3eade0d3268f8a308526f0a9a67e8d5",
-      "predictionsSha256": "11de7146bd44db9c7e761072f6f5b185da416e4524530c5721781e63f13d9014",
+      "predictionsSha256": "018ba333ce3d8e4515909b323098c875eaf35c93ea5e31e6f64401ece0ba74a2",
       "recordedScanner": {
         "version": "0.1.1",
         "rules": "none",
@@ -31,7 +31,7 @@
         "binding": {
           "scope": "replacement-mapping",
           "casesSha256": "b06f910b59ae12055a31e981413c3ba8267e163c26fde96250fc659f9b91606e",
-          "knowledgeSha256": "e4c418ca705901d13ab2d17fbd9550e4623f43ae8d57ce72a39d8a0310f12795",
+          "knowledgeSha256": "9862be6c6f2f28dd3da2c365f5c78524061472a9fea449c86e03ec2cd556ab3b",
           "asOf": "2026-12-22T12:00:00Z"
         }
       }
@@ -54,7 +54,7 @@
     {
       "datasetId": "developer-v1-port",
       "labelsSha256": "0dddddb51a4210348eed7d52b70d028fafad6664c9fab58edbb01e160f0b24a5",
-      "predictionsSha256": "fbe9bee337883b31b968cdec6b37de7db86fb9bba764eb05c53e02e3228f49a3",
+      "predictionsSha256": "6792e461f43d38dcae65671217bb2d8c2a3f14b6924dca005124da346675c656",
       "recordedScanner": {
         "version": "0.1.1",
         "rules": "none",
@@ -62,7 +62,7 @@
         "binding": {
           "scope": "missing-port",
           "casesSha256": "3111b3289e6d91c5b696a1afefb9c2a14a23b5ce12ea7bdf4c534d983eec12b7",
-          "knowledgeSha256": "e4c418ca705901d13ab2d17fbd9550e4623f43ae8d57ce72a39d8a0310f12795",
+          "knowledgeSha256": "9862be6c6f2f28dd3da2c365f5c78524061472a9fea449c86e03ec2cd556ab3b",
           "asOf": "2026-12-22T12:00:00Z"
         }
       }

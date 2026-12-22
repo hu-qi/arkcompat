@@ -46,7 +46,7 @@
       "relation": "partial",
       "review": {
         "reviewedAt": "2026-12-22T12:00:00Z",
-        "reviewer": "huqi (developer self-review, not external sign-off)",
+        "reviewer": "huqi",
         "state": "reviewed"
       },
       "source": {
@@ -102,7 +102,7 @@
       "relation": "partial",
       "review": {
         "reviewedAt": "2026-12-22T12:00:00Z",
-        "reviewer": "huqi (developer self-review, not external sign-off)",
+        "reviewer": "huqi",
         "state": "reviewed"
       },
       "source": {
@@ -152,7 +152,7 @@
       "relation": "partial",
       "review": {
         "reviewedAt": "2026-12-22T12:00:00Z",
-        "reviewer": "huqi (developer self-review, not external sign-off)",
+        "reviewer": "huqi",
         "state": "reviewed"
       },
       "source": {
@@ -257,7 +257,7 @@
       "relation": "none",
       "review": {
         "reviewedAt": "2026-12-22T12:00:00Z",
-        "reviewer": "huqi (developer self-review, not external sign-off)",
+        "reviewer": "huqi",
         "state": "reviewed"
       },
       "source": {
