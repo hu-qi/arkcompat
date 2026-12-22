@@ -17,7 +17,7 @@ snapshot's creation time. Use a fresh UTC time when checking current validity.
   "args": [
     "--workspace", "/path/to/project",
     "--knowledge-snapshot", "/opt/arkcompat/node_modules/@arkcompat/mcp/data/knowledge/package-compatibility.json",
-    "--knowledge-as-of", "2026-12-22T00:00:00Z"
+    "--knowledge-as-of", "2026-12-22T12:40:00Z"
   ]
 }
 ```
@@ -32,9 +32,11 @@ Call `compat.query_knowledge` with an exact version and target.
 }
 ```
 
-The bundled Axios record is a candidate. Expect `unknown`, empty matches and
-the exclusion reason `not-reviewed`. Omit both knowledge arguments to start
-with no snapshot. Supplying a snapshot grants the host access to its metadata.
+The bundled Axios record is reviewed (`npm.axios.to.ohos-axios.api20`) and
+returns `@ohos/axios` as a partial replacement; unreviewed candidate records
+return `unknown`, empty matches and the exclusion reason `not-reviewed`. Omit
+both knowledge arguments to start with no snapshot. Supplying a snapshot grants
+the host access to its metadata.
 
 ## Report access
 

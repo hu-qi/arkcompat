@@ -225,9 +225,13 @@ async function verifyMcp({ prefix, manifest, checks }) {
     assert.equal(data?.status, "unknown");
     assert.equal(data.snapshotId, entry.snapshotId);
     assert.equal(data.contentHash, entry.canonicalSha256);
-    assert.deepEqual(data.matches, []);
+    assert.equal(data.matches?.length, 1);
+    assert.equal(data.matches[0].id, "npm.axios.to.ohos-axios.api20");
     assert.deepEqual(data.excluded, [
-      { id: "npm.axios.to.ohos-axios.api20", reasons: ["not-reviewed"] },
+      {
+        id: "npm.axios.to.ohos-axios.api26",
+        reasons: ["release-mismatch", "api-level-mismatch"],
+      },
     ]);
   } finally {
     await limited.close();
