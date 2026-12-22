@@ -12,7 +12,7 @@ import {
   packageName,
   effectiveDependencies,
 } from "./declarations.js";
-import { registryRangeStatus } from "./registry-range.js";
+import { npmAliasTarget, registryRangeStatus } from "./registry-range.js";
 
 export interface NpmWorkspaceLockRecord {
   path: string;
@@ -237,15 +237,33 @@ export function npmGraph(
         dependency.section === "peerDependencies",
         nodes,
       );
+      const nonRegistryProtocol =
+        /^(workspace:|file:|link:|patch:|portal:|exec:|virtual:|git\+|git:|git@|github:|gitlab:|bitbucket:|https?:|ssh:|ftp:|\.\.?(\/|$)|~(\/|$)|\/|[A-Za-z]:\\)/.test(
+          dependency.specifier,
+        ) || /:\/\//.test(dependency.specifier);
       const unsupported =
-        /^(workspace:|file:|link:)/.test(dependency.specifier) ||
-        node?.link ||
-        (node && node.version === null);
+        nonRegistryProtocol || node?.link || (node && node.version === null);
+      const expectedName = dependency.specifier.startsWith("npm:")
+        ? npmAliasTarget(dependency.specifier)
+        : dependency.name;
+      const identityMismatch =
+        node &&
+        !unsupported &&
+        expectedName !== null &&
+        node.name !== expectedName;
+      const malformedAlias =
+        node &&
+        !unsupported &&
+        dependency.specifier.startsWith("npm:") &&
+        expectedName === null;
       const mismatch =
         node &&
         node.version !== null &&
         !unsupported &&
-        registryRangeStatus(dependency.specifier, node.version) === "mismatch";
+        (identityMismatch ||
+          malformedAlias ||
+          registryRangeStatus(dependency.specifier, node.version) ===
+            "mismatch");
       const edge: DependencyEdge = {
         from,
         name: dependency.name,
