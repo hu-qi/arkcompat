@@ -22,8 +22,8 @@
 ## 取样和误差
 
 - **依赖**。按 [npm](../fixtures/developer/npm-graph/package-lock.json) 和 [Yarn Berry](../fixtures/developer/yarn-berry-graph/yarn.lock) 清单与锁文件手工标注，各 8 项。直接依赖 9 项（5 正、4 负），传递依赖 7 项（3 正、4 负）。含嵌套版本、别名、错误版本和错误依赖类型。只评指定元组是否存在，未枚举清单外额外输出或所有未解析边。
-- **API**。按[源码](../fixtures/developer/benchmark-v1/api/main.js)与[静态规则](../data/rules/harmonyos-6.0-api20-rules.json)标注位置、模块、成员和调用类型。模块调用命中 6/6，浏览器全局对象 4/4，Buffer 和 process 2/2。局部同名变量误报 0/3。原漏报为第 18 行 `reader("file")`，上一行通过数组取出 `fs.readFileSync`，现可跟踪直接索引数组字面量的调用。动态索引、含展开项或可变数组仍不推断。该文件只扫描，不执行。
-- **替代**。按[候选快照](../data/knowledge/curated-provenance-snapshot.json)的 included/excluded 各取一项，覆盖 axios、crypto-js 和 IAB 各一对能力。输入锁定源版本和目标版本。候选记录未经审阅，6 项均返回 unknown。
+- **API**。按[源码](../fixtures/developer/benchmark-v1/api/main.js)与[静态规则](../fixtures/developer/legacy-data/harmonyos-6.0-api20-rules.json)标注位置、模块、成员和调用类型。模块调用命中 6/6，浏览器全局对象 4/4，Buffer 和 process 2/2。局部同名变量误报 0/3。原漏报为第 18 行 `reader("file")`，上一行通过数组取出 `fs.readFileSync`，现可跟踪直接索引数组字面量的调用。动态索引、含展开项或可变数组仍不推断。该文件只扫描，不执行。
+- **替代**。按[候选快照](../fixtures/developer/legacy-data/curated-provenance-snapshot.json)的 included/excluded 各取一项，覆盖 axios、crypto-js 和 IAB 各一对能力。输入锁定源版本和目标版本。候选记录未经审阅，6 项均返回 unknown。
 - **缺失移植**。按同一快照的候选分类，将 sharp 暂设为唯一正例，axios、crypto-js、IAB 和 dayjs 为负例。zod 原始分类为 unknown，无法赋二值标签，预先排除 1/6。5 个已标注项全部返回 unknown。两项知识评测的标签与预测共用候选资料，只用于检验弃权行为，不能证明实际可替代性或移植缺失。
 
 ## 复算

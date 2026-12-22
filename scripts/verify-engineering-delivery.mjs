@@ -10,8 +10,6 @@ const runtimePaths = [
   "packages",
   ".github/actions",
   "pnpm-lock.yaml",
-  "data/knowledge",
-  "data/rules",
   "scripts/package-cli.mjs",
   "scripts/package-deveco.mjs",
   "scripts/package-release.mjs",

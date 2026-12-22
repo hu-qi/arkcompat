@@ -145,8 +145,8 @@ function buildAssessCommand(target: TargetProfile): string {
   return (
     `arkcompat assess <project> --runtime ${safeRuntime}` +
     ` --release ${safeRelease}${apiFlag}` +
-    " --rules data/rules/harmonyos-6.0-api20-rules.json" +
-    " --knowledge data/knowledge/curated-provenance-snapshot.json" +
+    " --rules data/rules/harmonyos-api-rules.json" +
+    " --knowledge data/knowledge/package-compatibility.json" +
     " --as-of <UTC-ISO> --format summary"
   );
 }

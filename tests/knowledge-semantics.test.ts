@@ -4,6 +4,7 @@ import type { KnowledgeSnapshot } from "@arkcompat/contracts";
 import {
   importKnowledge,
   exportKnowledge,
+  knowledgeSnapshotByteLimit,
   queryKnowledge,
 } from "../packages/knowledge/src/index.js";
 
@@ -142,11 +143,11 @@ it("rejects malformed JSON/schema, oversized snapshots and excessive records", (
     "{",
     "null",
     text({ ...snapshot(), verified: true }),
-    " ".repeat(2 * 1024 * 1024 + 1),
+    " ".repeat(knowledgeSnapshotByteLimit + 1),
   ])
     expect(() => importKnowledge(value)).toThrow();
   const s = snapshot();
-  s.records = Array.from({ length: 1001 }, (_, i) => ({
+  s.records = Array.from({ length: 10001 }, (_, i) => ({
     ...s.records[0]!,
     id: `synthetic.${i}`,
   }));
@@ -303,11 +304,14 @@ it("validates mutated objects again before export/query and requires explicit ex
 it("rejects metadata whose canonical export would exceed the import limit", () => {
   const s = snapshot();
   s.records[0]!.features.included = [""];
-  const available = 2 * 1024 * 1024 - Buffer.byteLength(text(s)) - 10;
+  const available =
+    knowledgeSnapshotByteLimit - Buffer.byteLength(text(s)) - 10;
   s.records[0]!.features.included = ["x".repeat(available)];
   // Compact input fits, expanded deterministic output does not.
   const compact = text(s);
-  expect(Buffer.byteLength(compact)).toBeLessThanOrEqual(2 * 1024 * 1024);
+  expect(Buffer.byteLength(compact)).toBeLessThanOrEqual(
+    knowledgeSnapshotByteLimit,
+  );
   expect(() => importKnowledge(compact)).toThrow("Invalid knowledge metadata.");
 });
 

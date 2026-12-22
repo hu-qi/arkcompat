@@ -10,7 +10,7 @@ import {
   loadKnowledgeStore,
 } from "../packages/knowledge/src/index.js";
 
-const v3Path = "data/knowledge-reviewed/arkcompat-api20-api26-v3.json";
+const v3Path = "data/knowledge/package-compatibility.json";
 const asOf = "2026-12-22T12:40:00Z";
 const api26 = {
   os: "HarmonyOS" as const,

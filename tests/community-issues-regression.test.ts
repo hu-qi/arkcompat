@@ -267,7 +267,10 @@ it("#16: CJS module.exports.<member> / exports.<member> overwritten with non-mod
 
 it("#17: knowledge selector rejects empty || semver branches", () => {
   const raw = JSON.parse(
-    readFileSync("data/knowledge/curated-provenance-snapshot.json", "utf8"),
+    readFileSync(
+      "fixtures/developer/legacy-data/curated-provenance-snapshot.json",
+      "utf8",
+    ),
   ) as {
     records: {
       source: { versionRange: string };

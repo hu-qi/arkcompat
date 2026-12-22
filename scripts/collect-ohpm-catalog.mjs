@@ -326,8 +326,8 @@ export async function buildCatalog(seedData, options = {}) {
 
 function parseArgs(argv) {
   const args = {
-    input: "data/catalog/seed-packages.json",
-    output: "data/catalog/ohpm-npm-sample-index.json",
+    input: "fixtures/developer/legacy-data/seed-packages.json",
+    output: "fixtures/developer/legacy-data/ohpm-npm-sample-index.json",
     concurrency: 6,
     timeoutMs: 8000,
     offlineDir: null,

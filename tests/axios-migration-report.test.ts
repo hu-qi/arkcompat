@@ -7,10 +7,9 @@ import {
 } from "../packages/core/src/index.js";
 import { loadKnowledgeStore } from "../packages/knowledge/src/index.js";
 
-const rulesV2Path = "data/rules-reviewed/harmonyos-6.0-api20-rules-v2.json";
-const knowledgeV2Path =
-  "data/knowledge-reviewed/developer-reviewed-v2-snapshot.json";
-const asOf = "2026-12-22T12:00:00Z";
+const rulesV2Path = "data/rules/harmonyos-api-rules.json";
+const knowledgeV2Path = "data/knowledge/package-compatibility.json";
+const asOf = "2026-12-22T12:40:00Z";
 
 it("flags axios cancelToken usages as incompatible (10505001), marks get/post conditional, and keeps isCancel unknown (#32)", async () => {
   const rulesText = readFileSync(rulesV2Path, "utf8");

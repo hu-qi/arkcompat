@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "0.1.0",
+  "issue": 33,
+  "verifiedAt": "2026-12-22T19:12:00Z",
+  "project": {
+    "repo": "https://github.com/ctimmerm/axios-mock-adapter",
+    "commit": "1b58f0f83bd404801db8813c9f2435df6e4fa8e8"
+  },
+  "migrationsApplied": [
+    "Replaced npm axios dependency with ohpm:@ohos/axios@2.2.15",
+    "Replaced fast-deep-equal and is-buffer with local pure-JS ES modules (since neither is hosted on OHPM registry)",
+    "Migrated CancelToken.source() cancellation pattern to standard AbortController + signal",
+    "Excluded Node/browser-only test helpers (fs, Buffer, performance) from HarmonyOS entry bundle"
+  ],
+  "beforeScan": {
+    "dependencies": {
+      "total": 11,
+      "ohpmRelease": 2,
+      "gitcodePort": 0,
+      "pureJs": 2,
+      "missingPort": 0,
+      "unknown": 7,
+      "recommendedSubstitutes": 2
+    },
+    "apis": {
+      "total": 83,
+      "incompatible": 14,
+      "conditional": 0,
+      "potentialRisk": 0,
+      "unknown": 69
+    }
+  },
+  "afterScan": {
+    "dependencies": {
+      "total": 4,
+      "ohpmRelease": 0,
+      "gitcodePort": 0,
+      "pureJs": 0,
+      "missingPort": 0,
+      "unknown": 4,
+      "recommendedSubstitutes": 0
+    },
+    "apis": {
+      "total": 32,
+      "incompatible": 0,
+      "conditional": 1,
+      "potentialRisk": 0,
+      "unknown": 31
+    }
+  },
+  "harmonyosBuild": {
+    "sdk": "26.0.0",
+    "command": "devecocli build",
+    "result": "BUILD SUCCESSFUL in 2 s 330 ms",
+    "unsignedHapSha256": "625a83050ee11c624b86170957844155c8939790c14d37f621c9c3e3feee39a9"
+  }
+}

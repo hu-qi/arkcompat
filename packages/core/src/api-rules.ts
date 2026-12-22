@@ -5,7 +5,7 @@ import type { ValidateFunction } from "ajv";
 import { minVersion, satisfies, validRange } from "semver";
 import type { ApiUsage, ScanReport, TargetProfile } from "@arkcompat/contracts";
 
-export const apiRuleSnapshotByteLimit = 1024 * 1024;
+export const apiRuleSnapshotByteLimit = 16 * 1024 * 1024;
 
 type Selector = Pick<ApiUsage, "module" | "path" | "kind">;
 type Profile = Required<Omit<TargetProfile, "os">>;

@@ -9,8 +9,8 @@
  * Outputs (deterministic, zero network access, never executes scripts):
  *   - data/catalog/node-builtins-index.json
  *   - data/catalog/web-dom-globals-index.json
- *   - data/catalog/harmonyos-sdk-api-index.json
- *   - data/rules-reviewed/harmonyos-6.0-to-26-rules-v3.json
+ *   - data/catalog/harmonyos-sdk-apis.json
+ *   - data/rules/harmonyos-api-rules.json
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -1256,7 +1256,7 @@ function sanitizeRuleId(raw) {
     .replace(/^[^a-zA-Z0-9]+/, "");
 }
 
-function buildRulesV3(nodeIndex, generatedAt) {
+function buildRulesV3(nodeIndex, domIndex, sdkIndex, generatedAt) {
   const rules = [];
   const seen = new Set();
   const pushRule = (rule) => {
@@ -1264,6 +1264,65 @@ function buildRulesV3(nodeIndex, generatedAt) {
     seen.add(rule.id);
     rules.push(rule);
   };
+
+  // Generic single-word names, ArkUI component collisions, and standard JS/timer globals
+  // from lib.dom.d.ts that collide with ArkUI DSL or user identifiers.
+  const AMBIGUOUS_DOM_GLOBALS = new Set([
+    "AbortController",
+    "AbortSignal",
+    "Button",
+    "Comment",
+    "Image",
+    "Node",
+    "Option",
+    "Progress",
+    "Radio",
+    "Range",
+    "Select",
+    "Selection",
+    "Text",
+    "Video",
+    "blur",
+    "clearInterval",
+    "clearTimeout",
+    "close",
+    "closed",
+    "console",
+    "event",
+    "find",
+    "focus",
+    "frames",
+    "length",
+    "name",
+    "open",
+    "opener",
+    "origin",
+    "parent",
+    "print",
+    "queueMicrotask",
+    "screen",
+    "scroll",
+    "self",
+    "setInterval",
+    "setTimeout",
+    "status",
+    "stop",
+    "structuredClone",
+    "top",
+    "toString",
+  ]);
+  const PORTABLE_WHATWG_GLOBALS = new Set([
+    "Blob",
+    "File",
+    "FormData",
+    "Headers",
+    "Request",
+    "Response",
+    "TextDecoder",
+    "TextEncoder",
+    "URL",
+    "URLSearchParams",
+  ]);
 
   // 1. All Node.js built-ins for both arkts and arkweb.
   for (const mod of nodeIndex.modules) {
@@ -1376,23 +1435,193 @@ function buildRulesV3(nodeIndex, generatedAt) {
     }
   }
 
-  // 3. Preserve verified Axios rules from v2 rules snapshot.
-  const v2Path = resolve(
-    ROOT,
-    "data/rules-reviewed/harmonyos-6.0-api20-rules-v2.json",
-  );
-  if (existsSync(v2Path)) {
-    const v2 = JSON.parse(readFileSync(v2Path, "utf8"));
-    for (const rule of v2.rules) {
-      if (rule.id.startsWith("arkts.axios-")) {
-        pushRule(rule);
-      }
+  // 3. Expand remaining unambiguous Web / DOM globals from lib.dom.d.ts for ArkTS.
+  for (const g of domIndex.globals) {
+    if (AMBIGUOUS_DOM_GLOBALS.has(g.name)) continue;
+    const id = `arkts.global.${sanitizeRuleId(g.name)}`;
+    if (seen.has(id)) continue;
+    const isPortable = PORTABLE_WHATWG_GLOBALS.has(g.name);
+    pushRule({
+      id,
+      selector: {
+        module: "globalThis",
+        path: [g.name],
+        kind: "any",
+        pathMatch: "prefix",
+      },
+      profile: {
+        releaseRange: ">=6.0.0",
+        runtime: "arkts",
+        minApiLevel: 20,
+      },
+      classification: isPortable ? "conditional" : "incompatible",
+      severity: isPortable
+        ? "low"
+        : g.category === "dom" ||
+            g.category === "storage" ||
+            g.category === "network"
+          ? "high"
+          : "medium",
+      priority: isPortable ? 75 : 85,
+      rationale: isPortable
+        ? `WHATWG global '${g.name}' may require @kit.ArkTS (@ohos.url / util) or polyfill verification in native ArkTS.`
+        : `Browser Web/DOM global '${g.name}' (${g.category}) from TypeScript lib.dom.d.ts is not available natively in HarmonyOS ArkTS.`.slice(
+            0,
+            512,
+          ),
+      recommendedAction: isPortable
+        ? "Verify native/polyfill support on target API level or use @kit.ArkTS equivalents (@ohos.url, util.TextEncoder/TextDecoder, AbortController)."
+        : "Replace with ArkUI / HarmonyOS Kit APIs, or host browser-dependent code inside an ArkWeb Web component.",
+      source: {
+        url: "https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/development-intro-api",
+        revision: "harmonyos-6.0-to-26-sdk-rules",
+        title: `Web/DOM global ${g.name}`,
+      },
+    });
+  }
+
+  // 4. HarmonyOS SDK module API version gates (API 21..26) & deprecation notices from DevEco SDK.
+  for (const mod of sdkIndex.modules) {
+    if (!/^(?:@ohos\.|@arkts\.|@hms\.)/.test(mod.name)) continue;
+    if (mod.minApiLevel !== null && mod.minApiLevel > 20 && mod.minApiLevel <= 26) {
+      pushRule({
+        id: `arkts.sdk-since.${sanitizeRuleId(mod.name)}`,
+        selector: {
+          module: mod.name,
+          path: ["*"],
+          kind: "any",
+          pathMatch: "module",
+        },
+        profile: {
+          releaseRange: ">=6.0.0",
+          runtime: "arkts",
+          minApiLevel: 20,
+          maxApiLevel: mod.minApiLevel - 1,
+        },
+        classification: "incompatible",
+        severity: "high",
+        priority: 95,
+        rationale:
+          `HarmonyOS SDK module '${mod.name}' (${mod.kit ?? mod.group}) requires API level ${mod.minApiLevel}+ and is unavailable below API ${mod.minApiLevel}.`.slice(
+            0,
+            512,
+          ),
+        recommendedAction:
+          `Upgrade compatibleSdkVersion to >= ${mod.minApiLevel} or guard calls with runtime API level checks.`.slice(
+            0,
+            512,
+          ),
+        source: {
+          url: "https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/development-intro-api",
+          revision: `deveco-sdk-${sdkIndex.source.openharmony.version ?? "26.0.0"}`,
+          title: `SDK module ${mod.name} @since ${mod.minApiLevel}`,
+        },
+      });
+    }
+    if (mod.deprecatedCount > 0) {
+      pushRule({
+        id: `arkts.sdk-deprecated.${sanitizeRuleId(mod.name)}`,
+        selector: {
+          module: mod.name,
+          path: ["*"],
+          kind: "any",
+          pathMatch: "module",
+        },
+        profile: {
+          releaseRange: ">=6.0.0",
+          runtime: "arkts",
+          minApiLevel: Math.max(20, mod.minApiLevel ?? 20),
+        },
+        classification: "conditional",
+        severity: "low",
+        priority: 70,
+        rationale:
+          `HarmonyOS SDK module '${mod.name}' contains ${mod.deprecatedCount} @deprecated declaration(s) (${mod.useInsteadCount} with @useinstead replacement hints).`.slice(
+            0,
+            512,
+          ),
+        recommendedAction:
+          "Check @useinstead annotations in DevEco SDK declarations for any deprecated APIs invoked from this module.".slice(
+            0,
+            512,
+          ),
+        source: {
+          url: "https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/development-intro-api",
+          revision: `deveco-sdk-${sdkIndex.source.openharmony.version ?? "26.0.0"}`,
+          title: `SDK module ${mod.name} deprecation inventory`,
+        },
+      });
     }
   }
 
+  // 5. Verified Axios rules.
+  const axiosEvidence = {
+    url: "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/axios-api20-build-2026-12-13.json",
+    revision: "axios-1.21.1-to-ohos-axios-2.2.15-api20-2026-12-13",
+    title: "Axios offline adapter comparison and cancelToken typecheck failure (10505001)",
+  };
+  const verifiedAxios = [
+    {
+      id: "arkts.axios-default-cancel-token",
+      selector: { module: "axios", path: ["default", "CancelToken"], kind: "any", pathMatch: "prefix" },
+      profile: { releaseRange: ">=6.0.0", runtime: "arkts", minApiLevel: 20 },
+      classification: "incompatible",
+      severity: "high",
+      priority: 100,
+      rationale: "Verified on axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15): legacy cancelToken is missing from target request config types (DevEco diagnostic 10505001: Property 'cancelToken' does not exist on type 'AxiosRequestConfig<any>'.).",
+      recommendedAction: "Migrate axios.CancelToken.source() / cancelToken option to AbortController and signal.",
+      source: axiosEvidence,
+    },
+    {
+      id: "arkts.axios-named-cancel-token",
+      selector: { module: "axios", path: ["CancelToken"], kind: "any", pathMatch: "prefix" },
+      profile: { releaseRange: ">=6.0.0", runtime: "arkts", minApiLevel: 20 },
+      classification: "incompatible",
+      severity: "high",
+      priority: 100,
+      rationale: "Verified on axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15): named CancelToken / CancelToken.source() conflicts with target AxiosRequestConfig types lacking cancelToken (DevEco diagnostic 10505001).",
+      recommendedAction: "Replace named CancelToken / new CancelToken(...) with AbortController and pass signal in AxiosRequestConfig.",
+      source: axiosEvidence,
+    },
+    {
+      id: "arkts.axios-cjs-cancel-token",
+      selector: { module: "axios", path: ["*", "CancelToken"], kind: "any", pathMatch: "prefix" },
+      profile: { releaseRange: ">=6.0.0", runtime: "arkts", minApiLevel: 20 },
+      classification: "incompatible",
+      severity: "high",
+      priority: 100,
+      rationale: "Verified on axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15): CommonJS require(\"axios\").CancelToken / aliased CancelToken.source() conflicts with target AxiosRequestConfig types lacking cancelToken (DevEco diagnostic 10505001).",
+      recommendedAction: "Replace CommonJS axios.CancelToken / CancelToken.source() with AbortController and signal.",
+      source: axiosEvidence,
+    },
+    {
+      id: "arkts.axios-default-get-conditional",
+      selector: { module: "axios", path: ["default", "get"], kind: "call", pathMatch: "exact" },
+      profile: { releaseRange: ">=6.0.0", runtime: "arkts", minApiLevel: 20 },
+      classification: "conditional",
+      severity: "low",
+      priority: 90,
+      rationale: "Applies to axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15). 11/11 offline adapter events matched; live network/HTTPS/TLS and Node http.Agent remain unverified.",
+      recommendedAction: "Keep direct axios.get call when not passing cancelToken/httpAgent/browser cookie options; verify live network transport.",
+      source: axiosEvidence,
+    },
+    {
+      id: "arkts.axios-default-post-conditional",
+      selector: { module: "axios", path: ["default", "post"], kind: "call", pathMatch: "exact" },
+      profile: { releaseRange: ">=6.0.0", runtime: "arkts", minApiLevel: 20 },
+      classification: "conditional",
+      severity: "low",
+      priority: 90,
+      rationale: "Applies to axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15). 11/11 offline adapter events matched; live network/HTTPS/TLS and streaming remain unverified.",
+      recommendedAction: "Keep direct axios.post call when not passing cancelToken/httpAgent/browser cookie options; verify live JSON/HTTPS POST.",
+      source: axiosEvidence,
+    },
+  ];
+  for (const r of verifiedAxios) pushRule(r);
+
   return {
     schemaVersion: "0.2.0",
-    snapshotId: "harmonyos-6.0-to-26-rules-v3",
+    snapshotId: "harmonyos-api-rules",
     generatedAt,
     rules: rules.sort((a, b) => a.id.localeCompare(b.id)),
   };
@@ -1411,16 +1640,16 @@ async function main() {
   const nodeIndex = extractNodeBuiltins();
   const domIndex = extractDomGlobals();
   const sdkIndex = extractSdkIndex(sdkRoot);
-  const rulesV3 = buildRulesV3(nodeIndex, generatedAt);
+  const rules = buildRulesV3(nodeIndex, domIndex, sdkIndex, generatedAt);
 
   await mkdir(resolve(ROOT, "data/catalog"), { recursive: true });
-  await mkdir(resolve(ROOT, "data/rules-reviewed"), { recursive: true });
+  await mkdir(resolve(ROOT, "data/rules"), { recursive: true });
 
   const outputs = [
     ["data/catalog/node-builtins-index.json", nodeIndex],
     ["data/catalog/web-dom-globals-index.json", domIndex],
-    ["data/catalog/harmonyos-sdk-api-index.json", sdkIndex],
-    ["data/rules-reviewed/harmonyos-6.0-to-26-rules-v3.json", rulesV3],
+    ["data/catalog/harmonyos-sdk-apis.json", sdkIndex],
+    ["data/rules/harmonyos-api-rules.json", rules],
   ];
 
   for (const [relPath, data] of outputs) {
@@ -1429,13 +1658,31 @@ async function main() {
     console.log(`${relPath}: ${Buffer.byteLength(text, "utf8")} bytes`);
   }
 
+  // Emit tracked unambiguous DOM globals module for @arkcompat/core AST scanner.
+  const trackedDomNames = rules.rules
+    .filter((r) => r.id.startsWith("arkts.global.") && r.selector.module === "globalThis")
+    .map((r) => r.selector.path[0])
+    .filter(Boolean);
+  const uniqueTrackedDom = [...new Set(trackedDomNames)].sort();
+  const domTs =
+    `// Auto-generated by scripts/extract-official-apis.mjs from TypeScript lib.dom.d.ts.\n` +
+    `export const trackedDomGlobals = new Set<string>([\n` +
+    uniqueTrackedDom.map((n) => `  ${JSON.stringify(n)},`).join("\n") +
+    `\n]);\n`;
+  await writeFile(
+    resolve(ROOT, "packages/core/src/dom-globals.ts"),
+    domTs,
+    "utf8",
+  );
+  console.log(`packages/core/src/dom-globals.ts: ${uniqueTrackedDom.length} globals`);
+
   console.log(
     JSON.stringify(
       {
         nodeBuiltins: nodeIndex.counts,
         domGlobals: domIndex.counts.total,
         sdk: sdkIndex.counts,
-        rulesV3: rulesV3.rules.length,
+        rules: rules.rules.length,
       },
       null,
       2,
