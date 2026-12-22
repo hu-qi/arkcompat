@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { constants } from "node:fs";
 import { isUtf8 } from "node:buffer";
-import { open, mkdir, writeFile } from "node:fs/promises";
+import { lstat, open, mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   evaluate,
@@ -16,14 +16,19 @@ import {
 const usage =
   "Usage: arkcompat-evaluate <labels.json> <predictions.json> <new-output-directory>\n       arkcompat-evaluate predict-dependencies <project> <cases.json>\n       arkcompat-evaluate predict-dependency-graph <project> <cases.json>\n       arkcompat-evaluate predict-apis <project> <cases.json> <rules.json>\n       arkcompat-evaluate predict-replacements <cases.json> <snapshot.json> <as-of-utc>\n       arkcompat-evaluate predict-missing-ports <cases.json> <snapshot.json> <as-of-utc>";
 async function read(path: string) {
-  const file = await open(
-    path,
-    constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
-  );
+  const flags =
+    constants.O_RDONLY |
+    (constants.O_NOFOLLOW ?? 0) |
+    (constants.O_NONBLOCK ?? 0);
+  const pre = constants.O_NOFOLLOW === undefined ? await lstat(path) : null;
+  if (pre && (pre.isSymbolicLink() || !pre.isFile())) throw new Error();
+  const file = await open(path, flags);
   try {
     const max = 2 * 1024 * 1024;
     const stat = await file.stat();
     if (!stat.isFile() || stat.size > max) throw new Error();
+    if (pre && (pre.dev !== stat.dev || pre.ino !== stat.ino))
+      throw new Error();
     const buffer = Buffer.alloc(max + 1);
     let length = 0;
     while (length < buffer.length) {

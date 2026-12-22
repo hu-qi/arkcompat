@@ -631,7 +631,10 @@ it("parses full OHPM registry index and supports exact, @ohos scoped, keyword, a
 });
 
 it("supports CLI --ohpm-registry standalone and combined with --catalog", async () => {
-  execFileSync("pnpm", ["build"], { stdio: "pipe" });
+  execFileSync(process.platform === "win32" ? "pnpm.cmd" : "pnpm", ["build"], {
+    stdio: "pipe",
+    shell: process.platform === "win32",
+  });
   const standalone = JSON.parse(
     execFileSync(
       process.execPath,

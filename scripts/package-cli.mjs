@@ -52,7 +52,11 @@ function packageCli() {
   let temporary;
   try {
     const pnpm = (args) =>
-      execFileSync("pnpm", args, { cwd: root, stdio: "inherit" });
+      execFileSync(process.platform === "win32" ? "pnpm.cmd" : "pnpm", args, {
+        cwd: root,
+        stdio: "inherit",
+        shell: process.platform === "win32",
+      });
     pnpm(["exec", "tsc", "-b", "apps/cli/tsconfig.json"]);
     temporary = mkdtempSync(join(tmpdir(), "arkcompat-cli-deploy-"));
     const stage = join(temporary, "runtime");

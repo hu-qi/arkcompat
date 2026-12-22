@@ -24,7 +24,11 @@ const [targetFile, ...extra] = process.argv.slice(2);
 
 function stageMcp(stage) {
   const runPnpm = (args) =>
-    execFileSync("pnpm", args, { cwd: root, stdio: "inherit" });
+    execFileSync(process.platform === "win32" ? "pnpm.cmd" : "pnpm", args, {
+      cwd: root,
+      stdio: "inherit",
+      shell: process.platform === "win32",
+    });
   runPnpm(["exec", "tsc", "-b", "apps/mcp", "apps/cli"]);
   const temporary = mkdtempSync(join(tmpdir(), "arkcompat-mcp-deploy-"));
   const runtime = join(temporary, "runtime");

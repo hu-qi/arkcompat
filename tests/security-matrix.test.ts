@@ -9,7 +9,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { formatReport, scanProject } from "@arkcompat/core";
 import type { TargetProfile } from "@arkcompat/contracts";
@@ -79,7 +79,7 @@ describe("scanner security matrix", () => {
     await writeFile(join(root, "main.ts"), 'import "inside";');
     await writeFile(join(outside, "external.ts"), 'import "outside-secret";');
     await symlink(join(outside, "external.ts"), join(root, "linked.ts"));
-    const selected = join(dirname(root), `${root.split("/").at(-1)}-link`);
+    const selected = join(dirname(root), `${basename(root)}-link`);
     await symlink(root, selected);
     roots.push(selected);
 
@@ -100,27 +100,30 @@ describe("scanner security matrix", () => {
     });
   });
 
-  it("skips a Unix socket as a special file without opening it", async () => {
-    const root = await project();
-    const socketPath = join(root, "scanner.sock");
-    const server = createServer();
-    await new Promise<void>((resolve, reject) => {
-      server.once("error", reject);
-      server.listen(socketPath, resolve);
-    });
-
-    try {
-      const report = await scanProject(root, target);
-      expect(report.coverage.limitations).toContainEqual({
-        code: "special-file-skipped",
-        path: "scanner.sock",
+  it.skipIf(process.platform === "win32")(
+    "skips a Unix socket as a special file without opening it",
+    async () => {
+      const root = await project();
+      const socketPath = join(root, "scanner.sock");
+      const server = createServer();
+      await new Promise<void>((resolve, reject) => {
+        server.once("error", reject);
+        server.listen(socketPath, resolve);
       });
-    } finally {
-      await new Promise<void>((resolve, reject) =>
-        server.close((error) => (error ? reject(error) : resolve())),
-      );
-    }
-  });
+
+      try {
+        const report = await scanProject(root, target);
+        expect(report.coverage.limitations).toContainEqual({
+          code: "special-file-skipped",
+          path: "scanner.sock",
+        });
+      } finally {
+        await new Promise<void>((resolve, reject) =>
+          server.close((error) => (error ? reject(error) : resolve())),
+        );
+      }
+    },
+  );
 
   it("fails closed when the scan entry budget is exceeded", async () => {
     const root = await project();
