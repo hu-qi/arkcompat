@@ -198,11 +198,11 @@
   "runtimeBindings": [
     {
       "path": "apps",
-      "object": "56a6b149ce1023e674131e70bb81ab29aaadf570"
+      "object": "0e187746aaea8db4b63fdf56ba547c26a2b09131"
     },
     {
       "path": "packages",
-      "object": "b5d756565ac4f193490e74250a827eb10ade72d4"
+      "object": "814e52d3cd7b0b29910eabd79dde3f3e67f4f7a2"
     },
     {
       "path": ".github/actions",
@@ -222,7 +222,7 @@
     },
     {
       "path": "scripts/package-cli.mjs",
-      "object": "742c6a4101d343d8cb51478f2c98f9ae25987918"
+      "object": "cda113006487094257af2a5c1331f6d69f60ad6c"
     },
     {
       "path": "scripts/package-deveco.mjs",
@@ -230,11 +230,11 @@
     },
     {
       "path": "scripts/package-release.mjs",
-      "object": "ec9133fdb9f7a9edcf7cdd1a2a80f9a471383010"
+      "object": "90dc352571426580f44dbd99bf396e7174fccd04"
     },
     {
       "path": "scripts/package-vscode.mjs",
-      "object": "5f5f37884745a67342c667ecf18fe54a7dba4fa1"
+      "object": "240aa126d57eb6b746743873081ce4824503a851"
     },
     {
       "path": "scripts/verify-release.mjs",
