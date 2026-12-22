@@ -165,17 +165,20 @@ describe("offline scan slice", () => {
     });
     await expect(access(marker)).rejects.toMatchObject({ code: "ENOENT" });
   });
-  it("skips a FIFO special file without opening it", async () => {
-    const root = await project();
-    const fifo = join(root, "named-pipe");
-    execFileSync("mkfifo", [fifo]);
+  it.skipIf(process.platform === "win32")(
+    "skips a FIFO special file without opening it",
+    async () => {
+      const root = await project();
+      const fifo = join(root, "named-pipe");
+      execFileSync("mkfifo", [fifo]);
 
-    const report = await scanProject(root, target);
-    expect(report.coverage.limitations).toContainEqual({
-      code: "special-file-skipped",
-      path: "named-pipe",
-    });
-  });
+      const report = await scanProject(root, target);
+      expect(report.coverage.limitations).toContainEqual({
+        code: "special-file-skipped",
+        path: "named-pipe",
+      });
+    },
+  );
   it("fails when the aggregate 32 MiB input limit is exhausted", async () => {
     const root = await project();
     const block = Buffer.alloc(1024 * 1024, 0x20);

@@ -5,7 +5,7 @@ import type {
   ModuleReference,
   SourceLocation,
 } from "@arkcompat/contracts";
-import { publicSpecifier } from "./declarations.js";
+import { publicModuleSpecifier as publicSpecifier } from "./declarations.js";
 
 interface Binding {
   module: string;
@@ -249,16 +249,15 @@ export function analyzeSource(
       return cjsRootInvalidated ? undefined : cjsRootBinding;
     const [head, ...rest] = pathSegments;
     if (head === undefined) return undefined;
-    if (!cjsInvalidatedMembers.has(head)) {
-      const memberBinding = cjsMemberBindings.get(head);
-      if (memberBinding)
-        return rest.length === 0
-          ? memberBinding
-          : {
-              module: memberBinding.module,
-              path: [...memberBinding.path, ...rest],
-            };
-    }
+    if (cjsInvalidatedMembers.has(head)) return undefined;
+    const memberBinding = cjsMemberBindings.get(head);
+    if (memberBinding)
+      return rest.length === 0
+        ? memberBinding
+        : {
+            module: memberBinding.module,
+            path: [...memberBinding.path, ...rest],
+          };
     if (!cjsRootInvalidated && cjsRootBinding)
       return {
         module: cjsRootBinding.module,
@@ -371,6 +370,22 @@ export function analyzeSource(
     functionScopeNames.set(node, names);
     return names;
   }
+  function namesInParameterScope(
+    node: ts.SignatureDeclaration,
+    targetParam: ts.ParameterDeclaration,
+  ): Set<string> {
+    const names = new Set<string>();
+    if (
+      (ts.isFunctionDeclaration(node) || ts.isFunctionExpression(node)) &&
+      node.name
+    )
+      names.add(node.name.text);
+    for (const parameter of node.parameters) {
+      bindingNames(parameter.name, names);
+      if (parameter === targetParam) break;
+    }
+    return names;
+  }
   function loopNames(
     node: ts.ForStatement | ts.ForInStatement | ts.ForOfStatement,
   ): Set<string> {
@@ -386,10 +401,11 @@ export function analyzeSource(
     identifier: ts.Identifier,
     name: string,
   ): boolean {
+    let child: ts.Node = identifier;
     for (
       let current: ts.Node | undefined = identifier.parent;
       current;
-      current = current.parent
+      child = current, current = current.parent
     ) {
       if (ts.isSourceFile(current)) {
         if (namesInStatements(current, current.statements).has(name))
@@ -404,11 +420,18 @@ export function analyzeSource(
           : current.statements;
         if (namesInStatements(current, statements).has(name)) return true;
       }
-      if (
-        isFunctionScopeNode(current) &&
-        namesInFunctionScope(current).has(name)
-      )
-        return true;
+      if (isFunctionScopeNode(current)) {
+        const param =
+          ts.isParameter(child) && current.parameters.includes(child)
+            ? child
+            : undefined;
+        if (
+          param
+            ? namesInParameterScope(current, param).has(name)
+            : namesInFunctionScope(current).has(name)
+        )
+          return true;
+      }
       if (
         (ts.isForStatement(current) ||
           ts.isForInStatement(current) ||
@@ -445,6 +468,37 @@ export function analyzeSource(
       return undefined;
     return imported;
   }
+  function isBodyVarUnreachableFromParameter(
+    identifier: ts.Identifier,
+    symbol: ts.Symbol | undefined,
+  ): boolean {
+    if (!symbol?.declarations?.length) return false;
+    let child: ts.Node = identifier;
+    for (
+      let current: ts.Node | undefined = identifier.parent;
+      current;
+      child = current, current = current.parent
+    ) {
+      if (isFunctionScopeNode(current)) {
+        if (!ts.isParameter(child) || !current.parameters.includes(child))
+          return false;
+        const body =
+          "body" in current && current.body ? current.body : undefined;
+        if (!body) return false;
+        return symbol.declarations.every((decl) => {
+          if (!ts.isVariableDeclaration(decl)) return false;
+          const list = decl.parent;
+          if (
+            !ts.isVariableDeclarationList(list) ||
+            (list.flags & ts.NodeFlags.BlockScoped) !== 0
+          )
+            return false;
+          return decl.pos >= body.pos && decl.end <= body.end;
+        });
+      }
+    }
+    return false;
+  }
   function access(
     input: ts.Expression,
     aliases = new Set<ts.Symbol>(),
@@ -452,7 +506,11 @@ export function analyzeSource(
     const value = unwrap(input);
     if (ts.isIdentifier(value)) {
       const symbol = symbolAtLocation(value);
-      if (!symbol || (!bindings.has(symbol) && !symbol.declarations?.length)) {
+      if (
+        !symbol ||
+        (!bindings.has(symbol) && !symbol.declarations?.length) ||
+        isBodyVarUnreachableFromParameter(value, symbol)
+      ) {
         const etsImported = etsImportAccess(value);
         if (etsImported) return etsImported;
         if (
@@ -710,6 +768,11 @@ export function analyzeSource(
                       : publicSpecifier(prop.name.text);
                     const resolved = access(prop.initializer);
                     if (resolved) bindCjsMember(key, resolved);
+                    else {
+                      cjsMemberBindings.delete(key);
+                      cjsInvalidatedMembers.add(key);
+                      limitation("commonjs-export-mutation-not-analyzed");
+                    }
                   } else if (ts.isShorthandPropertyAssignment(prop)) {
                     const valueSymbol =
                       checker.getShorthandAssignmentValueSymbol(prop);
@@ -744,8 +807,14 @@ export function analyzeSource(
               }
             }
           } else if (target.path.length === 1) {
+            const member = target.path[0]!;
             const resolved = access(node.right);
-            if (resolved) bindCjsMember(target.path[0]!, resolved);
+            if (resolved) bindCjsMember(member, resolved);
+            else {
+              cjsMemberBindings.delete(member);
+              cjsInvalidatedMembers.add(member);
+              limitation("commonjs-export-mutation-not-analyzed");
+            }
           } else {
             limitation("commonjs-export-mutation-not-analyzed");
           }
