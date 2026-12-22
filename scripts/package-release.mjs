@@ -181,9 +181,10 @@ function packageRelease() {
     ["--filter", "@arkcompat/web", "build"],
     {
       shell: process.platform === "win32",
-    cwd: root,
-    stdio: "inherit",
-  });
+      cwd: root,
+      stdio: "inherit",
+    },
+  );
   const webStage = mkdtempSync(join(tmpdir(), "arkcompat-web-stage-"));
   try {
     const webDir = join(webStage, "arkcompat-web");
