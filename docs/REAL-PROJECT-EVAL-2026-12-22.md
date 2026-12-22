@@ -2,6 +2,8 @@
 
 2026-12-22 · 关联 Issue：#33（《首轮评审反馈》专项）
 
+> **后续更新（API 26 真机实测与多工程 Markdown 报告）**：见 [REAL-PROJECTS-API26-EVAL-2026-12-22.md](REAL-PROJECTS-API26-EVAL-2026-12-22.md)（已补充 `nova 16` API 26 真机验证、`fast-deep-equal`/`is-buffer` 覆盖使运行时 `unknown` 降为 `0`、修复 CommonJS `CancelToken` 规则并输出 Markdown 报告）。
+
 > **统计隔离声明**：本报告全部数据来自**未参与规则与知识库调试**的真实开源仓库，**与原 42 项开发集（v1 / v2）完全分开统计**，不得合并计算。扫描在本地离线完成（`git clone --depth 1`，**未安装依赖、未执行项目脚本**）。
 
 ## 1. 被测工程与输入锁定

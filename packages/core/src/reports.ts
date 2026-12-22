@@ -164,11 +164,36 @@ export function formatAssessmentReport(
       report.snapshots.knowledge === "none"
         ? "none"
         : `${report.snapshots.knowledge.id} (${report.snapshots.knowledge.sha256.slice(0, 12)}, asOf ${report.snapshots.knowledge.asOf})`;
+    const runtimeDeps = report.dependencies.filter(
+      (d) => d.section !== "devDependencies",
+    );
+    const devDeps = report.dependencies.filter(
+      (d) => d.section === "devDependencies",
+    );
+    const countDeps = (items: AssessmentReport["dependencies"]) => ({
+      total: items.length,
+      ohpm: items.filter((d) => d.availability === "ohpm-release").length,
+      gitcode: items.filter((d) => d.availability === "gitcode-port").length,
+      pureJs: items.filter((d) => d.availability === "pure-js").length,
+      missing: items.filter((d) => d.availability === "missing-port").length,
+      unknown: items.filter((d) => d.availability === "unknown").length,
+    });
+    const rt = countDeps(runtimeDeps);
+    const dv = countDeps(devDeps);
     const lines = [
       "# ArkCompat assessment report",
       "",
       `Target: ${markdown(report.target.os)} ${markdown(report.target.release)} / ${markdown(report.target.runtime)} / API ${report.target.apiLevel ?? "unspecified"}`,
       `Scanner: ${markdown(report.scannerVersion)}; schema: ${markdown(report.schemaVersion)}; rules: ${markdown(rulesDesc)}; knowledge: ${markdown(knowledgeDesc)}`,
+      "",
+      "## Summary",
+      "",
+      "| Scope | Total | ohpm-release | gitcode-port | pure-js | missing-port | unknown |",
+      "|---|---:|---:|---:|---:|---:|---:|",
+      `| Runtime (deps/peer/optional) | ${rt.total} | ${rt.ohpm} | ${rt.gitcode} | ${rt.pureJs} | ${rt.missing} | ${rt.unknown} |`,
+      `| Tooling (devDependencies) | ${dv.total} | ${dv.ohpm} | ${dv.gitcode} | ${dv.pureJs} | ${dv.missing} | ${dv.unknown} |`,
+      "",
+      `API calls: ${report.summary.apis.total} total (${report.summary.apis.incompatible} incompatible, ${report.summary.apis.conditional} conditional, ${report.summary.apis.potentialRisk} potential-risk, ${report.summary.apis.unknown} unknown).`,
       "",
       "## Dependency assessments",
       "",

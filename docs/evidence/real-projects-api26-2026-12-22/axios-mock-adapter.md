@@ -1,0 +1,74 @@
+# ArkCompat assessment report
+
+Target: HarmonyOS 7\.0\.0 / arkts / API 26
+Scanner: 0\.1\.1; schema: 0\.1\.0; rules: harmonyos\-6\.0\-api20\-public\-static\-v2\-axios \(b28806c9366c\); knowledge: arkcompat\-api20\-api26\-v3\-2026\-12\-22 \(485541065ba2, asOf 2026\-12\-22T12:40:00Z\)
+
+## Summary
+
+| Scope | Total | ohpm-release | gitcode-port | pure-js | missing-port | unknown |
+|---|---:|---:|---:|---:|---:|---:|
+| Runtime (deps/peer/optional) | 3 | 1 | 0 | 2 | 0 | 0 |
+| Tooling (devDependencies) | 8 | 1 | 0 | 0 | 0 | 7 |
+
+API calls: 25 total (0 incompatible, 0 conditional, 0 potential-risk, 25 unknown).
+
+## Dependency assessments
+
+| Module | Package | Version | Availability | Classification | Substitute | Limitations | Location | Recommended action |
+|---|---|---|---|---|---|---|---|---|
+| \. | fast\-deep\-equal | 3\.1\.3 | pure\-js | pure\-js\-usable | \- | \- | package\.json:54:5 | Reviewed as pure\-JS usable \(partial\) on arkts; verify excluded features \(direct\-cjs\-index\-js\-collision\-without\-wrapper\) against application usage\. |
+| \. | is\-buffer | 2\.0\.5 | pure\-js | pure\-js\-usable | \- | \- | package\.json:55:5 | Reviewed as pure\-JS usable \(partial\) on arkts; verify excluded features \(node\-buffer\-runtime\-instance\) against application usage\. |
+| \. | axios | 1\.7\.4 | ohpm\-release | recommended\-substitute | ohpm:@ohos/axios \(^2\.2\.15, partial\) | node\-http\-agent\-sockets, browser\-xhr\-document\-cookies, legacy\-cancel\-token\-api | package\.json:44:5 | Evaluate reviewed ohpm substitute @ohos/axios \(^2\.2\.15\) for HarmonyOS 7\.0\.0 \(arkts, API 26\)\. Partial equivalence only; excluded features: node\-http\-agent\-sockets, browser\-xhr\-document\-cookies, legacy\-cancel\-token\-api\. |
+| \. | chai | 4\.5\.0 | unknown | unknown | \- | \- | package\.json:45:5 | No verified record exists for this package; do not infer a missing port solely from OHPM name absence\. |
+| \. | eslint | 9\.8\.0 | unknown | unknown | \- | \- | package\.json:46:5 | No verified record exists for this package; do not infer a missing port solely from OHPM name absence\. |
+| \. | mocha | 10\.7\.0 | unknown | unknown | \- | \- | package\.json:47:5 | No verified record exists for this package; do not infer a missing port solely from OHPM name absence\. |
+| \. | nyc | 17\.0\.0 | unknown | unknown | \- | \- | package\.json:48:5 | No verified record exists for this package; do not infer a missing port solely from OHPM name absence\. |
+| \. | typescript | 5\.5\.4 | unknown | unknown | \- | \- | package\.json:49:5 | No verified record exists for this package; do not infer a missing port solely from OHPM name absence\. |
+| \. | webpack | 5\.95\.0 | unknown | unknown | \- | \- | package\.json:50:5 | No verified record exists for this package; do not infer a missing port solely from OHPM name absence\. |
+| \. | webpack\-cli | 5\.1\.4 | unknown | unknown | \- | \- | package\.json:51:5 | No verified record exists for this package; do not infer a missing port solely from OHPM name absence\. |
+| \. | axios | 1\.7\.4 | ohpm\-release | recommended\-substitute | ohpm:@ohos/axios \(^2\.2\.15, partial\) | node\-http\-agent\-sockets, browser\-xhr\-document\-cookies, legacy\-cancel\-token\-api | package\.json:41:5 | Evaluate reviewed ohpm substitute @ohos/axios \(^2\.2\.15\) for HarmonyOS 7\.0\.0 \(arkts, API 26\)\. Partial equivalence only; excluded features: node\-http\-agent\-sockets, browser\-xhr\-document\-cookies, legacy\-cancel\-token\-api\. |
+
+## API assessments
+
+| Location | Module | Path | Status | Rule / Reason | Source | Recommended action |
+|---|---|---|---|---|---|---|
+| src/handle\_request\.js:40:19 | \./utils | \*\.findHandler | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/handle\_request\.js:54:7 | \./utils | \*\.purgeIfReplyOnce | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/handle\_request\.js:61:14 | \./utils | \*\.settle | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/handle\_request\.js:73:15 | \./utils | \*\.createCouldNotFindMockError | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/handle\_request\.js:75:16 | \./utils | \*\.settle | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/index\.js:54:24 | \./handle\_request | \* | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/index\.js:181:17 | \./utils | \*\.createAxiosError | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/index\.js:191:17 | \./utils | \*\.createAxiosError | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/index\.js:202:17 | \./utils | \*\.createAxiosError | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/index\.js:208:17 | \./utils | \*\.createAxiosError | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/index\.js:214:17 | \./utils | \*\.createAxiosError | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/index\.js:228:17 | \./utils | \*\.createAxiosError | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/index\.js:257:7 | \./utils | \*\.isEqual | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/index\.js:258:7 | \./utils | \*\.isEqual | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/index\.js:259:7 | \./utils | \*\.isEqual | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/utils\.js:81:10 | fast\-deep\-equal | \* | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/utils\.js:106:5 | is\-buffer | \* | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/utils\.js:108:5 | \./is\_blob | \* | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| src/utils\.js:161:12 | axios | \*\.AxiosError\.from | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| types/test\.ts:4:18 | axios | default\.create | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| types/test\.ts:5:12 | axios\-mock\-adapter | \* | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| types/test\.ts:6:8 | axios\-mock\-adapter | \*\.default | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| types/test\.ts:9:3 | axios\-mock\-adapter | \* | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| types/test\.ts:13:3 | axios\-mock\-adapter | \* | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+| types/test\.ts:20:3 | axios\-mock\-adapter | \* | unknown | no\-exact\-rule | \- | No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation\. |
+
+## Limitations
+
+| Code | Path |
+|---|---|
+| compatibility\-not\-evaluated | \(project\) |
+| commonjs\-exports\-not\-analyzed | \(project\) |
+| unlisted\-global\-apis\-not\-analyzed | \(project\) |
+| module\-mutations\-and\-returned\-values\-not\-analyzed | \(project\) |
+| gitignore\-not\-applied | \(project\) |
+| excluded\-directories\-not\-analyzed | \(project\) |
+| dependency\-ranges\-partially\-validated | \(project\) |
+| lockfile\-install\-state\-not\-verified | \(project\) |
+| commonjs\-export\-mutation\-not\-analyzed | src/index\.js |
+| user\-excluded\-path\-not\-analyzed | test |
