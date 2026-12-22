@@ -511,6 +511,33 @@
         "revision": "axios-1.21.1-to-ohos-axios-2.2.15-api20-2026-12-13",
         "title": "Axios 11/11 offline adapter event parity (GET/POST/interceptors/JSON/signal)"
       }
+    },
+    {
+      "id": "arkts.axios-cjs-cancel-token",
+      "selector": {
+        "module": "axios",
+        "path": [
+          "*",
+          "CancelToken"
+        ],
+        "kind": "any",
+        "pathMatch": "prefix"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "Verified on axios@1.21.1 (>=1.0.0 <2.0.0) -> @ohos/axios@2.2.15 (^2.2.15): CommonJS require(\"axios\").CancelToken / aliased CancelToken.source() conflicts with target AxiosRequestConfig types lacking cancelToken (DevEco diagnostic 10505001: Property 'cancelToken' does not exist on type 'AxiosRequestConfig<any>'.).",
+      "recommendedAction": "Replace CommonJS axios.CancelToken / CancelToken.source() with AbortController and signal; verify live cancellation on target HarmonyOS runtime.",
+      "source": {
+        "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/axios-api20-build-2026-12-13.json",
+        "revision": "axios-1.21.1-to-ohos-axios-2.2.15-api20-2026-12-13",
+        "title": "Axios offline adapter comparison and cancelToken typecheck failure (10505001)"
+      }
     }
   ]
 }

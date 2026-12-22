@@ -149,3 +149,47 @@ it("keeps non-axios CancelToken, missing apiLevel, and out-of-range axios versio
   expect(axiosV2.matches).toHaveLength(0);
   expect(axiosV2.excluded[0]?.reasons).toContain("source-version-mismatch");
 });
+
+it("flags CommonJS require('axios') aliased CancelToken.source() on API 20 and API 26 (#33)", () => {
+  const rulesText = readFileSync(rulesV2Path, "utf8");
+  const cjsScan = {
+    schemaVersion: "0.12.0" as const,
+    scannerVersion: "0.1.1",
+    snapshots: { rules: "none" as const, knowledge: "none" as const },
+    target: {
+      os: "HarmonyOS" as const,
+      release: "7.0.0",
+      runtime: "arkts" as const,
+      apiLevel: 26,
+    },
+    dependencies: [],
+    dependencyGraph: {
+      source: null,
+      lockfileVersion: null,
+      nodes: [],
+      edges: [],
+    },
+    references: [],
+    apiUsages: [
+      {
+        module: "axios",
+        path: ["*", "CancelToken", "source"],
+        kind: "call" as const,
+        optional: false,
+        location: { path: "test/cancelation.spec.js", line: 17, column: 20 },
+      },
+    ],
+    findings: [],
+    coverage: {
+      dependencyGraph: "declarations-only" as const,
+      compatibility: "not-evaluated" as const,
+      sourceFiles: 1,
+      limitations: [],
+    },
+  };
+  const assessed = assessReport(cjsScan, { rulesText });
+  expect(assessed.apiAssessments[0]).toMatchObject({
+    status: "incompatible",
+    ruleId: "arkts.axios-cjs-cancel-token",
+  });
+});

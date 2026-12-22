@@ -184,11 +184,11 @@ it("keeps report schemas, bytes, projections and CLI/Web semantics stable", asyn
     assessmentJson:
       "79d6a241749163034d745d10fd9b4f7656d78b0d2a31755e09cbcf59b158c62c",
     assessmentMarkdown:
-      "b25bd2c98483dd90d606dfd1b2b80d48357e76a6b26ff9cf45fa165d507dcdab",
+      "c03d5b81ab177ec2947238a25c1d6d06ae53d88f97eecfb72016d9c24bf2d94f",
   });
 
   const evidence = JSON.parse(
-    await readFile("docs/evidence/report-stability-2026-12-13.json", "utf8"),
+    await readFile("docs/evidence/report-stability-2026-12-22.json", "utf8"),
   );
   expect({
     outputHashes: evidence.outputHashes,
