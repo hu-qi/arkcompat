@@ -16,6 +16,11 @@ import {
 } from "./declarations.js";
 import { npmAliasTarget, registryRangeStatus } from "./registry-range.js";
 
+const NON_REGISTRY_SPEC_RE =
+  /^(workspace:|file:|link:|patch:|portal:|exec:|virtual:|git\+|git:|git@|github:|gitlab:|bitbucket:|https?:|ssh:|ftp:|\.\.?([\\/]|$)|~([\\/]|$)|\/|[A-Za-z]:\\)/;
+function isNonRegistrySpecifier(specifier: string): boolean {
+  return NON_REGISTRY_SPEC_RE.test(specifier) || /:\/\//.test(specifier);
+}
 const source = "pnpm-lock.yaml";
 const sections: DependencySection[] = [
   "dependencies",
@@ -257,7 +262,7 @@ export function pnpmGraph(
         ? from === "" && declaration.section === "peerDependencies"
           ? "unsupported"
           : "missing"
-        : !identity || /^(workspace:|file:|link:)/.test(declaration.specifier)
+        : !identity || isNonRegistrySpecifier(declaration.specifier)
           ? "unsupported"
           : node
             ? identityMismatch ||
@@ -402,7 +407,7 @@ export function pnpmImporterGraph(
     return {
       to: node?.id ?? null,
       resolution:
-        !identity || /^(workspace:|file:|link:)/.test(declaration.specifier)
+        !identity || isNonRegistrySpecifier(declaration.specifier)
           ? "unsupported"
           : node
             ? identityMismatch ||

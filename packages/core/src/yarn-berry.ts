@@ -131,11 +131,16 @@ function metaDependencies(entry: Record<string, unknown>) {
 }
 function workspaceOptionalDependencies(entry: Record<string, unknown>) {
   const raw = entry.dependenciesMeta;
+  if (raw === undefined) return new Set<string>();
+  if (!record(raw)) return fail("dependenciesMeta must be a mapping");
   const optional = new Set<string>();
-  if (!record(raw)) return optional;
   for (const [name, value] of Object.entries(raw)) {
-    if (packageName(name) && record(value) && value.optional === true)
-      optional.add(name);
+    if (
+      !record(value) ||
+      (value.optional !== undefined && typeof value.optional !== "boolean")
+    )
+      return fail("invalid optional dependency metadata");
+    if (packageName(name) && value.optional === true) optional.add(name);
   }
   return optional;
 }
