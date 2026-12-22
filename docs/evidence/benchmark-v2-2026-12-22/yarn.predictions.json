@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-yarn",
+  "scannerVersion": "0.1.1",
+  "rulesSnapshot": "none",
+  "knowledgeSnapshot": "none",
+  "binding": {
+    "scope": "dependency-graph",
+    "casesSha256": "ebae390deed8760922ecc625ef7238b35ca8761a344cc030ec30e1f172c5baa9",
+    "scanReportSha256": "f87df8cbf60068addf1c7afad1cf6ec4ca37cd2f83fb49aea6250a462022cebd"
+  },
+  "predictions": [
+    {
+      "id": "yarn-1",
+      "actual": "positive"
+    },
+    {
+      "id": "yarn-2",
+      "actual": "positive"
+    },
+    {
+      "id": "yarn-3",
+      "actual": "positive"
+    },
+    {
+      "id": "yarn-4",
+      "actual": "positive"
+    },
+    {
+      "id": "yarn-5",
+      "actual": "negative"
+    },
+    {
+      "id": "yarn-6",
+      "actual": "negative"
+    },
+    {
+      "id": "yarn-7",
+      "actual": "negative"
+    },
+    {
+      "id": "yarn-8",
+      "actual": "negative"
+    }
+  ]
+}
