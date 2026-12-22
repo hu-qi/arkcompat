@@ -751,7 +751,11 @@ export function analyzeSource(
         const target = commonJsTarget(left);
         if (target && target !== "module") {
           if (target.path.length === 0) {
-            if (cjsRootBinding !== undefined || cjsRootInvalidated) {
+            if (
+              cjsRootBinding !== undefined ||
+              cjsRootInvalidated ||
+              cjsMemberBindings.size > 0
+            ) {
               invalidateCjsRoot();
               limitation("commonjs-export-mutation-not-analyzed");
             } else {
@@ -792,6 +796,11 @@ export function analyzeSource(
                             : undefined))
                         : undefined);
                     if (resolved) bindCjsMember(prop.name.text, resolved);
+                    else {
+                      cjsMemberBindings.delete(prop.name.text);
+                      cjsInvalidatedMembers.add(prop.name.text);
+                      limitation("commonjs-export-mutation-not-analyzed");
+                    }
                   } else if (
                     ts.isPropertyAssignment(prop) &&
                     ts.isComputedPropertyName(prop.name)

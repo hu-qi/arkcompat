@@ -70,6 +70,30 @@ function lookup(
   }
 }
 
+function isNonRegistryResolved(resolved: unknown): boolean {
+  if (typeof resolved !== "string" || !resolved) return false;
+  if (
+    /^(git\+|git:|git@|ssh:|github:|gitlab:|bitbucket:|file:|link:|ftp:)/i.test(
+      resolved,
+    )
+  ) {
+    return true;
+  }
+  if (/^https?:\/\//i.test(resolved)) {
+    try {
+      const host = new URL(resolved).hostname.toLowerCase();
+      return (
+        host !== "registry.npmjs.org" &&
+        host !== "registry.npmmirror.com" &&
+        host !== "registry.yarnpkg.com"
+      );
+    } catch {
+      return true;
+    }
+  }
+  return false;
+}
+
 /** Pure metadata adapter: never follows a link or reads node_modules. */
 export function npmGraph(
   text: string | null,
@@ -238,11 +262,18 @@ export function npmGraph(
         nodes,
       );
       const nonRegistryProtocol =
-        /^(workspace:|file:|link:|patch:|portal:|exec:|virtual:|git\+|git:|git@|github:|gitlab:|bitbucket:|https?:|ssh:|ftp:|\.\.?(\/|$)|~(\/|$)|\/|[A-Za-z]:\\)/.test(
+        /^(workspace:|file:|link:|patch:|portal:|exec:|virtual:|git\+|git:|git@|github:|gitlab:|bitbucket:|https?:|ssh:|ftp:|\.\.?([\\/]|$)|~([\\/]|$)|\/|[A-Za-z]:\\)/.test(
           dependency.specifier,
         ) || /:\/\//.test(dependency.specifier);
+      const nonRegistryResolved =
+        node !== undefined &&
+        !node.link &&
+        isNonRegistryResolved(metadata.get(node.id)?.resolved);
       const unsupported =
-        nonRegistryProtocol || node?.link || (node && node.version === null);
+        nonRegistryProtocol ||
+        nonRegistryResolved ||
+        node?.link ||
+        (node && node.version === null);
       const expectedName = dependency.specifier.startsWith("npm:")
         ? npmAliasTarget(dependency.specifier)
         : dependency.name;
