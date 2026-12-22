@@ -4,3 +4,6 @@ coverage/
 *.tsbuildinfo
 site/.vitepress/dist/
 site/.vitepress/cache/
+.atomcode/
+report.json
+deliverables/
