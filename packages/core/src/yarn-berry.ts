@@ -129,6 +129,16 @@ function metaDependencies(entry: Record<string, unknown>) {
   }
   return optional;
 }
+function workspaceOptionalDependencies(entry: Record<string, unknown>) {
+  const raw = entry.dependenciesMeta;
+  const optional = new Set<string>();
+  if (!record(raw)) return optional;
+  for (const [name, value] of Object.entries(raw)) {
+    if (packageName(name) && record(value) && value.optional === true)
+      optional.add(name);
+  }
+  return optional;
+}
 
 /** v8 descriptor graph. Never loads Yarn configuration, plugins or install state. */
 export function berryGraph(text: string, declared: DeclaredDependency[]) {
@@ -207,10 +217,16 @@ export function berryGraph(text: string, declared: DeclaredDependency[]) {
       if (workspacePaths.has(workspace.path))
         return fail("duplicate Berry workspace resolution");
       workspacePaths.add(workspace.path);
+      const workspaceOptional = workspaceOptionalDependencies(entry);
       workspaceEntries.push({
         path: workspace.path,
         selectors: keys,
-        dependencies: dependencies(entry, source),
+        dependencies: dependencies(entry, source).map((dependency) =>
+          workspaceOptional.has(dependency.name) &&
+          dependency.section === "dependencies"
+            ? { ...dependency, section: "optionalDependencies" }
+            : dependency,
+        ),
       });
       for (const selector of keys) unsupportedSelectors.add(selector);
       continue;

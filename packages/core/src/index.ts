@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { constants } from "node:fs";
-import { open, readdir, realpath } from "node:fs/promises";
+import { lstat, open, readdir, realpath } from "node:fs/promises";
 import { extname, join, relative, sep } from "node:path";
 import ts from "typescript";
 import JSON5 from "json5";
@@ -239,16 +239,22 @@ export async function scanProject(
     const label = relative(root, path).split(sep).join("/");
     let file;
     try {
-      file = await open(
-        path,
-        constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
-      );
+      const flags =
+        constants.O_RDONLY |
+        (constants.O_NOFOLLOW ?? 0) |
+        (constants.O_NONBLOCK ?? 0);
+      const pre = constants.O_NOFOLLOW === undefined ? await lstat(path) : null;
+      if (pre && (pre.isSymbolicLink() || !pre.isFile()))
+        throw new Error("limit");
+      file = await open(path, flags);
       const stat = await file.stat();
       if (
         !stat.isFile() ||
         stat.size > fileLimit ||
         totalBytes + stat.size > maxTotalBytes
       )
+        throw new Error("limit");
+      if (pre && (pre.dev !== stat.dev || pre.ino !== stat.ino))
         throw new Error("limit");
       // Bounded read even if a file grows while being scanned.
       const buffer = Buffer.alloc(fileLimit + 1);
@@ -363,7 +369,11 @@ export async function scanProject(
           ? "pnpm"
           : source === null && declaredManager === "yarn"
             ? "yarn"
-            : "npm";
+            : source === null &&
+                !declaredManager &&
+                rootEntries.includes("pnpm-workspace.yaml")
+              ? "pnpm"
+              : "npm";
   if (ohpm && source === null)
     limitations.push({ code: "transitive-dependencies-not-analyzed" });
   else limitations.push(...graphLimitations);
