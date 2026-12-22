@@ -1,6 +1,6 @@
 # 六条候选记录技术复核 · M2 / #4
 
-2026-12-15，Codex 开发侧复核。[候选快照](../data/knowledge/curated-provenance-snapshot.json)规范化 SHA-256 为 `90920a1405639e64c6dec7c117e6a5727a0cc3655a66074ad4c8cee951d78c31`。复核 6/6，独立批准 0/6。下表只覆盖指定版本。沿用 [12 月 13 日手机记录](evidence/phone-api26-2026-12-13.json)，实际设备为 API 26，目标 API 20。本轮没有新设备运行。
+2026-12-15，Codex 开发侧复核。[候选快照](../fixtures/developer/legacy-data/curated-provenance-snapshot.json)规范化 SHA-256 为 `90920a1405639e64c6dec7c117e6a5727a0cc3655a66074ad4c8cee951d78c31`。复核 6/6，独立批准 0/6。下表只覆盖指定版本。沿用 [12 月 13 日手机记录](evidence/phone-api26-2026-12-13.json)，实际设备为 API 26，目标 API 20。本轮没有新设备运行。
 
 | npm 输入 → 待评对象 | 证据复核 | 处置及仍需核实的范围 |
 | --- | --- | --- |

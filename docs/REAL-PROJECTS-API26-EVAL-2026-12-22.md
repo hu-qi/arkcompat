@@ -15,7 +15,7 @@
   - OHPM 适配库（`.ets` 直连编译运行）：`@ohos/crypto-js@2.0.6`（`SHA256("arkcompat")` 前 16 位 `0d00e5202182d7b1` 与 Node 一致）、`@ohos/axios@2.2.15`（`isCancel(new Error("x")) === false`、`typeof axios.get === "function"`）
 - **1 个包实测编译失败（未收入 `pure-js`）**：
   - `eventemitter3@5.0.1`（OHPM 白名单）在 `es2abc` 阶段报错 **`10311011`**：`File .../eventemitter3/index.js with the same name in module eventemitter3.`
-- 对应扩展知识库：[arkcompat-api20-api26-v3.json](../data/knowledge-reviewed/arkcompat-api20-api26-v3.json)（18 条记录：保留 API 20 的 6 条记录，新增 API 26 真机核验与 `sharp` 缺失共 12 条记录）。
+- 对应扩展知识库：[arkcompat-api20-api26-v3.json](../data/knowledge/package-compatibility.json)（18 条记录：保留 API 20 的 6 条记录，新增 API 26 真机核验与 `sharp` 缺失共 12 条记录）。
 
 ## 2. API 20+（含 API 26）支持现状
 

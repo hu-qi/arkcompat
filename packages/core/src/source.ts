@@ -5,6 +5,7 @@ import type {
   ModuleReference,
   SourceLocation,
 } from "@arkcompat/contracts";
+import { trackedDomGlobals } from "./dom-globals.js";
 import { publicModuleSpecifier as publicSpecifier } from "./declarations.js";
 
 interface Binding {
@@ -15,38 +16,7 @@ interface AnalyzeSourceOptions {
   ets?: boolean;
 }
 const trackedHostGlobals = new Set([
-  "window",
-  "document",
-  "navigator",
-  "localStorage",
-  "sessionStorage",
-  "indexedDB",
-  "caches",
-  "XMLHttpRequest",
-  "fetch",
-  "WebSocket",
-  "EventSource",
-  "Worker",
-  "SharedWorker",
-  "BroadcastChannel",
-  "MutationObserver",
-  "ResizeObserver",
-  "IntersectionObserver",
-  "DOMParser",
-  "XMLSerializer",
-  "FileReader",
-  "requestAnimationFrame",
-  "matchMedia",
-  "getComputedStyle",
-  "alert",
-  "confirm",
-  "prompt",
-  "Notification",
-  "crypto",
-  "atob",
-  "btoa",
-  "history",
-  "location",
+  ...trackedDomGlobals,
   "process",
   "Buffer",
   "setImmediate",

@@ -4,8 +4,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = "fixtures/developer/benchmark-v1";
-const knowledge = "data/knowledge-reviewed/developer-reviewed-v2-snapshot.json";
-const rules = "data/rules/harmonyos-6.0-api20-rules.json";
+const knowledge = "data/knowledge/package-compatibility.json";
+const rules = "fixtures/developer/legacy-data/harmonyos-6.0-api20-rules.json";
 const asOf = "2026-12-22T12:00:00Z";
 const out = process.argv[2];
 if (!out || process.argv.length !== 3)
@@ -16,7 +16,7 @@ if (!out || process.argv.length !== 3)
 // Verify the frozen v1 cases/labels/rules inputs are untouched (only knowledge snapshot upgrades to v2).
 const inputs = JSON.parse(readFileSync(join(root, "inputs.json"), "utf8"));
 for (const [file, hash] of Object.entries(inputs)) {
-  if (file === "data/knowledge/curated-provenance-snapshot.json") continue;
+  if (file === "fixtures/developer/legacy-data/curated-provenance-snapshot.json") continue;
   if (createHash("sha256").update(readFileSync(file)).digest("hex") !== hash)
     throw new Error("Benchmark v1 input changed: " + file);
 }

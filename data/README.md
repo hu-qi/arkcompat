@@ -1,0 +1,20 @@
+# `data/` Directory Index
+
+All files in `data/` are deterministic, un-frozen, and reproducible offline or from public read-only registries (never executing untrusted package scripts).
+
+## Layout
+
+| Path | Role | Reproducible Generator |
+| --- | --- | --- |
+| `data/rules/harmonyos-api-rules.json` | Active API compatibility rules (all 68 Node built-ins for `arkts` + `arkweb`, 844 unambiguous Web/DOM globals, DevEco SDK API 21–26 `@since`/`@deprecated` gates, verified Axios rules) | `node scripts/extract-official-apis.mjs` |
+| `data/knowledge/package-compatibility.json` | Reviewed package compatibility & replacement records (API 20 + API 26 device-verified records; `candidate` entries remain `unknown` at query time) | Canonicalized via `node apps/cli/dist/index.js knowledge-export` |
+| `data/catalog/harmonyos-sdk-apis.json` | Cumulative DevEco SDK API index (`5.0.0(12)`–`26.0.0`, 1,173 `.d.ts`/`.d.ets`, 47 OpenHarmony Kits + 56 HMS Kits, 949 modules, 5,200 `@deprecated` tags) | `node scripts/extract-official-apis.mjs` |
+| `data/catalog/node-builtins-index.json` | All 68 Node.js built-in modules (`54` public + `14` internal) mapped to HarmonyOS Kits | `node scripts/extract-official-apis.mjs` |
+| `data/catalog/web-dom-globals-index.json` | All 865 top-level browser globals parsed from TypeScript `lib.dom.d.ts` AST | `node scripts/extract-official-apis.mjs` |
+| `data/catalog/ohpm-registry-index.json` | Full OHPM public registry index (5,311 packages) | `node scripts/discover-ohpm-registry.mjs` |
+| `data/catalog/ohpm-npm-crossref.json` | Cross-reference of all 5,311 OHPM packages against npm & normalized repositories | `node scripts/build-ohpm-npm-crossref.mjs --verify-npm` |
+| `data/catalog/npm-top3000-index.json` | Top 3,000 npm packages (by downloads) cross-referenced against all 5,311 OHPM packages (`reviewState: "candidate"`) | `node scripts/collect-npm-top3000.mjs` |
+
+## Validation
+
+Run `pnpm verify:data-snapshots` to validate all JSON files under `data/rules/` and `data/knowledge/` against their schemas and provenance rules.

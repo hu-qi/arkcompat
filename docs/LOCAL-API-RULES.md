@@ -2,7 +2,7 @@
 
 The opt-in evaluator applies a caller-supplied [rule snapshot](../packages/contracts/api-rules.schema.json) (`0.1.0` exact snapshots or `0.2.0` version-range snapshots) to the source API observations from the same deterministic scanner. The default `scan` output uses the separate JSON 0.12.0 inventory contract. The advisory results use a separate JSON contract; no adapters enable these rules implicitly.
 
-A public-documented HarmonyOS 6.0.0+ / API 20+ static rule snapshot is maintained in [the HarmonyOS 6.0 API 20 ruleset](../data/rules/harmonyos-6.0-api20-rules.json) covering Node built-in and Web/Node host-global boundaries across `arkts` and `arkweb`.
+A public-documented HarmonyOS 6.0.0+ / API 20+ static rule snapshot is maintained in [the HarmonyOS 6.0 API 20 ruleset](../fixtures/developer/legacy-data/harmonyos-6.0-api20-rules.json) covering Node built-in and Web/Node host-global boundaries across `arkts` and `arkweb`.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts

@@ -4,8 +4,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = "fixtures/developer/benchmark-v1";
-const knowledge = "data/knowledge/curated-provenance-snapshot.json";
-const rules = "data/rules/harmonyos-6.0-api20-rules.json";
+const knowledge = "fixtures/developer/legacy-data/curated-provenance-snapshot.json";
+const rules = "fixtures/developer/legacy-data/harmonyos-6.0-api20-rules.json";
 const asOf = "2026-12-13T23:59:59Z";
 const out = process.argv[2];
 if (!out || process.argv.length !== 3)

@@ -46,7 +46,7 @@ describe("official API catalog and v3 rules pipeline", () => {
     ).toBe(true);
 
     const sdkIdx = JSON.parse(
-      await readFile("data/catalog/harmonyos-sdk-api-index.json", "utf8"),
+      await readFile("data/catalog/harmonyos-sdk-apis.json", "utf8"),
     );
     expect(sdkIdx.source.officialApiVersions).toContain("6.0.0(20)");
     expect(sdkIdx.source.officialApiVersions).toContain("6.1.1(24)");
@@ -60,19 +60,19 @@ describe("official API catalog and v3 rules pipeline", () => {
     expect(sdkIdx.counts.deprecatedAnnotations).toBeGreaterThan(1000);
   });
 
-  it("validates harmonyos-6.0-to-26-rules-v3.json and detects expanded Node/DOM globals", async () => {
+  it("validates harmonyos-api-rules.json and detects expanded Node/DOM globals", async () => {
     const schema = JSON.parse(
       await readFile("packages/contracts/api-rules.schema.json", "utf8"),
     );
     const rulesText = await readFile(
-      "data/rules-reviewed/harmonyos-6.0-to-26-rules-v3.json",
+      "data/rules/harmonyos-api-rules.json",
       "utf8",
     );
     const parsed = JSON.parse(rulesText);
     const validate = new Ajv({ allErrors: true }).compile(schema);
     expect(validate(parsed)).toBe(true);
-    expect(parsed.rules.length).toBeGreaterThanOrEqual(250);
-    expect(parsed.rules.length).toBeLessThanOrEqual(1000);
+    expect(parsed.rules.length).toBeGreaterThanOrEqual(1000);
+    expect(parsed.rules.length).toBeLessThanOrEqual(20000);
 
     const dir = await mkdtemp(join(tmpdir(), "arkcompat-v3-globals-"));
     tempDirs.push(dir);
@@ -148,10 +148,7 @@ describe("official API catalog and v3 rules pipeline", () => {
 describe("cumulativeApiLevel opt-in knowledge matching", () => {
   it("preserves exact match by default and selects highest <= target API when opted in", async () => {
     const snapshot = JSON.parse(
-      await readFile(
-        "data/knowledge-reviewed/arkcompat-api20-api26-v3.json",
-        "utf8",
-      ),
+      await readFile("data/knowledge/package-compatibility.json", "utf8"),
     ) as KnowledgeSnapshot;
     const asOf = "2026-12-22T23:59:59Z";
 
@@ -296,6 +293,18 @@ describe("OHPM full-registry crossref and gap hints", () => {
     expect(crossref.summary.totalPackages).toBe(5311);
     expect(crossref.summary.reviewedMappings).toBe(0);
     expect(crossref.entries).toHaveLength(5311);
+
+    const top3000 = JSON.parse(
+      await readFile("data/catalog/npm-top3000-index.json", "utf8"),
+    );
+    expect(top3000.summary.totalPackages).toBe(3000);
+    expect(top3000.summary.reviewedMappings).toBe(0);
+    expect(top3000.packages).toHaveLength(3000);
+    expect(
+      top3000.packages.every(
+        (p: { reviewState: string }) => p.reviewState === "candidate",
+      ),
+    ).toBe(true);
   });
 
   it("matches unknown deps against exact/@ohos/* only and separates runtime vs tooling gaps", async () => {

@@ -13,7 +13,7 @@ import { readFirstAvailableSchema } from "./schema-file.js";
 import { cleanText, exactVersion, timestamp } from "./validation.js";
 export { inspectOhpmCapture, ohpmCaptureByteLimit } from "./ohpm-evidence.js";
 
-export const knowledgeSnapshotByteLimit = 2 * 1024 * 1024;
+export const knowledgeSnapshotByteLimit = 32 * 1024 * 1024;
 // Workspace builds resolve the sibling contracts package. A bundled
 // single-file consumer (local Web viewer artifact) ships the schema next to its
 // entry point instead of the workspace layout.
@@ -95,7 +95,7 @@ function check(snapshot: KnowledgeSnapshot) {
   if (
     !timestamp(snapshot.generatedAt) ||
     !cleanText(snapshot.snapshotId) ||
-    snapshot.records.length > 1000
+    snapshot.records.length > 10000
   )
     return false;
   const ids = new Set<string>();

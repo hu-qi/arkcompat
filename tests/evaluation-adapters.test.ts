@@ -13,11 +13,11 @@ import {
 } from "../packages/evaluation/src/index.js";
 
 const curatedText = await readFile(
-  "data/knowledge/curated-provenance-snapshot.json",
+  "fixtures/developer/legacy-data/curated-provenance-snapshot.json",
   "utf8",
 );
 const rulesText = await readFile(
-  "data/rules/harmonyos-6.0-api20-rules.json",
+  "fixtures/developer/legacy-data/harmonyos-6.0-api20-rules.json",
   "utf8",
 );
 const asOf = "2026-12-13T23:59:59Z";
@@ -612,7 +612,7 @@ it("rejects cross-category scoring and malformed inputs, and executes via evalua
           "predict-apis",
           "fixtures/developer/inventory",
           apiCasesPath,
-          "data/rules/harmonyos-6.0-api20-rules.json",
+          "fixtures/developer/legacy-data/harmonyos-6.0-api20-rules.json",
         ],
         { encoding: "utf8" },
       ),

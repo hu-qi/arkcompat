@@ -154,7 +154,7 @@ it("keeps report schemas, bytes, projections and CLI/Web semantics stable", asyn
   });
 
   const store = await loadKnowledgeStore(
-    "data/knowledge/curated-provenance-snapshot.json",
+    "fixtures/developer/legacy-data/curated-provenance-snapshot.json",
     asOf,
   );
   const assessment: AssessmentReport = assessReport(report, {
@@ -213,9 +213,10 @@ it("keeps report schemas, bytes, projections and CLI/Web semantics stable", asyn
       "fixtures/developer/source-api/src/loader.cjs": await fileSha256(
         "fixtures/developer/source-api/src/loader.cjs",
       ),
-      "data/knowledge/curated-provenance-snapshot.json": await fileSha256(
-        "data/knowledge/curated-provenance-snapshot.json",
-      ),
+      "fixtures/developer/legacy-data/curated-provenance-snapshot.json":
+        await fileSha256(
+          "fixtures/developer/legacy-data/curated-provenance-snapshot.json",
+        ),
       "packages/contracts/scan-report.schema.json": await fileSha256(
         "packages/contracts/scan-report.schema.json",
       ),

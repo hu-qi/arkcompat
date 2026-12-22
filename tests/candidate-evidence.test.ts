@@ -4,7 +4,10 @@ import { expect, it } from "vitest";
 import { importKnowledge } from "../packages/knowledge/src/index.js";
 
 const snapshot = importKnowledge(
-  readFileSync("data/knowledge/curated-provenance-snapshot.json", "utf8"),
+  readFileSync(
+    "fixtures/developer/legacy-data/curated-provenance-snapshot.json",
+    "utf8",
+  ),
 );
 function evidence(name: string) {
   return JSON.parse(

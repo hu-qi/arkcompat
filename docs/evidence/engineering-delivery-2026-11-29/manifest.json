@@ -213,14 +213,6 @@
       "object": "884d301ce63e00cac9d8b623f66421a6fdd5ae91"
     },
     {
-      "path": "data/knowledge",
-      "object": "d7510ec4e5914d3807ab1fc0ee81b8565953559e"
-    },
-    {
-      "path": "data/rules",
-      "object": "bf2db02a8e85bbd7a908ffd78ed455501c8895ef"
-    },
-    {
       "path": "scripts/package-cli.mjs",
       "object": "cda113006487094257af2a5c1331f6d69f60ad6c"
     },

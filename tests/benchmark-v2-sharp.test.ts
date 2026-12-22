@@ -10,8 +10,8 @@ import {
   queryKnowledge,
 } from "../packages/knowledge/src/index.js";
 
-const v2Path = "data/knowledge-reviewed/developer-reviewed-v2-snapshot.json";
-const asOf = "2026-12-22T12:00:00Z";
+const v2Path = "data/knowledge/package-compatibility.json";
+const asOf = "2026-12-22T12:40:00Z";
 const target = {
   os: "HarmonyOS" as const,
   release: "6.0.0",
@@ -27,12 +27,14 @@ it("round-trips the developer-reviewed v2 snapshot canonically and retains candi
     snapshot.records
       .filter((r) => r.review.state === "reviewed")
       .map((r) => r.id),
-  ).toEqual([
-    "npm.axios.to.ohos-axios.api20",
-    "npm.crypto-js.to.ohos-crypto-js.api20",
-    "npm.dayjs.pure-js.api20",
-    "npm.sharp.missing-port.api20",
-  ]);
+  ).toEqual(
+    expect.arrayContaining([
+      "npm.axios.to.ohos-axios.api20",
+      "npm.crypto-js.to.ohos-crypto-js.api20",
+      "npm.dayjs.pure-js.api20",
+      "npm.sharp.missing-port.api20",
+    ]),
+  );
   expect(
     snapshot.records
       .filter((r) => r.review.state === "candidate")

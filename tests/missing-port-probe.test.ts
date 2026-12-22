@@ -10,7 +10,10 @@ it("withholds missing-port verdicts after opposite API 20 build results", () => 
   );
   const predictions = predictMissingPorts(
     readFileSync(dir + "/cases.json", "utf8"),
-    readFileSync("data/knowledge/curated-provenance-snapshot.json", "utf8"),
+    readFileSync(
+      "fixtures/developer/legacy-data/curated-provenance-snapshot.json",
+      "utf8",
+    ),
     observations.asOf,
   );
   expect(predictions.predictions).toEqual([

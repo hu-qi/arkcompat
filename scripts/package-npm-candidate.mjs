@@ -65,7 +65,6 @@ export async function packageNpm({
     const files = checks
       .filter((entry) => app === "cli" || entry.kind === "knowledge")
       .map((entry) => entry.path);
-    if (app === "cli") files.push("data/snapshot-integrity.json");
     for (const path of files) {
       const destination = join(stage, path);
       mkdirSync(dirname(destination), { recursive: true });
