@@ -95,6 +95,99 @@ Each command above requires a project directory, `--runtime` and `--release` (`s
 - **What are the file size limits?** Source files and manifests are capped at **1 MiB**, root lockfiles at **8 MiB**, and total project reads at **32 MiB** (symlinks and script execution are always rejected).
 - **Why are candidate hits not listed as `recommended-substitute`?** Unreviewed `candidate` entries require human review and runtime evidence before promotion; summaries report them separately as `candidateHits`.
 
+## Architecture and how it works
+
+### Design principles
+
+- **One engine, thin adapters** — dependency resolution, source analysis, rule matching, knowledge lookup and report generation live only in `@arkcompat/core`. The CLI, VS Code/Cursor, DevEco, Web, MCP and GitHub Actions handle argument validation, presentation and process bridging; none of them implements compatibility logic on its own.
+- **Evidence first, unknown stays unknown** — a scan only builds a traceable inventory. Without rule or knowledge evidence the status remains `unknown`; a missing same-named OHPM package is never treated as proof of incompatibility. Every finding carries the target profile (runtime, release, API level) and evidence tier. Static results are always `rule-static` and are not a build or device test.
+- **Local first, no code execution** — the scanner only reads files. It does not install dependencies, run lifecycle scripts such as `preinstall`, `install`, `postinstall` or `prepare`, or execute scanned source; it makes no network requests and does not upload source or call remote models by default.
+- **Determinism** — the same input and pinned snapshots must produce semantically identical results. JSON is the source of truth; Markdown and SARIF are projections of it; knowledge exports use a canonical sorted form.
+- **Explicit boundaries** — dynamic syntax, unsupported lockfile structures and incomplete resolution are surfaced as limitations or explicit `unknown` reasons instead of being silently skipped or guessed.
+
+### High-level architecture
+
+```text
+Input                                      Core engine                            Output
+manifest + lockfile + sources  ──┐
+target profile                 ──┼──►  @arkcompat/core  ──►  canonical JSON ──►  CLI
+rule / knowledge snapshots     ──┘     ├─ dependency graph    (schema 0.12.0)   ├─ VS Code / Cursor
+                                       ├─ source API inventory ├─ Markdown      ├─ DevEco Studio
+                                       ├─ static rule matching └─ SARIF         ├─ Web viewer
+                                       ├─ assess                                  ├─ MCP
+                                       └─ explain                                 └─ CI action
+
+@arkcompat/contracts   shared types and JSON Schemas
+@arkcompat/knowledge   snapshot validation, query and canonical export, reused by core, Web and MCP
+```
+
+### Data flow
+
+1. **Inventory (`scan`)** — reads manifests, lockfiles and sources and emits canonical JSON with the dependency graph, module references, API call sites and all limitations. Every finding has status `unknown`.
+2. **Rule evaluation (`api-rules`)** — applies an explicitly selected local rule snapshot to the same scan, producing per-call static results with `ruleId`, `recommendedAction` and unknown reasons.
+3. **Assessment (`assess`)** — combines the inventory, rule results and knowledge candidates, querying the knowledge snapshot at the explicit `--as-of` decision time.
+4. **Explanation and projection (`explain` / `formatReport`)** — `explain` reruns the scan for one finding ID and joins its evidence; report adapters project canonical JSON to Markdown or SARIF without changing conclusions.
+
+### Core modules
+
+| Module | Responsibility | Key behavior |
+| --- | --- | --- |
+| Dependency resolution | Read manifests and lockfiles; build direct/transitive and workspace graphs | Supports npm v2/v3, pnpm v9, Yarn Classic v1, Yarn Berry v8 and OHPM v3; handles aliases, `npm:` aliases, peer/optional/link; validates standard semver declarations against locked versions and exposes `mismatch` or unresolved cases |
+| Source analysis | Extract imported bindings and API call sites from JS/TS/ETS | Pinned TypeScript 5.9.3 Compiler API; analyzes only supplied source text, loading no project `tsconfig`, external declarations or registry; lexical symbols separate imports from same-named locals |
+| Rule engine | Match versioned rules against the target profile | Rule snapshots 0.1.0 (exact) or 0.2.0 (semver range, `pathMatch`, `kind`, `classification`, `priority`); overlaps resolve by priority, equal-priority conflicts return `ambiguous-rule` |
+| Knowledge | Validate, query and export NPM↔OHPM candidate relations | Explicit snapshot and decision time required; exact semver and profile matching; expired, unreviewed or mismatched records are excluded with reasons, and multiple eligible matches are withheld as `ambiguous-match` |
+| Reports and explanations | Produce stable JSON/Markdown/SARIF and single-finding explanations | Canonical JSON is the source of truth; Markdown escapes untrusted text, SARIF URI-encodes paths and emits no absolute paths or source excerpts |
+
+### How each stage works
+
+**Dependency resolution** — when both manifests are present, `package.json` takes precedence. If a lockfile cannot be parsed or is incomplete, the report keeps coverage markers such as `declarations-only` and does not claim transitive completeness.
+
+**Source API inventory** — traces default/named/namespace imports, CommonJS `require`, `await import()`, TS `import =`, static member access, optional calls and up to 32 levels of `const` aliases; records access paths such as `["default","get"]`, `["*","readFile"]` and `["readFile"]`, without serializing arguments or source snippets. Same-named imports shadowed by locals are excluded; dynamic keys, mutable aliases and cross-file dataflow produce explicit limitations and stay `unknown`. `.ets` files get partial analysis through a same-length `struct`→`class` normalization and a bounded import-text fallback; no ArkTS type checking is performed, and ArkUI DSL syntax is disclosed as a limitation.
+
+**Static rule matching** — rules match module specifier, member path (`exact` / `prefix` / `module`), call kind (`call` / `construct` / `any`) and runtime, release range and API level bounds. Missing target context, no matched rule and equal-priority overlap each have distinct `unknown` reasons. Results keep every observation and the full denominator; snapshots are limited to 1 MiB and 1,000 rules, and output carries the snapshot ID and SHA-256 of the input UTF-8 bytes. A static match only means a rule matched; test changes in the target environment.
+
+**Knowledge and assessment** — the bundled real-source records are all `candidate` and inactive, so they never produce a replacement recommendation; only synthetic reviewed records exercise recommendation logic. Dependencies declared in `oh-package.json5` never use a same-named npm record (`ohpm-source`). A matched record is metadata only and does not establish verified feature equivalence or a usable replacement.
+
+**Reports and security boundaries** — Markdown and SARIF are finding-oriented projections of the inventory: SARIF results are informational/note only, adding no risk or error severity; credential-bearing URLs are redacted in JSON, Markdown and SARIF. The scanner treats project data as untrusted: it skips internal symlinks and special files; fixed limits (1 MiB per file, 32 MiB aggregate input, directory depth 64, 10,000 visited entries) fail closed with a non-zero exit and no partial report; fatal errors emit stable diagnostics on stderr without echoing private paths or source. Cooperative timeouts are checked at async boundaries and cannot interrupt a synchronous parse already in progress.
+
+### Repository layout
+
+```text
+arkcompat/
+├── packages/
+│   ├── contracts/   types and JSON Schemas (scan / api-rules / knowledge / assessment / explanation)
+│   ├── core/        scan orchestration, dependency resolution, source analysis, rules, assessment, reports and explanations
+│   ├── knowledge/   snapshot validation, query, canonical export and OHPM evidence projection
+│   └── evaluation/  evaluation predictions and metrics
+├── apps/
+│   ├── cli/         command-line entry point (scan / api-rules / explain / assess, etc.)
+│   ├── vscode/      VS Code / Cursor extension
+│   ├── deveco/      DevEco Studio plugin
+│   ├── web/         local report and knowledge viewer
+│   ├── mcp/         local stdio MCP server
+│   └── evaluate/    evaluation CLI
+├── data/
+│   ├── rules/       versioned static rule snapshots
+│   └── knowledge/   candidate replacement catalog and provenance snapshots
+├── fixtures/
+│   └── developer/   regression samples by lockfile format, rules, knowledge and source syntax (not an independent accuracy baseline)
+├── tests/           unit, integration, parity, security and stability tests
+├── docs/            PRD, architecture, decisions, quality gates, delivery notes and evidence records
+├── scripts/         doc validation, data-snapshot and evidence verification, packaging, release and evaluation summary scripts
+├── schemas/
+│   └── cyclonedx/   CycloneDX 1.5 schema for the runtime SBOM
+├── site/            VitePress documentation site
+├── spikes/          DevEco plugin and HarmonyOS runtime feasibility spikes (not product code)
+├── .github/
+│   ├── actions/     reusable arkcompat-scan composite action
+│   ├── workflows/   quality / docs / publish workflows
+│   └── ISSUE_TEMPLATE/
+├── package.json · pnpm-workspace.yaml · tsconfig.base.json · eslint.config.mjs · vitest.config.mjs
+└── AGENTS.md · README.md · ROADMAP.md · CONTRIBUTING.md · LICENSE
+```
+
+`dist/`, `coverage/` and `node_modules/` are build or generated artifacts and are not listed. Samples under `fixtures/` are for regression and format validation only; they do not measure real-world accuracy. Current capability boundaries, unimplemented items and verification evidence are listed in the [engineering delivery notes](docs/ENGINEERING-DELIVERY.md) and the [capability gap matrix](docs/CAPABILITY-GAP-MATRIX.md).
+
 ## Integrations
 
 | Integration | Getting started |
