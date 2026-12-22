@@ -230,11 +230,11 @@
     },
     {
       "path": "scripts/package-release.mjs",
-      "object": "90dc352571426580f44dbd99bf396e7174fccd04"
+      "object": "8f1e834a6f819aec18a0f7b0021fb37e8e4e9893"
     },
     {
       "path": "scripts/package-vscode.mjs",
-      "object": "240aa126d57eb6b746743873081ce4824503a851"
+      "object": "d2e91939a8f0aacc336ac9f6ce3dc07bef7ad0a4"
     },
     {
       "path": "scripts/verify-release.mjs",
