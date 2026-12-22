@@ -54,7 +54,7 @@ function declarationsMatchManifest(
     .map((dependency) => [
       dependency.section,
       dependency.name,
-      dependency.specifier,
+      normalizedBerrySpecifier(dependency.specifier),
     ])
     .sort();
   const actual = effectiveDependencies(entry.dependencies)
@@ -146,8 +146,15 @@ function projectModule(
       dependency.section !== "peerDependencies" &&
       !localWorkspace &&
       registryRangeStatus(dependency.specifier, target.version) === "mismatch";
+    const unsupportedProtocol =
+      !workspaceNode &&
+      (/^(workspace:|file:|link:|patch:|portal:|exec:|virtual:|git\+|git:|git@|github:|gitlab:|bitbucket:|https?:|ssh:|ftp:|\.\.?(\/|$)|~(\/|$)|\/|[A-Za-z]:\\)/.test(
+        dependency.specifier,
+      ) ||
+        /:\/\//.test(dependency.specifier));
     const resolution: DependencyEdge["resolution"] =
       dependency.section === "peerDependencies" ||
+      unsupportedProtocol ||
       (target && target.version === null) ||
       localWorkspace
         ? "unsupported"
