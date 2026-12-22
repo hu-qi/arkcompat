@@ -1,0 +1,696 @@
+{
+  "schemaVersion": "0.1.0",
+  "source": {
+    "kind": "node-runtime",
+    "nodeVersion": "v22.23.4",
+    "api": "node:module builtinModules",
+    "url": "https://nodejs.org/api/modules.html"
+  },
+  "counts": {
+    "total": 68,
+    "publicModules": 54,
+    "internalModules": 14
+  },
+  "modules": [
+    {
+      "name": "_http_agent",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Replace internal Node HTTP module with @kit.NetworkKit (@ohos.net.http).",
+      "note": "Private Node.js internal HTTP module is unavailable."
+    },
+    {
+      "name": "_http_client",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Replace internal Node HTTP module with @kit.NetworkKit (@ohos.net.http).",
+      "note": "Private Node.js internal HTTP module is unavailable."
+    },
+    {
+      "name": "_http_common",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Replace internal Node HTTP module with @kit.NetworkKit (@ohos.net.http).",
+      "note": "Private Node.js internal HTTP module is unavailable."
+    },
+    {
+      "name": "_http_incoming",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Replace internal Node HTTP module with @kit.NetworkKit (@ohos.net.http).",
+      "note": "Private Node.js internal HTTP module is unavailable."
+    },
+    {
+      "name": "_http_outgoing",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Replace internal Node HTTP module with @kit.NetworkKit (@ohos.net.http).",
+      "note": "Private Node.js internal HTTP module is unavailable."
+    },
+    {
+      "name": "_http_server",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Replace internal Node HTTP module with @kit.NetworkKit (@ohos.net.http).",
+      "note": "Private Node.js internal HTTP module is unavailable."
+    },
+    {
+      "name": "_stream_duplex",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Replace internal Node stream module with @kit.ArkTS (@ohos.util.stream).",
+      "note": "Private Node.js internal stream module is unavailable."
+    },
+    {
+      "name": "_stream_passthrough",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Replace internal Node stream module with @kit.ArkTS (@ohos.util.stream).",
+      "note": "Private Node.js internal stream module is unavailable."
+    },
+    {
+      "name": "_stream_readable",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Replace internal Node stream module with @kit.ArkTS (@ohos.util.stream).",
+      "note": "Private Node.js internal stream module is unavailable."
+    },
+    {
+      "name": "_stream_transform",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Replace internal Node stream module with @kit.ArkTS (@ohos.util.stream).",
+      "note": "Private Node.js internal stream module is unavailable."
+    },
+    {
+      "name": "_stream_wrap",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Replace internal Node stream module with @kit.ArkTS (@ohos.util.stream).",
+      "note": "Private Node.js internal stream module is unavailable."
+    },
+    {
+      "name": "_stream_writable",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Replace internal Node stream module with @kit.ArkTS (@ohos.util.stream).",
+      "note": "Private Node.js internal stream module is unavailable."
+    },
+    {
+      "name": "_tls_common",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Replace internal Node TLS module with @kit.NetworkKit (@ohos.net.socket TLSSocket).",
+      "note": "Private Node.js internal TLS module is unavailable."
+    },
+    {
+      "name": "_tls_wrap",
+      "nodePrefixed": null,
+      "internal": true,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Replace internal Node TLS module with @kit.NetworkKit (@ohos.net.socket TLSSocket).",
+      "note": "Private Node.js internal TLS module is unavailable."
+    },
+    {
+      "name": "assert",
+      "nodePrefixed": "node:assert",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": null,
+      "recommendedAction": "Replace with @ohos/hypium assertions in tests or lightweight runtime guard helpers.",
+      "note": "Node.js assert built-in is unavailable in ArkTS runtime."
+    },
+    {
+      "name": "assert/strict",
+      "nodePrefixed": "node:assert/strict",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": null,
+      "recommendedAction": "Replace with @ohos/hypium assertions in tests or lightweight runtime guard helpers.",
+      "note": "Node.js assert/strict built-in is unavailable."
+    },
+    {
+      "name": "async_hooks",
+      "nodePrefixed": "node:async_hooks",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": null,
+      "recommendedAction": "Remove Node.js async_hooks; pass context explicitly.",
+      "note": "Node.js async_hooks is unavailable in ArkTS."
+    },
+    {
+      "name": "buffer",
+      "nodePrefixed": "node:buffer",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Use ECMAScript Uint8Array/ArrayBuffer or @kit.ArkTS util.TextEncoder/TextDecoder.",
+      "note": "Node.js buffer built-in is not provided natively in ArkTS."
+    },
+    {
+      "name": "child_process",
+      "nodePrefixed": "node:child_process",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "critical",
+      "suggestedKit": null,
+      "recommendedAction": "Remove subprocess spawning or move CLI/build tooling out of the app runtime.",
+      "note": "Arbitrary subprocess execution is unsupported in sandboxed HarmonyOS apps."
+    },
+    {
+      "name": "cluster",
+      "nodePrefixed": "node:cluster",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "critical",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Remove multi-process clustering; use @kit.ArkTS taskpool or worker for concurrency.",
+      "note": "Multi-process clustering via Node.js cluster is unsupported."
+    },
+    {
+      "name": "console",
+      "nodePrefixed": "node:console",
+      "internal": false,
+      "arktsClassification": "conditional",
+      "severity": "low",
+      "suggestedKit": "@kit.PerformanceAnalysisKit",
+      "recommendedAction": "Use global console or @kit.PerformanceAnalysisKit (@ohos.hilog) without importing node:console.",
+      "note": "Global console is available, but importing the Node.js console module specifier is unsupported."
+    },
+    {
+      "name": "constants",
+      "nodePrefixed": "node:constants",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": null,
+      "recommendedAction": "Inline required numeric constants or use target Kit enums.",
+      "note": "Deprecated Node.js constants module is unavailable."
+    },
+    {
+      "name": "crypto",
+      "nodePrefixed": "node:crypto",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.CryptoArchitectureKit",
+      "recommendedAction": "Replace Node.js crypto with @kit.CryptoArchitectureKit (@ohos.security.cryptoFramework) or @ohos/crypto-js.",
+      "note": "Node.js crypto built-in is unavailable in ArkTS."
+    },
+    {
+      "name": "dgram",
+      "nodePrefixed": "node:dgram",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Migrate UDP sockets to @kit.NetworkKit (@ohos.net.socket UDPSocket).",
+      "note": "Node.js dgram UDP module is unavailable."
+    },
+    {
+      "name": "diagnostics_channel",
+      "nodePrefixed": "node:diagnostics_channel",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.PerformanceAnalysisKit",
+      "recommendedAction": "Use @kit.PerformanceAnalysisKit (@ohos.hiAppEvent / @ohos.hilog) or remove Node instrumentation.",
+      "note": "Node.js diagnostics_channel is unavailable."
+    },
+    {
+      "name": "dns",
+      "nodePrefixed": "node:dns",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Use @kit.NetworkKit (@ohos.net.connection getAddressesByName) for DNS lookup.",
+      "note": "Node.js dns module is unavailable."
+    },
+    {
+      "name": "dns/promises",
+      "nodePrefixed": "node:dns/promises",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Use @kit.NetworkKit (@ohos.net.connection getAddressesByName) for DNS lookup.",
+      "note": "Node.js dns/promises module is unavailable."
+    },
+    {
+      "name": "domain",
+      "nodePrefixed": "node:domain",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": null,
+      "recommendedAction": "Remove deprecated Node.js domain module; use try/catch and Promises.",
+      "note": "Deprecated Node.js domain module is unavailable."
+    },
+    {
+      "name": "events",
+      "nodePrefixed": "node:events",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.BasicServicesKit",
+      "recommendedAction": "Use @kit.BasicServicesKit (@ohos.events.emitter) or a pure-JS event emitter.",
+      "note": "Node.js events built-in is unavailable natively."
+    },
+    {
+      "name": "fs",
+      "nodePrefixed": "node:fs",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "critical",
+      "suggestedKit": "@kit.CoreFileKit",
+      "recommendedAction": "Replace filesystem calls with @kit.CoreFileKit (@ohos.file.fs).",
+      "note": "Node.js filesystem module is unavailable in ArkTS/ArkWeb sandboxes."
+    },
+    {
+      "name": "fs/promises",
+      "nodePrefixed": "node:fs/promises",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "critical",
+      "suggestedKit": "@kit.CoreFileKit",
+      "recommendedAction": "Replace async filesystem calls with @kit.CoreFileKit (@ohos.file.fs).",
+      "note": "Node.js fs/promises module is unavailable in ArkTS/ArkWeb sandboxes."
+    },
+    {
+      "name": "http",
+      "nodePrefixed": "node:http",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Replace HTTP client/server calls with @kit.NetworkKit (@ohos.net.http) or @kit.RemoteCommunicationKit.",
+      "note": "Node.js http built-in is unavailable; declare ohos.permission.INTERNET for network access."
+    },
+    {
+      "name": "http2",
+      "nodePrefixed": "node:http2",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.RemoteCommunicationKit",
+      "recommendedAction": "Migrate HTTP/2 requests to @kit.RemoteCommunicationKit or @kit.NetworkKit.",
+      "note": "Node.js http2 built-in is unavailable in ArkTS/ArkWeb."
+    },
+    {
+      "name": "https",
+      "nodePrefixed": "node:https",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Replace HTTPS calls with @kit.NetworkKit (@ohos.net.http) or @kit.RemoteCommunicationKit.",
+      "note": "Node.js https built-in is unavailable; declare ohos.permission.INTERNET."
+    },
+    {
+      "name": "inspector",
+      "nodePrefixed": "node:inspector",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": null,
+      "recommendedAction": "Remove Node.js inspector calls from production app code.",
+      "note": "Node.js inspector debugging protocol module is unavailable."
+    },
+    {
+      "name": "inspector/promises",
+      "nodePrefixed": "node:inspector/promises",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": null,
+      "recommendedAction": "Remove Node.js inspector/promises calls from app code.",
+      "note": "Node.js inspector/promises module is unavailable."
+    },
+    {
+      "name": "module",
+      "nodePrefixed": "node:module",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": null,
+      "recommendedAction": "Remove dynamic CommonJS module loader hooks; ArkCompiler requires static module graphs.",
+      "note": "Node.js module loader API is unsupported."
+    },
+    {
+      "name": "net",
+      "nodePrefixed": "node:net",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Migrate TCP/IPC sockets to @kit.NetworkKit (@ohos.net.socket) or @kit.IPCKit.",
+      "note": "Node.js net TCP/IPC socket module is unavailable."
+    },
+    {
+      "name": "os",
+      "nodePrefixed": "node:os",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.BasicServicesKit",
+      "recommendedAction": "Replace OS queries with @kit.BasicServicesKit (@ohos.deviceInfo / @ohos.systemDateTime).",
+      "note": "Node.js os module is unavailable in HarmonyOS app runtimes."
+    },
+    {
+      "name": "path",
+      "nodePrefixed": "node:path",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.AbilityKit",
+      "recommendedAction": "Use pure-JS path helpers or AbilityContext sandbox path properties (@kit.AbilityKit).",
+      "note": "Node.js path built-in is not provided natively in ArkTS."
+    },
+    {
+      "name": "path/posix",
+      "nodePrefixed": "node:path/posix",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": null,
+      "recommendedAction": "Use pure-JS POSIX path utilities without Node.js built-ins.",
+      "note": "Node.js path/posix built-in is unavailable."
+    },
+    {
+      "name": "path/win32",
+      "nodePrefixed": "node:path/win32",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": null,
+      "recommendedAction": "Remove Windows path logic or replace with pure-JS path helpers.",
+      "note": "Node.js path/win32 built-in is unavailable."
+    },
+    {
+      "name": "perf_hooks",
+      "nodePrefixed": "node:perf_hooks",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.PerformanceAnalysisKit",
+      "recommendedAction": "Use @kit.PerformanceAnalysisKit (@ohos.hiTraceMeter) or @ohos.systemDateTime.",
+      "note": "Node.js perf_hooks is unavailable in ArkTS."
+    },
+    {
+      "name": "process",
+      "nodePrefixed": "node:process",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.AbilityKit",
+      "recommendedAction": "Replace with @kit.AbilityKit AbilityContext or @kit.BasicServicesKit APIs.",
+      "note": "Node.js process built-in module is unavailable."
+    },
+    {
+      "name": "punycode",
+      "nodePrefixed": "node:punycode",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "low",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Replace deprecated Node.js punycode with pure-JS punycode/URL APIs.",
+      "note": "Deprecated Node.js punycode built-in is unavailable."
+    },
+    {
+      "name": "querystring",
+      "nodePrefixed": "node:querystring",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Use @kit.ArkTS (@ohos.url URLParams) or pure-JS qs helpers.",
+      "note": "Node.js querystring built-in is unavailable."
+    },
+    {
+      "name": "readline",
+      "nodePrefixed": "node:readline",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": null,
+      "recommendedAction": "Remove interactive stdin/stdout readline code from app runtime.",
+      "note": "Node.js readline TTY interface is unavailable."
+    },
+    {
+      "name": "readline/promises",
+      "nodePrefixed": "node:readline/promises",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": null,
+      "recommendedAction": "Remove interactive stdin/stdout readline code from app runtime.",
+      "note": "Node.js readline/promises TTY interface is unavailable."
+    },
+    {
+      "name": "repl",
+      "nodePrefixed": "node:repl",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": null,
+      "recommendedAction": "Remove REPL tooling from app runtime bundle.",
+      "note": "Node.js repl module is unavailable."
+    },
+    {
+      "name": "stream",
+      "nodePrefixed": "node:stream",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Use @kit.ArkTS (@ohos.util.stream) or Web/pure-JS stream abstractions.",
+      "note": "Node.js stream built-in is unavailable in ArkTS."
+    },
+    {
+      "name": "stream/consumers",
+      "nodePrefixed": "node:stream/consumers",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Replace with @kit.ArkTS (@ohos.util.stream) or ArrayBuffer helpers.",
+      "note": "Node.js stream/consumers built-in is unavailable."
+    },
+    {
+      "name": "stream/promises",
+      "nodePrefixed": "node:stream/promises",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Replace with @kit.ArkTS (@ohos.util.stream) async pipelines.",
+      "note": "Node.js stream/promises built-in is unavailable."
+    },
+    {
+      "name": "stream/web",
+      "nodePrefixed": "node:stream/web",
+      "internal": false,
+      "arktsClassification": "conditional",
+      "severity": "medium",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Verify Web Streams polyfill or use @kit.ArkTS (@ohos.util.stream) in ArkTS.",
+      "note": "Node.js stream/web built-in module specifier is unavailable in ArkTS."
+    },
+    {
+      "name": "string_decoder",
+      "nodePrefixed": "node:string_decoder",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Use @kit.ArkTS util.TextDecoder for incremental UTF-8 decoding.",
+      "note": "Node.js string_decoder built-in is unavailable."
+    },
+    {
+      "name": "sys",
+      "nodePrefixed": "node:sys",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Replace deprecated sys alias with @kit.ArkTS (@ohos.util).",
+      "note": "Deprecated Node.js sys alias is unavailable."
+    },
+    {
+      "name": "timers",
+      "nodePrefixed": "node:timers",
+      "internal": false,
+      "arktsClassification": "conditional",
+      "severity": "low",
+      "suggestedKit": null,
+      "recommendedAction": "Use global setTimeout/setInterval/clearTimeout/clearInterval directly instead of importing timers.",
+      "note": "Node.js timers module specifier is unavailable; global timer functions exist in ArkTS."
+    },
+    {
+      "name": "timers/promises",
+      "nodePrefixed": "node:timers/promises",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": null,
+      "recommendedAction": "Wrap global setTimeout in a Promise helper instead of importing timers/promises.",
+      "note": "Node.js timers/promises built-in is unavailable."
+    },
+    {
+      "name": "tls",
+      "nodePrefixed": "node:tls",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.NetworkKit",
+      "recommendedAction": "Use @kit.NetworkKit (@ohos.net.socket TLSSocket) or @kit.DeviceCertificateKit.",
+      "note": "Node.js tls built-in is unavailable in ArkTS/ArkWeb."
+    },
+    {
+      "name": "trace_events",
+      "nodePrefixed": "node:trace_events",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.PerformanceAnalysisKit",
+      "recommendedAction": "Use @kit.PerformanceAnalysisKit (@ohos.hiTraceMeter).",
+      "note": "Node.js trace_events is unavailable."
+    },
+    {
+      "name": "tty",
+      "nodePrefixed": "node:tty",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": null,
+      "recommendedAction": "Remove TTY terminal assumptions from HarmonyOS app code.",
+      "note": "Node.js tty module is unavailable."
+    },
+    {
+      "name": "url",
+      "nodePrefixed": "node:url",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Use @kit.ArkTS (@ohos.url) or standard URL/URLSearchParams.",
+      "note": "Node.js url built-in is unavailable; migrate to @ohos.url."
+    },
+    {
+      "name": "util",
+      "nodePrefixed": "node:util",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Use @kit.ArkTS (@ohos.util) equivalents or pure-JS helpers.",
+      "note": "Node.js util built-in differs from HarmonyOS @ohos.util."
+    },
+    {
+      "name": "util/types",
+      "nodePrefixed": "node:util/types",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "medium",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Replace with standard ECMAScript runtime type checks.",
+      "note": "Node.js util/types built-in is unavailable."
+    },
+    {
+      "name": "v8",
+      "nodePrefixed": "node:v8",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.PerformanceAnalysisKit",
+      "recommendedAction": "Remove V8-specific APIs; HarmonyOS ArkTS executes on ArkCompiler/ArkTS runtime.",
+      "note": "Node.js v8 runtime introspection API is unavailable."
+    },
+    {
+      "name": "vm",
+      "nodePrefixed": "node:vm",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "critical",
+      "suggestedKit": null,
+      "recommendedAction": "Remove dynamic script evaluation via node:vm; ArkTS apps forbid arbitrary VM sandboxes.",
+      "note": "Node.js vm module is unsupported in HarmonyOS apps."
+    },
+    {
+      "name": "wasi",
+      "nodePrefixed": "node:wasi",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": null,
+      "recommendedAction": "Remove Node.js WASI host imports; evaluate HarmonyOS N-API or ArkTS native port.",
+      "note": "Node.js wasi host module is unavailable."
+    },
+    {
+      "name": "worker_threads",
+      "nodePrefixed": "node:worker_threads",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.ArkTS",
+      "recommendedAction": "Migrate background threads to @kit.ArkTS taskpool or Worker APIs.",
+      "note": "Node.js worker_threads module is unavailable in ArkTS/ArkWeb."
+    },
+    {
+      "name": "zlib",
+      "nodePrefixed": "node:zlib",
+      "internal": false,
+      "arktsClassification": "incompatible",
+      "severity": "high",
+      "suggestedKit": "@kit.BasicServicesKit",
+      "recommendedAction": "Use @kit.BasicServicesKit (@ohos.zlib) or a JS-interop verified zlib library such as pako.",
+      "note": "Node.js zlib native binding is unavailable."
+    }
+  ]
+}

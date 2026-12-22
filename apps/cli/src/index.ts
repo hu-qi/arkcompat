@@ -13,12 +13,14 @@ import {
   formatOhpmRegistryLookup,
   formatReport,
   formatReportSummary,
+  formatUnknownOhpmGapMarkdown,
   isValidOhpmQuery,
   isValidPackageName,
   lookupCatalogPackage,
   lookupCatalogScan,
   lookupOhpmRegistryPackage,
   lookupOhpmRegistryScan,
+  matchUnknownDependenciesInOhpmRegistry,
   ohpmRegistryInputByteLimit,
   parseCatalogIndex,
   parseOhpmRegistryIndex,
@@ -63,7 +65,7 @@ function renderCatalogOutput(
 const usage =
   "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat catalog <project-or-package> [--catalog <index.json>] [--ohpm-registry <ohpm-registry-index.json>] [--transitive] [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
 const assessUsage =
-  "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc>] [--format <json|markdown|summary>]\n       arkcompat --version";
+  "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc> [--cumulative-api-level]] [--ohpm-registry <ohpm-registry-index.json>] [--format <json|markdown|summary>]\n       arkcompat --version";
 const fullUsage = `${usage}\n${assessUsage}`;
 async function main(args: string[]) {
   if (args.length === 1 && (args[0] === "--help" || args[0] === "-h")) {
@@ -246,6 +248,7 @@ async function main(args: string[]) {
     throw new Error(fullUsage);
   const options = new Map<string, string>();
   const excludePatterns: string[] = [];
+  let cumulativeApiLevel = false;
   const allowedFlags =
     command === "api-rules"
       ? ["--runtime", "--release", "--api-level", "--rules", "--exclude"]
@@ -259,6 +262,7 @@ async function main(args: string[]) {
               "--rules",
               "--knowledge",
               "--as-of",
+              "--ohpm-registry",
               "--format",
               "--exclude",
             ]
@@ -270,9 +274,14 @@ async function main(args: string[]) {
               "--format",
               "--exclude",
             ];
-  for (let i = 0; i < flags.length; i += 2) {
+  for (let i = 0; i < flags.length; i++) {
     const flag = flags[i]!;
-    const value = flags[i + 1];
+    if (command === "assess" && flag === "--cumulative-api-level") {
+      if (cumulativeApiLevel) throw new Error(fullUsage);
+      cumulativeApiLevel = true;
+      continue;
+    }
+    const value = flags[++i];
     if (
       !allowedFlags.includes(flag) ||
       value === undefined ||
@@ -329,7 +338,11 @@ async function main(args: string[]) {
     const rulesPath = options.get("--rules");
     const knowledgePath = options.get("--knowledge");
     const asOf = options.get("--as-of");
+    const ohpmRegistryPath = options.get("--ohpm-registry");
     if ((knowledgePath && !asOf) || (!knowledgePath && asOf)) {
+      throw new Error(fullUsage);
+    }
+    if (cumulativeApiLevel && !knowledgePath) {
       throw new Error(fullUsage);
     }
     const rulesText = rulesPath
@@ -339,10 +352,21 @@ async function main(args: string[]) {
           "API rule snapshot",
         )
       : undefined;
+    const ohpmRegistry = ohpmRegistryPath
+      ? parseOhpmRegistryIndex(
+          await readLocalUtf8(
+            ohpmRegistryPath,
+            ohpmRegistryInputByteLimit,
+            "OHPM registry index",
+          ),
+        )
+      : undefined;
     let knowledge;
     if (knowledgePath && asOf) {
       const { loadKnowledgeStore } = await import("@arkcompat/knowledge");
-      knowledge = await loadKnowledgeStore(knowledgePath, asOf);
+      knowledge = await loadKnowledgeStore(knowledgePath, asOf, {
+        cumulativeApiLevel,
+      });
     }
     const scan = await scanProject(project, target, scanOptions);
     const report = assessReport(scan, {
@@ -351,6 +375,29 @@ async function main(args: string[]) {
       ...(asOf === undefined ? {} : { asOf }),
     });
     const format = options.get("--format") ?? "json";
+    if (ohpmRegistry && format !== "summary") {
+      const gap = matchUnknownDependenciesInOhpmRegistry(
+        ohpmRegistry,
+        report.dependencies,
+      );
+      if (format === "markdown") {
+        console.log(
+          `${formatAssessmentReport(report, "markdown")}\n\n${formatUnknownOhpmGapMarkdown(gap)}`,
+        );
+      } else {
+        console.log(
+          JSON.stringify(
+            {
+              ...report,
+              ohpmGapLookup: gap,
+            },
+            null,
+            2,
+          ),
+        );
+      }
+      return;
+    }
     console.log(
       format === "summary"
         ? formatReportSummary(buildAssessmentSummary(report), "markdown")

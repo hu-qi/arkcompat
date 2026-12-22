@@ -35,6 +35,7 @@ export {
   catalogInputByteLimit,
   formatCatalogLookup,
   formatOhpmRegistryLookup,
+  formatUnknownOhpmGapMarkdown,
   isValidOhpmQuery,
   isValidPackageName,
   lookupCatalogDependencies,
@@ -42,6 +43,7 @@ export {
   lookupCatalogScan,
   lookupOhpmRegistryPackage,
   lookupOhpmRegistryScan,
+  matchUnknownDependenciesInOhpmRegistry,
   ohpmRegistryInputByteLimit,
   parseCatalogIndex,
   parseOhpmRegistryIndex,
@@ -56,6 +58,8 @@ export type {
   OhpmRegistryLookupResult,
   OhpmRegistryMatchItem,
   OhpmRegistryPackage,
+  UnknownOhpmGapResult,
+  UnreviewedOhpmCandidateHint,
 } from "./catalog.js";
 import { readOhpmProfile, scanOhpmModules } from "./ohpm-modules.js";
 import { readOhpmLock, publicOhpmSpecifier } from "./ohpm-lock.js";
