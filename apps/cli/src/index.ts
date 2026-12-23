@@ -1,5 +1,7 @@
 #!/usr/bin/env node
+import { existsSync } from "node:fs";
 import { stat } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import {
   apiRuleSnapshotByteLimit,
   assessReport,
@@ -62,8 +64,18 @@ function renderCatalogOutput(
   return formatOhpmRegistryLookup(regRes!, format);
 }
 
+function resolveBundledDataPath(relPath: string): string | undefined {
+  for (const prefix of ["../data/", "../../data/", "../../../data/"]) {
+    const candidate = fileURLToPath(
+      new URL(`${prefix}${relPath}`, import.meta.url),
+    );
+    if (existsSync(candidate)) return candidate;
+  }
+  return undefined;
+}
+
 const usage =
-  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat catalog <project-or-package> [--catalog <index.json>] [--ohpm-registry <ohpm-registry-index.json>] [--transitive] [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
+  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--assess] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat catalog <project-or-package> [--catalog <index.json>] [--ohpm-registry <ohpm-registry-index.json>] [--transitive] [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
 const assessUsage =
   "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc> [--cumulative-api-level]] [--ohpm-registry <ohpm-registry-index.json>] [--format <json|markdown|summary>]\n       arkcompat --version";
 const fullUsage = `${usage}\n${assessUsage}`;
@@ -249,6 +261,7 @@ async function main(args: string[]) {
   const options = new Map<string, string>();
   const excludePatterns: string[] = [];
   let cumulativeApiLevel = false;
+  let scanAssess = false;
   const allowedFlags =
     command === "api-rules"
       ? ["--runtime", "--release", "--api-level", "--rules", "--exclude"]
@@ -279,6 +292,11 @@ async function main(args: string[]) {
     if (command === "assess" && flag === "--cumulative-api-level") {
       if (cumulativeApiLevel) throw new Error(fullUsage);
       cumulativeApiLevel = true;
+      continue;
+    }
+    if (command === "scan" && flag === "--assess") {
+      if (scanAssess) throw new Error(fullUsage);
+      scanAssess = true;
       continue;
     }
     const value = flags[++i];
@@ -334,17 +352,27 @@ async function main(args: string[]) {
     ...(timeoutMs === undefined ? {} : { timeoutMs }),
     ...(excludePatterns.length ? { exclude: excludePatterns } : {}),
   };
-  if (command === "assess") {
-    const rulesPath = options.get("--rules");
-    const knowledgePath = options.get("--knowledge");
-    const asOf = options.get("--as-of");
-    const ohpmRegistryPath = options.get("--ohpm-registry");
-    if ((knowledgePath && !asOf) || (!knowledgePath && asOf)) {
+  if (command === "assess" || (command === "scan" && scanAssess)) {
+    const rulesPath =
+      options.get("--rules") ??
+      resolveBundledDataPath("rules/harmonyos-api-rules.json");
+    const explicitKnowledgePath = options.get("--knowledge");
+    const explicitAsOf = options.get("--as-of");
+    if (
+      (explicitKnowledgePath && !explicitAsOf) ||
+      (!explicitKnowledgePath && explicitAsOf)
+    ) {
       throw new Error(fullUsage);
     }
-    if (cumulativeApiLevel && !knowledgePath) {
+    if (cumulativeApiLevel && !explicitKnowledgePath) {
       throw new Error(fullUsage);
     }
+    const knowledgePath =
+      explicitKnowledgePath ??
+      resolveBundledDataPath("knowledge/package-compatibility.json");
+    const ohpmRegistryPath =
+      options.get("--ohpm-registry") ??
+      resolveBundledDataPath("catalog/ohpm-registry-index.json");
     const rulesText = rulesPath
       ? await readLocalUtf8(
           rulesPath,
@@ -361,20 +389,36 @@ async function main(args: string[]) {
           ),
         )
       : undefined;
+    let asOf = explicitAsOf;
     let knowledge;
-    if (knowledgePath && asOf) {
+    if (knowledgePath) {
+      if (!asOf) {
+        const { knowledgeSnapshotByteLimit } =
+          await import("@arkcompat/knowledge");
+        const rawKb = await readLocalUtf8(
+          knowledgePath,
+          knowledgeSnapshotByteLimit,
+          "knowledge snapshot",
+        );
+        const parsedKb = JSON.parse(rawKb) as { generatedAt?: unknown };
+        asOf =
+          typeof parsedKb.generatedAt === "string"
+            ? parsedKb.generatedAt
+            : new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+      }
       const { loadKnowledgeStore } = await import("@arkcompat/knowledge");
       knowledge = await loadKnowledgeStore(knowledgePath, asOf, {
         cumulativeApiLevel,
       });
     }
+    const format = options.get("--format") ?? "json";
+    if (format === "sarif") throw new Error(fullUsage);
     const scan = await scanProject(project, target, scanOptions);
     const report = assessReport(scan, {
       ...(rulesText === undefined ? {} : { rulesText }),
       ...(knowledge === undefined ? {} : { knowledge }),
       ...(asOf === undefined ? {} : { asOf }),
     });
-    const format = options.get("--format") ?? "json";
     if (ohpmRegistry && format !== "summary") {
       const gap = matchUnknownDependenciesInOhpmRegistry(
         ohpmRegistry,

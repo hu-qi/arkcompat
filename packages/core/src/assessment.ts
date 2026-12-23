@@ -32,6 +32,7 @@ export interface KnowledgeQueryProvider {
     target: TargetProfile;
   }): KnowledgeQueryOutcome;
   snapshotInfo?(): { id: string; sha256: string };
+  findById?(id: string): KnowledgeRecord | undefined;
 }
 
 export interface AssessReportOptions {
@@ -206,6 +207,24 @@ function buildDependencyAssessment(
   });
   const snapshot = { id: outcome.snapshotId, sha256: outcome.contentHash };
   if (outcome.matches.length !== 1) {
+    const candidateHints = outcome.excluded
+      .filter((item) => item.reasons.includes("not-reviewed"))
+      .map((item) => knowledge.findById?.(item.id))
+      .filter((rec): rec is NonNullable<typeof rec> =>
+        Boolean(rec && rec.target !== null),
+      );
+    const recommendedAction = candidateHints.length
+      ? `Candidate replacement available: ${candidateHints
+          .map(
+            (rec) =>
+              `${rec.target!.name} (${rec.target!.versionRange}, ${rec.target!.registry}) [${rec.id}]`,
+          )
+          .join(
+            "; ",
+          )}. Verify API parity and runtime behavior in target environment before adopting.`
+      : outcome.excluded.length
+        ? "No active reviewed record matched this version and target profile; inspect excluded reasons before adopting any candidate."
+        : "No verified record exists for this package; do not infer a missing port solely from OHPM name absence.";
     return {
       snapshot,
       assessment: {
@@ -219,9 +238,7 @@ function buildDependencyAssessment(
         replacement: null,
         excludedRecordReasons: outcome.excluded,
         location,
-        recommendedAction: outcome.excluded.length
-          ? "No active reviewed record matched this version and target profile; inspect excluded reasons before adopting any candidate."
-          : "No verified record exists for this package; do not infer a missing port solely from OHPM name absence.",
+        recommendedAction,
       },
     };
   }

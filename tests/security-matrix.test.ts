@@ -127,9 +127,9 @@ describe("scanner security matrix", () => {
 
   it("fails closed when the scan entry budget is exceeded", async () => {
     const root = await project();
-    for (let start = 0; start < 10_000; start += 500) {
+    for (let start = 0; start < 50_000; start += 1000) {
       await Promise.all(
-        Array.from({ length: 500 }, (_, offset) =>
+        Array.from({ length: 1000 }, (_, offset) =>
           writeFile(
             join(root, `${String(start + offset).padStart(5, "0")}.txt`),
             "",
@@ -139,9 +139,9 @@ describe("scanner security matrix", () => {
     }
 
     await expect(scanProject(root, target)).rejects.toThrow(
-      /entry limit exceeded \(10000\)/,
+      /entry limit exceeded \(50000\)/,
     );
-  }, 30_000);
+  }, 60_000);
 
   it("fails closed when the cooperative scan deadline is already exhausted", async () => {
     const root = await project({ dependencies: { sample: "^1" } });
@@ -187,14 +187,14 @@ describe("scanner security matrix", () => {
     const oversized = await project();
     await writeFile(
       join(oversized, "oversized.ts"),
-      " ".repeat(1024 * 1024 + 1),
+      " ".repeat(4 * 1024 * 1024 + 1),
     );
     await expect(scanProject(oversized, target)).rejects.toThrow(
       /within scan limits/,
     );
 
     const aggregate = await project();
-    const block = Buffer.alloc(1024 * 1024, 0x20);
+    const block = Buffer.alloc(4 * 1024 * 1024, 0x20);
     block[0] = 0x2f;
     block[1] = 0x2f;
     block[block.length - 1] = 0x0a;

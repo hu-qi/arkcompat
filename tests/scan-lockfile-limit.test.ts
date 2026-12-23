@@ -18,14 +18,14 @@ afterEach(async () => {
   );
 });
 
-it("scans a valid lockfile larger than 1 MiB (e.g. dayjs-sized) within the 8 MiB lockfile limit", async () => {
+it("scans a valid lockfile larger than 8 MiB (e.g. 10 MiB) within the 32 MiB lockfile limit", async () => {
   const root = await mkdtemp(join(tmpdir(), "arkcompat-lock-limit-"));
   roots.push(root);
   await writeFile(
     join(root, "package.json"),
     JSON.stringify({ name: "big-lock", dependencies: { dep: "1.0.0" } }),
   );
-  // Valid npm v3 lockfile padded past 1.5 MiB with harmless whitespace.
+  // Valid npm v3 lockfile padded past 10 MiB with harmless whitespace.
   const lockObj = {
     name: "big-lock",
     lockfileVersion: 3,
@@ -34,7 +34,7 @@ it("scans a valid lockfile larger than 1 MiB (e.g. dayjs-sized) within the 8 MiB
       "node_modules/dep": { version: "1.0.0" },
     },
   };
-  const lockText = JSON.stringify(lockObj) + " ".repeat(1_600_000);
+  const lockText = JSON.stringify(lockObj) + " ".repeat(10 * 1024 * 1024);
   await writeFile(join(root, "package-lock.json"), lockText);
 
   const report = await scanProject(root, target);
@@ -42,13 +42,13 @@ it("scans a valid lockfile larger than 1 MiB (e.g. dayjs-sized) within the 8 MiB
   expect(report.dependencyGraph.nodes.map((n) => n.name)).toContain("dep");
 });
 
-it("still rejects lockfiles larger than 8 MiB and source files larger than 1 MiB", async () => {
+it("rejects lockfiles larger than 32 MiB and source files larger than 4 MiB", async () => {
   const bigLockRoot = await mkdtemp(join(tmpdir(), "arkcompat-lock-over-"));
   roots.push(bigLockRoot);
   await writeFile(join(bigLockRoot, "package.json"), "{}");
   await writeFile(
     join(bigLockRoot, "package-lock.json"),
-    " ".repeat(8 * 1024 * 1024 + 1),
+    " ".repeat(32 * 1024 * 1024 + 1),
   );
   await expect(scanProject(bigLockRoot, target)).rejects.toThrow(
     /package-lock\.json/,
@@ -57,6 +57,6 @@ it("still rejects lockfiles larger than 8 MiB and source files larger than 1 MiB
   const bigSrcRoot = await mkdtemp(join(tmpdir(), "arkcompat-src-over-"));
   roots.push(bigSrcRoot);
   await writeFile(join(bigSrcRoot, "package.json"), "{}");
-  await writeFile(join(bigSrcRoot, "main.ts"), " ".repeat(1024 * 1024 + 1));
+  await writeFile(join(bigSrcRoot, "main.ts"), " ".repeat(4 * 1024 * 1024 + 1));
   await expect(scanProject(bigSrcRoot, target)).rejects.toThrow(/main\.ts/);
 });
