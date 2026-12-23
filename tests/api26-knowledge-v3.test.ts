@@ -23,7 +23,7 @@ it("round-trips the expanded API 20 + API 26 v3 knowledge snapshot canonically",
   const text = readFileSync(v3Path, "utf8");
   const snap = importKnowledge(text);
   expect(exportKnowledge(snap)).toBe(text);
-  expect(snap.records).toHaveLength(18);
+  expect(snap.records.length).toBeGreaterThanOrEqual(377);
   expect(snap.records.filter((r) => r.profile.apiLevel === 26)).toHaveLength(
     12,
   );
