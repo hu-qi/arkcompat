@@ -76,6 +76,7 @@ function declarationsMatchManifest(
         : dependency.section;
     const key = JSON.stringify([section, dependency.name]);
     const entry = importer.entries.get(key);
+    if (dependency.section === "peerDependencies" && !entry) continue;
     if (!entry || entry.specifier !== dependency.specifier) mismatch = true;
     consumed.add(key);
   }

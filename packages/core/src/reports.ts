@@ -2,6 +2,7 @@ import type { AssessmentReport, ScanReport } from "@arkcompat/contracts";
 
 export type ReportFormat = "json" | "markdown" | "sarif";
 export type AssessmentReportFormat = "json" | "markdown";
+export type ReportLanguage = "en" | "zh-CN";
 
 function markdown(value: string): string {
   const entities: Record<string, string> = {
@@ -37,28 +38,47 @@ function artifactUri(path: string): string {
 export function formatReport(
   report: ScanReport,
   format: ReportFormat = "json",
+  lang: ReportLanguage = "en",
 ): string {
   if (format === "json") return JSON.stringify(report, null, 2);
   if (format === "markdown") {
-    const lines = [
-      "# ArkCompat scan report",
-      "",
-      "Inventory only: compatibility has not been evaluated. No verified replacement is available from this report.",
-      "",
-      `Target: ${markdown(report.target.os)} ${markdown(report.target.release)} / ${markdown(report.target.runtime)} / API ${report.target.apiLevel ?? "unspecified"}`,
-      `Scanner: ${markdown(report.scannerVersion)}; schema: ${markdown(report.schemaVersion)}; rules: ${markdown(report.snapshots.rules)}; knowledge: ${markdown(report.snapshots.knowledge)}`,
-      `Coverage: ${markdown(report.coverage.dependencyGraph)}; source files: ${report.coverage.sourceFiles}; compatibility: ${markdown(report.coverage.compatibility)}`,
-      "",
-      "## Findings",
-      "",
-    ];
+    const zh = lang === "zh-CN";
+    const lines = zh
+      ? [
+          "# ArkCompat 扫描报告",
+          "",
+          "仅包含依赖与调用清单：尚未进行兼容性评估，请使用 `assess` 或 `scan --assess` 获取兼容性结论。",
+          "",
+          `目标环境：${markdown(report.target.os)} ${markdown(report.target.release)} / ${markdown(report.target.runtime)} / API ${report.target.apiLevel ?? "未指定"}`,
+          `扫描器：${markdown(report.scannerVersion)}；Schema：${markdown(report.schemaVersion)}；规则：${markdown(report.snapshots.rules)}；知识库：${markdown(report.snapshots.knowledge)}`,
+          `覆盖度：${markdown(report.coverage.dependencyGraph)}；源码文件数：${report.coverage.sourceFiles}；兼容性：${markdown(report.coverage.compatibility)}`,
+          "",
+          "## 发现清单",
+          "",
+        ]
+      : [
+          "# ArkCompat scan report",
+          "",
+          "Inventory only: compatibility has not been evaluated. No verified replacement is available from this report.",
+          "",
+          `Target: ${markdown(report.target.os)} ${markdown(report.target.release)} / ${markdown(report.target.runtime)} / API ${report.target.apiLevel ?? "unspecified"}`,
+          `Scanner: ${markdown(report.scannerVersion)}; schema: ${markdown(report.schemaVersion)}; rules: ${markdown(report.snapshots.rules)}; knowledge: ${markdown(report.snapshots.knowledge)}`,
+          `Coverage: ${markdown(report.coverage.dependencyGraph)}; source files: ${report.coverage.sourceFiles}; compatibility: ${markdown(report.coverage.compatibility)}`,
+          "",
+          "## Findings",
+          "",
+        ];
     if (!report.findings.length)
       lines.push(
-        "No inventory findings. This does not establish compatibility.",
+        zh
+          ? "未发现清单条目（这不代表项目已兼容）。"
+          : "No inventory findings. This does not establish compatibility.",
       );
     else {
       lines.push(
-        "| ID | Rule | Status | Severity | Location | Evidence | Explanation |",
+        zh
+          ? "| ID | 规则 | 状态 | 严重度 | 位置 | 证据 | 说明 |"
+          : "| ID | Rule | Status | Severity | Location | Evidence | Explanation |",
         "|---|---|---|---|---|---|---|",
       );
       for (const finding of report.findings) {
@@ -70,14 +90,18 @@ export function formatReport(
         );
       }
     }
-    lines.push("", "## Limitations", "");
+    lines.push("", zh ? "## 扫描限制" : "## Limitations", "");
     if (!report.coverage.limitations.length)
-      lines.push("None reported. This does not establish compatibility.");
+      lines.push(
+        zh
+          ? "无（这不代表项目已兼容）。"
+          : "None reported. This does not establish compatibility.",
+      );
     else {
-      lines.push("| Code | Path |", "|---|---|");
+      lines.push(zh ? "| 代码 | 路径 |" : "| Code | Path |", "|---|---|");
       for (const limitation of report.coverage.limitations)
         lines.push(
-          `| ${markdown(limitation.code)} | ${markdown(limitation.path ?? "(project)")} |`,
+          `| ${markdown(limitation.code)} | ${markdown(limitation.path ?? (zh ? "(项目)" : "(project)"))} |`,
         );
     }
     return lines.join("\n");
@@ -153,42 +177,100 @@ export function formatReport(
 export function formatAssessmentReport(
   report: AssessmentReport,
   format: AssessmentReportFormat = "json",
+  lang: ReportLanguage = "en",
 ): string {
   if (format === "json") return JSON.stringify(report, null, 2);
   if (format === "markdown") {
+    const zh = lang === "zh-CN";
     const rulesDesc =
       report.snapshots.rules === "none"
-        ? "none"
+        ? zh
+          ? "无"
+          : "none"
         : `${report.snapshots.rules.id} (${report.snapshots.rules.sha256.slice(0, 12)})`;
     const knowledgeDesc =
       report.snapshots.knowledge === "none"
-        ? "none"
+        ? zh
+          ? "无"
+          : "none"
         : `${report.snapshots.knowledge.id} (${report.snapshots.knowledge.sha256.slice(0, 12)}, asOf ${report.snapshots.knowledge.asOf})`;
-    const lines = [
-      "# ArkCompat assessment report",
-      "",
-      `Target: ${markdown(report.target.os)} ${markdown(report.target.release)} / ${markdown(report.target.runtime)} / API ${report.target.apiLevel ?? "unspecified"}`,
-      `Scanner: ${markdown(report.scannerVersion)}; schema: ${markdown(report.schemaVersion)}; rules: ${markdown(rulesDesc)}; knowledge: ${markdown(knowledgeDesc)}`,
-      "",
-      "## Dependency assessments",
-      "",
-    ];
+    const runtimeDeps = report.dependencies.filter(
+      (d) => d.section !== "devDependencies",
+    );
+    const devDeps = report.dependencies.filter(
+      (d) => d.section === "devDependencies",
+    );
+    const countDeps = (items: AssessmentReport["dependencies"]) => ({
+      total: items.length,
+      ohpm: items.filter((d) => d.availability === "ohpm-release").length,
+      gitcode: items.filter((d) => d.availability === "gitcode-port").length,
+      pureJs: items.filter((d) => d.availability === "pure-js").length,
+      missing: items.filter((d) => d.availability === "missing-port").length,
+      unknown: items.filter((d) => d.availability === "unknown").length,
+    });
+    const rt = countDeps(runtimeDeps);
+    const dv = countDeps(devDeps);
+    const lines = zh
+      ? [
+          "# ArkCompat 兼容性评估报告",
+          "",
+          `目标环境：${markdown(report.target.os)} ${markdown(report.target.release)} / ${markdown(report.target.runtime)} / API ${report.target.apiLevel ?? "未指定"}`,
+          `扫描器：${markdown(report.scannerVersion)}；Schema：${markdown(report.schemaVersion)}；规则快照：${markdown(rulesDesc)}；知识快照：${markdown(knowledgeDesc)}`,
+          "",
+          "## 评估概览",
+          "",
+          "| 范围 | 总计 | ohpm-release | gitcode-port | pure-js | missing-port | unknown |",
+          "|---|---:|---:|---:|---:|---:|---:|",
+          `| 运行时依赖 (deps/peer/optional) | ${rt.total} | ${rt.ohpm} | ${rt.gitcode} | ${rt.pureJs} | ${rt.missing} | ${rt.unknown} |`,
+          `| 开发工具依赖 (devDependencies) | ${dv.total} | ${dv.ohpm} | ${dv.gitcode} | ${dv.pureJs} | ${dv.missing} | ${dv.unknown} |`,
+          "",
+          `API 调用统计：共 ${report.summary.apis.total} 处（incompatible 不兼容 ${report.summary.apis.incompatible}，conditional 条件兼容 ${report.summary.apis.conditional}，potential-risk 潜在风险 ${report.summary.apis.potentialRisk}，unknown 未知 ${report.summary.apis.unknown}）。`,
+          "",
+          "## 依赖兼容性评估",
+          "",
+        ]
+      : [
+          "# ArkCompat assessment report",
+          "",
+          `Target: ${markdown(report.target.os)} ${markdown(report.target.release)} / ${markdown(report.target.runtime)} / API ${report.target.apiLevel ?? "unspecified"}`,
+          `Scanner: ${markdown(report.scannerVersion)}; schema: ${markdown(report.schemaVersion)}; rules: ${markdown(rulesDesc)}; knowledge: ${markdown(knowledgeDesc)}`,
+          "",
+          "## Summary",
+          "",
+          "| Scope | Total | ohpm-release | gitcode-port | pure-js | missing-port | unknown |",
+          "|---|---:|---:|---:|---:|---:|---:|",
+          `| Runtime (deps/peer/optional) | ${rt.total} | ${rt.ohpm} | ${rt.gitcode} | ${rt.pureJs} | ${rt.missing} | ${rt.unknown} |`,
+          `| Tooling (devDependencies) | ${dv.total} | ${dv.ohpm} | ${dv.gitcode} | ${dv.pureJs} | ${dv.missing} | ${dv.unknown} |`,
+          "",
+          `API calls: ${report.summary.apis.total} total (${report.summary.apis.incompatible} incompatible, ${report.summary.apis.conditional} conditional, ${report.summary.apis.potentialRisk} potential-risk, ${report.summary.apis.unknown} unknown).`,
+          "",
+          "## Dependency assessments",
+          "",
+        ];
     if (!report.dependencies.length) {
-      lines.push("No declared dependencies found.");
+      lines.push(zh ? "未发现声明的依赖。" : "No declared dependencies found.");
     } else {
       lines.push(
-        "| Module | Package | Version | Availability | Classification | Substitute | Limitations | Location | Recommended action |",
+        zh
+          ? "| 模块 | 包名 | 版本 | 可用性 | 分类 | 替代包 | 限制说明 | 位置 | 建议操作 |"
+          : "| Module | Package | Version | Availability | Classification | Substitute | Limitations | Location | Recommended action |",
         "|---|---|---|---|---|---|---|---|---|",
       );
       for (const dep of report.dependencies) {
         const sub = dep.replacement
           ? `${dep.replacement.registry}:${dep.replacement.name} (${dep.replacement.versionRange}, ${dep.replacement.relation})`
           : "-";
+        const excludedRecords = dep.excludedRecordReasons.map(
+          (r) => `${r.id}: ${r.reasons.join("/")}`,
+        );
         const limits = dep.replacement
-          ? dep.replacement.excludedFeatures.join(", ") || "none"
-          : dep.excludedRecordReasons
-              .map((r) => `${r.id}: ${r.reasons.join("/")}`)
-              .join("; ") || "-";
+          ? [
+              ...(dep.replacement.excludedFeatures.length
+                ? [dep.replacement.excludedFeatures.join(", ")]
+                : []),
+              ...excludedRecords,
+            ].join("; ") || (zh ? "无" : "none")
+          : excludedRecords.join("; ") || "-";
         const loc = dep.location
           ? `${dep.location.path}:${dep.location.line}:${dep.location.column}`
           : "-";
@@ -197,13 +279,15 @@ export function formatAssessmentReport(
         );
       }
     }
-    lines.push("", "## API assessments", "");
+    lines.push("", zh ? "## API 调用评估" : "## API assessments", "");
     if (!report.apiAssessments.length) {
-      lines.push("No API usages observed.");
+      lines.push(zh ? "未观测到 API 调用。" : "No API usages observed.");
     } else {
       lines.push(
-        "| Location | Module | Path | Status | Rule / Reason | Source | Recommended action |",
-        "|---|---|---|---|---|---|---|",
+        zh
+          ? "| 位置 | 模块 | 调用路径 | 状态 | 严重度 | 规则 / 原因 | 判定理由 | 证据来源 | 建议操作 |"
+          : "| Location | Module | Path | Status | Severity | Rule / Reason | Rationale | Source | Recommended action |",
+        "|---|---|---|---|---|---|---|---|---|",
       );
       for (const api of report.apiAssessments) {
         const loc = `${api.location.path}:${api.location.line}:${api.location.column}`;
@@ -212,18 +296,18 @@ export function formatAssessmentReport(
           ? `${api.source.revision} (${api.source.url})`
           : "-";
         lines.push(
-          `| ${[loc, api.module, api.path.join("."), api.status, ruleOrReason, src, api.recommendedAction].map(markdown).join(" | ")} |`,
+          `| ${[loc, api.module, api.path.join("."), api.status, api.severity ?? "-", ruleOrReason, api.rationale ?? "-", src, api.recommendedAction].map(markdown).join(" | ")} |`,
         );
       }
     }
-    lines.push("", "## Limitations", "");
+    lines.push("", zh ? "## 评估限制" : "## Limitations", "");
     if (!report.limitations.length) {
-      lines.push("None reported.");
+      lines.push(zh ? "无。" : "None reported.");
     } else {
-      lines.push("| Code | Path |", "|---|---|");
+      lines.push(zh ? "| 代码 | 路径 |" : "| Code | Path |", "|---|---|");
       for (const limitation of report.limitations) {
         lines.push(
-          `| ${markdown(limitation.code)} | ${markdown(limitation.path ?? "(project)")} |`,
+          `| ${markdown(limitation.code)} | ${markdown(limitation.path ?? (zh ? "(项目)" : "(project)"))} |`,
         );
       }
     }

@@ -32,6 +32,7 @@ export interface KnowledgeQueryProvider {
     target: TargetProfile;
   }): KnowledgeQueryOutcome;
   snapshotInfo?(): { id: string; sha256: string };
+  findById?(id: string): KnowledgeRecord | undefined;
 }
 
 export interface AssessReportOptions {
@@ -65,22 +66,30 @@ function resolveModulePackages(graph: DependencyGraph) {
         source: dep.name,
       };
     }
+    if (
+      edge.resolution === "unsupported" &&
+      dep.specifier.startsWith("workspace:")
+    )
+      return { version: null, source: null, workspace: true as const };
     if (edge.resolution !== "locked" || !node || node.link)
-      return { version: null, source: null };
+      return { version: null, source: null, workspace: false as const };
     const version = node.version;
     if (!version || !exactVersion(version))
       return { version: null, source: dep.name };
     // A lock node can be installed under an alias. Only trust a declaration
     // that agrees with the recorded package identity and version.
     const rangeStatus = registryRangeStatus(dep.specifier, version);
-    const isTag =
+    const isDistTag = (value: string) =>
       rangeStatus === "unchecked" &&
-      /^[a-zA-Z][a-zA-Z0-9._-]*$/.test(dep.specifier) &&
-      !/\.(?:tgz|tar|tar\.gz)$/i.test(dep.specifier);
+      /^[a-zA-Z][a-zA-Z0-9._-]*$/.test(value) &&
+      !/\.(?:tgz|tar|tar\.gz)$/i.test(value);
+    const aliasPrefix = `npm:${node.name}@`;
     const agrees = dep.specifier.startsWith("npm:")
-      ? dep.specifier.startsWith("npm:" + node.name + "@") &&
-        rangeStatus === "satisfied"
-      : dep.name === node.name && (rangeStatus === "satisfied" || isTag);
+      ? dep.specifier.startsWith(aliasPrefix) &&
+        (rangeStatus === "satisfied" ||
+          isDistTag(dep.specifier.slice(aliasPrefix.length)))
+      : dep.name === node.name &&
+        (rangeStatus === "satisfied" || isDistTag(dep.specifier));
     return { version, source: agrees ? node.name : null };
   };
 }
@@ -119,7 +128,8 @@ function buildDependencyAssessment(
   dep: ScanReport["dependencies"][number],
   resolvedVersion: string | null,
   source: string | null,
-  exclusion: "ohpm-source" | "overridden-by-optional" | null,
+  exclusion:
+    "ohpm-source" | "overridden-by-optional" | "workspace-protocol" | null,
   location: SourceLocation | null,
   target: TargetProfile,
   knowledge?: KnowledgeQueryProvider,
@@ -176,6 +186,8 @@ function buildDependencyAssessment(
         "Use the matching optionalDependencies entry for this module.",
       "ohpm-source":
         "This dependency is declared in an OHPM manifest. Check its HarmonyOS package directly before considering npm substitutions.",
+      "workspace-protocol":
+        "Internal workspace dependency; assess the referenced workspace module directly instead of querying npm replacement records.",
       "package-identity-conflict":
         "Check the declared source, alias and lockfile resolution before using npm replacement records.",
       "unresolved-exact-version":
@@ -206,6 +218,24 @@ function buildDependencyAssessment(
   });
   const snapshot = { id: outcome.snapshotId, sha256: outcome.contentHash };
   if (outcome.matches.length !== 1) {
+    const candidateHints = outcome.excluded
+      .filter((item) => item.reasons.includes("not-reviewed"))
+      .map((item) => knowledge.findById?.(item.id))
+      .filter((rec): rec is NonNullable<typeof rec> =>
+        Boolean(rec && rec.target !== null),
+      );
+    const recommendedAction = candidateHints.length
+      ? `Candidate replacement available: ${candidateHints
+          .map(
+            (rec) =>
+              `${rec.target!.name} (${rec.target!.versionRange}, ${rec.target!.registry}) [${rec.id}]`,
+          )
+          .join(
+            "; ",
+          )}. Verify API parity and runtime behavior in target environment before adopting.`
+      : outcome.excluded.length
+        ? "No active reviewed record matched this version and target profile; inspect excluded reasons before adopting any candidate."
+        : "No verified record exists for this package; do not infer a missing port solely from OHPM name absence.";
     return {
       snapshot,
       assessment: {
@@ -219,9 +249,7 @@ function buildDependencyAssessment(
         replacement: null,
         excludedRecordReasons: outcome.excluded,
         location,
-        recommendedAction: outcome.excluded.length
-          ? "No active reviewed record matched this version and target profile; inspect excluded reasons before adopting any candidate."
-          : "No verified record exists for this package; do not infer a missing port solely from OHPM name absence.",
+        recommendedAction,
       },
     };
   }
@@ -331,7 +359,15 @@ function buildDependencyAssessment(
       availability: "unknown",
       classification: "unknown",
       replacement: null,
-      excludedRecordReasons: outcome.excluded,
+      excludedRecordReasons: [
+        ...outcome.excluded,
+        {
+          id: record.id,
+          reasons: [
+            `unsupported-availability-or-relation:${record.availability}/${record.relation}`,
+          ],
+        },
+      ],
       location,
       recommendedAction:
         "Compatibility remains unknown in the reviewed knowledge record.",
@@ -381,20 +417,22 @@ export function assessReport(
     const effective = new Set(effectiveDependencies(scope.declarations));
     for (const dep of scope.declarations) {
       const overridden = !scope.ohpm && !effective.has(dep);
-      const { version, source } = overridden
-        ? { version: null, source: null }
+      const resolved = overridden
+        ? { version: null, source: null, workspace: false as const }
         : resolvePackage(dep);
       const location = findDependencyLocation(report, scope.modulePath, dep);
       const { assessment, snapshot } = buildDependencyAssessment(
         scope.modulePath,
         dep,
-        version,
-        source,
+        resolved.version,
+        resolved.source,
         scope.ohpm
           ? "ohpm-source"
           : overridden
             ? "overridden-by-optional"
-            : null,
+            : "workspace" in resolved && resolved.workspace
+              ? "workspace-protocol"
+              : null,
         location,
         report.target,
         options.knowledge,

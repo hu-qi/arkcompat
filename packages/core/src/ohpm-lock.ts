@@ -157,10 +157,10 @@ export function readOhpmLock(
       return fail("invalid specifier record");
     bySelector.set(key, value);
   }
-  let remainingSharedEdges = 20000;
   return {
     unified,
     graphFor(declared, modulePath = "") {
+      let remainingSharedEdges = 20000;
       const graph = emptyGraph();
       const graphCodes = new Set(codes);
       const reachable = new Set<string>();

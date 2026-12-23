@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { constants } from "node:fs";
-import { open, readdir, realpath } from "node:fs/promises";
+import { lstat, open, readdir, realpath } from "node:fs/promises";
 import { extname, join, relative, sep } from "node:path";
 import ts from "typescript";
 import JSON5 from "json5";
@@ -15,7 +15,7 @@ export { explainFinding } from "./explanations.js";
 export { formatReport } from "./reports.js";
 export type { ReportFormat } from "./reports.js";
 export { formatAssessmentReport } from "./reports.js";
-export type { AssessmentReportFormat } from "./reports.js";
+export type { AssessmentReportFormat, ReportLanguage } from "./reports.js";
 export {
   buildAssessmentSummary,
   buildScanSummary,
@@ -35,6 +35,7 @@ export {
   catalogInputByteLimit,
   formatCatalogLookup,
   formatOhpmRegistryLookup,
+  formatUnknownOhpmGapMarkdown,
   isValidOhpmQuery,
   isValidPackageName,
   lookupCatalogDependencies,
@@ -42,6 +43,7 @@ export {
   lookupCatalogScan,
   lookupOhpmRegistryPackage,
   lookupOhpmRegistryScan,
+  matchUnknownDependenciesInOhpmRegistry,
   ohpmRegistryInputByteLimit,
   parseCatalogIndex,
   parseOhpmRegistryIndex,
@@ -56,6 +58,8 @@ export type {
   OhpmRegistryLookupResult,
   OhpmRegistryMatchItem,
   OhpmRegistryPackage,
+  UnknownOhpmGapResult,
+  UnreviewedOhpmCandidateHint,
 } from "./catalog.js";
 import { readOhpmProfile, scanOhpmModules } from "./ohpm-modules.js";
 import { readOhpmLock, publicOhpmSpecifier } from "./ohpm-lock.js";
@@ -109,16 +113,16 @@ const lockfiles = new Set([
   "yarn.lock",
   "oh-package-lock.json5",
 ]);
-const maxFileBytes = 1024 * 1024;
-const maxLockfileBytes = 8 * 1024 * 1024;
-const maxTotalBytes = 32 * maxFileBytes;
+const maxFileBytes = 4 * 1024 * 1024;
+const maxLockfileBytes = 32 * 1024 * 1024;
+const maxTotalBytes = 128 * 1024 * 1024;
 
 export interface ScanProjectOptions {
   timeoutMs?: number;
   exclude?: string[];
 }
 
-function normalizeExcludes(patterns?: string[]): {
+export function normalizeExcludes(patterns?: string[]): {
   segmentExcludes: Set<string>;
   prefixExcludes: string[];
 } {
@@ -239,16 +243,22 @@ export async function scanProject(
     const label = relative(root, path).split(sep).join("/");
     let file;
     try {
-      file = await open(
-        path,
-        constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
-      );
+      const flags =
+        constants.O_RDONLY |
+        (constants.O_NOFOLLOW ?? 0) |
+        (constants.O_NONBLOCK ?? 0);
+      const pre = constants.O_NOFOLLOW === undefined ? await lstat(path) : null;
+      if (pre && (pre.isSymbolicLink() || !pre.isFile()))
+        throw new Error("limit");
+      file = await open(path, flags);
       const stat = await file.stat();
       if (
         !stat.isFile() ||
         stat.size > fileLimit ||
         totalBytes + stat.size > maxTotalBytes
       )
+        throw new Error("limit");
+      if (pre && (pre.dev !== stat.dev || pre.ino !== stat.ino))
         throw new Error("limit");
       // Bounded read even if a file grows while being scanned.
       const buffer = Buffer.alloc(fileLimit + 1);
@@ -363,7 +373,11 @@ export async function scanProject(
           ? "pnpm"
           : source === null && declaredManager === "yarn"
             ? "yarn"
-            : "npm";
+            : source === null &&
+                !declaredManager &&
+                rootEntries.includes("pnpm-workspace.yaml")
+              ? "pnpm"
+              : "npm";
   if (ohpm && source === null)
     limitations.push({ code: "transitive-dependencies-not-analyzed" });
   else limitations.push(...graphLimitations);
@@ -459,8 +473,8 @@ export async function scanProject(
     entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     for (const entry of entries) {
       assertDeadline();
-      if (++visitedEntries > 10000)
-        throw new Error("Scan entry limit exceeded (10000)");
+      if (++visitedEntries > 50000)
+        throw new Error("Scan entry limit exceeded (50000)");
       const full = join(dir, entry.name);
       const path = relative(root, full).split(sep).join("/");
       if (entry.isSymbolicLink()) {

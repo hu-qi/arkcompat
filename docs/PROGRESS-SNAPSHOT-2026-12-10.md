@@ -42,7 +42,7 @@
 | E8 | 复现、维护与源码交接文档 | ✅ 1/1 | runbook、证据收据、`verify:engineering-delivery` |
 | G1 | **已验证的真实替代关系目录** | ⛔ 0/1 | 6 条记录全部 `candidate`、`reviewedMappings: 0`；见[数据来源登记](DATA-PROVENANCE-REGISTER.md) |
 | G2 | **独立标注的准确率评测（原 ≥80%/100% 指标）** | ⛔ 0/1 | 22 组 developer fixture 仅作回归数据；独立 holdout 与人工裁决未建立（`D-02`/`D-03`） |
-| G3 | **正式验收与签字（0/5）** | ⛔ 0/1 | 0/5；PR #119 的验收结论已撤回，见[验收纠正](ACCEPTANCE-CORRECTION.md) |
+| G3 | **正式验收与签字（0/5）** | ⛔ 0/1 | 0/5；PR #119 的验收结论已撤回（原历史文档已移除） |
 
 **总进度 = 8 / 11 = 72.7%（约 73%）**
 

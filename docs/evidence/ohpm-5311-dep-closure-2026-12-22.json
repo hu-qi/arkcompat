@@ -1,0 +1,450 @@
+{
+  "schemaVersion": "0.1.0",
+  "generatedAt": "2026-12-22T14:01:39Z",
+  "source": "data/catalog/ohpm-registry-index.json",
+  "totalPackages": 5311,
+  "packagesWithUnindexedDependency": 728,
+  "uniqueUnindexedDependencies": 1055,
+  "topMissingDependencies": [
+    {
+      "name": "mocha",
+      "callerCount": 57,
+      "sampleCallers": [
+        "@fortanix/asn1js",
+        "@fortanix/pvutils",
+        "@msgpack/msgpack",
+        "adler-32",
+        "ahocorasick"
+      ]
+    },
+    {
+      "name": "eslint",
+      "callerCount": 46,
+      "sampleCallers": [
+        "@fortanix/pvutils",
+        "@inversifyjs/common",
+        "@inversifyjs/container",
+        "@inversifyjs/core",
+        "@inversifyjs/plugin"
+      ]
+    },
+    {
+      "name": "typescript",
+      "callerCount": 46,
+      "sampleCallers": [
+        "@inversifyjs/common",
+        "@inversifyjs/container",
+        "@inversifyjs/core",
+        "@inversifyjs/plugin",
+        "@inversifyjs/prototype-utils"
+      ]
+    },
+    {
+      "name": "rollup",
+      "callerCount": 37,
+      "sampleCallers": [
+        "@fortanix/asn1js",
+        "@inversifyjs/common",
+        "@inversifyjs/container",
+        "@inversifyjs/core",
+        "@inversifyjs/plugin"
+      ]
+    },
+    {
+      "name": "@types/node",
+      "callerCount": 36,
+      "sampleCallers": [
+        "@inversifyjs/common",
+        "@inversifyjs/container",
+        "@inversifyjs/core",
+        "@inversifyjs/prototype-utils",
+        "@inversifyjs/reflect-metadata-utils"
+      ]
+    },
+    {
+      "name": "tslib",
+      "callerCount": 28,
+      "sampleCallers": [
+        "@inversifyjs/common",
+        "@inversifyjs/container",
+        "@inversifyjs/core",
+        "@inversifyjs/plugin",
+        "@inversifyjs/prototype-utils"
+      ]
+    },
+    {
+      "name": "prettier",
+      "callerCount": 27,
+      "sampleCallers": [
+        "@inversifyjs/common",
+        "@inversifyjs/container",
+        "@inversifyjs/core",
+        "@inversifyjs/plugin",
+        "@inversifyjs/prototype-utils"
+      ]
+    },
+    {
+      "name": "nyc",
+      "callerCount": 19,
+      "sampleCallers": [
+        "@fortanix/asn1js",
+        "@fortanix/pvutils",
+        "hi-base32",
+        "inversify",
+        "js-md5"
+      ]
+    },
+    {
+      "name": "@types/mocha",
+      "callerCount": 15,
+      "sampleCallers": [
+        "@msgpack/msgpack",
+        "compare-versions",
+        "csv",
+        "csv-generate",
+        "csv-parse"
+      ]
+    },
+    {
+      "name": "jest",
+      "callerCount": 15,
+      "sampleCallers": [
+        "@nike-omni-mp/nike-product-feed-api-client",
+        "@xmldom/xmldom",
+        "@zxing/text-encoding",
+        "asn1js",
+        "behaviortree"
+      ]
+    },
+    {
+      "name": "chai",
+      "callerCount": 14,
+      "sampleCallers": [
+        "debug",
+        "diff",
+        "escape-latex",
+        "inversify",
+        "inversify-binding-decorators"
+      ]
+    },
+    {
+      "name": "rimraf",
+      "callerCount": 14,
+      "sampleCallers": [
+        "@inversifyjs/common",
+        "@inversifyjs/container",
+        "@inversifyjs/core",
+        "@inversifyjs/plugin",
+        "@inversifyjs/prototype-utils"
+      ]
+    },
+    {
+      "name": "@babel/preset-env",
+      "callerCount": 13,
+      "sampleCallers": [
+        "@nike-omni-mp/nike-product-feed-api-client",
+        "await-timeout",
+        "dayjs",
+        "debug",
+        "diff"
+      ]
+    },
+    {
+      "name": "@typescript-eslint/eslint-plugin",
+      "callerCount": 12,
+      "sampleCallers": [
+        "@msgpack/msgpack",
+        "behaviortree",
+        "gcoord",
+        "htmlparser2",
+        "inversify"
+      ]
+    },
+    {
+      "name": "@typescript-eslint/parser",
+      "callerCount": 12,
+      "sampleCallers": [
+        "@msgpack/msgpack",
+        "behaviortree",
+        "gcoord",
+        "htmlparser2",
+        "inversify"
+      ]
+    },
+    {
+      "name": "libark_interop_loader.so",
+      "callerCount": 12,
+      "sampleCallers": [
+        "@cangjie-tpc/codeformat_hybrid",
+        "@cangjie-tpc/formula_hybrid",
+        "@cangjie-tpc/markdown_hybrid",
+        "@cangjie-tpc/prism_hybrid",
+        "@cangjie/cjhybridview"
+      ]
+    },
+    {
+      "name": "uglify-js",
+      "callerCount": 12,
+      "sampleCallers": [
+        "@zxing/text-encoding",
+        "amqplib",
+        "buffer",
+        "deepmerge",
+        "eventbusjs"
+      ]
+    },
+    {
+      "name": "@rollup/plugin-node-resolve",
+      "callerCount": 11,
+      "sampleCallers": [
+        "@zxing/text-encoding",
+        "csv",
+        "csv-generate",
+        "csv-parse",
+        "csv-stringify"
+      ]
+    },
+    {
+      "name": "@types/jest",
+      "callerCount": 10,
+      "sampleCallers": [
+        "@nike-omni-mp/nike-product-feed-api-client",
+        "asn1js",
+        "behaviortree",
+        "gcoord",
+        "is-any-array"
+      ]
+    },
+    {
+      "name": "ts-node",
+      "callerCount": 10,
+      "sampleCallers": [
+        "@msgpack/msgpack",
+        "@nike-omni-mp/nike-product-feed-api-client",
+        "compare-versions",
+        "deepmerge",
+        "dingbat-to-unicode"
+      ]
+    },
+    {
+      "name": "vitest",
+      "callerCount": 10,
+      "sampleCallers": [
+        "@inversifyjs/common",
+        "@inversifyjs/container",
+        "@inversifyjs/core",
+        "@inversifyjs/prototype-utils",
+        "@inversifyjs/reflect-metadata-utils"
+      ]
+    },
+    {
+      "name": "@babel/core",
+      "callerCount": 9,
+      "sampleCallers": [
+        "await-timeout",
+        "dayjs",
+        "debug",
+        "diff",
+        "libphonenumber-js"
+      ]
+    },
+    {
+      "name": "c8",
+      "callerCount": 9,
+      "sampleCallers": [
+        "compare-versions",
+        "eventemitter3",
+        "iconv-lite",
+        "mathjs",
+        "mdurl"
+      ]
+    },
+    {
+      "name": "coveralls",
+      "callerCount": 9,
+      "sampleCallers": [
+        "debug",
+        "expr-parser",
+        "querystringify",
+        "seedrandom",
+        "timers"
+      ]
+    },
+    {
+      "name": "istanbul",
+      "callerCount": 9,
+      "sampleCallers": [
+        "amqplib",
+        "debug",
+        "diff",
+        "he",
+        "libphonenumber-js"
+      ]
+    },
+    {
+      "name": "@babel/cli",
+      "callerCount": 8,
+      "sampleCallers": [
+        "await-timeout",
+        "dayjs",
+        "debug",
+        "diff",
+        "libphonenumber-js"
+      ]
+    },
+    {
+      "name": "@vitest/coverage-v8",
+      "callerCount": 8,
+      "sampleCallers": [
+        "@inversifyjs/common",
+        "@inversifyjs/container",
+        "@inversifyjs/core",
+        "@inversifyjs/prototype-utils",
+        "@inversifyjs/reflect-metadata-utils"
+      ]
+    },
+    {
+      "name": "eslint-config-prettier",
+      "callerCount": 8,
+      "sampleCallers": [
+        "@msgpack/msgpack",
+        "@xmldom/xmldom",
+        "escape-latex",
+        "htmlparser2",
+        "inversify"
+      ]
+    },
+    {
+      "name": "eslint-plugin-import",
+      "callerCount": 8,
+      "sampleCallers": [
+        "@msgpack/msgpack",
+        "dayjs",
+        "mathjs",
+        "mime-db",
+        "pvutils"
+      ]
+    },
+    {
+      "name": "rollup-plugin-terser",
+      "callerCount": 8,
+      "sampleCallers": [
+        "d3-ease",
+        "dayjs",
+        "libphonenumber-js",
+        "ml-matrix",
+        "pako"
+      ]
+    },
+    {
+      "name": "tape",
+      "callerCount": 8,
+      "sampleCallers": [
+        "base64-js",
+        "buffer",
+        "deepmerge",
+        "events",
+        "ieee754"
+      ]
+    },
+    {
+      "name": "ts-loader",
+      "callerCount": 8,
+      "sampleCallers": [
+        "@inversifyjs/common",
+        "@inversifyjs/container",
+        "@inversifyjs/core",
+        "@inversifyjs/plugin",
+        "@inversifyjs/prototype-utils"
+      ]
+    },
+    {
+      "name": "xo",
+      "callerCount": 8,
+      "sampleCallers": [
+        "debug",
+        "escape-string-regexp",
+        "is-png",
+        "is-webp",
+        "leven"
+      ]
+    },
+    {
+      "name": "benchmark",
+      "callerCount": 7,
+      "sampleCallers": [
+        "@msgpack/msgpack",
+        "base64-js",
+        "behaviortree",
+        "buffer",
+        "ml-matrix"
+      ]
+    },
+    {
+      "name": "libentry.so",
+      "callerCount": 7,
+      "sampleCallers": [
+        "@admobile/tianmu",
+        "@aispeech/duiasr",
+        "@dbappsecurity/dasvpn",
+        "@ohos/apng-drawable",
+        "@ohos/smack"
+      ]
+    },
+    {
+      "name": "liblibrary.so",
+      "callerCount": 7,
+      "sampleCallers": [
+        "@fengmap/sdk",
+        "@harmony-lib/okhttp",
+        "@ohos/onnxruntime",
+        "@ohos/stackblur",
+        "@ospark/free-pcm"
+      ]
+    },
+    {
+      "name": "should",
+      "callerCount": 7,
+      "sampleCallers": [
+        "csv",
+        "csv-generate",
+        "csv-parse",
+        "csv-stringify",
+        "google-libphonenumber"
+      ]
+    },
+    {
+      "name": "sinon",
+      "callerCount": 7,
+      "sampleCallers": [
+        "await-timeout",
+        "behaviortree",
+        "inversify",
+        "inversify-binding-decorators",
+        "memory-cache"
+      ]
+    },
+    {
+      "name": "ts-jest",
+      "callerCount": 7,
+      "sampleCallers": [
+        "@nike-omni-mp/nike-product-feed-api-client",
+        "asn1js",
+        "gcoord",
+        "is-any-array",
+        "node-rules"
+      ]
+    },
+    {
+      "name": "typescript-eslint",
+      "callerCount": 7,
+      "sampleCallers": [
+        "asn1js",
+        "domelementtype",
+        "domhandler",
+        "domutils",
+        "entities"
+      ]
+    }
+  ]
+}

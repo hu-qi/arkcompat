@@ -7,7 +7,7 @@ import { evaluateApiRules, scanProject } from "@arkcompat/core";
 import type { ApiRuleResultV2 } from "../packages/core/src/api-rules.js";
 
 const rulesText = await readFile(
-  "data/rules/harmonyos-6.0-api20-rules.json",
+  "fixtures/developer/legacy-data/harmonyos-6.0-api20-rules.json",
   "utf8",
 );
 const roots: string[] = [];

@@ -176,10 +176,15 @@ function packageRelease() {
   console.log(
     "\n==> 5. Generating Web Report Viewer (arkcompat-web.tar.gz)...",
   );
-  execFileSync("pnpm", ["--filter", "@arkcompat/web", "build"], {
-    cwd: root,
-    stdio: "inherit",
-  });
+  execFileSync(
+    process.platform === "win32" ? "pnpm.cmd" : "pnpm",
+    ["--filter", "@arkcompat/web", "build"],
+    {
+      shell: process.platform === "win32",
+      cwd: root,
+      stdio: "inherit",
+    },
+  );
   const webStage = mkdtempSync(join(tmpdir(), "arkcompat-web-stage-"));
   try {
     const webDir = join(webStage, "arkcompat-web");

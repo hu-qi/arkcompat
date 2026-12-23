@@ -11,7 +11,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, parse } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
@@ -24,9 +24,17 @@ const [targetFile, ...extra] = process.argv.slice(2);
 
 function stageMcp(stage) {
   const runPnpm = (args) =>
-    execFileSync("pnpm", args, { cwd: root, stdio: "inherit" });
+    execFileSync(process.platform === "win32" ? "pnpm.cmd" : "pnpm", args, {
+      cwd: root,
+      stdio: "inherit",
+      shell: process.platform === "win32",
+    });
   runPnpm(["exec", "tsc", "-b", "apps/mcp", "apps/cli"]);
-  const temporary = mkdtempSync(join(tmpdir(), "arkcompat-mcp-deploy-"));
+  const tempBase =
+    parse(tmpdir()).root.toLowerCase() === parse(root).root.toLowerCase()
+      ? tmpdir()
+      : dirname(root);
+  const temporary = mkdtempSync(join(tempBase, "arkcompat-mcp-deploy-"));
   const runtime = join(temporary, "runtime");
   try {
     runPnpm([
@@ -113,7 +121,14 @@ async function verifyMcp({ prefix, manifest, checks }) {
     const tools = await client.listTools(undefined, { timeout: 10000 });
     assert.deepEqual(
       tools.tools.map(({ name }) => name).sort(),
-      ["compat.explain", "compat.query_knowledge", "compat.scan"],
+      [
+        "compat.assess",
+        "compat.catalog",
+        "compat.explain",
+        "compat.query_knowledge",
+        "compat.scan",
+        "compat.summarize",
+      ],
       "Installed MCP server did not register the expected tools.",
     );
     const scan = await call("compat.scan", {
@@ -135,6 +150,22 @@ async function verifyMcp({ prefix, manifest, checks }) {
         coverage: expected.coverage,
       },
       "Installed MCP explanation differs from CLI.",
+    );
+    const summarized = await call("compat.summarize", {});
+    assert.equal(
+      summarized.structuredContent?.kind,
+      "scan",
+      "Installed MCP summarize did not return a scan summary.",
+    );
+    assert.equal(
+      summarized.structuredContent?.schemaVersion,
+      expected.schemaVersion,
+      "Installed MCP summarize schemaVersion differs from CLI report.",
+    );
+    assert.equal(
+      summarized.structuredContent?.findings?.total,
+      expected.findings.length,
+      "Installed MCP summarize findings count differs from CLI report.",
     );
     const knowledge = await call("compat.query_knowledge", {
       package: "undeclared-probe",
@@ -200,9 +231,13 @@ async function verifyMcp({ prefix, manifest, checks }) {
     assert.equal(data?.status, "unknown");
     assert.equal(data.snapshotId, entry.snapshotId);
     assert.equal(data.contentHash, entry.canonicalSha256);
-    assert.deepEqual(data.matches, []);
+    assert.equal(data.matches?.length, 1);
+    assert.equal(data.matches[0].id, "npm.axios.to.ohos-axios.api20");
     assert.deepEqual(data.excluded, [
-      { id: "npm.axios.to.ohos-axios.api20", reasons: ["not-reviewed"] },
+      {
+        id: "npm.axios.to.ohos-axios.api26",
+        reasons: ["release-mismatch", "api-level-mismatch"],
+      },
     ]);
   } finally {
     await limited.close();

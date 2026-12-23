@@ -591,6 +591,9 @@ export async function predictDependencyGraph(
         if (edge.from === "" || edge.resolution !== "locked" || !edge.to) {
           return false;
         }
+        if (item.section !== undefined && edge.section !== item.section) {
+          return false;
+        }
         const node = nodes.get(edge.to);
         if (!node || node.name !== item.name) return false;
         return (

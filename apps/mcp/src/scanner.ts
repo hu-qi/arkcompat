@@ -1,7 +1,45 @@
+import { existsSync, readFileSync } from "node:fs";
 import { lstat, realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { Worker } from "node:worker_threads";
-import type { ScanReport, TargetProfile } from "@arkcompat/contracts";
+import {
+  assessReport,
+  buildAssessmentSummary,
+  buildScanSummary,
+  isValidOhpmQuery,
+  isValidPackageName,
+  lookupCatalogPackage,
+  lookupCatalogScan,
+  lookupOhpmRegistryPackage,
+  lookupOhpmRegistryScan,
+  matchUnknownDependenciesInOhpmRegistry,
+  normalizeExcludes,
+  parseOhpmRegistryIndex,
+} from "@arkcompat/core";
+import type {
+  AssessmentSummary,
+  CatalogIndex,
+  OhpmRegistryIndex,
+  ScanSummary,
+} from "@arkcompat/core";
+import type {
+  AssessmentReport,
+  ScanReport,
+  TargetProfile,
+} from "@arkcompat/contracts";
+import { loadKnowledgeStore } from "@arkcompat/knowledge";
+import type { KnowledgeStore } from "@arkcompat/knowledge";
+
+function resolveBundledDataPath(relPath: string): string | undefined {
+  for (const prefix of ["../data/", "../../data/", "../../../data/"]) {
+    const candidate = fileURLToPath(
+      new URL(`${prefix}${relPath}`, import.meta.url),
+    );
+    if (existsSync(candidate)) return candidate;
+  }
+  return undefined;
+}
 
 const pathError =
   "Project must be a relative directory within the configured workspace.";
@@ -14,6 +52,12 @@ interface Limits {
 export class WorkspaceScanner {
   private busy = false;
   private report: ScanReport | undefined;
+  private lastAssessment: AssessmentReport | undefined;
+  private cachedRulesText: string | undefined;
+  private cachedBundledKnowledge:
+    { store: KnowledgeStore; asOf: string } | undefined;
+  private cachedCatalog: CatalogIndex | undefined;
+  private cachedOhpmRegistry: OhpmRegistryIndex | undefined;
   private constructor(
     private root: string,
     private granted: boolean,
@@ -66,15 +110,18 @@ export class WorkspaceScanner {
     project: string,
     target: TargetProfile,
     signal?: AbortSignal,
+    exclude?: string[],
   ): Promise<ScanReport> {
     if (this.busy) throw new Error("A scan is already running.");
     this.busy = true;
     this.report = undefined;
+    this.lastAssessment = undefined;
     try {
       if (!this.granted)
         throw new Error(
           "Report access is disabled; the operator must enable --allow-report-access.",
         );
+      if (exclude?.length) normalizeExcludes(exclude);
       const path = await this.projectPath(project);
       if (signal?.aborted) throw new Error("Scan cancelled.");
       const report = await new Promise<ScanReport>((resolve, reject) => {
@@ -84,6 +131,7 @@ export class WorkspaceScanner {
             workerData: {
               path,
               target,
+              exclude,
               maxReportBytes: this.limits.maxReportBytes ?? 2 * 1024 * 1024,
             },
             resourceLimits: {
@@ -146,6 +194,142 @@ export class WorkspaceScanner {
       finding,
       snapshots: this.report.snapshots,
       coverage: this.report.coverage,
+    };
+  }
+
+  summarize(): ScanSummary | AssessmentSummary {
+    if (this.lastAssessment) return buildAssessmentSummary(this.lastAssessment);
+    if (!this.report)
+      throw new Error("Summary is unavailable; scan this workspace first.");
+    return buildScanSummary(this.report);
+  }
+
+  private getBundledRulesText(): string | undefined {
+    if (this.cachedRulesText !== undefined) return this.cachedRulesText;
+    const path = resolveBundledDataPath("rules/harmonyos-api-rules.json");
+    if (!path) return undefined;
+    this.cachedRulesText = readFileSync(path, "utf8");
+    return this.cachedRulesText;
+  }
+
+  private async getBundledKnowledge(): Promise<
+    { store: KnowledgeStore; asOf: string } | undefined
+  > {
+    if (this.cachedBundledKnowledge) return this.cachedBundledKnowledge;
+    const path = resolveBundledDataPath("knowledge/package-compatibility.json");
+    if (!path) return undefined;
+    const raw = JSON.parse(readFileSync(path, "utf8")) as {
+      generatedAt?: unknown;
+    };
+    const asOf =
+      typeof raw.generatedAt === "string"
+        ? raw.generatedAt
+        : new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+    const store = await loadKnowledgeStore(path, asOf);
+    this.cachedBundledKnowledge = { store, asOf };
+    return this.cachedBundledKnowledge;
+  }
+
+  private getBundledCatalog(): CatalogIndex | undefined {
+    if (this.cachedCatalog) return this.cachedCatalog;
+    return undefined;
+  }
+
+  private getBundledOhpmRegistry(): OhpmRegistryIndex | undefined {
+    if (this.cachedOhpmRegistry) return this.cachedOhpmRegistry;
+    const path = resolveBundledDataPath("catalog/ohpm-registry-index.json");
+    if (!path) return undefined;
+    this.cachedOhpmRegistry = parseOhpmRegistryIndex(
+      readFileSync(path, "utf8"),
+    );
+    return this.cachedOhpmRegistry;
+  }
+
+  async assess(
+    project: string,
+    target: TargetProfile,
+    signal?: AbortSignal,
+    exclude?: string[],
+    knowledge?: KnowledgeStore,
+    asOf?: string,
+  ) {
+    const scan = await this.scan(project, target, signal, exclude);
+    const rulesText = this.getBundledRulesText();
+    let activeKnowledge = knowledge;
+    let activeAsOf = asOf;
+    if (!activeKnowledge) {
+      const bundled = await this.getBundledKnowledge();
+      if (bundled) {
+        activeKnowledge = bundled.store;
+        activeAsOf = bundled.asOf;
+      }
+    }
+    const report = assessReport(scan, {
+      ...(rulesText === undefined ? {} : { rulesText }),
+      ...(activeKnowledge === undefined
+        ? {}
+        : {
+            knowledge: activeKnowledge,
+            asOf:
+              activeAsOf ?? new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+          }),
+    });
+    this.lastAssessment = report;
+    const ohpmRegistry = this.getBundledOhpmRegistry();
+    return ohpmRegistry
+      ? {
+          ...report,
+          ohpmGapLookup: matchUnknownDependenciesInOhpmRegistry(
+            ohpmRegistry,
+            report.dependencies,
+          ),
+        }
+      : report;
+  }
+
+  async catalog(
+    input: { project?: string; package?: string; includeTransitive?: boolean },
+    signal?: AbortSignal,
+  ) {
+    const catalog = this.getBundledCatalog();
+    const ohpmRegistry = this.getBundledOhpmRegistry();
+    if (!catalog && !ohpmRegistry) {
+      throw new Error(
+        "No bundled catalog or OHPM registry index is available.",
+      );
+    }
+    if (input.project) {
+      const scan = await this.scan(
+        input.project,
+        { os: "HarmonyOS", release: "7.0.0", runtime: "arkts" },
+        signal,
+      );
+      return {
+        catalogLookup: catalog
+          ? lookupCatalogScan(catalog, scan, {
+              includeTransitive: Boolean(input.includeTransitive),
+            })
+          : null,
+        ohpmRegistryLookup: ohpmRegistry
+          ? lookupOhpmRegistryScan(ohpmRegistry, scan, {
+              includeTransitive: Boolean(input.includeTransitive),
+            })
+          : null,
+      };
+    }
+    const pkg = input.package;
+    if (!pkg) {
+      throw new Error("Provide either project or package for catalog lookup.");
+    }
+    return {
+      catalogLookup:
+        catalog && isValidPackageName(pkg)
+          ? lookupCatalogPackage(catalog, pkg)
+          : null,
+      ohpmRegistryLookup:
+        ohpmRegistry && isValidOhpmQuery(pkg)
+          ? lookupOhpmRegistryPackage(ohpmRegistry, pkg)
+          : null,
     };
   }
 }

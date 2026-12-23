@@ -1,126 +1,192 @@
 # ArkCompat
 
-简体中文 · [English](README.en.md)
+[简体中文](README.md) · [English](README.en.md)
 
+[![npm version](https://img.shields.io/npm/v/@arkcompat/cli.svg)](https://www.npmjs.com/package/@arkcompat/cli)
+[![AtomGit Release](https://img.shields.io/badge/release-v0.2.1-blue.svg)](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.1)
 [![CI](https://github.com/hu-qi/arkcompat/actions/workflows/quality.yml/badge.svg)](https://github.com/hu-qi/arkcompat/actions/workflows/quality.yml)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D22.13%20%7C%7C%20%3E%3D24-brightgreen.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-ArkCompat 是一款面向 HarmonyOS 的静态分析工具，用于检查 JavaScript、TypeScript 项目的依赖和 API 调用，定位迁移到 ArkTS 或 ArkWeb 时需要修改的代码。
+**ArkCompat** 是一款面向 HarmonyOS（ArkTS / ArkWeb）的离线静态兼容性分析引擎与命令行工具。它无需安装目标项目依赖或执行任何脚本，即可解析多生态依赖图与源码 API 调用，结合版本化规则与 NPM↔OHPM 替代知识库，输出结构化迁移评估报告。
 
-## 特性
+---
 
-- **依赖分析**　读取 npm、pnpm、Yarn 和 OHPM 的依赖声明与锁文件，检查声明版本与锁定版本是否一致。
-- **API 检查**　跟踪导入别名和调用位置，按目标运行时、系统版本和 API Level 匹配静态规则。
-- **报告导出**　生成 JSON、Markdown 或 SARIF 清单，供本地查看器、编辑器和 CI 使用。
+## 核心特性
 
-扫描在本地完成，不安装被扫项目的依赖，也不运行项目脚本。
+- **零执行安全扫描**：纯本地文件读取，不运行 `preinstall`/`postinstall`/`prepare` 等生命周期脚本，不执行被扫源码，默认不联网、不上传源码。
+- **多生态依赖解析**：支持 **npm (v2/v3)**、**pnpm (v9)**、**Yarn Classic (v1)**、**Yarn Berry (v8)** 与 **OHPM (v3)** 声明与锁文件，校验声明版本与锁定版本一致性并标记 `mismatch` / 未解析项。
+- **精确源码 API 清单**：基于固定 TypeScript 5.9.3 Compiler API 追踪默认/具名/命名空间导入、CommonJS `require`、`await import()`、最多 32 层 `const` 别名及 `.ets` 部分语法，使用词法符号区分同名局部变量遮蔽。
+- **全版本静态规则引擎**：内置 [harmonyos-api-rules.json](data/rules/harmonyos-api-rules.json)（**1,266** 条规则），覆盖 **API 12–26**、68 个 Node 内置模块（`arkts` + `arkweb`）及 833 个明确 DOM 全局 API。
+- **证据驱动的知识库与目录索引**：内置 [package-compatibility.json](data/knowledge/package-compatibility.json)（**18** 条记录，含 **16** 条已核验替代映射）以及 **5,311** 个全量 OHPM 包与 **Top 3,000** npm 包交叉检索索引。
+- **多端薄入口**：单一引擎 `@arkcompat/core` 驱动 CLI、VS Code / Cursor、DevEco Studio、本地 Web 查看器、MCP stdio 服务与 CI 工作流。
 
-## 安装
+---
 
-准备 Node.js 22.13+（22.x）或 24.x。下载 [便携 CLI v0.1.1](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-cli-portable.tar.gz)，在下载目录解压。
+## 安装与快速开始
+
+需要 **Node.js `22.13+`** 或 **`24.x`**。
+
+### 方式一：通过 npm 直接运行（推荐）
 
 ```sh
-mkdir arkcompat-cli
-tar -xzf arkcompat-cli-portable.tar.gz -C arkcompat-cli
-cd arkcompat-cli
-node dist/index.js --version
+# 无需全局安装，直接运行
+npx @arkcompat/cli --version
+
+# 或全局安装
+npm install -g @arkcompat/cli
+arkcompat --version
 ```
 
-[所有发布包及校验和](https://github.com/hu-qi/arkcompat/releases) · [编辑器插件](#集成) · [从源码构建](#参与开发)
+### 方式二：下载便携版离线包（v0.2.1）
 
-## 快速开始
-
-在解压后的 `arkcompat-cli` 目录运行以下命令，将 `../my-app` 换成包含 `package.json` 或 `oh-package.json5` 的项目目录。
+从 [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.1) 下载 [`arkcompat-cli-portable.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-cli-portable.tar.gz)：
 
 ```sh
-node dist/index.js scan ../my-app \
+mkdir -p arkcompat-cli && tar -xzf arkcompat-cli-portable.tar.gz -C arkcompat-cli
+node arkcompat-cli/dist/index.js --version
+```
+
+### 一键评估项目
+
+`@arkcompat/cli` 已内置静态规则、兼容性知识快照与 OHPM 注册表索引，无需手动指定快照路径即可直接执行完整评估（支持 `--lang zh-CN` 输出简体中文报告）：
+
+```sh
+npx @arkcompat/cli assess ./my-app \
   --runtime arkts --release 6.0.0 --api-level 20 \
-  --format markdown > report.md
+  --format markdown --lang zh-CN > assessment.md
 ```
 
-打开 `report.md` 查看依赖、导入和 API 调用的文件位置。**`scan` 只生成清单**，因此兼容性状态均为 `unknown`。要判断哪些调用命中了不兼容规则，请使用 `api-rules`。
+若习惯使用 `scan`，也可加上 `--assess` 直接触发内置评估；更多 npm 用法见 [CLI-NPM.md](docs/CLI-NPM.md)。
 
-## 使用方法
+---
 
-### 检查 API 兼容性
+## 核心命令与示例
 
-下载 [HarmonyOS 6.0 / API 20 规则文件](https://raw.githubusercontent.com/hu-qi/arkcompat/v0.1.1/data/rules/harmonyos-6.0-api20-rules.json)，保留原文件名，放到 `arkcompat-cli` 目录。
-
-```sh
-node dist/index.js api-rules ../my-app \
-  --runtime arkts --release 6.0.0 --api-level 20 \
-  --rules harmonyos-6.0-api20-rules.json
-```
-
-以仓库中的 [source-api](fixtures/developer/source-api) 为例，以上规则在 ArkTS 下检查到 4 处调用。下表按源码位置整理了 JSON 输出。
-
-| 位置 | 源码调用 | 静态检查结果 |
-| --- | --- | --- |
-| [imports.ts:7](fixtures/developer/source-api/src/imports.ts#L7) | `fs.readFileSync(…)` | `incompatible` · 命中 `node:fs` 规则 |
-| [imports.ts:8](fixtures/developer/source-api/src/imports.ts#L8) | `read(…)` | `incompatible` · 命中 `node:fs/promises` 规则 |
-| [imports.ts:9](fixtures/developer/source-api/src/imports.ts#L9) | `client?.get?.(…)` | `unknown` · 没有匹配的规则 |
-| [loader.cjs:3](fixtures/developer/source-api/src/loader.cjs#L3) | `makePath(…)` | `unknown` · 没有匹配的规则 |
-
-第 8 行的 `read` 是 [`readFile` 的导入别名](fixtures/developer/source-api/src/imports.ts#L2)。第 10 行的同名函数来自参数，扫描器不会把它归到 `node:fs/promises`。
-
-命中规则时，查看 `results` 中的 `ruleId` 和 `recommendedAction`。结果为 `unknown` 时，查看 `reason`。例如，`no-exact-rule` 表示没有匹配的规则，`missing-api-level` 表示缺少 API Level。静态规则仅覆盖部分 API，改写后仍需在目标环境验证。
-
-### 查看报告
-
-`scan` 默认输出 JSON。将清单保存为文件，可在[本地 Web 查看器](docs/LOCAL-REPORT-VIEWER.md)中打开。
-
-```sh
-node dist/index.js scan ../my-app \
-  --runtime arkts --release 6.0.0 --api-level 20 > report.json
-```
-
-`scan` 退出码为 `0` 表示清单生成成功，不能据此判断项目兼容。致命错误返回 `1`，诊断写入 stderr，stdout 为空。
-
-### CLI 参考
+### 命令速览
 
 | 命令 | 用途 | 常用参数 |
 | --- | --- | --- |
-| `scan` | 列出依赖和源码调用 | `--exclude`、`--format json\|markdown\|sarif\|summary` |
-| `api-rules` | 逐条检查 API 调用 | `--rules`、`--exclude` |
-| `explain` | 查看清单中单条记录的依据 | `--finding-id` |
-| `assess` | 汇总清单、规则结果和候选替代库 | `--rules`、`--knowledge`、`--as-of`、`--exclude`、`--format json\|markdown\|summary` |
-| `summarize` | 离线将既有 `report.json` 汇总为可读摘要 | `--format markdown\|json` |
-| `catalog` | 离线检索项目依赖或单个包在 OHPM/npm 交叉样本与全量注册表中的候选记录 | `--catalog`、`--ohpm-registry`、`--transitive`、`--format markdown\|json` |
+| `assess` | 汇总清单、规则匹配与知识库替代建议（默认自动加载内置快照） | `--rules`、`--knowledge`、`--as-of`、`--cumulative-api-level`、`--ohpm-registry`、`--exclude`、`--format json\|markdown\|summary`、`--lang en\|zh-CN` |
+| `scan` | 解析原始依赖图与源码 API 调用清单；加 `--assess` 可直接执行评估 | `--assess`、`--exclude`、`--format json\|markdown\|sarif\|summary`、`--lang en\|zh-CN` |
+| `api-rules` | 使用指定规则快照逐条检查 API 兼容性 | `--rules`、`--exclude` |
+| `catalog` | 离线检索依赖在 OHPM/npm 交叉索引中的候选包 | `--catalog`、`--ohpm-registry`、`--transitive`、`--format markdown\|json` |
+| `explain` | 依据 64 位 `finding-id` 回溯单条发现证据 | `--finding-id` |
+| `summarize` | 将已生成的 `report.json` 离线汇总为摘要 | `--format markdown\|json`、`--lang en\|zh-CN` |
 
-以上命令均需指定项目目录、`--runtime` 和 `--release`（`summarize` 仅需报告文件路径）。`--api-level` 需单独传入（建议优先对比 API 20 与 API 26，详见 [API 版本选型与迁移指导](docs/API-VERSION-GUIDE.md)）。CLI 接受 `arkts`、`arkweb` 和 `react-native`，示例规则只覆盖前两种运行时。运行 `node dist/index.js --help` 查看完整用法。
+### 源码分析示例
 
-### 常见排障与边界说明
+以仓库中的 [source-api](fixtures/developer/source-api) 样例为例，针对 `arkts` / HarmonyOS `6.0.0` / API `20` 执行 `api-rules` 会识别出 4 处调用：
 
-- **为什么扫描结果大量显示 `unknown`？**　`scan` 仅产出清单，不会自动套用规则或知识库；请使用 `assess` 并显式传入 `--rules`、`--knowledge` 和 `--as-of`（可加 `--format summary` 直接查看前置汇总与原因分布）。对于已存在的超大 `report.json`，直接运行 `summarize <report.json>` 即可秒级生成摘要。
-- **文件体积限制是多少？**　源码与清单单文件上限为 **1 MiB**，根锁文件上限为 **8 MiB**，整仓总读取预算为 **32 MiB**，且拒绝符号链接与脚本执行。
-- **候选记录为何不直接显示为推荐替代？**　知识快照中 `review.state: "candidate"` 的记录未经人工核验与目标运行时验证，引擎默认将其排除在 `recommended-substitute` 之外，并在摘要中单独统计 `candidateHits`。
+| 源码位置 | 调用表达式 | 静态检查结果 |
+| --- | --- | --- |
+| [imports.ts:7](fixtures/developer/source-api/src/imports.ts#L7) | `fs.readFileSync(…)` | `incompatible` · 命中 `node:fs` 规则 |
+| [imports.ts:8](fixtures/developer/source-api/src/imports.ts#L8) | `read(…)` | `incompatible` · 命中 `node:fs/promises` 规则（[别名追踪](fixtures/developer/source-api/src/imports.ts#L2)） |
+| [imports.ts:9](fixtures/developer/source-api/src/imports.ts#L9) | `client?.get?.(…)` | `unknown` · `no-exact-rule` |
+| [loader.cjs:3](fixtures/developer/source-api/src/loader.cjs#L3) | `makePath(…)` | `unknown` · `no-exact-rule` |
 
-## 集成
+第 10 行的同名 `read` 来自局部参数遮蔽，扫描器不会将其误判为 `node:fs/promises`。静态命中结果证据层级为 `rule-static`，迁移改写后建议结合目标设备或模拟器验证运行行为。
 
-| 入口 | 使用方式 |
+### 使用建议与安全边界
+
+- **结果分层与可信替代**：`assess` 会将经过规则/运行时验证的条目（`reviewed`）直接输出为 `recommended-substitute`，将尚未完成实测验证的条目（`candidate`）单独归入 `candidateHits`，避免未经确认的候选方案误导迁移；可通过 `--exclude` 排除构建产物或无关目录以聚焦业务源码。
+- **离线防洪与安全上限**：扫描默认跳过符号链接、特殊文件与 `node_modules` 等目录，并对单次读取设置防错上限（单文件源码/清单 ≤ **4 MiB**、根锁文件 ≤ **32 MiB**、整仓累计读取 ≤ **128 MiB**、目录深度 ≤ 64、条目 ≤ 50,000；规则快照 ≤ **16 MiB / 20,000 条**，知识快照 ≤ **32 MiB / 10,000 条**），凭据 URL 在所有报告格式中统一脱敏。
+
+---
+
+## 多端集成
+
+| 平台 / 入口 | 快速接入 | 说明文档 |
+| --- | --- | --- |
+| **VS Code / Cursor** | 下载安装 [`arkcompat-vscode.vsix`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-vscode.vsix)，配置 `arkcompat.nodePath` 后执行 `ArkCompat: Scan Local Workspace` | [LOCAL-VSCODE.md](docs/LOCAL-VSCODE.md) |
+| **本地 Web 查看器** | 解压 [`arkcompat-web.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-web.tar.gz)，运行 `node server.mjs` 并访问 `http://127.0.0.1:4318` | [LOCAL-REPORT-VIEWER.md](docs/LOCAL-REPORT-VIEWER.md) |
+| **MCP Server & Agent Skill** | 基于 `@arkcompat/mcp`（含 `compat.assess`、`compat.catalog`）与 [arkcompat-migration Skill](skills/arkcompat-migration/SKILL.md) 接入 Codex / Claude Code / AtomCode / DevEco Code | [AGENT-INTEGRATION.zh-CN.md](docs/AGENT-INTEGRATION.zh-CN.md) · [LOCAL-MCP.md](docs/LOCAL-MCP.md) |
+| **DevEco Studio** | 参考打包脚本 `pnpm package:deveco`（已验证 macOS arm64 DevEco Studio 26.0.0.865） | [DEVECO-FEASIBILITY.md](docs/DEVECO-FEASIBILITY.md) |
+| **GitHub Actions** | 使用仓库复合 Action `.github/actions/arkcompat-scan` 输出 `report-path` | [LOCAL-CI-ACTION.md](docs/LOCAL-CI-ACTION.md) |
+
+---
+
+## 架构与数据流
+
+```mermaid
+flowchart LR
+  subgraph Inputs["输入 Input"]
+    A1["项目清单 / Lockfile / 源码"]
+    A2["目标环境 Profile (ArkTS / ArkWeb / API Level)"]
+    A3["规则快照与知识快照 (data/rules, data/knowledge)"]
+  end
+
+  subgraph Engine["核心引擎 @arkcompat/core"]
+    B1["依赖图解析 (npm / pnpm / Yarn / OHPM)"]
+    B2["源码 API 清单 (TS 5.9.3 AST / .ets)"]
+    B3["静态规则匹配 & 知识库评估 (assess)"]
+    B4["规范 JSON (Schema 0.12.0)"]
+  end
+
+  subgraph Outputs["多端输出 Surfaces"]
+    C1["CLI / npm (@arkcompat/cli)"]
+    C2["Markdown / SARIF / Summary"]
+    C3["VS Code / Cursor / DevEco"]
+    C4["Web 查看器 & MCP Server"]
+  end
+
+  A1 --> B1 & B2
+  A2 --> B3
+  A3 --> B3
+  B1 & B2 --> B3 --> B4
+  B4 --> C1 & C2 & C3 & C4
+```
+
+`@arkcompat/contracts` 为所有模块提供共享 TypeScript 类型与 JSON Schema，`@arkcompat/knowledge` 负责快照校验、查询与规范化导出并被 core / Web / MCP 复用。
+
+<details>
+<summary>展开查看：核心模块与仓库目录结构</summary>
+
+| 模块 | 职责 |
 | --- | --- |
-| [VS Code / Cursor](docs/LOCAL-VSCODE.md) | 安装 [VSIX](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-vscode.vsix)，在用户设置中配置 `arkcompat.nodePath`，执行 `ArkCompat: Scan Local Workspace` |
-| [DevEco Studio](docs/DEVECO-FEASIBILITY.md) | 通过 `Install Plugin from Disk` 安装 [插件 ZIP](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-deveco.zip)。已测试环境为 macOS arm64、DevEco Studio 26.0.0.865 |
-| [Web](docs/LOCAL-REPORT-VIEWER.md) | 单独解压 [查看器](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-web.tar.gz)，运行 `node server.mjs`，在浏览器中打开 `http://127.0.0.1:4318` 并导入清单 |
-| [MCP](docs/LOCAL-MCP.md) | 从源码构建后启动本地服务，通过 `--workspace` 指定可访问目录 |
-| [GitHub Actions](docs/LOCAL-CI-ACTION.md) | 使用仓库中的复合 Action，通过 `report-path` 获取 JSON 清单 |
+| **依赖解析** | 解析 npm/pnpm/Yarn/OHPM 清单与锁文件，校验标准 semver 声明并暴露 `mismatch` 或 `declarations-only` 覆盖度 |
+| **源码分析** | 固定 TypeScript 5.9.3 Compiler API 解析 JS/TS/ETS，不加载项目 `tsconfig` 与外部声明 |
+| **规则引擎** | 支持规则快照 `0.1.0` / `0.2.0`，按运行时、系统版本区间、API Level 范围与优先级裁决（同优先级冲突返回 `ambiguous-rule`） |
+| **知识库** | 基于 `--as-of` 时间校验过期与审核状态，对 `oh-package.json5` 依赖自动跳过同名 npm 记录（`ohpm-source`） |
+| **报告投影** | canonical JSON 为唯一事实源；Markdown 转义不可信文本，SARIF 对路径做 URI 编码且仅输出 `note` 级别 |
 
-## 文档
+```text
+arkcompat/
+├── packages/
+│   ├── contracts/   类型与 JSON Schema
+│   ├── core/        扫描编排、依赖解析、源码分析、规则、评估、报告与解释
+│   ├── knowledge/   知识快照校验、查询与规范化导出
+│   └── evaluation/  评测预测与指标计算
+├── apps/            cli / mcp / vscode / deveco / web / evaluate
+├── data/
+│   ├── rules/       harmonyos-api-rules.json（1,266 条规则）
+│   ├── knowledge/   package-compatibility.json（18 条记录）
+│   └── catalog/     OHPM 全量索引（5,311）与 npm Top 3000 交叉索引
+├── fixtures/        回归与协议样例（不用于衡量真实项目准确率）
+├── scripts/         规则提取、目录采集、文档/快照/发行校验脚本
+├── tests/           65 个测试文件（733 个用例）
+└── docs/            PRD、架构、测试方法论、实测报告与交付证据
+```
 
-- 依赖解析支持 [npm v2/v3](docs/NPM-LOCKFILES.md)、[pnpm v9](docs/PNPM-LOCKFILES.md)、[Yarn Classic v1](docs/YARN-LOCKFILES.md)、[Yarn Berry v8](docs/YARN-BERRY-LOCKFILES.md) 和 [OHPM v3](docs/OHPM-LOCKFILES.md) 锁文件。两种清单同时存在时，优先读取 `package.json`。[OHPM 工程说明](docs/OHPM-MANIFESTS.md)
-- [源码分析](docs/SOURCE-API-INVENTORY.md)与[静态规则](docs/LOCAL-API-RULES.md)说明了支持的语法和匹配方式。`.ets` 只支持部分语法分析，不执行 ArkTS 类型检查。
-- [替代库知识库](docs/KNOWLEDGE-SEMANTICS.md)目前只收录候选关系，使用前需核对版本、接口和运行环境。扩充流程见[样本采集与知识库扩充指南](docs/KNOWLEDGE-EXPANSION-GUIDE.md)与[实测索引报告](docs/CATALOG-REPORT-2026-12-19.md)。
-- [API 版本选型与迁移指导](docs/API-VERSION-GUIDE.md)说明了 HarmonyOS 6.0 / API 20 基线与最新 7.0 / API 26 目标的选型、SemVer 变更与核查清单。
-- [系统测试方法论与回归矩阵](docs/TESTING-METHODOLOGY.md)说明了黑白盒回归、负例边界及自定义规则/知识库校验流程。
-- [真实开源项目扫描实测报告](docs/REAL-WORLD-SCAN-REPORT-2026-12-19.md)记录了对多个真实开源仓库的离线扫描结果与局限性。
-- [报告格式](docs/REPORT-FORMATS.md) · [扫描安全](docs/SCANNER-SECURITY.md) · [架构](docs/ARCHITECTURE.md) · [路线图](ROADMAP.md)
+</details>
+
+---
+
+## 文档索引
+
+- **锁文件与工程支持**：[npm](docs/NPM-LOCKFILES.md) · [pnpm](docs/PNPM-LOCKFILES.md) · [Yarn Classic](docs/YARN-LOCKFILES.md) · [Yarn Berry](docs/YARN-BERRY-LOCKFILES.md) · [OHPM 锁文件](docs/OHPM-LOCKFILES.md) · [OHPM 清单](docs/OHPM-MANIFESTS.md)
+- **规则、知识与版本指导**：[源码清单](docs/SOURCE-API-INVENTORY.md) · [静态规则](docs/LOCAL-API-RULES.md) · [知识库语义](docs/KNOWLEDGE-SEMANTICS.md) · [API 版本选型与迁移指南](docs/API-VERSION-GUIDE.md) · [数据流水线](docs/DATA-PIPELINE.md)
+- **实测与工程质量**：[真实项目迁移评估](docs/REAL-PROJECTS-V3-EVAL-2026-12-22.md) · [真实开源项目扫描报告](docs/REAL-WORLD-SCAN-REPORT-2026-12-19.md) · [测试方法论](docs/TESTING-METHODOLOGY.md) · [工程交付说明](docs/ENGINEERING-DELIVERY.md) · [能力差异矩阵](docs/CAPABILITY-GAP-MATRIX.md)
+- **设计规范**：[架构](docs/ARCHITECTURE.md) · [报告格式](docs/REPORT-FORMATS.md) · [扫描安全](docs/SCANNER-SECURITY.md) · [路线图](ROADMAP.md)
+
+---
 
 ## 参与开发
 
-从源码构建需要 pnpm 10.34.9。以下命令同时运行仓库检查。
+从源码构建与运行全量校验需要 **pnpm 10.34.9**：
 
 ```sh
-git clone https://github.com/hu-qi/arkcompat.git
+git clone https://atomgit.com/huqi/arkcompat.git
 cd arkcompat
 corepack enable
 pnpm install --frozen-lockfile --ignore-scripts
@@ -128,10 +194,8 @@ pnpm build
 pnpm check
 ```
 
-在仓库根目录使用 `node apps/cli/dist/index.js` 运行 CLI。将上面的项目路径改为 `fixtures/developer/source-api`，规则路径改为 `data/rules/harmonyos-6.0-api20-rules.json`，即可复现示例。
-
-请通过 [Issues](https://github.com/hu-qi/arkcompat/issues) 反馈问题。报告误报或漏报时，请附上脱敏后的最小示例、运行时、系统版本、API Level 和预期结果。提交改动前请阅读[贡献指南](CONTRIBUTING.md)。
+提交改动前请阅读 [贡献指南](CONTRIBUTING.md) 与 [开发规范](AGENTS.md)。反馈误报、漏报或规则建议时，请在 [AtomGit Issues](https://atomgit.com/huqi/arkcompat/issues) 中附上脱敏后的最小复现代码、目标运行时、HarmonyOS 版本与 API Level。
 
 ## 许可证与商标
 
-原创贡献使用 [MIT](LICENSE)，第三方材料保留各自条款。ArkCompat 是独立社区项目。HarmonyOS、DevEco Studio、ArkTS、ArkUI 等商标归各自权利人所有，仅用于说明兼容目标。
+原创代码基于 [MIT License](LICENSE) 开源，第三方材料遵循各自许可协议。ArkCompat 为独立社区项目；HarmonyOS、DevEco Studio、ArkTS、ArkUI 等商标归各自权利人所有，仅用于标识兼容目标。

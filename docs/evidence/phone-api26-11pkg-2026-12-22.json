@@ -1,0 +1,144 @@
+{
+  "issue": 33,
+  "verifiedAt": "2026-12-22T12:40:00Z",
+  "device": {
+    "name": "nova 16",
+    "model": "EMA-AL10",
+    "system": "HarmonyOS 7.0.0.130(SP6C00E130R4P3)",
+    "apiLevel": 26,
+    "bundle": "org.arkcompat.zodprobe"
+  },
+  "build": {
+    "devecoCli": "1.3.10",
+    "signedHapSha256": "d715a0e7b292c1b80f367194403a4e0c88f26771304ffb8745ea6e42c909f24d",
+    "buildResult": "BUILD SUCCESSFUL in 2 s 718 ms"
+  },
+  "nodeReference": {
+    "version": "v22.23.4",
+    "sha256ArkcompatPrefix16": "0d00e5202182d7b1"
+  },
+  "npmVendorSources": {
+    "fast-deep-equal": {
+      "version": "3.1.3",
+      "url": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz",
+      "archiveSha256": "b019a0980f27638dc3f85836b0e478f188e00d7a6e5852c0819fa86f56e47b8f",
+      "fileSha256": "eb469e206280321a3878f2335ec98aa2104a155079d8ed83a23029098dccd215"
+    },
+    "is-buffer": {
+      "version": "2.0.5",
+      "url": "https://registry.npmjs.org/is-buffer/-/is-buffer-2.0.5.tgz",
+      "archiveSha256": "2cde04866539c2397671a21d79773d4b95e3a7ae6573ee106c1cd437950fc05e",
+      "fileSha256": "ac6e4f458a75a01d177462b89912166e53c6adeb55d7ddbc25991c11501722fb"
+    }
+  },
+  "deviceOutputs": {
+    "fde.obj": "true",
+    "fde.diff": "false",
+    "fde.nan": "true",
+    "fde.re": "true",
+    "ib.null": "false",
+    "ib.plain": "false",
+    "ib.arr": "false",
+    "ib.duck": "true",
+    "pako": "arkcompat-api26-probe",
+    "lodash": "1-2|3-4",
+    "dayjs": "2026-12-24T00:00:00.000Z",
+    "b64": "SGkh:72,105,33",
+    "bn": "0.3",
+    "long": "9007199254740994",
+    "dec": "0.3",
+    "sha256": "0d00e5202182d7b1",
+    "axios.isCancel.err": "false",
+    "axios.get.type": "function"
+  },
+  "verifiedPackages": [
+    {
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "source": "npm-js-interop",
+      "status": "pass",
+      "note": "Wrapped as ES module function to avoid hvigor duplicate index.js collision"
+    },
+    {
+      "name": "is-buffer",
+      "version": "2.0.5",
+      "source": "npm-js-interop",
+      "status": "pass",
+      "note": "Duck-typing & negative checks pass; Node Buffer runtime is absent in ArkTS"
+    },
+    {
+      "name": "pako",
+      "version": "2.1.0",
+      "source": "ohpm-whitelist",
+      "status": "pass",
+      "note": "Runtime deflate/inflate pass via JS interop; direct .ets import lacks ArkTS types (10605008)"
+    },
+    {
+      "name": "lodash",
+      "version": "4.17.21",
+      "source": "ohpm-whitelist",
+      "status": "pass",
+      "note": "Runtime _.chunk pass via JS interop; direct .ets import lacks ArkTS types (10605008)"
+    },
+    {
+      "name": "dayjs",
+      "version": "1.11.13",
+      "source": "ohpm-whitelist",
+      "status": "pass",
+      "note": "Direct .ets import compiled and matched Node ISO output"
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "source": "ohpm-whitelist",
+      "status": "pass",
+      "note": "Direct .ets import compiled and matched encode/decode round-trip"
+    },
+    {
+      "name": "bignumber.js",
+      "version": "9.3.0",
+      "source": "ohpm-whitelist",
+      "status": "pass",
+      "note": "Direct .ets import compiled; 0.1+0.2 === 0.3"
+    },
+    {
+      "name": "long",
+      "version": "5.3.2",
+      "source": "ohpm-whitelist",
+      "status": "pass",
+      "note": "Direct .ets import compiled; 64-bit integer add exact"
+    },
+    {
+      "name": "decimal.js",
+      "version": "10.5.0",
+      "source": "ohpm-whitelist",
+      "status": "pass",
+      "note": "Direct .ets import compiled; 0.1+0.2 === 0.3"
+    },
+    {
+      "name": "@ohos/crypto-js",
+      "version": "2.0.6",
+      "source": "ohpm",
+      "status": "pass",
+      "note": "Direct .ets import compiled; SHA256('arkcompat') matches Node"
+    },
+    {
+      "name": "@ohos/axios",
+      "version": "2.2.15",
+      "source": "ohpm",
+      "status": "pass",
+      "note": "Direct .ets import compiled; isCancel(Error)===false, typeof axios.get==='function'"
+    }
+  ],
+  "failedPackages": [
+    {
+      "name": "eventemitter3",
+      "version": "5.0.1",
+      "source": "ohpm-whitelist",
+      "status": "compile-fail",
+      "code": "10311011",
+      "diagnostic": "Failed to generate filesInfo. File .../eventemitter3/index.js with the same name in module eventemitter3."
+    }
+  ],
+  "parity": "18/18 outputs matched expected Node / deterministic results"
+}

@@ -1,0 +1,4169 @@
+{
+  "schemaVersion": "0.1.0",
+  "scannerVersion": "0.1.1",
+  "target": {
+    "os": "HarmonyOS",
+    "release": "7.0.0",
+    "runtime": "arkts",
+    "apiLevel": 26
+  },
+  "snapshots": {
+    "rules": {
+      "id": "harmonyos-6.0-to-26-rules-v3",
+      "sha256": "0e72726c61f2a2cbbb558095d0d71f66e5aad8b3855d71a053ee63fe999d4e73"
+    },
+    "knowledge": {
+      "id": "arkcompat-api20-api26-v3-2026-12-22",
+      "sha256": "485541065ba2081d32268885347bfe5f1d81ece2369e342fe42a5dce9bc78482",
+      "asOf": "2026-12-22T23:59:59Z"
+    }
+  },
+  "dependencies": [
+    {
+      "modulePath": ".",
+      "name": "is-retry-allowed",
+      "section": "dependencies",
+      "specifier": "^2.2.0",
+      "resolvedVersion": "2.2.0",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 32,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "@types/axios",
+      "section": "devDependencies",
+      "specifier": "^0.14.0",
+      "resolvedVersion": "0.14.0",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 38,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "@types/jasmine",
+      "section": "devDependencies",
+      "specifier": "^5.1.2",
+      "resolvedVersion": "5.1.2",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 40,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "@types/node",
+      "section": "devDependencies",
+      "specifier": "^20.9.1",
+      "resolvedVersion": "20.9.1",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 39,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "@typescript-eslint/eslint-plugin",
+      "section": "devDependencies",
+      "specifier": "^6.11.0",
+      "resolvedVersion": "6.11.0",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 41,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "@typescript-eslint/parser",
+      "section": "devDependencies",
+      "specifier": "^6.11.0",
+      "resolvedVersion": "6.11.0",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 42,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "axios",
+      "section": "devDependencies",
+      "specifier": "^1.6.2",
+      "resolvedVersion": "1.6.2",
+      "availability": "ohpm-release",
+      "classification": "recommended-substitute",
+      "replacement": {
+        "mappingId": "npm.axios.to.ohos-axios.api26",
+        "registry": "ohpm",
+        "name": "@ohos/axios",
+        "versionRange": "^2.2.15",
+        "relation": "partial",
+        "includedFeatures": [
+          "http-get-post-requests",
+          "interceptors",
+          "json-transform",
+          "abort-signal-cancellation"
+        ],
+        "excludedFeatures": [
+          "node-http-agent-sockets",
+          "browser-xhr-document-cookies",
+          "legacy-cancel-token-api"
+        ],
+        "reviewer": "huqi",
+        "reviewedAt": "2026-12-22T12:40:00Z",
+        "provenanceUrls": [
+          "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Faxios",
+          "https://registry.npmjs.org/axios/1.21.1",
+          "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-11pkg-2026-12-22.json"
+        ]
+      },
+      "excludedRecordReasons": [
+        {
+          "id": "npm.axios.to.ohos-axios.api20",
+          "reasons": [
+            "api-level-mismatch"
+          ]
+        }
+      ],
+      "location": {
+        "path": "package.json",
+        "line": 43,
+        "column": 5
+      },
+      "recommendedAction": "Evaluate reviewed ohpm substitute @ohos/axios (^2.2.15) for HarmonyOS 7.0.0 (arkts, API 26). Partial equivalence only; excluded features: node-http-agent-sockets, browser-xhr-document-cookies, legacy-cancel-token-api."
+    },
+    {
+      "modulePath": ".",
+      "name": "eslint",
+      "section": "devDependencies",
+      "specifier": "^8.53.0",
+      "resolvedVersion": "8.53.0",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 44,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "eslint-config-prettier",
+      "section": "devDependencies",
+      "specifier": "^9.0.0",
+      "resolvedVersion": "9.0.0",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 45,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "eslint-plugin-jasmine",
+      "section": "devDependencies",
+      "specifier": "^4.1.3",
+      "resolvedVersion": "4.1.3",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 46,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "eslint-plugin-prettier",
+      "section": "devDependencies",
+      "specifier": "^5.0.1",
+      "resolvedVersion": "5.0.1",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 47,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "husky",
+      "section": "devDependencies",
+      "specifier": "^8.0.3",
+      "resolvedVersion": "8.0.3",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 48,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "jasmine",
+      "section": "devDependencies",
+      "specifier": "^5.1.0",
+      "resolvedVersion": "5.1.0",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 49,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "lint-staged",
+      "section": "devDependencies",
+      "specifier": "^15.1.0",
+      "resolvedVersion": "15.1.0",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 50,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "nock",
+      "section": "devDependencies",
+      "specifier": "^13.3.8",
+      "resolvedVersion": "13.3.8",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 51,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "prettier",
+      "section": "devDependencies",
+      "specifier": "^3.1.0",
+      "resolvedVersion": "3.1.0",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 52,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "ts-node",
+      "section": "devDependencies",
+      "specifier": "^10.9.1",
+      "resolvedVersion": "10.9.1",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 53,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "typescript",
+      "section": "devDependencies",
+      "specifier": "^5.2.2",
+      "resolvedVersion": "5.2.2",
+      "availability": "unknown",
+      "classification": "unknown",
+      "replacement": null,
+      "excludedRecordReasons": [],
+      "location": {
+        "path": "package.json",
+        "line": 54,
+        "column": 5
+      },
+      "recommendedAction": "No verified record exists for this package; do not infer a missing port solely from OHPM name absence."
+    },
+    {
+      "modulePath": ".",
+      "name": "axios",
+      "section": "peerDependencies",
+      "specifier": "0.x || 1.x",
+      "resolvedVersion": "1.6.2",
+      "availability": "ohpm-release",
+      "classification": "recommended-substitute",
+      "replacement": {
+        "mappingId": "npm.axios.to.ohos-axios.api26",
+        "registry": "ohpm",
+        "name": "@ohos/axios",
+        "versionRange": "^2.2.15",
+        "relation": "partial",
+        "includedFeatures": [
+          "http-get-post-requests",
+          "interceptors",
+          "json-transform",
+          "abort-signal-cancellation"
+        ],
+        "excludedFeatures": [
+          "node-http-agent-sockets",
+          "browser-xhr-document-cookies",
+          "legacy-cancel-token-api"
+        ],
+        "reviewer": "huqi",
+        "reviewedAt": "2026-12-22T12:40:00Z",
+        "provenanceUrls": [
+          "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Faxios",
+          "https://registry.npmjs.org/axios/1.21.1",
+          "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-11pkg-2026-12-22.json"
+        ]
+      },
+      "excludedRecordReasons": [
+        {
+          "id": "npm.axios.to.ohos-axios.api20",
+          "reasons": [
+            "api-level-mismatch"
+          ]
+        }
+      ],
+      "location": {
+        "path": "package.json",
+        "line": 35,
+        "column": 5
+      },
+      "recommendedAction": "Evaluate reviewed ohpm substitute @ohos/axios (^2.2.15) for HarmonyOS 7.0.0 (arkts, API 26). Partial equivalence only; excluded features: node-http-agent-sockets, browser-xhr-document-cookies, legacy-cancel-token-api."
+    }
+  ],
+  "apiAssessments": [
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 15,
+        "column": 23
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 40,
+        "column": 5
+      },
+      "module": "nock",
+      "path": [
+        "default",
+        "cleanAll"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 41,
+        "column": 5
+      },
+      "module": "nock",
+      "path": [
+        "default",
+        "enableNetConnect"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 46,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 48,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 50,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 60,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 62,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 63,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 70,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 76,
+        "column": 24
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 78,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 79,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 81,
+        "column": 9
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 91,
+        "column": 24
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 96,
+        "column": 13
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 103,
+        "column": 13
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 110,
+        "column": 9
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 118,
+        "column": 24
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 120,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 122,
+        "column": 9
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 136,
+        "column": 24
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 138,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 139,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 141,
+        "column": 9
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 155,
+        "column": 24
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 157,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 158,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 159,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 161,
+        "column": 9
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 175,
+        "column": 24
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 177,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 178,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 179,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 183,
+        "column": 9
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 205,
+        "column": 24
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 207,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 208,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 209,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 211,
+        "column": 9
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 222,
+        "column": 24
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 224,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 225,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 230,
+        "column": 9
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 245,
+        "column": 27
+      },
+      "module": "http",
+      "path": [
+        "default",
+        "Agent"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "incompatible",
+      "ruleId": "arkts.node-builtin.bare-http",
+      "severity": "high",
+      "rationale": "Node.js http built-in is unavailable; declare ohos.permission.INTERNET for network access. (Node.js v22.23.4 built-in 'http')",
+      "recommendedAction": "Replace HTTP client/server calls with @kit.NetworkKit (@ohos.net.http) or @kit.RemoteCommunicationKit.",
+      "source": {
+        "url": "https://nodejs.org/api/http.html",
+        "revision": "nodejs-22.23.4-builtins",
+        "title": "Node.js built-in module http"
+      }
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 253,
+        "column": 24
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 255,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 256,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 258,
+        "column": 9
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 266,
+        "column": 27
+      },
+      "module": "http",
+      "path": [
+        "default",
+        "Agent"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "incompatible",
+      "ruleId": "arkts.node-builtin.bare-http",
+      "severity": "high",
+      "rationale": "Node.js http built-in is unavailable; declare ohos.permission.INTERNET for network access. (Node.js v22.23.4 built-in 'http')",
+      "recommendedAction": "Replace HTTP client/server calls with @kit.NetworkKit (@ohos.net.http) or @kit.RemoteCommunicationKit.",
+      "source": {
+        "url": "https://nodejs.org/api/http.html",
+        "revision": "nodejs-22.23.4-builtins",
+        "title": "Node.js built-in module http"
+      }
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 273,
+        "column": 24
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 275,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 276,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 278,
+        "column": 9
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 287,
+        "column": 26
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 289,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 290,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 292,
+        "column": 11
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 306,
+        "column": 26
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 308,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 309,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 311,
+        "column": 11
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 333,
+        "column": 26
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 335,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 336,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 338,
+        "column": 11
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 360,
+        "column": 26
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 362,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 363,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 365,
+        "column": 11
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 388,
+        "column": 26
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 390,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 391,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 392,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 394,
+        "column": 11
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 419,
+        "column": 24
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 421,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 422,
+        "column": 17
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 424,
+        "column": 9
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 439,
+        "column": 26
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 441,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 442,
+        "column": 19
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 444,
+        "column": 11
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 464,
+        "column": 20
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 466,
+        "column": 13
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 467,
+        "column": 13
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 468,
+        "column": 13
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 470,
+        "column": 5
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 486,
+        "column": 5
+      },
+      "module": "nock",
+      "path": [
+        "default",
+        "cleanAll"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 491,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 493,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 495,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 500,
+        "column": 16
+      },
+      "module": "axios",
+      "path": [
+        "isAxiosError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 507,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 509,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 510,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 511,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 512,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 515,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 538,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 540,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 541,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 542,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 544,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 565,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 567,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 568,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 569,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 571,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 596,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 598,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 599,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 600,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 601,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 604,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 621,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 623,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 624,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 625,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 626,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 629,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 632,
+        "column": 21
+      },
+      "module": "../src/index",
+      "path": [
+        "linearDelay"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 644,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 646,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 647,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 648,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 649,
+        "column": 15
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 652,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 655,
+        "column": 21
+      },
+      "module": "../src/index",
+      "path": [
+        "linearDelay"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 669,
+        "column": 5
+      },
+      "module": "nock",
+      "path": [
+        "default",
+        "cleanAll"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 670,
+        "column": 5
+      },
+      "module": "nock",
+      "path": [
+        "default",
+        "enableNetConnect"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 675,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 676,
+        "column": 37
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 686,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 695,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 696,
+        "column": 37
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 706,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 723,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 724,
+        "column": 37
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 740,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 749,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 750,
+        "column": 37
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 766,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 783,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 784,
+        "column": 37
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 799,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 819,
+        "column": 5
+      },
+      "module": "nock",
+      "path": [
+        "default",
+        "cleanAll"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 820,
+        "column": 5
+      },
+      "module": "nock",
+      "path": [
+        "default",
+        "enableNetConnect"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 825,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 826,
+        "column": 37
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 835,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 850,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 851,
+        "column": 37
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 855,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 874,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 875,
+        "column": 37
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 888,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 903,
+        "column": 22
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 904,
+        "column": 37
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 912,
+        "column": 7
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 932,
+        "column": 36
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 935,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isNetworkError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 939,
+        "column": 26
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 942,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isNetworkError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 946,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 949,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isNetworkError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 953,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isNetworkError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 960,
+        "column": 29
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 964,
+        "column": 14
+      },
+      "module": "../src/index",
+      "path": [
+        "isSafeRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 968,
+        "column": 29
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 971,
+        "column": 14
+      },
+      "module": "../src/index",
+      "path": [
+        "isSafeRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 977,
+        "column": 29
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 981,
+        "column": 14
+      },
+      "module": "../src/index",
+      "path": [
+        "isSafeRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 985,
+        "column": 29
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 988,
+        "column": 14
+      },
+      "module": "../src/index",
+      "path": [
+        "isSafeRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 993,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 996,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isSafeRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1000,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1004,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isSafeRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1008,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1012,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isSafeRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1019,
+        "column": 29
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1023,
+        "column": 14
+      },
+      "module": "../src/index",
+      "path": [
+        "isIdempotentRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1027,
+        "column": 29
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1030,
+        "column": 14
+      },
+      "module": "../src/index",
+      "path": [
+        "isIdempotentRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1036,
+        "column": 29
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1040,
+        "column": 14
+      },
+      "module": "../src/index",
+      "path": [
+        "isIdempotentRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1044,
+        "column": 29
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1048,
+        "column": 14
+      },
+      "module": "../src/index",
+      "path": [
+        "isIdempotentRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1054,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1057,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isIdempotentRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1062,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1066,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isIdempotentRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1071,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1075,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isIdempotentRequestError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1084,
+        "column": 20
+      },
+      "module": "../src/index",
+      "path": [
+        "exponentialDelay"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1096,
+        "column": 20
+      },
+      "module": "../src/index",
+      "path": [
+        "exponentialDelay"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1107,
+        "column": 29
+      },
+      "module": "../src/index",
+      "path": [
+        "linearDelay"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1120,
+        "column": 29
+      },
+      "module": "../src/index",
+      "path": [
+        "linearDelay"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1134,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1138,
+        "column": 18
+      },
+      "module": "../src/index",
+      "path": [
+        "retryAfter"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1144,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1148,
+        "column": 18
+      },
+      "module": "../src/index",
+      "path": [
+        "retryAfter"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1154,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1160,
+        "column": 18
+      },
+      "module": "../src/index",
+      "path": [
+        "retryAfter"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1166,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1172,
+        "column": 18
+      },
+      "module": "../src/index",
+      "path": [
+        "retryAfter"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1178,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1182,
+        "column": 18
+      },
+      "module": "../src/index",
+      "path": [
+        "retryAfter"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1190,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1193,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isRetryableError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1197,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1200,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isRetryableError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1204,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1208,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isRetryableError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1212,
+        "column": 27
+      },
+      "module": "axios",
+      "path": [
+        "AxiosError"
+      ],
+      "kind": "construct",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1216,
+        "column": 12
+      },
+      "module": "../src/index",
+      "path": [
+        "isRetryableError"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1222,
+        "column": 20
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1227,
+        "column": 61
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1247,
+        "column": 20
+      },
+      "module": "axios",
+      "path": [
+        "default",
+        "create"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1249,
+        "column": 13
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1250,
+        "column": 13
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1251,
+        "column": 13
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1252,
+        "column": 13
+      },
+      "module": "nock",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "spec/index.spec.ts",
+        "line": 1264,
+        "column": 5
+      },
+      "module": "../src/index",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    },
+    {
+      "location": {
+        "path": "src/index.ts",
+        "line": 108,
+        "column": 10
+      },
+      "module": "is-retry-allowed",
+      "path": [
+        "default"
+      ],
+      "kind": "call",
+      "optional": false,
+      "status": "unknown",
+      "reason": "no-exact-rule",
+      "recommendedAction": "No rule matched this API call in the selected snapshot; verify against target HarmonyOS SDK documentation."
+    }
+  ],
+  "summary": {
+    "dependencies": {
+      "total": 19,
+      "ohpmRelease": 2,
+      "gitcodePort": 0,
+      "pureJs": 0,
+      "missingPort": 0,
+      "unknown": 17,
+      "recommendedSubstitutes": 2
+    },
+    "apis": {
+      "total": 226,
+      "incompatible": 2,
+      "conditional": 0,
+      "potentialRisk": 0,
+      "unknown": 224
+    }
+  },
+  "limitations": [
+    {
+      "code": "compatibility-not-evaluated"
+    },
+    {
+      "code": "commonjs-exports-not-analyzed"
+    },
+    {
+      "code": "unlisted-global-apis-not-analyzed"
+    },
+    {
+      "code": "module-mutations-and-returned-values-not-analyzed"
+    },
+    {
+      "code": "gitignore-not-applied"
+    },
+    {
+      "code": "excluded-directories-not-analyzed"
+    },
+    {
+      "code": "dependency-ranges-partially-validated"
+    },
+    {
+      "code": "lockfile-install-state-not-verified"
+    },
+    {
+      "code": "dependency-edge-missing",
+      "path": "node_modules/eslint-plugin-prettier"
+    },
+    {
+      "code": "dependency-edge-missing",
+      "path": "node_modules/ts-node"
+    },
+    {
+      "code": "dependency-edge-missing",
+      "path": "node_modules/ts-node"
+    }
+  ],
+  "ohpmGapLookup": {
+    "totalUnknownRuntimeDeps": 1,
+    "totalUnknownToolingDeps": 16,
+    "candidateHits": [],
+    "runtimeGapLeads": [
+      "is-retry-allowed"
+    ],
+    "toolingGapLeads": [
+      "@types/axios",
+      "@types/jasmine",
+      "@types/node",
+      "@typescript-eslint/eslint-plugin",
+      "@typescript-eslint/parser",
+      "eslint",
+      "eslint-config-prettier",
+      "eslint-plugin-jasmine",
+      "eslint-plugin-prettier",
+      "husky",
+      "jasmine",
+      "lint-staged",
+      "nock",
+      "prettier",
+      "ts-node",
+      "typescript"
+    ]
+  }
+}

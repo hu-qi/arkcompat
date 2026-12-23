@@ -1,0 +1,55 @@
+---
+name: arkcompat-migration
+description: Analyze JavaScript, TypeScript, Node, or Web projects for HarmonyOS (ArkTS / ArkWeb) compatibility using ArkCompat MCP tools or CLI, recommend verified OHPM replacements, and guide closed-loop code migration and verification. Use whenever migrating npm packages, Node APIs, or DOM globals to HarmonyOS, or when checking API 12-26 compatibility.
+---
+
+# ArkCompat HarmonyOS Migration Skill
+
+Use **ArkCompat** as your deterministic compatibility engine when helping developers migrate JavaScript, TypeScript, Node.js, or Web codebases to HarmonyOS (**ArkTS** or **ArkWeb**).
+
+## Available Entry Points
+
+### Option A: MCP Server (`arkcompat-mcp`)
+If the `arkcompat` MCP server is connected, prefer its structured tools:
+1. `compat.assess` — Full assessment (dependency graph + static API rules + replacement knowledge + OHPM registry gap lookup).
+2. `compat.summarize` — Compact executive summary of the most recent assessment or scan.
+3. `compat.catalog` — Query any npm or OHPM package name (or workspace project) against the 5,311-package OHPM registry and Top-3,000 npm cross-reference index.
+4. `compat.query_knowledge` — Query exact semver + target profile replacement records.
+5. `compat.scan` / `compat.explain` — Raw inventory and single-finding evidence trace.
+
+### Option B: CLI (`@arkcompat/cli`)
+If MCP is not configured, run the CLI directly via `npx` or global `arkcompat`:
+```sh
+npx @arkcompat/cli assess <project> --runtime arkts --release 6.0.0 --api-level 20 --format markdown
+```
+For HarmonyOS 7.0 / API 26 evaluation with cumulative API-level matching:
+```sh
+npx @arkcompat/cli assess <project> --runtime arkts --release 7.0.0 --api-level 26 --cumulative-api-level --format markdown
+```
+
+## Closed-Loop Migration Workflow
+
+Follow this 4-step loop until all incompatible APIs and unmigrated dependencies are resolved:
+
+1. **Baseline Assessment**
+   - Run `compat.assess` (or `arkcompat assess`) on the target project.
+   - Always check `summary.apis.incompatible`, `summary.dependencies`, and `recommendedAction` / `ohpmGapLookup`.
+   - Use `exclude` (e.g., `["dist", "test", "coverage"]`) on large monorepos to focus on production source.
+
+2. **Dependency Replacement Selection**
+   - **`recommended-substitute` (`reviewed`)**: Adopt the recommended OHPM package (e.g., `axios` → `@ohos/axios`) and check `features.excluded` notes (e.g., replace legacy `CancelToken` with `AbortController`).
+   - **`candidate` hints & `compat.catalog`**: When `recommendedAction` surfaces a candidate OHPM target (e.g., `@ohos/ohos_iabtcf`) or `compat.catalog` finds an OHPM match, verify its API surface and `.ets`/ArkTS compatibility before adopting.
+   - **Pure JS / Small Utilities**: For small pure-JS helpers with no Node/DOM calls (e.g., `is-buffer`, `fast-deep-equal`), prefer pure-JS ArkTS-compatible implementations or verified OHPM ports.
+
+3. **API & Source Refactoring**
+   - Replace `node:*` built-ins (`node:fs`, `node:crypto`, `node:http`, `node:buffer`, `node:path`, etc.) with HarmonyOS `@kit.*` / `@ohos.*` APIs (e.g., `@kit.CoreFileKit`, `@kit.CryptoArchitectureKit`, `@kit.NetworkKit`, `@kit.ArkTS` `util`/`buffer`).
+   - Replace browser DOM globals (`window`, `document`, `localStorage`, `XMLHttpRequest`, etc.) in `arkts` targets with ArkUI / `@kit.ArkData` / `@ohos.net.http` equivalents (or keep in `arkweb` when targeting WebView).
+   - Respect `apiLevel` gates (`@since` / `@deprecated` across API 12–26).
+
+4. **Build & Re-Assess Verification**
+   - If DevEco Studio / `devecocli` is available, build the HarmonyOS module (`devecocli build` / `hvigorw assembleHap`) to verify compilation.
+   - Re-run `compat.assess` on the migrated directory and confirm `summary.apis.incompatible === 0` before concluding.
+
+## Safety & Accuracy Rules
+- Never invent HarmonyOS API support or OHPM package versions; cite tool output, SDK `.d.ts` declarations, or build results.
+- Never execute untrusted target `package.json` lifecycle scripts during analysis; ArkCompat reads files statically and offline.

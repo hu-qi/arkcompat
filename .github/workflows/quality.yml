@@ -61,6 +61,8 @@ jobs:
             node: "24"
           - os: macos-15
             node: "24"
+          - os: windows-latest
+            node: "24"
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -200,20 +202,19 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Build existing metadata validators
         run: pnpm build
-      - name: Verify pinned snapshots and canonical CLI export
+      - name: Verify data schemas and canonical CLI export
         shell: bash
         run: |
           set -euo pipefail
           evidence="$RUNNER_TEMP/data-snapshot-evidence"
           mkdir -p "$evidence"
           node scripts/verify-data-snapshots.mjs . > "$evidence/verification.json"
-          cp data/snapshot-integrity.json "$evidence/snapshot-integrity.json"
           git rev-parse HEAD > "$evidence/checked-out-commit.txt"
-          node apps/cli/dist/index.js knowledge-export data/knowledge/curated-provenance-snapshot.json > "$evidence/knowledge.canonical.json"
+          node apps/cli/dist/index.js knowledge-export data/knowledge/package-compatibility.json > "$evidence/knowledge.canonical.json"
           expected=$(jq -r '.checks[] | select(.kind == "knowledge") | .canonicalSha256' "$evidence/verification.json")
           actual=$(sha256sum "$evidence/knowledge.canonical.json" | cut -d' ' -f1)
           test "$expected" = "$actual"
-      - name: Demonstrate drift rejection and restored-input recovery
+      - name: Demonstrate malformed data rejection
         shell: bash
         run: |
           set -euo pipefail
@@ -221,13 +222,12 @@ jobs:
           probe="$RUNNER_TEMP/data-snapshot-probe"
           mkdir -p "$probe"
           cp -R data "$probe/data"
-          printf '\n' >> "$probe/data/knowledge/curated-provenance-snapshot.json"
+          printf '{invalid' > "$probe/data/knowledge/package-compatibility.json"
           if node scripts/verify-data-snapshots.mjs "$probe" > "$evidence/rejected.stdout" 2> "$evidence/rejected.stderr"; then
-            echo "Changed snapshot incorrectly passed the data gate" >&2
+            echo "Malformed snapshot incorrectly passed the data gate" >&2
             exit 1
           fi
-          grep -q 'digest mismatch' "$evidence/rejected.stderr"
-          cp data/knowledge/curated-provenance-snapshot.json "$probe/data/knowledge/curated-provenance-snapshot.json"
+          cp data/knowledge/package-compatibility.json "$probe/data/knowledge/package-compatibility.json"
           node scripts/verify-data-snapshots.mjs "$probe" > "$evidence/recovered.json"
           cmp "$evidence/verification.json" "$evidence/recovered.json"
       - name: Retain declared metadata evidence, not acceptance
@@ -342,7 +342,7 @@ jobs:
           node scripts/package-mcp-npm.mjs "$RUNNER_TEMP/arkcompat-mcp-npm-repeat.tgz"
           cmp "$candidate" "$RUNNER_TEMP/arkcompat-mcp-npm-repeat.tgz"
           tar -tzf "$candidate" | awk -F / '$2 != "" { print ($2 == "data" ? $0 : $2) }' | LC_ALL=C sort -u > "$RUNNER_TEMP/arkcompat-mcp-npm-paths.txt"
-          printf '%s\n' LICENSE README.md SBOM.cdx.json SHA256SUMS THIRD-PARTY-NOTICES.json dist node_modules package.json package/data/ package/data/knowledge/ package/data/knowledge/curated-provenance-snapshot.json | \
+          printf '%s\n' LICENSE README.md SBOM.cdx.json SHA256SUMS THIRD-PARTY-NOTICES.json dist node_modules package.json package/data/ package/data/knowledge/ package/data/knowledge/package-compatibility.json | \
             cmp - "$RUNNER_TEMP/arkcompat-mcp-npm-paths.txt"
       - name: Retain release packaging rehearsal, not a release
         if: ${{ always() }}

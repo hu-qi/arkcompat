@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
   "datasetId": "developer-v1-port",
-  "scannerVersion": "0.1.1",
+  "scannerVersion": "0.2.1",
   "rulesSnapshot": "none",
   "knowledgeSnapshot": "arkcompat-curated-public-candidates-2026-12-13",
   "binding": {

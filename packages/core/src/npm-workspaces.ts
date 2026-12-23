@@ -47,6 +47,7 @@ function projectGraph(graph: DependencyGraph, start: string) {
     if (expanded.has(from)) continue;
     expanded.add(from);
     for (const edge of edgesByFrom.get(from) ?? []) {
+      if (from !== start && edge.section === "devDependencies") continue;
       edges.push({ ...edge, from: from === start ? "" : edge.from });
       if (edge.to) {
         reachable.add(edge.to);

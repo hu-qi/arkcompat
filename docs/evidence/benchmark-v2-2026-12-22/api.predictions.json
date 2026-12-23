@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "0.1.0",
+  "datasetId": "developer-v1-api",
+  "scannerVersion": "0.1.1",
+  "rulesSnapshot": "harmonyos-6.0-api20-public-static-v1",
+  "knowledgeSnapshot": "none",
+  "binding": {
+    "scope": "incompatible-api",
+    "casesSha256": "20c078f675bf3cb79b2a6b30dee3fe102a8ebe7734bb1a76450be5dd0fb89ab2",
+    "scanReportSha256": "45c4608569d8c6722795cfbee095fae533c9cfcf8ea5382b8fde9711f8e54356",
+    "rulesSha256": "c7a3629690decb8d54b09cde5d12e3fc346b7b401bcae53e3a26605eb684c537"
+  },
+  "predictions": [
+    {
+      "id": "site-6",
+      "actual": "positive"
+    },
+    {
+      "id": "site-7",
+      "actual": "positive"
+    },
+    {
+      "id": "site-8",
+      "actual": "positive"
+    },
+    {
+      "id": "site-9",
+      "actual": "positive"
+    },
+    {
+      "id": "site-10",
+      "actual": "positive"
+    },
+    {
+      "id": "site-11",
+      "actual": "positive"
+    },
+    {
+      "id": "site-12",
+      "actual": "positive"
+    },
+    {
+      "id": "site-13",
+      "actual": "positive"
+    },
+    {
+      "id": "site-14",
+      "actual": "positive"
+    },
+    {
+      "id": "site-15",
+      "actual": "positive"
+    },
+    {
+      "id": "site-16",
+      "actual": "positive"
+    },
+    {
+      "id": "site-18",
+      "actual": "positive"
+    },
+    {
+      "id": "site-20",
+      "actual": "negative"
+    },
+    {
+      "id": "site-21",
+      "actual": "negative"
+    },
+    {
+      "id": "site-22",
+      "actual": "negative"
+    }
+  ]
+}

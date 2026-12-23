@@ -1,5 +1,7 @@
 #!/usr/bin/env node
+import { existsSync } from "node:fs";
 import { stat } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import {
   apiRuleSnapshotByteLimit,
   assessReport,
@@ -13,12 +15,14 @@ import {
   formatOhpmRegistryLookup,
   formatReport,
   formatReportSummary,
+  formatUnknownOhpmGapMarkdown,
   isValidOhpmQuery,
   isValidPackageName,
   lookupCatalogPackage,
   lookupCatalogScan,
   lookupOhpmRegistryPackage,
   lookupOhpmRegistryScan,
+  matchUnknownDependenciesInOhpmRegistry,
   ohpmRegistryInputByteLimit,
   parseCatalogIndex,
   parseOhpmRegistryIndex,
@@ -31,6 +35,7 @@ import type {
   OhpmRegistryLookupResult,
   AssessmentReportFormat,
   ReportFormat,
+  ReportLanguage,
   SummaryOutputFormat,
 } from "@arkcompat/core";
 import { ARKCOMPAT_VERSION } from "@arkcompat/contracts";
@@ -60,10 +65,28 @@ function renderCatalogOutput(
   return formatOhpmRegistryLookup(regRes!, format);
 }
 
+function resolveBundledDataPath(relPath: string): string | undefined {
+  for (const prefix of ["../data/", "../../data/", "../../../data/"]) {
+    const candidate = fileURLToPath(
+      new URL(`${prefix}${relPath}`, import.meta.url),
+    );
+    if (existsSync(candidate)) return candidate;
+  }
+  return undefined;
+}
+
+function parseLang(raw?: string): ReportLanguage {
+  if (!raw) return "en";
+  const norm = raw.trim().toLowerCase();
+  if (norm === "zh" || norm === "zh-cn") return "zh-CN";
+  if (norm === "en" || norm === "en-us") return "en";
+  throw new Error(fullUsage);
+}
+
 const usage =
-  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--format <json|markdown|sarif|summary>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>]\n       arkcompat catalog <project-or-package> [--catalog <index.json>] [--ohpm-registry <ohpm-registry-index.json>] [--transitive] [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
+  "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--assess] [--format <json|markdown|sarif|summary>] [--lang <en|zh-CN>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>] [--lang <en|zh-CN>]\n       arkcompat catalog <project-or-package> [--catalog <index.json>] [--ohpm-registry <ohpm-registry-index.json>] [--transitive] [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
 const assessUsage =
-  "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc>] [--format <json|markdown|summary>]\n       arkcompat --version";
+  "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc> [--cumulative-api-level]] [--ohpm-registry <ohpm-registry-index.json>] [--format <json|markdown|summary>] [--lang <en|zh-CN>]\n       arkcompat --version";
 const fullUsage = `${usage}\n${assessUsage}`;
 async function main(args: string[]) {
   if (args.length === 1 && (args[0] === "--help" || args[0] === "-h")) {
@@ -108,16 +131,22 @@ async function main(args: string[]) {
     const [, path, ...rest] = args;
     if (!path || path.startsWith("--")) throw new Error(fullUsage);
     let format: SummaryOutputFormat = "markdown";
-    if (rest.length === 2 && rest[0] === "--format") {
-      if (rest[1] !== "markdown" && rest[1] !== "json") {
+    let lang: ReportLanguage = "en";
+    for (let i = 0; i < rest.length; i += 2) {
+      const flag = rest[i];
+      const val = rest[i + 1];
+      if (!val) throw new Error(fullUsage);
+      if (flag === "--format") {
+        if (val !== "markdown" && val !== "json") throw new Error(fullUsage);
+        format = val;
+      } else if (flag === "--lang") {
+        lang = parseLang(val);
+      } else {
         throw new Error(fullUsage);
       }
-      format = rest[1];
-    } else if (rest.length !== 0) {
-      throw new Error(fullUsage);
     }
     const text = await readLocalUtf8(path, reportInputByteLimit, "report JSON");
-    console.log(formatReportSummary(summarizeReportJson(text), format));
+    console.log(formatReportSummary(summarizeReportJson(text), format, lang));
     return;
   }
   if (args[0] === "catalog") {
@@ -246,6 +275,8 @@ async function main(args: string[]) {
     throw new Error(fullUsage);
   const options = new Map<string, string>();
   const excludePatterns: string[] = [];
+  let cumulativeApiLevel = false;
+  let scanAssess = false;
   const allowedFlags =
     command === "api-rules"
       ? ["--runtime", "--release", "--api-level", "--rules", "--exclude"]
@@ -259,7 +290,9 @@ async function main(args: string[]) {
               "--rules",
               "--knowledge",
               "--as-of",
+              "--ohpm-registry",
               "--format",
+              "--lang",
               "--exclude",
             ]
           : [
@@ -268,11 +301,22 @@ async function main(args: string[]) {
               "--api-level",
               "--timeout-ms",
               "--format",
+              "--lang",
               "--exclude",
             ];
-  for (let i = 0; i < flags.length; i += 2) {
+  for (let i = 0; i < flags.length; i++) {
     const flag = flags[i]!;
-    const value = flags[i + 1];
+    if (command === "assess" && flag === "--cumulative-api-level") {
+      if (cumulativeApiLevel) throw new Error(fullUsage);
+      cumulativeApiLevel = true;
+      continue;
+    }
+    if (command === "scan" && flag === "--assess") {
+      if (scanAssess) throw new Error(fullUsage);
+      scanAssess = true;
+      continue;
+    }
+    const value = flags[++i];
     if (
       !allowedFlags.includes(flag) ||
       value === undefined ||
@@ -325,13 +369,32 @@ async function main(args: string[]) {
     ...(timeoutMs === undefined ? {} : { timeoutMs }),
     ...(excludePatterns.length ? { exclude: excludePatterns } : {}),
   };
-  if (command === "assess") {
-    const rulesPath = options.get("--rules");
-    const knowledgePath = options.get("--knowledge");
-    const asOf = options.get("--as-of");
-    if ((knowledgePath && !asOf) || (!knowledgePath && asOf)) {
+  if (command === "assess" || (command === "scan" && scanAssess)) {
+    const rulesPath =
+      options.get("--rules") ??
+      resolveBundledDataPath("rules/harmonyos-api-rules.json");
+    const explicitKnowledgePath = options.get("--knowledge");
+    const explicitAsOf = options.get("--as-of");
+    if (
+      (explicitKnowledgePath && !explicitAsOf) ||
+      (!explicitKnowledgePath && explicitAsOf)
+    ) {
       throw new Error(fullUsage);
     }
+    if (cumulativeApiLevel && !explicitKnowledgePath) {
+      throw new Error(fullUsage);
+    }
+    const knowledgePath =
+      explicitKnowledgePath ??
+      resolveBundledDataPath("knowledge/package-compatibility.json");
+    const format = options.get("--format") ?? "json";
+    const lang = parseLang(options.get("--lang"));
+    if (format === "sarif") throw new Error(fullUsage);
+    const ohpmRegistryPath =
+      options.get("--ohpm-registry") ??
+      (format === "markdown"
+        ? resolveBundledDataPath("catalog/ohpm-registry-index.json")
+        : undefined);
     const rulesText = rulesPath
       ? await readLocalUtf8(
           rulesPath,
@@ -339,10 +402,36 @@ async function main(args: string[]) {
           "API rule snapshot",
         )
       : undefined;
+    const ohpmRegistry = ohpmRegistryPath
+      ? parseOhpmRegistryIndex(
+          await readLocalUtf8(
+            ohpmRegistryPath,
+            ohpmRegistryInputByteLimit,
+            "OHPM registry index",
+          ),
+        )
+      : undefined;
+    let asOf = explicitAsOf;
     let knowledge;
-    if (knowledgePath && asOf) {
+    if (knowledgePath) {
+      if (!asOf) {
+        const { knowledgeSnapshotByteLimit } =
+          await import("@arkcompat/knowledge");
+        const rawKb = await readLocalUtf8(
+          knowledgePath,
+          knowledgeSnapshotByteLimit,
+          "knowledge snapshot",
+        );
+        const parsedKb = JSON.parse(rawKb) as { generatedAt?: unknown };
+        asOf =
+          typeof parsedKb.generatedAt === "string"
+            ? parsedKb.generatedAt
+            : new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+      }
       const { loadKnowledgeStore } = await import("@arkcompat/knowledge");
-      knowledge = await loadKnowledgeStore(knowledgePath, asOf);
+      knowledge = await loadKnowledgeStore(knowledgePath, asOf, {
+        cumulativeApiLevel,
+      });
     }
     const scan = await scanProject(project, target, scanOptions);
     const report = assessReport(scan, {
@@ -350,11 +439,37 @@ async function main(args: string[]) {
       ...(knowledge === undefined ? {} : { knowledge }),
       ...(asOf === undefined ? {} : { asOf }),
     });
-    const format = options.get("--format") ?? "json";
+    if (ohpmRegistry && format !== "summary") {
+      const gap = matchUnknownDependenciesInOhpmRegistry(
+        ohpmRegistry,
+        report.dependencies,
+      );
+      if (format === "markdown") {
+        console.log(
+          `${formatAssessmentReport(report, "markdown", lang)}\n\n${formatUnknownOhpmGapMarkdown(gap)}`,
+        );
+      } else {
+        console.log(
+          JSON.stringify(
+            {
+              ...report,
+              ohpmGapLookup: gap,
+            },
+            null,
+            2,
+          ),
+        );
+      }
+      return;
+    }
     console.log(
       format === "summary"
-        ? formatReportSummary(buildAssessmentSummary(report), "markdown")
-        : formatAssessmentReport(report, format as AssessmentReportFormat),
+        ? formatReportSummary(buildAssessmentSummary(report), "markdown", lang)
+        : formatAssessmentReport(
+            report,
+            format as AssessmentReportFormat,
+            lang,
+          ),
     );
     return;
   }
@@ -389,11 +504,12 @@ async function main(args: string[]) {
     return;
   }
   const format = options.get("--format") ?? "json";
+  const lang = parseLang(options.get("--lang"));
   const report = await scanProject(project, target, scanOptions);
   console.log(
     format === "summary"
-      ? formatReportSummary(buildScanSummary(report), "markdown")
-      : formatReport(report, format as ReportFormat),
+      ? formatReportSummary(buildScanSummary(report), "markdown", lang)
+      : formatReport(report, format as ReportFormat, lang),
   );
 }
 try {

@@ -12,7 +12,7 @@ import {
   packageName,
   effectiveDependencies,
 } from "./declarations.js";
-import { registryRangeStatus } from "./registry-range.js";
+import { npmAliasTarget, registryRangeStatus } from "./registry-range.js";
 
 export interface NpmWorkspaceLockRecord {
   path: string;
@@ -68,6 +68,30 @@ function lookup(
     if (!current) return undefined;
     current = parentLocation(current);
   }
+}
+
+function isNonRegistryResolved(resolved: unknown): boolean {
+  if (typeof resolved !== "string" || !resolved) return false;
+  if (
+    /^(git\+|git:|git@|ssh:|github:|gitlab:|bitbucket:|file:|link:|ftp:)/i.test(
+      resolved,
+    )
+  ) {
+    return true;
+  }
+  if (/^https?:\/\//i.test(resolved)) {
+    try {
+      const host = new URL(resolved).hostname.toLowerCase();
+      return (
+        host !== "registry.npmjs.org" &&
+        host !== "registry.npmmirror.com" &&
+        host !== "registry.yarnpkg.com"
+      );
+    } catch {
+      return true;
+    }
+  }
+  return false;
 }
 
 /** Pure metadata adapter: never follows a link or reads node_modules. */
@@ -237,15 +261,40 @@ export function npmGraph(
         dependency.section === "peerDependencies",
         nodes,
       );
+      const nonRegistryProtocol =
+        /^(workspace:|file:|link:|patch:|portal:|exec:|virtual:|git\+|git:|git@|github:|gitlab:|bitbucket:|https?:|ssh:|ftp:|\.\.?([\\/]|$)|~([\\/]|$)|\/|[A-Za-z]:\\)/.test(
+          dependency.specifier,
+        ) || /:\/\//.test(dependency.specifier);
+      const nonRegistryResolved =
+        node !== undefined &&
+        !node.link &&
+        isNonRegistryResolved(metadata.get(node.id)?.resolved);
       const unsupported =
-        /^(workspace:|file:|link:)/.test(dependency.specifier) ||
+        nonRegistryProtocol ||
+        nonRegistryResolved ||
         node?.link ||
         (node && node.version === null);
+      const expectedName = dependency.specifier.startsWith("npm:")
+        ? npmAliasTarget(dependency.specifier)
+        : dependency.name;
+      const identityMismatch =
+        node &&
+        !unsupported &&
+        expectedName !== null &&
+        node.name !== expectedName;
+      const malformedAlias =
+        node &&
+        !unsupported &&
+        dependency.specifier.startsWith("npm:") &&
+        expectedName === null;
       const mismatch =
         node &&
         node.version !== null &&
         !unsupported &&
-        registryRangeStatus(dependency.specifier, node.version) === "mismatch";
+        (identityMismatch ||
+          malformedAlias ||
+          registryRangeStatus(dependency.specifier, node.version) ===
+            "mismatch");
       const edge: DependencyEdge = {
         from,
         name: dependency.name,

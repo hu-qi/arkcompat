@@ -1,0 +1,5220 @@
+{
+  "schemaVersion": "0.1.0",
+  "source": {
+    "kind": "typescript-lib-dom",
+    "typescriptVersion": "5.9.3",
+    "file": "typescript/lib/lib.dom.d.ts",
+    "url": "https://www.typescriptlang.org/tsconfig/#lib"
+  },
+  "counts": {
+    "total": 865,
+    "vars": 824,
+    "functions": 41,
+    "trackedInRules": 32,
+    "byCategory": {
+      "bom-window": 31,
+      "concurrency": 8,
+      "crypto": 4,
+      "device-capability": 37,
+      "dom": 209,
+      "encoding-file": 24,
+      "media-graphics": 79,
+      "network": 12,
+      "performance": 14,
+      "storage": 23,
+      "web-api": 424
+    }
+  },
+  "globals": [
+    {
+      "name": "AbortController",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": false
+    },
+    {
+      "name": "AbortSignal",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": false
+    },
+    {
+      "name": "AbstractRange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "addEventListener",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "alert",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": true
+    },
+    {
+      "name": "AnalyserNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Animation",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "AnimationEffect",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "AnimationEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "AnimationPlaybackEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "AnimationTimeline",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "atob",
+      "declKind": "function",
+      "category": "encoding-file",
+      "trackedInRules": true
+    },
+    {
+      "name": "Attr",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "Audio",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioBuffer",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioBufferSourceNode",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioContext",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioData",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioDecoder",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioDestinationNode",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioEncoder",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioListener",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioNode",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioParam",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioParamMap",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioProcessingEvent",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioScheduledSourceNode",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioWorklet",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AudioWorkletNode",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "AuthenticatorAssertionResponse",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "AuthenticatorAttestationResponse",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "AuthenticatorResponse",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "BarProp",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "BaseAudioContext",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "BeforeUnloadEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "BiquadFilterNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Blob",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "BlobEvent",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "blur",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "BroadcastChannel",
+      "declKind": "var",
+      "category": "concurrency",
+      "trackedInRules": true
+    },
+    {
+      "name": "btoa",
+      "declKind": "function",
+      "category": "encoding-file",
+      "trackedInRules": true
+    },
+    {
+      "name": "ByteLengthQueuingStrategy",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Cache",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "caches",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": true
+    },
+    {
+      "name": "CacheStorage",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "cancelAnimationFrame",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "cancelIdleCallback",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CanvasCaptureMediaStreamTrack",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "CanvasGradient",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "CanvasPattern",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "CanvasRenderingContext2D",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "captureEvents",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CaretPosition",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CDATASection",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ChannelMergerNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ChannelSplitterNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CharacterData",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "clearInterval",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "clearTimeout",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "clientInformation",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Clipboard",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "ClipboardEvent",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "ClipboardItem",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "close",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "closed",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "CloseEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Comment",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CompositionEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CompressionStream",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "confirm",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": true
+    },
+    {
+      "name": "console",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ConstantSourceNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ContentVisibilityAutoStateChangeEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ConvolverNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CookieChangeEvent",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "cookieStore",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CookieStore",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "CookieStoreManager",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "CountQueuingStrategy",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "createImageBitmap",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Credential",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CredentialsContainer",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "crossOriginIsolated",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "crypto",
+      "declKind": "var",
+      "category": "crypto",
+      "trackedInRules": true
+    },
+    {
+      "name": "Crypto",
+      "declKind": "var",
+      "category": "crypto",
+      "trackedInRules": false
+    },
+    {
+      "name": "CryptoKey",
+      "declKind": "var",
+      "category": "crypto",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSPViolationReportBody",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSAnimation",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSConditionRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSContainerRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSCounterStyleRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSFontFaceRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSFontFeatureValuesRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSFontPaletteValuesRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSGroupingRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSImageValue",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSImportRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSKeyframeRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSKeyframesRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSKeywordValue",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSLayerBlockRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSLayerStatementRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSMathClamp",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSMathInvert",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSMathMax",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSMathMin",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSMathNegate",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSMathProduct",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSMathSum",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSMathValue",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSMatrixComponent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSMediaRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSNamespaceRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSNestedDeclarations",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSNumericArray",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSNumericValue",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSPageRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSPerspective",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSPropertyRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSRotate",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSRuleList",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSScale",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSScopeRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSSkew",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSSkewX",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSSkewY",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSStartingStyleRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSStyleDeclaration",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSStyleRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSStyleSheet",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSStyleValue",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSSupportsRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSTransformComponent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSTransformValue",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSTransition",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSTranslate",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSUnitValue",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSUnparsedValue",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSVariableReferenceValue",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CSSViewTransitionRule",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CustomElementRegistry",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "customElements",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CustomEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "CustomStateSet",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "DataTransfer",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "DataTransferItem",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "DataTransferItemList",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "DecompressionStream",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "DelayNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "DeviceMotionEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "DeviceOrientationEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "devicePixelRatio",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "dispatchEvent",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "document",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": true
+    },
+    {
+      "name": "Document",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DocumentFragment",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DocumentTimeline",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DocumentType",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMException",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMImplementation",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMMatrix",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMMatrixReadOnly",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMParser",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": true
+    },
+    {
+      "name": "DOMPoint",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMPointReadOnly",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMQuad",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMRect",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMRectList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMRectReadOnly",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMStringList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMStringMap",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DOMTokenList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "DragEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "DynamicsCompressorNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Element",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "ElementInternals",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "EncodedAudioChunk",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "EncodedVideoChunk",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ErrorEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "event",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Event",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "EventCounts",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "EventSource",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": true
+    },
+    {
+      "name": "EventTarget",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "external",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "External",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "fetch",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": true
+    },
+    {
+      "name": "File",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FileList",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FileReader",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": true
+    },
+    {
+      "name": "FileSystem",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FileSystemDirectoryEntry",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FileSystemDirectoryHandle",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FileSystemDirectoryReader",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FileSystemEntry",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FileSystemFileEntry",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FileSystemFileHandle",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FileSystemHandle",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FileSystemWritableFileStream",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "focus",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "FocusEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "FontFace",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "FontFaceSet",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "FontFaceSetLoadEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "FormData",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FormDataEvent",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "FragmentDirective",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "frameElement",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "frames",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "GainNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Gamepad",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "GamepadButton",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "GamepadEvent",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "GamepadHapticActuator",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "Geolocation",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "GeolocationCoordinates",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "GeolocationPosition",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "GeolocationPositionError",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "getComputedStyle",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": true
+    },
+    {
+      "name": "getSelection",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "HashChangeEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Headers",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": false
+    },
+    {
+      "name": "Highlight",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "HighlightRegistry",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "history",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": true
+    },
+    {
+      "name": "History",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLAllCollection",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLAnchorElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLAreaElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLAudioElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLBaseElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLBodyElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLBRElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLButtonElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLCanvasElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLCollection",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLDataElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLDataListElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLDetailsElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLDialogElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLDirectoryElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLDivElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLDListElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLDocument",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLEmbedElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLFieldSetElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLFontElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLFormControlsCollection",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLFormElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLFrameElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLFrameSetElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLHeadElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLHeadingElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLHRElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLHtmlElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLIFrameElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLImageElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLInputElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLLabelElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLLegendElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLLIElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLLinkElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLMapElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLMarqueeElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLMediaElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLMenuElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLMetaElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLMeterElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLModElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLObjectElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLOListElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLOptGroupElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLOptionElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLOptionsCollection",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLOutputElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLParagraphElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLParamElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLPictureElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLPreElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLProgressElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLQuoteElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLScriptElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLSelectElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLSlotElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLSourceElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLSpanElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLStyleElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLTableCaptionElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLTableCellElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLTableColElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLTableElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLTableRowElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLTableSectionElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLTemplateElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLTextAreaElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLTimeElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLTitleElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLTrackElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLUListElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLUnknownElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "HTMLVideoElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "IDBCursor",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "IDBCursorWithValue",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "IDBDatabase",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "IDBFactory",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "IDBIndex",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "IDBKeyRange",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "IDBObjectStore",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "IDBOpenDBRequest",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "IDBRequest",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "IDBTransaction",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "IDBVersionChangeEvent",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "IdleDeadline",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "IIRFilterNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Image",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "ImageBitmap",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "ImageBitmapRenderingContext",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "ImageCapture",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "ImageData",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "ImageDecoder",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "ImageTrack",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "ImageTrackList",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "indexedDB",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": true
+    },
+    {
+      "name": "innerHeight",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "innerWidth",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "InputDeviceInfo",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "InputEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "IntersectionObserver",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": true
+    },
+    {
+      "name": "IntersectionObserverEntry",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "isSecureContext",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "KeyboardEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "KeyframeEffect",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "LargestContentfulPaint",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "length",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "localStorage",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": true
+    },
+    {
+      "name": "location",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": true
+    },
+    {
+      "name": "Location",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "locationbar",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "Lock",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "LockManager",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "matchMedia",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": true
+    },
+    {
+      "name": "MathMLElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaCapabilities",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaDeviceInfo",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaDevices",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaElementAudioSourceNode",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaEncryptedEvent",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaError",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaKeyMessageEvent",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaKeys",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaKeySession",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaKeyStatusMap",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaKeySystemAccess",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaList",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaMetadata",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaQueryList",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaQueryListEvent",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaRecorder",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaSession",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaSource",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaSourceHandle",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaStream",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaStreamAudioDestinationNode",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaStreamAudioSourceNode",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaStreamTrack",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "MediaStreamTrackEvent",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "menubar",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "MessageChannel",
+      "declKind": "var",
+      "category": "concurrency",
+      "trackedInRules": false
+    },
+    {
+      "name": "MessageEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "MessagePort",
+      "declKind": "var",
+      "category": "concurrency",
+      "trackedInRules": false
+    },
+    {
+      "name": "MIDIAccess",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "MIDIConnectionEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "MIDIInput",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "MIDIInputMap",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "MIDIMessageEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "MIDIOutput",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "MIDIOutputMap",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "MIDIPort",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "MimeType",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "MimeTypeArray",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "MouseEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "moveBy",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "moveTo",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "MutationObserver",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": true
+    },
+    {
+      "name": "MutationRecord",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "name",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "NamedNodeMap",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "NavigationActivation",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "NavigationHistoryEntry",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "NavigationPreloadManager",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "navigator",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": true
+    },
+    {
+      "name": "Navigator",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": false
+    },
+    {
+      "name": "NavigatorLogin",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": false
+    },
+    {
+      "name": "Node",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "NodeFilter",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "NodeIterator",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "NodeList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "Notification",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": true
+    },
+    {
+      "name": "OfflineAudioCompletionEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "OfflineAudioContext",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "OffscreenCanvas",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "OffscreenCanvasRenderingContext2D",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "onabort",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onafterprint",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onanimationcancel",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onanimationend",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onanimationiteration",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onanimationstart",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onauxclick",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onbeforeinput",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onbeforematch",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onbeforeprint",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onbeforetoggle",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onbeforeunload",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onblur",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "oncancel",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "oncanplay",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "oncanplaythrough",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onchange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onclick",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onclose",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "oncontextlost",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "oncontextmenu",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "oncontextrestored",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "oncopy",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "oncuechange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "oncut",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondblclick",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondevicemotion",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondeviceorientation",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondeviceorientationabsolute",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondrag",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondragend",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondragenter",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondragleave",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondragover",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondragstart",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondrop",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ondurationchange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onemptied",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onended",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onerror",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onfocus",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onformdata",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ongamepadconnected",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ongamepaddisconnected",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ongotpointercapture",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onhashchange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "oninput",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "oninvalid",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onkeydown",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onkeypress",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onkeyup",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onlanguagechange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onload",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onloadeddata",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onloadedmetadata",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onloadstart",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onlostpointercapture",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onmessage",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onmessageerror",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onmousedown",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onmouseenter",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onmouseleave",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onmousemove",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onmouseout",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onmouseover",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onmouseup",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onoffline",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ononline",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onorientationchange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpagehide",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpagereveal",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpageshow",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpageswap",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpaste",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpause",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onplay",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onplaying",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpointercancel",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpointerdown",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpointerenter",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpointerleave",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpointermove",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpointerout",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpointerover",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpointerrawupdate",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpointerup",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onpopstate",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onprogress",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onratechange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onrejectionhandled",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onreset",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onresize",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onscroll",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onscrollend",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onsecuritypolicyviolation",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onseeked",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onseeking",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onselect",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onselectionchange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onselectstart",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onslotchange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onstalled",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onstorage",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onsubmit",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onsuspend",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ontimeupdate",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ontoggle",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ontouchcancel",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ontouchend",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ontouchmove",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ontouchstart",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ontransitioncancel",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ontransitionend",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ontransitionrun",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ontransitionstart",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onunhandledrejection",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onunload",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onvolumechange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onwaiting",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onwebkitanimationend",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onwebkitanimationiteration",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onwebkitanimationstart",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onwebkittransitionend",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "onwheel",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "open",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "opener",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "Option",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "orientation",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "origin",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "originAgentCluster",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "OscillatorNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "outerHeight",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "outerWidth",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "OverconstrainedError",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PageRevealEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PageSwapEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PageTransitionEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "pageXOffset",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "pageYOffset",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PannerNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "parent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Path2D",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "PaymentAddress",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PaymentMethodChangeEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PaymentRequest",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PaymentRequestUpdateEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PaymentResponse",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "performance",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "Performance",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformanceEntry",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformanceEventTiming",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformanceMark",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformanceMeasure",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformanceNavigation",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformanceNavigationTiming",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformanceObserver",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformanceObserverEntryList",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformancePaintTiming",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformanceResourceTiming",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformanceServerTiming",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PerformanceTiming",
+      "declKind": "var",
+      "category": "performance",
+      "trackedInRules": false
+    },
+    {
+      "name": "PeriodicWave",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Permissions",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "PermissionStatus",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "personalbar",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PictureInPictureEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PictureInPictureWindow",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Plugin",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PluginArray",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PointerEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PopStateEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "postMessage",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "print",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "ProcessingInstruction",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ProgressEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PromiseRejectionEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "prompt",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": true
+    },
+    {
+      "name": "PublicKeyCredential",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PushManager",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PushSubscription",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "PushSubscriptionOptions",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "queueMicrotask",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "RadioNodeList",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Range",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "ReadableByteStreamController",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ReadableStream",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ReadableStreamBYOBReader",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ReadableStreamBYOBRequest",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ReadableStreamDefaultController",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ReadableStreamDefaultReader",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "releaseEvents",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "RemotePlayback",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "removeEventListener",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Report",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ReportBody",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "reportError",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ReportingObserver",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Request",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": false
+    },
+    {
+      "name": "requestAnimationFrame",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": true
+    },
+    {
+      "name": "requestIdleCallback",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "resizeBy",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "ResizeObserver",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": true
+    },
+    {
+      "name": "ResizeObserverEntry",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "ResizeObserverSize",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "resizeTo",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "Response",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCCertificate",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCDataChannel",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCDataChannelEvent",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCDtlsTransport",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCDTMFSender",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCDTMFToneChangeEvent",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCEncodedAudioFrame",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCEncodedVideoFrame",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCError",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCErrorEvent",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCIceCandidate",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCIceTransport",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCPeerConnection",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCPeerConnectionIceErrorEvent",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCPeerConnectionIceEvent",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCRtpReceiver",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCRtpScriptTransform",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCRtpSender",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCRtpTransceiver",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCSctpTransport",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCSessionDescription",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCStatsReport",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "RTCTrackEvent",
+      "declKind": "var",
+      "category": "device-capability",
+      "trackedInRules": false
+    },
+    {
+      "name": "screen",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "Screen",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "screenLeft",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "ScreenOrientation",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "screenTop",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "screenX",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "screenY",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "ScriptProcessorNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "scroll",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "scrollbars",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "scrollBy",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "scrollTo",
+      "declKind": "function",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "scrollX",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "scrollY",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": false
+    },
+    {
+      "name": "SecurityPolicyViolationEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Selection",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "self",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ServiceWorker",
+      "declKind": "var",
+      "category": "concurrency",
+      "trackedInRules": false
+    },
+    {
+      "name": "ServiceWorkerContainer",
+      "declKind": "var",
+      "category": "concurrency",
+      "trackedInRules": false
+    },
+    {
+      "name": "ServiceWorkerRegistration",
+      "declKind": "var",
+      "category": "concurrency",
+      "trackedInRules": false
+    },
+    {
+      "name": "sessionStorage",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": true
+    },
+    {
+      "name": "setInterval",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "setTimeout",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ShadowRoot",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SharedWorker",
+      "declKind": "var",
+      "category": "concurrency",
+      "trackedInRules": true
+    },
+    {
+      "name": "SourceBuffer",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "SourceBufferList",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "SpeechRecognitionAlternative",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "SpeechRecognitionResult",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "SpeechRecognitionResultList",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "speechSynthesis",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "SpeechSynthesis",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "SpeechSynthesisErrorEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "SpeechSynthesisEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "SpeechSynthesisUtterance",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "SpeechSynthesisVoice",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "StaticRange",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "status",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "statusbar",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "StereoPannerNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "stop",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Storage",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "StorageEvent",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "StorageManager",
+      "declKind": "var",
+      "category": "storage",
+      "trackedInRules": false
+    },
+    {
+      "name": "structuredClone",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "StylePropertyMap",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "StylePropertyMapReadOnly",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "StyleSheet",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "StyleSheetList",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "SubmitEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "SubtleCrypto",
+      "declKind": "var",
+      "category": "crypto",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAngle",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedAngle",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedBoolean",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedEnumeration",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedInteger",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedLength",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedLengthList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedNumber",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedNumberList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedPreserveAspectRatio",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedRect",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedString",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimatedTransformList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimateElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimateMotionElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimateTransformElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGAnimationElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGCircleElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGClipPathElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGComponentTransferFunctionElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGDefsElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGDescElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGEllipseElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEBlendElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEColorMatrixElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEComponentTransferElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFECompositeElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEConvolveMatrixElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEDiffuseLightingElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEDisplacementMapElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEDistantLightElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEDropShadowElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEFloodElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEFuncAElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEFuncBElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEFuncGElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEFuncRElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEGaussianBlurElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEImageElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEMergeElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEMergeNodeElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEMorphologyElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEOffsetElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFEPointLightElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFESpecularLightingElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFESpotLightElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFETileElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFETurbulenceElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGFilterElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGForeignObjectElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGGElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGGeometryElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGGradientElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGGraphicsElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGImageElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGLength",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGLengthList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGLinearGradientElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGLineElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGMarkerElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGMaskElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGMatrix",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGMetadataElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGMPathElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGNumber",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGNumberList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGPathElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGPatternElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGPoint",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGPointList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGPolygonElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGPolylineElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGPreserveAspectRatio",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGRadialGradientElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGRect",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGRectElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGScriptElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGSetElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGStopElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGStringList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGStyleElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGSVGElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGSwitchElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGSymbolElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGTextContentElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGTextElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGTextPathElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGTextPositioningElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGTitleElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGTransform",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGTransformList",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGTSpanElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGUnitTypes",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGUseElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "SVGViewElement",
+      "declKind": "var",
+      "category": "dom",
+      "trackedInRules": false
+    },
+    {
+      "name": "Text",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TextDecoder",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "TextDecoderStream",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "TextEncoder",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "TextEncoderStream",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "TextEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TextMetrics",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TextTrack",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TextTrackCue",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TextTrackCueList",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TextTrackList",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TimeRanges",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ToggleEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "toolbar",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "top",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "toString",
+      "declKind": "function",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Touch",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TouchEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TouchList",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TrackEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TransformStream",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TransformStreamDefaultController",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TransitionEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "TreeWalker",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "UIEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "URL",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "URLSearchParams",
+      "declKind": "var",
+      "category": "encoding-file",
+      "trackedInRules": false
+    },
+    {
+      "name": "UserActivation",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ValidityState",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "VideoColorSpace",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "VideoDecoder",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "VideoEncoder",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "VideoFrame",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "VideoPlaybackQuality",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "ViewTransition",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "ViewTransitionTypeSet",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "visualViewport",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "VisualViewport",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "VTTCue",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "VTTRegion",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WakeLock",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WakeLockSentinel",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WaveShaperNode",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGL2RenderingContext",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLActiveInfo",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLBuffer",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLContextEvent",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLFramebuffer",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLProgram",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLQuery",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLRenderbuffer",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLRenderingContext",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLSampler",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLShader",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLShaderPrecisionFormat",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLSync",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLTexture",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLTransformFeedback",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLUniformLocation",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebGLVertexArrayObject",
+      "declKind": "var",
+      "category": "media-graphics",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebKitCSSMatrix",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "webkitURL",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebSocket",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": true
+    },
+    {
+      "name": "WebTransport",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebTransportBidirectionalStream",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebTransportDatagramDuplexStream",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WebTransportError",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WheelEvent",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "window",
+      "declKind": "var",
+      "category": "bom-window",
+      "trackedInRules": true
+    },
+    {
+      "name": "Window",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "Worker",
+      "declKind": "var",
+      "category": "concurrency",
+      "trackedInRules": true
+    },
+    {
+      "name": "Worklet",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WritableStream",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WritableStreamDefaultController",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "WritableStreamDefaultWriter",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "XMLDocument",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "XMLHttpRequest",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": true
+    },
+    {
+      "name": "XMLHttpRequestEventTarget",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": false
+    },
+    {
+      "name": "XMLHttpRequestUpload",
+      "declKind": "var",
+      "category": "network",
+      "trackedInRules": false
+    },
+    {
+      "name": "XMLSerializer",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": true
+    },
+    {
+      "name": "XPathEvaluator",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "XPathExpression",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "XPathResult",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    },
+    {
+      "name": "XSLTProcessor",
+      "declKind": "var",
+      "category": "web-api",
+      "trackedInRules": false
+    }
+  ]
+}

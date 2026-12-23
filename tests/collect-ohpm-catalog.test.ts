@@ -172,7 +172,10 @@ it("builds deterministic offline catalog and never labels missing OHPM as missin
 
 it("keeps checked-in OHPM/npm sample index strictly candidate-only with honest counts", async () => {
   const raw = JSON.parse(
-    await readFile("data/catalog/ohpm-npm-sample-index.json", "utf8"),
+    await readFile(
+      "fixtures/developer/legacy-data/ohpm-npm-sample-index.json",
+      "utf8",
+    ),
   ) as {
     summary: {
       totalSeeds: number;

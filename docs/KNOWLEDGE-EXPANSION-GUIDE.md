@@ -19,7 +19,7 @@ ArkCompat 将**三方库替代关系知识库**划分为严格隔离的两层，
 
 图谱发现脚本：[`scripts/discover-ohpm-registry.mjs`](../scripts/discover-ohpm-registry.mjs)  
 交叉样本脚本：[`scripts/collect-ohpm-catalog.mjs`](../scripts/collect-ohpm-catalog.mjs)  
-种子清单：[`data/catalog/seed-packages.json`](../data/catalog/seed-packages.json)
+种子清单：[`data/catalog/seed-packages.json`](../fixtures/developer/legacy-data/seed-packages.json)
 
 ### 离线检索项目依赖或单个包
 
