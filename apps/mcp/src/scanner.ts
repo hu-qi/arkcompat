@@ -15,7 +15,6 @@ import {
   lookupOhpmRegistryScan,
   matchUnknownDependenciesInOhpmRegistry,
   normalizeExcludes,
-  parseCatalogIndex,
   parseOhpmRegistryIndex,
 } from "@arkcompat/core";
 import type {
