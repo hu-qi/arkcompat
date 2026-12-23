@@ -125,16 +125,22 @@ function main() {
   const regByName = new Map(registry.packages.map((p) => [p.name, p]));
   const topByName = new Map(top3000.packages.map((p) => [p.name, p]));
 
-  const curatedSources = new Set(curatedRecords.map((r) => r.source.name));
+  const curatedApi20Sources = new Set(
+    curatedRecords
+      .filter((r) => r.profile.apiLevel === 20)
+      .map((r) => r.source.name),
+  );
   const usedIds = new Set(curatedRecords.map((r) => r.id));
   const added = [];
   const seenNpm = new Set();
 
-  // 1. High-confidence OHPM <-> npm crossref matches (exact / whitelist / verified repo)
+  // 1. High-confidence OHPM <-> npm crossref matches (exact / whitelist / ohos-scoped)
   for (const entry of crossref.entries) {
     const cand = entry.npmCandidate;
     if (!cand || !cand.npmExists || !cand.name) continue;
-    if (curatedSources.has(cand.name) || seenNpm.has(cand.name)) continue;
+    if (curatedApi20Sources.has(cand.name) || seenNpm.has(cand.name)) continue;
+    if (cand.rule === "types-mirror" || entry.licenseCategory === "proprietary")
+      continue;
     const ohpmPkg = regByName.get(entry.name);
     if (!ohpmPkg || !isSafeSourceRange(ohpmPkg.version)) continue;
     if (!isSafeSourceRange(cand.npmLatestVersion)) continue;
@@ -142,7 +148,9 @@ function main() {
       entry.tier !== "tier2-compile-candidate" &&
       cand.rule !== "whitelist-exact" &&
       cand.rule !== "ohos-scoped" &&
-      cand.rule !== "exact"
+      cand.rule !== "ohos-scoped-strip" &&
+      cand.rule !== "exact" &&
+      cand.rule !== "unscoped-exact"
     ) {
       continue;
     }
@@ -150,10 +158,10 @@ function main() {
     const rec = buildRecord({
       npmName: cand.name,
       npmVersion: cand.npmLatestVersion,
-      npmLicense: topInfo?.license || ohpmPkg.license,
+      npmLicense: cand.npmLicense || topInfo?.license || ohpmPkg.license,
       ohpmPkg,
       evidenceFeature:
-        cand.rule === "ohos-scoped"
+        cand.rule === "ohos-scoped" || cand.rule === "ohos-scoped-strip"
           ? "ohos-scoped-official-port"
           : "ohpm-exact-package-match",
       retrievedAt: normalizeTimestamp(ohpmPkg.publishTime || crossref.generatedAt),
@@ -166,7 +174,7 @@ function main() {
 
   // 2. Remaining npm Top-3000 exact and @ohos/* scoped matches
   for (const pkg of top3000.packages) {
-    if (curatedSources.has(pkg.name) || seenNpm.has(pkg.name)) continue;
+    if (curatedApi20Sources.has(pkg.name) || seenNpm.has(pkg.name)) continue;
     if (pkg.ohpmMatchType !== "exact" && pkg.ohpmMatchType !== "ohos-scoped") {
       continue;
     }

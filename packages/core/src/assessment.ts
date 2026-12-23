@@ -66,8 +66,13 @@ function resolveModulePackages(graph: DependencyGraph) {
         source: dep.name,
       };
     }
+    if (
+      edge.resolution === "unsupported" &&
+      dep.specifier.startsWith("workspace:")
+    )
+      return { version: null, source: null, workspace: true as const };
     if (edge.resolution !== "locked" || !node || node.link)
-      return { version: null, source: null };
+      return { version: null, source: null, workspace: false as const };
     const version = node.version;
     if (!version || !exactVersion(version))
       return { version: null, source: dep.name };
@@ -123,7 +128,8 @@ function buildDependencyAssessment(
   dep: ScanReport["dependencies"][number],
   resolvedVersion: string | null,
   source: string | null,
-  exclusion: "ohpm-source" | "overridden-by-optional" | null,
+  exclusion:
+    "ohpm-source" | "overridden-by-optional" | "workspace-protocol" | null,
   location: SourceLocation | null,
   target: TargetProfile,
   knowledge?: KnowledgeQueryProvider,
@@ -180,6 +186,8 @@ function buildDependencyAssessment(
         "Use the matching optionalDependencies entry for this module.",
       "ohpm-source":
         "This dependency is declared in an OHPM manifest. Check its HarmonyOS package directly before considering npm substitutions.",
+      "workspace-protocol":
+        "Internal workspace dependency; assess the referenced workspace module directly instead of querying npm replacement records.",
       "package-identity-conflict":
         "Check the declared source, alias and lockfile resolution before using npm replacement records.",
       "unresolved-exact-version":
@@ -409,20 +417,22 @@ export function assessReport(
     const effective = new Set(effectiveDependencies(scope.declarations));
     for (const dep of scope.declarations) {
       const overridden = !scope.ohpm && !effective.has(dep);
-      const { version, source } = overridden
-        ? { version: null, source: null }
+      const resolved = overridden
+        ? { version: null, source: null, workspace: false as const }
         : resolvePackage(dep);
       const location = findDependencyLocation(report, scope.modulePath, dep);
       const { assessment, snapshot } = buildDependencyAssessment(
         scope.modulePath,
         dep,
-        version,
-        source,
+        resolved.version,
+        resolved.source,
         scope.ohpm
           ? "ohpm-source"
           : overridden
             ? "overridden-by-optional"
-            : null,
+            : "workspace" in resolved && resolved.workspace
+              ? "workspace-protocol"
+              : null,
         location,
         report.target,
         options.knowledge,

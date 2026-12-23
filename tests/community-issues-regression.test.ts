@@ -1190,3 +1190,107 @@ it("#37/#39/#40 render excludedRecordReasons alongside replacements, show API se
     "rec\\-axios\\-old: not\\-reviewed/source\\-version\\-mismatch",
   );
 });
+
+it("classifies node:test built-in calls and labels workspace:^ deps as workspace-protocol", async () => {
+  const root = await tmpProject();
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({
+      name: "eval-gap-regressions",
+      private: true,
+      workspaces: ["packages/*"],
+      dependencies: {
+        lodash: "4.17.21",
+        pako: "2.1.0",
+        debug: "4.4.3",
+      },
+    }),
+  );
+  await mkdir(join(root, "packages", "a"), { recursive: true });
+  await mkdir(join(root, "packages", "b"), { recursive: true });
+  await writeFile(
+    join(root, "packages", "a", "package.json"),
+    JSON.stringify({ name: "@demo/a", version: "1.0.0" }),
+  );
+  await writeFile(
+    join(root, "packages", "b", "package.json"),
+    JSON.stringify({
+      name: "@demo/b",
+      version: "1.0.0",
+      dependencies: { "@demo/a": "workspace:^" },
+    }),
+  );
+  await writeFile(
+    join(root, "pnpm-workspace.yaml"),
+    "packages:\n  - packages/*\n",
+  );
+  await writeFile(
+    join(root, "pnpm-lock.yaml"),
+    [
+      "lockfileVersion: '9.0'",
+      "importers:",
+      "  .:",
+      "    dependencies:",
+      "      lodash:",
+      "        specifier: 4.17.21",
+      "        version: 4.17.21",
+      "      pako:",
+      "        specifier: 2.1.0",
+      "        version: 2.1.0",
+      "      debug:",
+      "        specifier: 4.4.3",
+      "        version: 4.4.3",
+      "  packages/a: {}",
+      "  packages/b:",
+      "    dependencies:",
+      "      '@demo/a':",
+      "        specifier: workspace:^",
+      "        version: link:../a",
+      "packages:",
+      "  lodash@4.17.21: {}",
+      "  pako@2.1.0: {}",
+      "  debug@4.4.3: {}",
+      "snapshots:",
+      "  lodash@4.17.21: {}",
+      "  pako@2.1.0: {}",
+      "  debug@4.4.3: {}",
+      "",
+    ].join("\n"),
+  );
+  await writeFile(
+    join(root, "test.mjs"),
+    'import { describe, it } from "node:test";\ndescribe("t", () => it("ok", () => {}));\n',
+  );
+  const scan = await scanProject(root, target);
+  const rulesText = readFileSync("data/rules/harmonyos-api-rules.json", "utf8");
+  const store = await loadKnowledgeStore(
+    "data/knowledge/package-compatibility.json",
+    "2026-12-23T00:00:00Z",
+  );
+  const assessed = assessReport(scan, {
+    rulesText,
+    knowledge: store,
+    asOf: "2026-12-23T00:00:00Z",
+  });
+  expect(
+    assessed.dependencies.find((d) => d.name === "lodash")?.classification,
+  ).toBe("recommended-substitute");
+  expect(
+    assessed.dependencies.find((d) => d.name === "pako")?.classification,
+  ).toBe("recommended-substitute");
+  expect(
+    assessed.dependencies.find((d) => d.name === "debug")?.classification,
+  ).toBe("recommended-substitute");
+  expect(
+    assessed.dependencies.find((d) => d.name === "@demo/a")
+      ?.excludedRecordReasons[0]?.reasons,
+  ).toEqual(["workspace-protocol"]);
+  expect(
+    assessed.apiAssessments.filter((a) => a.module === "node:test").length,
+  ).toBeGreaterThan(0);
+  expect(
+    assessed.apiAssessments
+      .filter((a) => a.module === "node:test")
+      .every((a) => a.status === "incompatible"),
+  ).toBe(true);
+});
