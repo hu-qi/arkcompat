@@ -11,7 +11,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, parse } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
@@ -30,7 +30,11 @@ function stageMcp(stage) {
       shell: process.platform === "win32",
     });
   runPnpm(["exec", "tsc", "-b", "apps/mcp", "apps/cli"]);
-  const temporary = mkdtempSync(join(tmpdir(), "arkcompat-mcp-deploy-"));
+  const tempBase =
+    parse(tmpdir()).root.toLowerCase() === parse(root).root.toLowerCase()
+      ? tmpdir()
+      : dirname(root);
+  const temporary = mkdtempSync(join(tempBase, "arkcompat-mcp-deploy-"));
   const runtime = join(temporary, "runtime");
   try {
     runPnpm([
