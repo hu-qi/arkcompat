@@ -95,8 +95,7 @@ function installedPackages(runtime) {
     const manifest = readManifest(manifestPath);
     packages.push({ directory: packageDirectory, installPath, manifest });
     const nested = join(packageDirectory, "node_modules");
-    if (existsSync(nested))
-      walkModules(nested, join(installPath, "node_modules"));
+    if (existsSync(nested)) walkModules(nested, `${installPath}/node_modules`);
   }
   function walkModules(modulesDirectory, installPrefix) {
     assertRegularDirectory(modulesDirectory, "node_modules");

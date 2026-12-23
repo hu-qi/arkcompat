@@ -95,6 +95,6 @@ it("reports every checked location when no schema exists", async () => {
   ];
 
   expect(() => readFirstAvailableSchema(candidates)).toThrow(
-    `Knowledge schema is unavailable; checked: ${root}/contracts/knowledge.schema.json, ${root}/knowledge.schema.json`,
+    `Knowledge schema is unavailable; checked: ${join(root, "contracts", "knowledge.schema.json")}, ${join(root, "knowledge.schema.json")}`,
   );
 });
