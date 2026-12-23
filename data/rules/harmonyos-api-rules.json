@@ -32956,6 +32956,214 @@
         "revision": "nodejs-22.23.4-builtins",
         "title": "Node.js built-in module node:zlib"
       }
+    },
+    {
+      "id": "arkts.node-builtin.prefixed-test",
+      "selector": {
+        "module": "node:test",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 100,
+      "rationale": "Node.js node:test built-in is unavailable in ArkTS runtime. (Node.js v22.23.4 built-in 'node:test')",
+      "recommendedAction": "Replace with @ohos/hypium test runner in HarmonyOS tests.",
+      "source": {
+        "url": "https://nodejs.org/api/test.html",
+        "revision": "nodejs-22.23.4-builtins",
+        "title": "Node.js built-in module node:test"
+      }
+    },
+    {
+      "id": "arkts.node-builtin.prefixed-test-reporters",
+      "selector": {
+        "module": "node:test/reporters",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 100,
+      "rationale": "Node.js node:test/reporters built-in is unavailable in ArkTS runtime. (Node.js v22.23.4 built-in 'node:test/reporters')",
+      "recommendedAction": "Replace with @ohos/hypium reporters in HarmonyOS tests.",
+      "source": {
+        "url": "https://nodejs.org/api/test.html",
+        "revision": "nodejs-22.23.4-builtins",
+        "title": "Node.js built-in module node:test/reporters"
+      }
+    },
+    {
+      "id": "arkts.node-builtin.prefixed-sea",
+      "selector": {
+        "module": "node:sea",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 100,
+      "rationale": "Node.js node:sea built-in is unavailable in ArkTS runtime. (Node.js v22.23.4 built-in 'node:sea')",
+      "recommendedAction": "Remove Node.js single-executable application APIs; package via HAP/HSP.",
+      "source": {
+        "url": "https://nodejs.org/api/single-executable-applications.html",
+        "revision": "nodejs-22.23.4-builtins",
+        "title": "Node.js built-in module node:sea"
+      }
+    },
+    {
+      "id": "arkts.node-builtin.prefixed-sqlite",
+      "selector": {
+        "module": "node:sqlite",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 100,
+      "rationale": "Node.js node:sqlite built-in is unavailable in ArkTS runtime. (Node.js v22.23.4 built-in 'node:sqlite')",
+      "recommendedAction": "Replace with @kit.ArkData relationalStore in ArkTS.",
+      "source": {
+        "url": "https://nodejs.org/api/sqlite.html",
+        "revision": "nodejs-22.23.4-builtins",
+        "title": "Node.js built-in module node:sqlite"
+      }
+    },
+    {
+      "id": "arkweb.node-builtin.prefixed-test",
+      "selector": {
+        "module": "node:test",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 100,
+      "rationale": "Node.js node:test built-in is unavailable in ArkWeb runtime. (Node.js v22.23.4 built-in 'node:test')",
+      "recommendedAction": "Replace with @ohos/hypium test runner in HarmonyOS tests.",
+      "source": {
+        "url": "https://nodejs.org/api/test.html",
+        "revision": "nodejs-22.23.4-builtins",
+        "title": "Node.js built-in module node:test"
+      }
+    },
+    {
+      "id": "arkweb.node-builtin.prefixed-test-reporters",
+      "selector": {
+        "module": "node:test/reporters",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 100,
+      "rationale": "Node.js node:test/reporters built-in is unavailable in ArkWeb runtime. (Node.js v22.23.4 built-in 'node:test/reporters')",
+      "recommendedAction": "Replace with @ohos/hypium reporters in HarmonyOS tests.",
+      "source": {
+        "url": "https://nodejs.org/api/test.html",
+        "revision": "nodejs-22.23.4-builtins",
+        "title": "Node.js built-in module node:test/reporters"
+      }
+    },
+    {
+      "id": "arkweb.node-builtin.prefixed-sea",
+      "selector": {
+        "module": "node:sea",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 100,
+      "rationale": "Node.js node:sea built-in is unavailable in ArkWeb runtime. (Node.js v22.23.4 built-in 'node:sea')",
+      "recommendedAction": "Remove Node.js single-executable application APIs; package via HAP/HSP.",
+      "source": {
+        "url": "https://nodejs.org/api/single-executable-applications.html",
+        "revision": "nodejs-22.23.4-builtins",
+        "title": "Node.js built-in module node:sea"
+      }
+    },
+    {
+      "id": "arkweb.node-builtin.prefixed-sqlite",
+      "selector": {
+        "module": "node:sqlite",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 100,
+      "rationale": "Node.js node:sqlite built-in is unavailable in ArkWeb runtime. (Node.js v22.23.4 built-in 'node:sqlite')",
+      "recommendedAction": "Replace with @kit.ArkData relationalStore in ArkTS.",
+      "source": {
+        "url": "https://nodejs.org/api/sqlite.html",
+        "revision": "nodejs-22.23.4-builtins",
+        "title": "Node.js built-in module node:sqlite"
+      }
     }
   ]
 }
