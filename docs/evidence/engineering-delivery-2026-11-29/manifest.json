@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "engineering-delivery",
   "formalAcceptanceClaim": false,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "releaseCommit": "f3c57e0e5f19832a9acf8111669f21377f9af46b",
   "groups": [
     {
@@ -186,7 +186,7 @@
     },
     {
       "path": "docs/evidence/benchmark-v1-2026-12-15/summary.json",
-      "sha256": "5bad4e070bf5427535bea28e5692e73d801c51c07ea29e4835dd5a3a2dcf11ce"
+      "sha256": "da7e7a71c1e71c1f0743c0f5441dc62d50a07b5f043c3ff5010011d4c517ef6b"
     },
     {
       "path": "docs/CANDIDATE-REVIEW-2026-12-15.md",
@@ -196,11 +196,11 @@
   "runtimeBindings": [
     {
       "path": "apps",
-      "object": "70d0d20cdfee36162a843039ff345f4fe5568460"
+      "object": "b284183ca6fc097f7b4dc8442d76b025c27eb5da"
     },
     {
       "path": "packages",
-      "object": "465a3292f0eeb6553c4fc07b28d6e1907b47c106"
+      "object": "8f9045df4afcb530af9d4a76de1cf00bd50f205b"
     },
     {
       "path": ".github/actions",

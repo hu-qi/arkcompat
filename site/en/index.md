@@ -31,11 +31,11 @@ features:
 
 ArkCompat is an offline static analysis toolchain for HarmonyOS (**ArkTS** / **ArkWeb**) migrations. It inspects project dependencies and source API calls, evaluates HarmonyOS API version rules, and recommends verified NPM↔OHPM replacements.
 
-## Current Release (v0.2.0)
+## Current Release (v0.2.1)
 
 - **npm package**: `npx @arkcompat/cli` / `npm install -g @arkcompat/cli`
 - **Bundled data**: 1,266 API rules, 18 compatibility records (16 reviewed), 5,311 OHPM packages & Top-3,000 npm cross-reference index
-- **Downloads**: [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.0)
+- **Downloads**: [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.1)
 
 ## Next Steps
 

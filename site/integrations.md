@@ -42,7 +42,7 @@ ArkCompat 提供标准 **MCP stdio 服务**（`@arkcompat/mcp`）与可移植 **
 
 | 入口 | 使用方式 |
 | --- | --- |
-| **VS Code / Cursor** | 安装 [v0.2.0 VSIX](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-vscode.vsix)，配置 `arkcompat.nodePath` 后执行 `ArkCompat: Scan Local Workspace` |
+| **VS Code / Cursor** | 安装 [v0.2.1 VSIX](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-vscode.vsix)，配置 `arkcompat.nodePath` 后执行 `ArkCompat: Scan Local Workspace` |
 | **DevEco Studio** | 使用 `pnpm package:deveco` 打包（已验证 macOS arm64 DevEco Studio 26.0.0.865） |
-| **本地 Web 查看器** | 解压 [v0.2.0 Web 包](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-web.tar.gz)，运行 `node server.mjs` 并访问 `http://127.0.0.1:4318` |
+| **本地 Web 查看器** | 解压 [v0.2.1 Web 包](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-web.tar.gz)，运行 `node server.mjs` 并访问 `http://127.0.0.1:4318` |
 | **GitHub Actions** | 使用仓库 `.github/actions/arkcompat-scan` 复合 Action 输出 `report-path` |
