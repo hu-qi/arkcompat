@@ -3,7 +3,7 @@
 [简体中文](README.md) · [English](README.en.md)
 
 [![npm version](https://img.shields.io/npm/v/@arkcompat/cli.svg)](https://www.npmjs.com/package/@arkcompat/cli)
-[![AtomGit Release](https://img.shields.io/badge/release-v0.2.0-blue.svg)](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.0)
+[![AtomGit Release](https://img.shields.io/badge/release-v0.2.1-blue.svg)](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.1)
 [![CI](https://github.com/hu-qi/arkcompat/actions/workflows/quality.yml/badge.svg)](https://github.com/hu-qi/arkcompat/actions/workflows/quality.yml)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.13%20%7C%7C%20%3E%3D24-brightgreen.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -38,9 +38,9 @@ npm install -g @arkcompat/cli
 arkcompat --version
 ```
 
-### Option 2: Portable release archive (v0.2.0)
+### Option 2: Portable release archive (v0.2.1)
 
-Download [`arkcompat-cli-portable.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-cli-portable.tar.gz) from [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.0):
+Download [`arkcompat-cli-portable.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-cli-portable.tar.gz) from [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.1):
 
 ```sh
 mkdir -p arkcompat-cli && tar -xzf arkcompat-cli-portable.tar.gz -C arkcompat-cli
@@ -49,21 +49,15 @@ node arkcompat-cli/dist/index.js --version
 
 ### Run an Assessment
 
-`@arkcompat/cli` bundles the static rule set and knowledge snapshot so you can run a full assessment out of the box:
+`@arkcompat/cli` bundles the static rule set, knowledge snapshot, and OHPM registry index, so you can run a full assessment out of the box (with `--lang en` or `--lang zh-CN`):
 
 ```sh
-PKG_DIR="$(npm root -g)/@arkcompat/cli"
-AS_OF="$(node -p "require('$PKG_DIR/data/knowledge/package-compatibility.json').generatedAt")"
-
-arkcompat assess ./my-app \
+npx @arkcompat/cli assess ./my-app \
   --runtime arkts --release 6.0.0 --api-level 20 \
-  --rules "$PKG_DIR/data/rules/harmonyos-api-rules.json" \
-  --knowledge "$PKG_DIR/data/knowledge/package-compatibility.json" \
-  --as-of "$AS_OF" \
   --format markdown > assessment.md
 ```
 
-If you only need a raw dependency and API inventory, run `arkcompat scan ./my-app --runtime arkts --release 6.0.0 --api-level 20`. See [CLI-NPM.md](docs/CLI-NPM.md) for local `node_modules` examples.
+You can also pass `--assess` to `scan` (`arkcompat scan ./my-app --runtime arkts --release 6.0.0 --api-level 20 --assess`). See [CLI-NPM.md](docs/CLI-NPM.md) for local `node_modules` examples.
 
 ---
 
@@ -73,12 +67,12 @@ If you only need a raw dependency and API inventory, run `arkcompat scan ./my-ap
 
 | Command | Purpose | Common options |
 | --- | --- | --- |
-| `assess` | Combine inventory, rule checks, and replacement knowledge (Recommended) | `--rules`, `--knowledge`, `--as-of`, `--cumulative-api-level`, `--ohpm-registry`, `--format json\|markdown\|summary` |
-| `scan` | Build a raw dependency and source API call inventory | `--exclude`, `--format json\|markdown\|sarif\|summary` |
+| `assess` | Combine inventory, rule checks, and replacement knowledge (auto-loads bundled snapshots) | `--rules`, `--knowledge`, `--as-of`, `--cumulative-api-level`, `--ohpm-registry`, `--exclude`, `--format json\|markdown\|summary`, `--lang en\|zh-CN` |
+| `scan` | Build a raw dependency and source API call inventory; pass `--assess` for full evaluation | `--assess`, `--exclude`, `--format json\|markdown\|sarif\|summary`, `--lang en\|zh-CN` |
 | `api-rules` | Match calls against a local static rule snapshot | `--rules`, `--exclude` |
 | `catalog` | Query dependencies in the OHPM/npm cross-link and registry indexes | `--catalog`, `--ohpm-registry`, `--transitive`, `--format markdown\|json` |
 | `explain` | Trace evidence for a specific 64-char `finding-id` | `--finding-id` |
-| `summarize` | Generate an offline summary from an existing `report.json` | `--format markdown\|json` |
+| `summarize` | Generate an offline summary from an existing `report.json` | `--format markdown\|json`, `--lang en\|zh-CN` |
 
 ### Source Analysis Example
 
@@ -96,7 +90,7 @@ On line 10, a function parameter shadows `read`, so it is excluded from `node:fs
 ### Practical Notes & Safety Limits
 
 - **Verified vs. candidate mappings**: `assess` promotes verified mappings (`reviewed`) directly to `recommended-substitute` while surfacing unverified entries (`candidate`) separately under `candidateHits`, keeping unconfirmed suggestions out of automated recommendations. Use `--exclude` to skip build artifacts or generated directories in large monorepos.
-- **Bounded offline reading**: Scans skip symlinks, special files, and `node_modules` by default, enforcing safety caps (per-file source/manifest ≤ **1 MiB**, root lockfile ≤ **8 MiB**, aggregate project reads ≤ **32 MiB**, depth ≤ 64, entries ≤ 10,000; rules ≤ **16 MiB / 20,000**, knowledge ≤ **32 MiB / 10,000**) and redacting credential-bearing URLs across all report formats.
+- **Bounded offline reading**: Scans skip symlinks, special files, and `node_modules` by default, enforcing safety caps (per-file source/manifest ≤ **4 MiB**, root lockfile ≤ **32 MiB**, aggregate project reads ≤ **128 MiB**, depth ≤ 64, entries ≤ 50,000; rules ≤ **16 MiB / 20,000**, knowledge ≤ **32 MiB / 10,000**) and redacting credential-bearing URLs across all report formats.
 
 ---
 
@@ -104,8 +98,8 @@ On line 10, a function parameter shadows `read`, so it is excluded from `node:fs
 
 | Surface | Getting started | Documentation |
 | --- | --- | --- |
-| **VS Code / Cursor** | Install [`arkcompat-vscode.vsix`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-vscode.vsix), set `arkcompat.nodePath`, and run `ArkCompat: Scan Local Workspace` | [LOCAL-VSCODE.md](docs/LOCAL-VSCODE.md) |
-| **Local Web Viewer** | Extract [`arkcompat-web.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-web.tar.gz), run `node server.mjs`, and open `http://127.0.0.1:4318` | [LOCAL-REPORT-VIEWER.md](docs/LOCAL-REPORT-VIEWER.md) |
+| **VS Code / Cursor** | Install [`arkcompat-vscode.vsix`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-vscode.vsix), set `arkcompat.nodePath`, and run `ArkCompat: Scan Local Workspace` | [LOCAL-VSCODE.md](docs/LOCAL-VSCODE.md) |
+| **Local Web Viewer** | Extract [`arkcompat-web.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-web.tar.gz), run `node server.mjs`, and open `http://127.0.0.1:4318` | [LOCAL-REPORT-VIEWER.md](docs/LOCAL-REPORT-VIEWER.md) |
 | **MCP Server & Agent Skill** | Connect `@arkcompat/mcp` (`compat.assess`, `compat.catalog`) and the [arkcompat-migration Skill](skills/arkcompat-migration/SKILL.md) to Codex, Claude Code, AtomCode, or DevEco Code | [AGENT-INTEGRATION.md](docs/AGENT-INTEGRATION.md) · [LOCAL-MCP.md](docs/LOCAL-MCP.md) |
 | **DevEco Studio** | Build with `pnpm package:deveco` (tested on macOS arm64 DevEco Studio 26.0.0.865) | [DEVECO-FEASIBILITY.md](docs/DEVECO-FEASIBILITY.md) |
 | **GitHub Actions** | Use `.github/actions/arkcompat-scan` and consume `report-path` | [LOCAL-CI-ACTION.md](docs/LOCAL-CI-ACTION.md) |

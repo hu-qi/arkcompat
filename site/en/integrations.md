@@ -42,7 +42,7 @@ See [AGENT-INTEGRATION.md](https://atomgit.com/huqi/arkcompat/blob/main/docs/AGE
 
 | Surface | Getting started |
 | --- | --- |
-| **VS Code / Cursor** | Install [v0.2.0 VSIX](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-vscode.vsix), set `arkcompat.nodePath`, and run `ArkCompat: Scan Local Workspace` |
+| **VS Code / Cursor** | Install [v0.2.1 VSIX](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-vscode.vsix), set `arkcompat.nodePath`, and run `ArkCompat: Scan Local Workspace` |
 | **DevEco Studio** | Build with `pnpm package:deveco` (tested on macOS arm64 DevEco Studio 26.0.0.865) |
-| **Local Web Viewer** | Extract [v0.2.0 Web archive](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-web.tar.gz), run `node server.mjs`, and open `http://127.0.0.1:4318` |
+| **Local Web Viewer** | Extract [v0.2.1 Web archive](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-web.tar.gz), run `node server.mjs`, and open `http://127.0.0.1:4318` |
 | **GitHub Actions** | Use `.github/actions/arkcompat-scan` and consume `report-path` |

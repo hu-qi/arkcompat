@@ -177,14 +177,14 @@ it("keeps report schemas, bytes, projections and CLI/Web semantics stable", asyn
     assessmentJson: sha256(assessmentJson),
     assessmentMarkdown: sha256(formatAssessmentReport(assessment, "markdown")),
   }).toEqual({
-    json: "fa735ba2b8aafb9dcaf500314c8fcb4076ce824da59d62f2bbfa0c2587ff8b68",
+    json: "822f7bdfcea04e0ec5492e681e29ed1f191c6edf8b3f9d98b340dec09838a093",
     markdown:
-      "4a292f4031d365d4c1244b1a4b3532eed831de0cb2acd450117a36f0a3eec368",
-    sarif: "5a3afecc7fa6e5cff6e7e7889fbb17b97a69dd8daf95a765f53a8eab28fbe080",
+      "1d778215895773c71ea0ca66c41517efbeecc2ddc0381e1b4a84052642edf2d8",
+    sarif: "5fd2cf1b24f57ecc9a5dc65e890c7ba7b18ea72d49329dbaaac0ddf5e27383ee",
     assessmentJson:
-      "abdbc4dc53dcb34495f5e6f06da40502ffbd5abecb5abe3f7d8bc11b46aca361",
+      "f3e4269ae54924ab4c82ffabdd8a7f5975bd15f649845a54be8f0ea0da3b3a36",
     assessmentMarkdown:
-      "dec1013e360a7d8e9be59e3b72be1e89703739c98fa32efa1f0efc1788152990",
+      "25a225864577236ee06cd9d7fbbcda2453f704bb75d74b6e797647a1790a0f78",
   });
 
   const evidence = JSON.parse(

@@ -3,7 +3,7 @@
 [简体中文](README.md) · [English](README.en.md)
 
 [![npm version](https://img.shields.io/npm/v/@arkcompat/cli.svg)](https://www.npmjs.com/package/@arkcompat/cli)
-[![AtomGit Release](https://img.shields.io/badge/release-v0.2.0-blue.svg)](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.0)
+[![AtomGit Release](https://img.shields.io/badge/release-v0.2.1-blue.svg)](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.1)
 [![CI](https://github.com/hu-qi/arkcompat/actions/workflows/quality.yml/badge.svg)](https://github.com/hu-qi/arkcompat/actions/workflows/quality.yml)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.13%20%7C%7C%20%3E%3D24-brightgreen.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -38,9 +38,9 @@ npm install -g @arkcompat/cli
 arkcompat --version
 ```
 
-### 方式二：下载便携版离线包（v0.2.0）
+### 方式二：下载便携版离线包（v0.2.1）
 
-从 [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.0) 下载 [`arkcompat-cli-portable.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-cli-portable.tar.gz)：
+从 [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.1) 下载 [`arkcompat-cli-portable.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-cli-portable.tar.gz)：
 
 ```sh
 mkdir -p arkcompat-cli && tar -xzf arkcompat-cli-portable.tar.gz -C arkcompat-cli
@@ -49,21 +49,15 @@ node arkcompat-cli/dist/index.js --version
 
 ### 一键评估项目
 
-`@arkcompat/cli` 已内置静态规则与兼容性知识快照，可直接定位包内路径执行完整评估（`assess`）：
+`@arkcompat/cli` 已内置静态规则、兼容性知识快照与 OHPM 注册表索引，无需手动指定快照路径即可直接执行完整评估（支持 `--lang zh-CN` 输出简体中文报告）：
 
 ```sh
-PKG_DIR="$(npm root -g)/@arkcompat/cli"
-AS_OF="$(node -p "require('$PKG_DIR/data/knowledge/package-compatibility.json').generatedAt")"
-
-arkcompat assess ./my-app \
+npx @arkcompat/cli assess ./my-app \
   --runtime arkts --release 6.0.0 --api-level 20 \
-  --rules "$PKG_DIR/data/rules/harmonyos-api-rules.json" \
-  --knowledge "$PKG_DIR/data/knowledge/package-compatibility.json" \
-  --as-of "$AS_OF" \
-  --format markdown > assessment.md
+  --format markdown --lang zh-CN > assessment.md
 ```
 
-若仅需导出原始依赖与源码调用清单，可运行 `arkcompat scan ./my-app --runtime arkts --release 6.0.0 --api-level 20`。更多 npm 用法见 [CLI-NPM.md](docs/CLI-NPM.md)。
+若习惯使用 `scan`，也可加上 `--assess` 直接触发内置评估；更多 npm 用法见 [CLI-NPM.md](docs/CLI-NPM.md)。
 
 ---
 
@@ -73,12 +67,12 @@ arkcompat assess ./my-app \
 
 | 命令 | 用途 | 常用参数 |
 | --- | --- | --- |
-| `assess` | 汇总清单、规则匹配与知识库替代建议（推荐） | `--rules`、`--knowledge`、`--as-of`、`--cumulative-api-level`、`--ohpm-registry`、`--format json\|markdown\|summary` |
-| `scan` | 解析原始依赖图与源码 API 调用清单 | `--exclude`、`--format json\|markdown\|sarif\|summary` |
+| `assess` | 汇总清单、规则匹配与知识库替代建议（默认自动加载内置快照） | `--rules`、`--knowledge`、`--as-of`、`--cumulative-api-level`、`--ohpm-registry`、`--exclude`、`--format json\|markdown\|summary`、`--lang en\|zh-CN` |
+| `scan` | 解析原始依赖图与源码 API 调用清单；加 `--assess` 可直接执行评估 | `--assess`、`--exclude`、`--format json\|markdown\|sarif\|summary`、`--lang en\|zh-CN` |
 | `api-rules` | 使用指定规则快照逐条检查 API 兼容性 | `--rules`、`--exclude` |
 | `catalog` | 离线检索依赖在 OHPM/npm 交叉索引中的候选包 | `--catalog`、`--ohpm-registry`、`--transitive`、`--format markdown\|json` |
 | `explain` | 依据 64 位 `finding-id` 回溯单条发现证据 | `--finding-id` |
-| `summarize` | 将已生成的 `report.json` 离线汇总为摘要 | `--format markdown\|json` |
+| `summarize` | 将已生成的 `report.json` 离线汇总为摘要 | `--format markdown\|json`、`--lang en\|zh-CN` |
 
 ### 源码分析示例
 
@@ -96,7 +90,7 @@ arkcompat assess ./my-app \
 ### 使用建议与安全边界
 
 - **结果分层与可信替代**：`assess` 会将经过规则/运行时验证的条目（`reviewed`）直接输出为 `recommended-substitute`，将尚未完成实测验证的条目（`candidate`）单独归入 `candidateHits`，避免未经确认的候选方案误导迁移；可通过 `--exclude` 排除构建产物或无关目录以聚焦业务源码。
-- **离线防洪与安全上限**：扫描默认跳过符号链接、特殊文件与 `node_modules` 等目录，并对单次读取设置防错上限（单文件源码/清单 ≤ **1 MiB**、根锁文件 ≤ **8 MiB**、整仓累计读取 ≤ **32 MiB**、目录深度 ≤ 64、条目 ≤ 10,000；规则快照 ≤ **16 MiB / 20,000 条**，知识快照 ≤ **32 MiB / 10,000 条**），凭据 URL 在所有报告格式中统一脱敏。
+- **离线防洪与安全上限**：扫描默认跳过符号链接、特殊文件与 `node_modules` 等目录，并对单次读取设置防错上限（单文件源码/清单 ≤ **4 MiB**、根锁文件 ≤ **32 MiB**、整仓累计读取 ≤ **128 MiB**、目录深度 ≤ 64、条目 ≤ 50,000；规则快照 ≤ **16 MiB / 20,000 条**，知识快照 ≤ **32 MiB / 10,000 条**），凭据 URL 在所有报告格式中统一脱敏。
 
 ---
 
@@ -104,9 +98,9 @@ arkcompat assess ./my-app \
 
 | 平台 / 入口 | 快速接入 | 说明文档 |
 | --- | --- | --- |
-| **VS Code / Cursor** | 下载安装 [`arkcompat-vscode.vsix`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-vscode.vsix)，配置 `arkcompat.nodePath` 后执行 `ArkCompat: Scan Local Workspace` | [LOCAL-VSCODE.md](docs/LOCAL-VSCODE.md) |
-| **本地 Web 查看器** | 解压 [`arkcompat-web.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-web.tar.gz)，运行 `node server.mjs` 并访问 `http://127.0.0.1:4318` | [LOCAL-REPORT-VIEWER.md](docs/LOCAL-REPORT-VIEWER.md) |
-| **MCP Server & Agent Skill** | 基于 `@arkcompat/mcp`（含 `compat.assess`、`compat.catalog`）与 [arkcompat-migration Skill](skills/arkcompat-migration/SKILL.md) 接入 Codex / Claude Code / AtomCode / DevEco Code | [AGENT-INTEGRATION.md](docs/AGENT-INTEGRATION.md) · [LOCAL-MCP.md](docs/LOCAL-MCP.md) |
+| **VS Code / Cursor** | 下载安装 [`arkcompat-vscode.vsix`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-vscode.vsix)，配置 `arkcompat.nodePath` 后执行 `ArkCompat: Scan Local Workspace` | [LOCAL-VSCODE.md](docs/LOCAL-VSCODE.md) |
+| **本地 Web 查看器** | 解压 [`arkcompat-web.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-web.tar.gz)，运行 `node server.mjs` 并访问 `http://127.0.0.1:4318` | [LOCAL-REPORT-VIEWER.md](docs/LOCAL-REPORT-VIEWER.md) |
+| **MCP Server & Agent Skill** | 基于 `@arkcompat/mcp`（含 `compat.assess`、`compat.catalog`）与 [arkcompat-migration Skill](skills/arkcompat-migration/SKILL.md) 接入 Codex / Claude Code / AtomCode / DevEco Code | [AGENT-INTEGRATION.zh-CN.md](docs/AGENT-INTEGRATION.zh-CN.md) · [LOCAL-MCP.md](docs/LOCAL-MCP.md) |
 | **DevEco Studio** | 参考打包脚本 `pnpm package:deveco`（已验证 macOS arm64 DevEco Studio 26.0.0.865） | [DEVECO-FEASIBILITY.md](docs/DEVECO-FEASIBILITY.md) |
 | **GitHub Actions** | 使用仓库复合 Action `.github/actions/arkcompat-scan` 输出 `report-path` | [LOCAL-CI-ACTION.md](docs/LOCAL-CI-ACTION.md) |
 

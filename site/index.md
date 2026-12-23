@@ -31,11 +31,11 @@ features:
 
 ArkCompat 是面向 HarmonyOS（ArkTS / ArkWeb）迁移的离线静态分析工具链：无需执行目标项目代码，即可梳理三方依赖与源码 API 调用，匹配官方 API 版本规则与 NPM↔OHPM 替代方案。
 
-## 当前版本（v0.2.0）
+## 当前版本（v0.2.1）
 
 - **npm 包已发布**：`npx @arkcompat/cli` / `npm install -g @arkcompat/cli`
 - **内置数据**：1,266 条 API 规则、18 条兼容性知识记录（16 条已核验映射）、5,311 个 OHPM 包与 Top 3,000 npm 包交叉索引
-- **发行产物**：见 [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.0)
+- **发行产物**：见 [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.1)
 
 ## 从这里开始
 

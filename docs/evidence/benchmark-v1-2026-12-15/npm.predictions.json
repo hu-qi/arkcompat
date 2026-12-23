@@ -1,13 +1,13 @@
 {
   "schemaVersion": "0.1.0",
   "datasetId": "developer-v1-npm",
-  "scannerVersion": "0.2.0",
+  "scannerVersion": "0.2.1",
   "rulesSnapshot": "none",
   "knowledgeSnapshot": "none",
   "binding": {
     "scope": "dependency-graph",
     "casesSha256": "8a6a5bb663d8191452bfdca3b4244e1d75b810dc1f3acc04e9f01c39c920cc26",
-    "scanReportSha256": "d75584f7454351f53460ee8de91b3b2567144ec5a58661d802726c582d280d7d"
+    "scanReportSha256": "8eeec884e56e7eef1d581c91c1239331f6e20db640854dc4dbfdae11947a1496"
   },
   "predictions": [
     {

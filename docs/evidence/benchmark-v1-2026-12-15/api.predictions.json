@@ -1,13 +1,13 @@
 {
   "schemaVersion": "0.1.0",
   "datasetId": "developer-v1-api",
-  "scannerVersion": "0.2.0",
+  "scannerVersion": "0.2.1",
   "rulesSnapshot": "harmonyos-6.0-api20-public-static-v1",
   "knowledgeSnapshot": "none",
   "binding": {
     "scope": "incompatible-api",
     "casesSha256": "20c078f675bf3cb79b2a6b30dee3fe102a8ebe7734bb1a76450be5dd0fb89ab2",
-    "scanReportSha256": "ad335562d3d05d6df8f51f475c7ce621b93cd5697ace9fade9f7d9e767bacff9",
+    "scanReportSha256": "d5bf1e3daf41c3afb8b70fda4ac8bf3eab6efa56d67ab5ec444e7961a1d7ec1f",
     "rulesSha256": "c7a3629690decb8d54b09cde5d12e3fc346b7b401bcae53e3a26605eb684c537"
   },
   "predictions": [
