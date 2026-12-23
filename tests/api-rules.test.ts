@@ -4,7 +4,11 @@ import { mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, it } from "vitest";
-import { evaluateApiRules, scanProject } from "@arkcompat/core";
+import {
+  apiRuleSnapshotByteLimit,
+  evaluateApiRules,
+  scanProject,
+} from "@arkcompat/core";
 import type { ApiUsage, TargetProfile } from "@arkcompat/contracts";
 
 const fixture = "fixtures/developer/api-rules/snapshot.json";
@@ -115,7 +119,7 @@ it("withholds ambiguous rules independent of their order", () => {
     });
   }
 });
-it.each(["{", "[]", " ".repeat(1024 * 1024 + 1)])(
+it.each(["{", "[]", " ".repeat(apiRuleSnapshotByteLimit + 1)])(
   "rejects invalid rule input %#",
   (text) => {
     expect(() => run(target, [usage], text)).toThrow(/rule snapshot/i);
@@ -232,7 +236,7 @@ it("rejects missing, symlink, oversized and non-UTF8 rule inputs without printin
 });
 
 const v2Snapshot = await readFile(
-  "data/rules/harmonyos-6.0-api20-rules.json",
+  "fixtures/developer/legacy-data/harmonyos-6.0-api20-rules.json",
   "utf8",
 );
 

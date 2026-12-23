@@ -1,0 +1,150 @@
+{
+  "issue": 31,
+  "relatedIssues": [29],
+  "verifiedAt": "2026-12-22T12:00:00Z",
+  "scope": "Independent re-verification of tentative missing-port sample 'sharp' (npm lovell/sharp 0.35.5) and related look-alike OHPM entries",
+  "conclusion": {
+    "package": "sharp",
+    "npmVersion": "0.35.5",
+    "availability": "missing-port",
+    "reviewer": "huqi",
+    "rationale": "No HarmonyOS/ArkTS port of npm sharp (lovell/sharp) exists in OHPM or the checked TPC catalogues as of 2026-12-22. Look-alike OHPM packages target unrelated Android libraries, and tpc_c_cplusplus/thirdparty/libvips is a C/C++ cross-compilation recipe only."
+  },
+  "ohpmLiveChecks": {
+    "@hxa-atpc/pixplicity_sharp": {
+      "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40hxa-atpc%2Fpixplicity_sharp",
+      "httpStatus": 200,
+      "found": true,
+      "sha256": "020edc0a8b5f43df90c65af28d83b3c7826743a9684ca99f698148ce2ad4d229",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "repository": "https://gitcode.com/hxa-atpc/Pixplicity_sharp.git"
+    },
+    "@hxa-atpc/sharpview": {
+      "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40hxa-atpc%2Fsharpview",
+      "httpStatus": 200,
+      "found": true,
+      "sha256": "579c49b0094c899165af9ec3c8301a8923b9c555692f3a5413b33709d057e68f",
+      "version": "1.0.3",
+      "license": "Apache-2.0",
+      "repository": "https://gitcode.com/hxa-atpc/SharpView"
+    },
+    "@hxa-atpc/iabtcf": {
+      "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40hxa-atpc%2Fiabtcf",
+      "httpStatus": 200,
+      "found": true,
+      "sha256": "ade02f47a85cadb0bef04420b25e2a67544e9ac81669ff92c5bf5b625aea0f0d",
+      "version": "1.0.2",
+      "license": "Apache-2.0",
+      "repository": "https://gitcode.com/hxa-atpc/iabtcf"
+    },
+    "sharp": {
+      "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/sharp",
+      "httpStatus": 200,
+      "found": false,
+      "sha256": "3d69dda1f160bff823fd7daea6e9d0bee367f8234c4af79cda0289f1d6ae4cdc",
+      "version": null,
+      "license": null,
+      "repository": null
+    },
+    "@ohos/sharp": {
+      "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fsharp",
+      "httpStatus": 200,
+      "found": false,
+      "sha256": "3d69dda1f160bff823fd7daea6e9d0bee367f8234c4af79cda0289f1d6ae4cdc",
+      "version": null,
+      "license": null,
+      "repository": null
+    },
+    "zod": {
+      "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/zod",
+      "httpStatus": 200,
+      "found": false,
+      "sha256": "3d69dda1f160bff823fd7daea6e9d0bee367f8234c4af79cda0289f1d6ae4cdc",
+      "version": null,
+      "license": null,
+      "repository": null
+    },
+    "@ohos/zod": {
+      "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos%2Fzod",
+      "httpStatus": 200,
+      "found": false,
+      "sha256": "3d69dda1f160bff823fd7daea6e9d0bee367f8234c4af79cda0289f1d6ae4cdc",
+      "version": null,
+      "license": null,
+      "repository": null
+    }
+  },
+  "ohpmRegistryIndexScan": {
+    "indexFile": "data/catalog/ohpm-registry-index.json",
+    "totalPackages": 5311,
+    "sharpMatches": ["@hxa-atpc/pixplicity_sharp", "@hxa-atpc/sharpview"],
+    "vipsMatches": [],
+    "zodMatches": ["arkts-validator"]
+  },
+  "lookAlikeDisambiguations": [
+    {
+      "ohpmName": "@hxa-atpc/pixplicity_sharp",
+      "version": "1.0.1",
+      "upstream": "https://github.com/Pixplicity/sharp",
+      "isNpmSharpPort": false,
+      "reason": "Port of Android Pixplicity/sharp (SVG parser/renderer), unrelated to npm lovell/sharp (libvips raster image processor).",
+      "readme": {
+        "url": "https://raw.gitcode.com/hxa-atpc/Pixplicity_sharp/raw/HEAD/README.md",
+        "httpStatus": 200,
+        "bytes": 12178,
+        "sha256": "460c95503e18607baccd5875a15bf624a965a4be657f86f811bd681a612e6111"
+      }
+    },
+    {
+      "ohpmName": "@hxa-atpc/sharpview",
+      "version": "1.0.3",
+      "upstream": "https://github.com/zengzhaoxing/SharpView",
+      "isNpmSharpPort": false,
+      "reason": "Port of Android zengzhaoxing/SharpView (rounded bubble UI background component), unrelated to npm lovell/sharp.",
+      "readme": {
+        "url": "https://raw.gitcode.com/hxa-atpc/SharpView/raw/HEAD/README.md",
+        "httpStatus": 200,
+        "bytes": 8735,
+        "sha256": "08e25312e757c07bd3e2761d174be31976a843e158efcd605f5f93fde35375ec"
+      }
+    },
+    {
+      "ohpmName": null,
+      "repoPath": "https://gitcode.com/openharmony-sig/tpc_c_cplusplus/tree/master/thirdparty/libvips",
+      "upstream": "https://github.com/libvips/libvips",
+      "upstreamVersion": "8.14.5",
+      "license": "LGPL-2.1",
+      "isNpmSharpPort": false,
+      "reason": "C/C++ cross-compilation build recipe for the underlying libvips native library, not a JS/ArkTS port of npm sharp.",
+      "readme": {
+        "url": "https://raw.gitcode.com/openharmony-sig/tpc_c_cplusplus/raw/master/thirdparty/libvips/README.OpenSource",
+        "httpStatus": 200,
+        "bytes": 391,
+        "sha256": "56cddd1424b6afecc3ff9c5835871ea8e6e54ef3fbca3324262d24852f201652"
+      }
+    }
+  ],
+  "additionalObservations": {
+    "iabtcfOhpmCandidate": {
+      "ohpmName": "@hxa-atpc/iabtcf",
+      "version": "1.0.2",
+      "upstream": "https://github.com/InteractiveAdvertisingBureau/iabtcf-java",
+      "note": "Distinct OHPM package ported from Android/Java iabtcf-java; separate from GitCode CPF-ApplicationTPC/ohos_iabtcf (5419aba). Not promoted to replace @iabtechlabtcf/core without direct codec/runtime verification.",
+      "readme": {
+        "url": "https://raw.gitcode.com/hxa-atpc/iabtcf/raw/HEAD/README.md",
+        "httpStatus": 200,
+        "bytes": 16250,
+        "sha256": "9c4a25710931231d020fda18bd74533054f23e9043cf97903fb66a1e6010527e"
+      }
+    },
+    "zodCandidate": {
+      "ohpmMatches": ["arkts-validator"],
+      "note": "arkts-validator lists 'zod' as a keyword but is a separate validator library, not a zod port. zod remains classified as 'unknown'."
+    }
+  },
+  "priorBuildEvidence": "docs/evidence/missing-port-api20-2026-12-13.json",
+  "limitations": [
+    "Absence in checked public OHPM registry and TPC READMEs cannot prove no private or unindexed third-party port exists."
+  ]
+}

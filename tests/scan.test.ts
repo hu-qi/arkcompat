@@ -165,20 +165,23 @@ describe("offline scan slice", () => {
     });
     await expect(access(marker)).rejects.toMatchObject({ code: "ENOENT" });
   });
-  it("skips a FIFO special file without opening it", async () => {
-    const root = await project();
-    const fifo = join(root, "named-pipe");
-    execFileSync("mkfifo", [fifo]);
+  it.skipIf(process.platform === "win32")(
+    "skips a FIFO special file without opening it",
+    async () => {
+      const root = await project();
+      const fifo = join(root, "named-pipe");
+      execFileSync("mkfifo", [fifo]);
 
-    const report = await scanProject(root, target);
-    expect(report.coverage.limitations).toContainEqual({
-      code: "special-file-skipped",
-      path: "named-pipe",
-    });
-  });
-  it("fails when the aggregate 32 MiB input limit is exhausted", async () => {
+      const report = await scanProject(root, target);
+      expect(report.coverage.limitations).toContainEqual({
+        code: "special-file-skipped",
+        path: "named-pipe",
+      });
+    },
+  );
+  it("fails when the aggregate 128 MiB input limit is exhausted", async () => {
     const root = await project();
-    const block = Buffer.alloc(1024 * 1024, 0x20);
+    const block = Buffer.alloc(4 * 1024 * 1024, 0x20);
     block[0] = 0x2f;
     block[1] = 0x2f;
     block[block.length - 1] = 0x0a;
@@ -327,7 +330,7 @@ it("rejects symlinked manifests", async () => {
 });
 it("rejects oversized input instead of returning a partial success", async () => {
   const root = await project();
-  await source(root, " ".repeat(1024 * 1024 + 1));
+  await source(root, " ".repeat(4 * 1024 * 1024 + 1));
   await expect(scanProject(root, target)).rejects.toThrow(/scan limits/);
 });
 it.each([

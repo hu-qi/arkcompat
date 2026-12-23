@@ -6,7 +6,7 @@
 
 > Version: draft 0.1 · drafted 2026-11-02 · first acceptance deadline: **2026-12-23**.
 >
-> **Status legend:** ◻ planned · ▶ active · ✓ verified · ⛔ blocked. All milestones below are **proposed delivery targets**, not completed work or commitments by Huawei.
+> **Status legend:** ◻ planned · ▶ active · ✓ verified · ⛔ blocked. All milestones below are **proposed delivery targets**, not completed work.
 
 ## Product direction
 
@@ -44,7 +44,7 @@ Issue #3 now has an experimental [offline inventory slice](docs/SCANNER-SLICE.md
 4. **Missing HarmonyOS-version library identification ≥80%** on labeled samples; absence of same-named OHPM package is **not** proof of an absent port.
 5. **Deliver the replacement-relationship knowledge base**, with version ranges, origin/evidence URLs, confidence/verification tier, update date, and export.
 
-The precise scoring functions, sample composition, tolerance and Huawei adjudication are pending decision; see [QUALITY-GATES](docs/QUALITY-GATES.md).
+The precise scoring functions, sample composition, tolerance and review sign-off are tracked in [QUALITY-GATES](docs/QUALITY-GATES.md).
 
 **CI quality gate:** [M0 GitHub Actions + gh CLI Issue #11](https://github.com/hu-qi/arkcompat/issues/11); [strategy](docs/CI-STRATEGY.md). Initial docs/workflow checks are not substitutes for independent scanner accuracy evaluation.
 
@@ -77,9 +77,9 @@ The precise scoring functions, sample composition, tolerance and Huawei adjudica
 - Friday: checkpoint against exit gate, explicitly record pass/fail and replan.
 - Keep every milestone tagged planned/active/verified/blocked, never equate a merged PR with a completed acceptance gate.
 
-## Open decisions requiring Huawei input
+## Open decisions
 
-See [docs/DECISIONS.md](docs/DECISIONS.md) for precise questions: runtime/target platform matrix, access to validated compatibility cases, 100% replacement judgment, DevEco extension distribution, official data reuse, and acceptance sign-off.
+See [docs/DECISIONS.md](docs/DECISIONS.md) for open questions: runtime/target platform matrix, access to validated compatibility cases, 100% replacement judgment, DevEco extension distribution, official data reuse, and review methodology.
 
 ## Prior art / reuse gate
 

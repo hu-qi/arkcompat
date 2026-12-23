@@ -29,14 +29,14 @@ fi
 
 ## Assess with the included data
 
-The npm package includes static API rules and a candidate knowledge snapshot.
+The npm package includes static API rules and a compatibility knowledge snapshot.
 Pass the files explicitly. Use the snapshot creation time below for a repeatable
 first run. For later assessments choose a UTC decision time and check expiry.
 
 ```sh
 pkg=./node_modules/@arkcompat/cli
-rules="$pkg/data/rules/harmonyos-6.0-api20-rules.json"
-knowledge="$pkg/data/knowledge/curated-provenance-snapshot.json"
+rules="$pkg/data/rules/harmonyos-api-rules.json"
+knowledge="$pkg/data/knowledge/package-compatibility.json"
 as_of=$(node -p "require(process.argv[1]).generatedAt" "$knowledge")
 "$cli" assess "$project" --runtime arkts --release 6.0.0 --api-level 20 \
   --rules "$rules" --knowledge "$knowledge" --as-of "$as_of" --format markdown > assessment.md

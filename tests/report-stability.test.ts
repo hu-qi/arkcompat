@@ -154,7 +154,7 @@ it("keeps report schemas, bytes, projections and CLI/Web semantics stable", asyn
   });
 
   const store = await loadKnowledgeStore(
-    "data/knowledge/curated-provenance-snapshot.json",
+    "fixtures/developer/legacy-data/curated-provenance-snapshot.json",
     asOf,
   );
   const assessment: AssessmentReport = assessReport(report, {
@@ -177,18 +177,18 @@ it("keeps report schemas, bytes, projections and CLI/Web semantics stable", asyn
     assessmentJson: sha256(assessmentJson),
     assessmentMarkdown: sha256(formatAssessmentReport(assessment, "markdown")),
   }).toEqual({
-    json: "cae46fc36f65c59e92272e1ba3ed078f8811850464dc8dde66d5a8c05858e365",
+    json: "aedbdf63738de7622cc048df9091a328f1571af355c125aad79948ca02f2fd78",
     markdown:
-      "fe5554e5e2ca69749c121113ef6f90ff3acd5269c7c573ee5fe3b86188c55ccb",
-    sarif: "da6e66fd21c919e867da7f3e6e06e3ff55f352424de0ab014e03814604d6a204",
+      "08693af757b5aee999df2531bc4594e47be8dea7c764362d4e8ec5d5aa4c6190",
+    sarif: "f5fbb0b9f1b067f77b6c6e00cda3a15a545a2bd49065b1eee433fa52bde48474",
     assessmentJson:
-      "79d6a241749163034d745d10fd9b4f7656d78b0d2a31755e09cbcf59b158c62c",
+      "106a5ea80f5cdb7d4bd64c420d233d41bd228d13008c1f2d315f8e611dee0879",
     assessmentMarkdown:
-      "b25bd2c98483dd90d606dfd1b2b80d48357e76a6b26ff9cf45fa165d507dcdab",
+      "c5847108011147cd90fb8d2aa6e7da99f3831733b0839476471b6604fa2feb7c",
   });
 
   const evidence = JSON.parse(
-    await readFile("docs/evidence/report-stability-2026-12-13.json", "utf8"),
+    await readFile("docs/evidence/report-stability-2026-12-22.json", "utf8"),
   );
   expect({
     outputHashes: evidence.outputHashes,
@@ -213,9 +213,10 @@ it("keeps report schemas, bytes, projections and CLI/Web semantics stable", asyn
       "fixtures/developer/source-api/src/loader.cjs": await fileSha256(
         "fixtures/developer/source-api/src/loader.cjs",
       ),
-      "data/knowledge/curated-provenance-snapshot.json": await fileSha256(
-        "data/knowledge/curated-provenance-snapshot.json",
-      ),
+      "fixtures/developer/legacy-data/curated-provenance-snapshot.json":
+        await fileSha256(
+          "fixtures/developer/legacy-data/curated-provenance-snapshot.json",
+        ),
       "packages/contracts/scan-report.schema.json": await fileSha256(
         "packages/contracts/scan-report.schema.json",
       ),

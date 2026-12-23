@@ -555,7 +555,7 @@ function parseArgs(argv) {
     seeds: [],
     output: "data/catalog/ohpm-registry-index.json",
     crossLinkOut: null,
-    existingSeeds: "data/catalog/seed-packages.json",
+    existingSeeds: "fixtures/developer/legacy-data/seed-packages.json",
     resume: null,
     concurrency: 10,
     timeoutMs: 8000,
@@ -612,8 +612,8 @@ function parseArgs(argv) {
   }
   if (args.seeds.length === 0) {
     args.seeds.push(
-      "data/catalog/ohpm-npm-sample-index.json",
-      "data/catalog/seed-packages.json",
+      "fixtures/developer/legacy-data/ohpm-npm-sample-index.json",
+      "fixtures/developer/legacy-data/seed-packages.json",
     );
   }
   return args;

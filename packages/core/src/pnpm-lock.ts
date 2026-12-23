@@ -14,8 +14,13 @@ import {
   publicSpecifier,
   record,
 } from "./declarations.js";
-import { registryRangeStatus } from "./registry-range.js";
+import { npmAliasTarget, registryRangeStatus } from "./registry-range.js";
 
+const NON_REGISTRY_SPEC_RE =
+  /^(workspace:|file:|link:|patch:|portal:|exec:|virtual:|git\+|git:|git@|github:|gitlab:|bitbucket:|https?:|ssh:|ftp:|\.\.?([\\/]|$)|~([\\/]|$)|\/|[A-Za-z]:\\)/;
+function isNonRegistrySpecifier(specifier: string): boolean {
+  return NON_REGISTRY_SPEC_RE.test(specifier) || /:\/\//.test(specifier);
+}
 const source = "pnpm-lock.yaml";
 const sections: DependencySection[] = [
   "dependencies",
@@ -106,6 +111,14 @@ function importerEntries(
         version: entry.version,
       });
     }
+  }
+  const optionalNames = new Set(
+    [...result.values()]
+      .filter((entry) => entry.section === "optionalDependencies")
+      .map((entry) => entry.name),
+  );
+  for (const name of optionalNames) {
+    result.delete(JSON.stringify(["dependencies", name]));
   }
   return result;
 }
@@ -238,14 +251,23 @@ export function pnpmGraph(
           : `${declaration.name}@${reference}`;
     const identity = key === null ? null : registryIdentity(key);
     const node = key === null ? undefined : nodes.get(key);
+    const expectedName = declaration.specifier.startsWith("npm:")
+      ? npmAliasTarget(declaration.specifier)
+      : declaration.name;
+    const identityMismatch =
+      node !== undefined &&
+      (expectedName === null || node.name !== expectedName);
     const resolution: DependencyEdge["resolution"] =
       reference === null
-        ? "missing"
-        : !identity || /^(workspace:|file:|link:)/.test(declaration.specifier)
+        ? from === "" && declaration.section === "peerDependencies"
+          ? "unsupported"
+          : "missing"
+        : !identity || isNonRegistrySpecifier(declaration.specifier)
           ? "unsupported"
           : node
-            ? registryRangeStatus(declaration.specifier, node.version!) ===
-              "mismatch"
+            ? identityMismatch ||
+              registryRangeStatus(declaration.specifier, node.version!) ===
+                "mismatch"
               ? "mismatch"
               : "locked"
             : "missing";
@@ -277,6 +299,11 @@ export function pnpmGraph(
         : dependency.section;
     const key = JSON.stringify([section, dependency.name]);
     const entry = importer.get(key);
+    if (dependency.section === "peerDependencies" && !entry) {
+      // pnpm validly omits peerDependencies from importers when auto-install-peers=false.
+      edge("", dependency, null);
+      continue;
+    }
     if (!entry || entry.specifier !== dependency.specifier) mismatch = true;
     consumed.add(key);
     edge("", dependency, entry?.version ?? null);
@@ -358,20 +385,34 @@ export function pnpmImporterGraph(
     const entry = importer.entries.get(
       JSON.stringify([section, declaration.name]),
     );
-    if (!entry) return { to: null, resolution: "missing" };
+    if (!entry)
+      return {
+        to: null,
+        resolution:
+          declaration.section === "peerDependencies"
+            ? "unsupported"
+            : "missing",
+      };
     const key = registryIdentity(entry.version)
       ? entry.version
       : `${declaration.name}@${entry.version}`;
     const identity = registryIdentity(key);
     const node = identity ? nodes.get(`pnpm:${key}`) : undefined;
+    const expectedName = declaration.specifier.startsWith("npm:")
+      ? npmAliasTarget(declaration.specifier)
+      : declaration.name;
+    const identityMismatch =
+      node !== undefined &&
+      (expectedName === null || node.name !== expectedName);
     return {
       to: node?.id ?? null,
       resolution:
-        !identity || /^(workspace:|file:|link:)/.test(declaration.specifier)
+        !identity || isNonRegistrySpecifier(declaration.specifier)
           ? "unsupported"
           : node
-            ? registryRangeStatus(declaration.specifier, node.version!) ===
-              "mismatch"
+            ? identityMismatch ||
+              registryRangeStatus(declaration.specifier, node.version!) ===
+                "mismatch"
               ? "mismatch"
               : "locked"
             : "missing",

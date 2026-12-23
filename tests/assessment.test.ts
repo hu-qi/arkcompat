@@ -24,9 +24,11 @@ const validateAssessment = new Ajv({ allErrors: true }).compile(
   assessmentSchema,
 );
 
-const curatedPath = "data/knowledge/curated-provenance-snapshot.json";
+const curatedPath =
+  "fixtures/developer/legacy-data/curated-provenance-snapshot.json";
 const curatedText = await readFile(curatedPath, "utf8");
-const rulesPath = "data/rules/harmonyos-6.0-api20-rules.json";
+const rulesPath =
+  "fixtures/developer/legacy-data/harmonyos-6.0-api20-rules.json";
 const rulesText = await readFile(rulesPath, "utf8");
 const asOf = "2026-12-13T23:59:59Z";
 

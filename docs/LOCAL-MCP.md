@@ -55,12 +55,13 @@ The operator chooses a narrow workspace and enables report access at process sta
   "name": "compat.scan",
   "arguments": {
     "project": "project",
-    "target": { "os": "HarmonyOS", "release": "6.0.0", "runtime": "arkts" }
+    "target": { "os": "HarmonyOS", "release": "6.0.0", "runtime": "arkts" },
+    "exclude": ["test", "__tests__"]
   }
 }
 ```
 
-Optional `apiLevel` must be a positive safe integer. Strict schemas reject extra arguments. Successful results carry the full canonical report in `structuredContent` and serialized JSON text for clients. Explain by an exact64-character finding ID from the latest successful scan; the result includes the finding, snapshots and coverage. A newly accepted scan clears the previous report even when that scan fails. Schema-rejected calls do not start a scan. Unknown/stale finding IDs fail. Restarting the process clears the cache.
+Optional `apiLevel` must be a positive safe integer, and optional `exclude` accepts up to 32 relative directory names or paths (matching CLI `--exclude`). Strict schemas reject extra arguments. Successful results carry the full canonical report in `structuredContent` and serialized JSON text for clients. Explain by an exact 64-character finding ID from the latest successful scan via `compat.explain`, or retrieve a compact executive summary (dependency counts, graph edges, top API hits, files) via `compat.summarize` (`{}`). A newly accepted scan clears the previous report even when that scan fails. Schema-rejected calls do not start a scan. Unknown/stale finding IDs or pre-scan summaries fail cleanly. Restarting the process clears the cache.
 
 Knowledge lookup requires an exact source package, exact source version and full target profile:
 

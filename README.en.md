@@ -1,126 +1,192 @@
 # ArkCompat
 
-[简体中文](README.md) · English
+[简体中文](README.md) · [English](README.en.md)
 
+[![npm version](https://img.shields.io/npm/v/@arkcompat/cli.svg)](https://www.npmjs.com/package/@arkcompat/cli)
+[![AtomGit Release](https://img.shields.io/badge/release-v0.2.1-blue.svg)](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.1)
 [![CI](https://github.com/hu-qi/arkcompat/actions/workflows/quality.yml/badge.svg)](https://github.com/hu-qi/arkcompat/actions/workflows/quality.yml)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D22.13%20%7C%7C%20%3E%3D24-brightgreen.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-ArkCompat checks JavaScript and TypeScript projects for potential compatibility issues when migrating to ArkTS or ArkWeb on HarmonyOS. It maps dependencies and pinpoints API calls that need review.
+**ArkCompat** is an offline static compatibility scanner and CLI for HarmonyOS (**ArkTS** / **ArkWeb**) migrations. Without installing target dependencies or executing project scripts, it analyzes multi-ecosystem dependency graphs and source API calls, matches versioned HarmonyOS rules, and queries NPM↔OHPM replacement knowledge to produce deterministic migration assessments.
 
-## Features
+---
 
-- **Dependency analysis** — Read npm, pnpm, Yarn and OHPM manifests and lockfiles. Check whether locked versions satisfy declared version ranges.
-- **API checks** — Trace calls through import aliases and apply static rules for a specific runtime, HarmonyOS release and API level.
-- **Reports** — Export an inventory as JSON, Markdown or SARIF for local review, editor integrations and CI.
+## Highlights
 
-Scans run locally without installing the target project's dependencies or running its scripts.
+- **Zero-Execution Offline Scanning** — Reads local files only. Never installs dependencies, runs lifecycle scripts (`preinstall`, `postinstall`, `prepare`), executes scanned code, or makes network calls.
+- **Multi-Ecosystem Dependency Graph** — Parses **npm (v2/v3)**, **pnpm (v9)**, **Yarn Classic (v1)**, **Yarn Berry (v8)**, and **OHPM (v3)** manifests and lockfiles, verifying locked versions against semver ranges (`mismatch` / unresolved).
+- **Accurate Source API Inventory** — Uses the pinned TypeScript 5.9.3 Compiler API to trace default/named/namespace imports, CommonJS `require`, `await import()`, up to 32 levels of `const` aliases, and partial `.ets` syntax while excluding shadowed local bindings.
+- **Broad HarmonyOS Rule Coverage** — Ships [harmonyos-api-rules.json](data/rules/harmonyos-api-rules.json) (**1,266** rules) covering **API 12–26**, 68 Node built-in modules (`arkts` + `arkweb`), and 833 unambiguous DOM globals.
+- **Evidence-Backed Knowledge & Catalogs** — Bundles [package-compatibility.json](data/knowledge/package-compatibility.json) (**18** records, **16** reviewed mappings) alongside indexes for **5,311** OHPM packages and the **Top 3,000** npm packages.
+- **One Engine, Multiple Surfaces** — `@arkcompat/core` powers the CLI, VS Code / Cursor extension, DevEco Studio plugin, local Web viewer, stdio MCP server, and CI workflows.
 
-## Installation
+---
 
-Use Node.js 22.x (22.13 or later) or 24.x. Download the [portable CLI v0.1.1](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-cli-portable.tar.gz) and run these commands in your download directory.
+## Installation & Quick Start
+
+Requires **Node.js `22.13+`** or **`24.x`**.
+
+### Option 1: Install or run from npm (Recommended)
 
 ```sh
-mkdir arkcompat-cli
-tar -xzf arkcompat-cli-portable.tar.gz -C arkcompat-cli
-cd arkcompat-cli
-node dist/index.js --version
+# Run directly with npx
+npx @arkcompat/cli --version
+
+# Or install globally
+npm install -g @arkcompat/cli
+arkcompat --version
 ```
 
-[All downloads and checksums](https://github.com/hu-qi/arkcompat/releases) · [Editor extensions](#integrations) · [Build from source](#contributing)
+### Option 2: Portable release archive (v0.2.1)
 
-## Quick start
-
-From the extracted `arkcompat-cli` directory, run the following command. Replace `../my-app` with the path to a directory containing `package.json` or `oh-package.json5`.
+Download [`arkcompat-cli-portable.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-cli-portable.tar.gz) from [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.1):
 
 ```sh
-node dist/index.js scan ../my-app \
+mkdir -p arkcompat-cli && tar -xzf arkcompat-cli-portable.tar.gz -C arkcompat-cli
+node arkcompat-cli/dist/index.js --version
+```
+
+### Run an Assessment
+
+`@arkcompat/cli` bundles the static rule set, knowledge snapshot, and OHPM registry index, so you can run a full assessment out of the box (with `--lang en` or `--lang zh-CN`):
+
+```sh
+npx @arkcompat/cli assess ./my-app \
   --runtime arkts --release 6.0.0 --api-level 20 \
-  --format markdown > report.md
+  --format markdown > assessment.md
 ```
 
-Open `report.md` to see where the project declares dependencies, imports modules and calls APIs. **`scan` only builds an inventory**, so every compatibility status is `unknown`. Use `api-rules` to check the calls against a rule set.
+You can also pass `--assess` to `scan` (`arkcompat scan ./my-app --runtime arkts --release 6.0.0 --api-level 20 --assess`). See [CLI-NPM.md](docs/CLI-NPM.md) for local `node_modules` examples.
 
-## Usage
+---
 
-### Check API compatibility
+## CLI Reference & Example
 
-Download the [HarmonyOS 6.0 / API 20 rules](https://raw.githubusercontent.com/hu-qi/arkcompat/v0.1.1/data/rules/harmonyos-6.0-api20-rules.json) into `arkcompat-cli` and keep the original filename.
-
-```sh
-node dist/index.js api-rules ../my-app \
-  --runtime arkts --release 6.0.0 --api-level 20 \
-  --rules harmonyos-6.0-api20-rules.json
-```
-
-For the [source-api sample](fixtures/developer/source-api), the JSON output lists four calls when targeting ArkTS.
-
-| Location | Call | Static result |
-| --- | --- | --- |
-| [imports.ts:7](fixtures/developer/source-api/src/imports.ts#L7) | `fs.readFileSync(…)` | `incompatible` · matches the `node:fs` rule |
-| [imports.ts:8](fixtures/developer/source-api/src/imports.ts#L8) | `read(…)` | `incompatible` · matches the `node:fs/promises` rule |
-| [imports.ts:9](fixtures/developer/source-api/src/imports.ts#L9) | `client?.get?.(…)` | `unknown` · no matching rule |
-| [loader.cjs:3](fixtures/developer/source-api/src/loader.cjs#L3) | `makePath(…)` | `unknown` · no matching rule |
-
-On line 8, `read` is an [alias for the imported `readFile` function](fixtures/developer/source-api/src/imports.ts#L2). On line 10, a function parameter shadows that import, so the scanner excludes that call from the `node:fs/promises` results.
-
-For each match, check `ruleId` and `recommendedAction` in `results`. For an `unknown` result, check `reason`. A value of `no-exact-rule` means no rule matched the call. A value of `missing-api-level` means you need to supply the API level. Static rules cover only a subset of APIs. Test any changes in your target environment.
-
-### View a report
-
-By default, `scan` writes JSON to stdout. Save the inventory to a file and open it in the [local web viewer](docs/LOCAL-REPORT-VIEWER.md).
-
-```sh
-node dist/index.js scan ../my-app \
-  --runtime arkts --release 6.0.0 --api-level 20 > report.json
-```
-
-Exit code `0` means `scan` generated the inventory successfully. Compatibility remains unevaluated. On a fatal error, `scan` exits with code `1`, writes diagnostics to stderr and leaves stdout empty.
-
-### CLI reference
+### Commands
 
 | Command | Purpose | Common options |
 | --- | --- | --- |
-| `scan` | List dependencies and API calls | `--exclude`, `--format json\|markdown\|sarif\|summary` |
-| `api-rules` | Evaluate individual calls against static rules | `--rules`, `--exclude` |
-| `explain` | Inspect the evidence for an inventory entry | `--finding-id` |
-| `assess` | Combine the inventory with rule results and candidate replacements | `--rules`, `--knowledge`, `--as-of`, `--exclude`, `--format json\|markdown\|summary` |
-| `summarize` | Produce an offline executive summary from an existing `report.json` | `--format markdown\|json` |
-| `catalog` | Query project dependencies or a package against the npm↔OHPM cross-link and full OHPM registry indexes | `--catalog`, `--ohpm-registry`, `--transitive`, `--format markdown\|json` |
+| `assess` | Combine inventory, rule checks, and replacement knowledge (auto-loads bundled snapshots) | `--rules`, `--knowledge`, `--as-of`, `--cumulative-api-level`, `--ohpm-registry`, `--exclude`, `--format json\|markdown\|summary`, `--lang en\|zh-CN` |
+| `scan` | Build a raw dependency and source API call inventory; pass `--assess` for full evaluation | `--assess`, `--exclude`, `--format json\|markdown\|sarif\|summary`, `--lang en\|zh-CN` |
+| `api-rules` | Match calls against a local static rule snapshot | `--rules`, `--exclude` |
+| `catalog` | Query dependencies in the OHPM/npm cross-link and registry indexes | `--catalog`, `--ohpm-registry`, `--transitive`, `--format markdown\|json` |
+| `explain` | Trace evidence for a specific 64-char `finding-id` | `--finding-id` |
+| `summarize` | Generate an offline summary from an existing `report.json` | `--format markdown\|json`, `--lang en\|zh-CN` |
 
-Each command above requires a project directory, `--runtime` and `--release` (`summarize` takes only the report JSON path). Supply `--api-level` separately (see the [API version guide](docs/API-VERSION-GUIDE.md) for API 20 vs. API 26). The CLI accepts `arkts`, `arkweb` and `react-native`. The example rules cover only ArkTS and ArkWeb. Run `node dist/index.js --help` for all options.
+### Source Analysis Example
 
-### Troubleshooting and limits
+Running `api-rules` on [source-api](fixtures/developer/source-api) targeting `arkts` / HarmonyOS `6.0.0` / API `20` reports 4 calls:
 
-- **Why are most entries `unknown`?** `scan` builds an inventory only. Use `assess` with explicit `--rules`, `--knowledge`, and `--as-of` (and `--format summary` for an executive overview). For an existing large `report.json`, run `summarize <report.json>`.
-- **What are the file size limits?** Source files and manifests are capped at **1 MiB**, root lockfiles at **8 MiB**, and total project reads at **32 MiB** (symlinks and script execution are always rejected).
-- **Why are candidate hits not listed as `recommended-substitute`?** Unreviewed `candidate` entries require human review and runtime evidence before promotion; summaries report them separately as `candidateHits`.
+| Location | Call | Static result |
+| --- | --- | --- |
+| [imports.ts:7](fixtures/developer/source-api/src/imports.ts#L7) | `fs.readFileSync(…)` | `incompatible` · matches `node:fs` rule |
+| [imports.ts:8](fixtures/developer/source-api/src/imports.ts#L8) | `read(…)` | `incompatible` · matches `node:fs/promises` rule ([import alias](fixtures/developer/source-api/src/imports.ts#L2)) |
+| [imports.ts:9](fixtures/developer/source-api/src/imports.ts#L9) | `client?.get?.(…)` | `unknown` · `no-exact-rule` |
+| [loader.cjs:3](fixtures/developer/source-api/src/loader.cjs#L3) | `makePath(…)` | `unknown` · `no-exact-rule` |
+
+On line 10, a function parameter shadows `read`, so it is excluded from `node:fs/promises`. Static matches carry evidence tier `rule-static`; always verify migrated code on your target device or emulator.
+
+### Practical Notes & Safety Limits
+
+- **Verified vs. candidate mappings**: `assess` promotes verified mappings (`reviewed`) directly to `recommended-substitute` while surfacing unverified entries (`candidate`) separately under `candidateHits`, keeping unconfirmed suggestions out of automated recommendations. Use `--exclude` to skip build artifacts or generated directories in large monorepos.
+- **Bounded offline reading**: Scans skip symlinks, special files, and `node_modules` by default, enforcing safety caps (per-file source/manifest ≤ **4 MiB**, root lockfile ≤ **32 MiB**, aggregate project reads ≤ **128 MiB**, depth ≤ 64, entries ≤ 50,000; rules ≤ **16 MiB / 20,000**, knowledge ≤ **32 MiB / 10,000**) and redacting credential-bearing URLs across all report formats.
+
+---
 
 ## Integrations
 
-| Integration | Getting started |
+| Surface | Getting started | Documentation |
+| --- | --- | --- |
+| **VS Code / Cursor** | Install [`arkcompat-vscode.vsix`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-vscode.vsix), set `arkcompat.nodePath`, and run `ArkCompat: Scan Local Workspace` | [LOCAL-VSCODE.md](docs/LOCAL-VSCODE.md) |
+| **Local Web Viewer** | Extract [`arkcompat-web.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-web.tar.gz), run `node server.mjs`, and open `http://127.0.0.1:4318` | [LOCAL-REPORT-VIEWER.md](docs/LOCAL-REPORT-VIEWER.md) |
+| **MCP Server & Agent Skill** | Connect `@arkcompat/mcp` (`compat.assess`, `compat.catalog`) and the [arkcompat-migration Skill](skills/arkcompat-migration/SKILL.md) to Codex, Claude Code, AtomCode, or DevEco Code | [AGENT-INTEGRATION.md](docs/AGENT-INTEGRATION.md) · [LOCAL-MCP.md](docs/LOCAL-MCP.md) |
+| **DevEco Studio** | Build with `pnpm package:deveco` (tested on macOS arm64 DevEco Studio 26.0.0.865) | [DEVECO-FEASIBILITY.md](docs/DEVECO-FEASIBILITY.md) |
+| **GitHub Actions** | Use `.github/actions/arkcompat-scan` and consume `report-path` | [LOCAL-CI-ACTION.md](docs/LOCAL-CI-ACTION.md) |
+
+---
+
+## Architecture & Data Flow
+
+```mermaid
+flowchart LR
+  subgraph Inputs["Inputs"]
+    A1["Manifests / Lockfiles / Source"]
+    A2["Target Profile (ArkTS / ArkWeb / API Level)"]
+    A3["Rule & Knowledge Snapshots (data/rules, data/knowledge)"]
+  end
+
+  subgraph Engine["Core Engine @arkcompat/core"]
+    B1["Dependency Graph (npm / pnpm / Yarn / OHPM)"]
+    B2["Source API Inventory (TS 5.9.3 AST / .ets)"]
+    B3["Rule Matching & Knowledge Assessment (assess)"]
+    B4["Canonical JSON (Schema 0.12.0)"]
+  end
+
+  subgraph Outputs["Surfaces"]
+    C1["CLI / npm (@arkcompat/cli)"]
+    C2["Markdown / SARIF / Summary"]
+    C3["VS Code / Cursor / DevEco"]
+    C4["Web Viewer & MCP Server"]
+  end
+
+  A1 --> B1 & B2
+  A2 --> B3
+  A3 --> B3
+  B1 & B2 --> B3 --> B4
+  B4 --> C1 & C2 & C3 & C4
+```
+
+`@arkcompat/contracts` provides shared TypeScript types and JSON Schemas across all modules, and `@arkcompat/knowledge` handles snapshot validation, querying, and canonical export for core, Web, and MCP.
+
+<details>
+<summary>Expand: Core modules and repository layout</summary>
+
+| Module | Responsibility |
 | --- | --- |
-| [VS Code / Cursor](docs/LOCAL-VSCODE.md) | Install the [VSIX](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-vscode.vsix), set `arkcompat.nodePath` in User Settings and run `ArkCompat: Scan Local Workspace`. |
-| [DevEco Studio](docs/DEVECO-FEASIBILITY.md) | Select `Install Plugin from Disk` and choose the [plugin ZIP](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-deveco.zip). Tested with DevEco Studio 26.0.0.865 on macOS arm64. |
-| [Web](docs/LOCAL-REPORT-VIEWER.md) | Extract the [viewer](https://github.com/hu-qi/arkcompat/releases/download/v0.1.1/arkcompat-web.tar.gz) into its own directory. Run `node server.mjs`, open `http://127.0.0.1:4318` and import the inventory. |
-| [MCP](docs/LOCAL-MCP.md) | Build from source, then start the local server with `--workspace` pointing to the directory it may access. |
-| [GitHub Actions](docs/LOCAL-CI-ACTION.md) | Use the repository's composite action and read the JSON inventory from its `report-path` output. |
+| **Dependency resolution** | Parses npm/pnpm/Yarn/OHPM manifests and lockfiles; validates semver declarations and flags `mismatch` or `declarations-only` coverage |
+| **Source analysis** | Pinned TypeScript 5.9.3 Compiler API over JS/TS/ETS without loading project `tsconfig` or external declarations |
+| **Rule engine** | Evaluates `0.1.0` / `0.2.0` rule snapshots by runtime, release range, API level bounds, and priority (`ambiguous-rule` on equal-priority ties) |
+| **Knowledge store** | Enforces `--as-of` expiry and review state; skips npm records for `oh-package.json5` dependencies (`ohpm-source`) |
+| **Reports** | Canonical JSON as single source of truth; Markdown escapes untrusted text and SARIF emits URI-encoded paths at `note` level |
+
+```text
+arkcompat/
+├── packages/
+│   ├── contracts/   types & JSON Schemas
+│   ├── core/        scan, lockfiles, source analysis, rules, assess, reports & explain
+│   ├── knowledge/   knowledge validation, query & canonical export
+│   └── evaluation/  benchmark predictions & metrics
+├── apps/            cli / mcp / vscode / deveco / web / evaluate
+├── data/
+│   ├── rules/       harmonyos-api-rules.json (1,266 rules)
+│   ├── knowledge/   package-compatibility.json (18 records)
+│   └── catalog/     full OHPM index (5,311) & npm Top-3000 cross-reference
+├── fixtures/        regression & protocol fixtures (not an accuracy benchmark)
+├── scripts/         rule extraction, catalog collection, docs/snapshot/release verification
+├── tests/           65 test files (733 tests)
+└── docs/            PRD, architecture, testing methodology, real-world evals & evidence
+```
+
+</details>
+
+---
 
 ## Documentation
 
-- Supported lockfile formats include [npm v2/v3](docs/NPM-LOCKFILES.md), [pnpm v9](docs/PNPM-LOCKFILES.md), [Yarn Classic v1](docs/YARN-LOCKFILES.md), [Yarn Berry v8](docs/YARN-BERRY-LOCKFILES.md) and [OHPM v3](docs/OHPM-LOCKFILES.md). If both manifests are present, `package.json` takes precedence. See [OHPM projects](docs/OHPM-MANIFESTS.md).
-- [Source analysis](docs/SOURCE-API-INVENTORY.md) and [static rules](docs/LOCAL-API-RULES.md) describe supported syntax and matching behavior. The scanner handles a subset of `.ets` syntax and skips ArkTS type checking.
-- The [replacement catalog](docs/KNOWLEDGE-SEMANTICS.md) contains candidates only. Check versions, APIs and runtime support before adopting a replacement. See the [knowledge expansion guide](docs/KNOWLEDGE-EXPANSION-GUIDE.md) and [catalog index report](docs/CATALOG-REPORT-2026-12-19.md).
-- [API version selection and migration guide](docs/API-VERSION-GUIDE.md) covers HarmonyOS 6.0 / API 20 floor vs. 7.0 / API 26 evaluation targets and SemVer versioning changes.
-- [Testing methodology and regression matrix](docs/TESTING-METHODOLOGY.md) documents black-box/white-box checks, negative fixtures, and custom rule/knowledge workflows.
-- [Real-world OSS scan report](docs/REAL-WORLD-SCAN-REPORT-2026-12-19.md) records offline scan results and limitations across real open-source repositories.
-- [Report formats](docs/REPORT-FORMATS.md) · [Scanner security](docs/SCANNER-SECURITY.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
+- **Lockfiles & Manifests**: [npm](docs/NPM-LOCKFILES.md) · [pnpm](docs/PNPM-LOCKFILES.md) · [Yarn Classic](docs/YARN-LOCKFILES.md) · [Yarn Berry](docs/YARN-BERRY-LOCKFILES.md) · [OHPM Lockfiles](docs/OHPM-LOCKFILES.md) · [OHPM Manifests](docs/OHPM-MANIFESTS.md)
+- **Rules, Knowledge & APIs**: [Source Inventory](docs/SOURCE-API-INVENTORY.md) · [Static Rules](docs/LOCAL-API-RULES.md) · [Knowledge Semantics](docs/KNOWLEDGE-SEMANTICS.md) · [API Version Guide](docs/API-VERSION-GUIDE.md) · [Data Pipeline](docs/DATA-PIPELINE.md)
+- **Evaluations & Delivery**: [Real-Project Migration Eval](docs/REAL-PROJECTS-V3-EVAL-2026-12-22.md) · [Real-World OSS Scan Report](docs/REAL-WORLD-SCAN-REPORT-2026-12-19.md) · [Testing Methodology](docs/TESTING-METHODOLOGY.md) · [Engineering Delivery](docs/ENGINEERING-DELIVERY.md) · [Capability Gap Matrix](docs/CAPABILITY-GAP-MATRIX.md)
+- **Architecture & Security**: [Architecture](docs/ARCHITECTURE.md) · [Report Formats](docs/REPORT-FORMATS.md) · [Scanner Security](docs/SCANNER-SECURITY.md) · [Roadmap](ROADMAP.md)
+
+---
 
 ## Contributing
 
-Use pnpm 10.34.9 to build from source and run the repository checks.
+Building from source requires **pnpm 10.34.9**:
 
 ```sh
-git clone https://github.com/hu-qi/arkcompat.git
+git clone https://atomgit.com/huqi/arkcompat.git
 cd arkcompat
 corepack enable
 pnpm install --frozen-lockfile --ignore-scripts
@@ -128,10 +194,8 @@ pnpm build
 pnpm check
 ```
 
-From the repository root, run the CLI with `node apps/cli/dist/index.js`. To reproduce the example, use `fixtures/developer/source-api` as the project directory and `data/rules/harmonyos-6.0-api20-rules.json` as the rules file.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) before submitting changes. When reporting false positives or missed APIs in [AtomGit Issues](https://atomgit.com/huqi/arkcompat/issues), include a sanitized minimal reproduction, target runtime, HarmonyOS release, and API level.
 
-Report problems in [Issues](https://github.com/hu-qi/arkcompat/issues). For false positives or missed calls, include a minimal example with sensitive data removed, the runtime, HarmonyOS release, API level and expected result. Read the [contribution guide](CONTRIBUTING.md) before submitting changes.
+## License & Trademarks
 
-## License and trademarks
-
-Original contributions are available under the [MIT license](LICENSE). Third-party materials retain their own terms. ArkCompat is an independent community project. HarmonyOS, DevEco Studio, ArkTS and ArkUI are trademarks of their respective owners and appear here solely to identify compatibility targets.
+Original contributions are licensed under the [MIT License](LICENSE); third-party materials retain their own terms. ArkCompat is an independent community project. HarmonyOS, DevEco Studio, ArkTS, and ArkUI are trademarks of their respective owners and appear solely to identify compatibility targets.

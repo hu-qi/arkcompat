@@ -140,10 +140,15 @@ function packageExtension() {
   try {
     const stage = join(temp, "extension");
     mkdirSync(join(stage, "dist"), { recursive: true });
-    execFileSync("pnpm", ["exec", "tsc", "-b", "apps/vscode/tsconfig.json"], {
-      cwd: root,
-      stdio: "inherit",
-    });
+    execFileSync(
+      process.platform === "win32" ? "pnpm.cmd" : "pnpm",
+      ["exec", "tsc", "-b", "apps/vscode/tsconfig.json"],
+      {
+        shell: process.platform === "win32",
+        cwd: root,
+        stdio: "inherit",
+      },
+    );
     execFileSync(
       process.execPath,
       ["scripts/package-cli.mjs", join(stage, "runtime")],

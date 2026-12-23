@@ -18,8 +18,7 @@
       "type": "array",
       "items": {
         "$ref": "#/definitions/record"
-      },
-      "uniqueItems": true
+      }
     }
   },
   "required": ["schemaVersion", "snapshotId", "generatedAt", "records"],

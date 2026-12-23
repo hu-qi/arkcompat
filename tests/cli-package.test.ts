@@ -11,7 +11,6 @@ import {
   rename,
   rm,
   symlink,
-  unlink,
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -28,7 +27,7 @@ it("runs the portable CLI after relocation without source, local paths or symlin
       encoding: "utf8",
       timeout: 30_000,
     });
-    expect(build.status, build.stderr).toBe(0);
+    expect(build.status, `${build.stdout}\n${build.stderr}`.trim()).toBe(0);
     const runtime = join(parent, "relocated");
     await rename(output, runtime);
     const entries = await readdir(runtime, {
@@ -55,9 +54,9 @@ it("runs the portable CLI after relocation without source, local paths or symlin
     expect(JSON.parse(manifest)).toMatchObject({
       license: "MIT",
       dependencies: {
-        "@arkcompat/contracts": "0.1.1",
-        "@arkcompat/core": "0.1.1",
-        "@arkcompat/knowledge": "0.1.1",
+        "@arkcompat/contracts": "0.2.2",
+        "@arkcompat/core": "0.2.2",
+        "@arkcompat/knowledge": "0.2.2",
       },
     });
     expect(await readdir(join(runtime, "node_modules"))).not.toContain(
@@ -126,9 +125,9 @@ it("runs the portable CLI after relocation without source, local paths or symlin
       specVersion: "1.5",
       rootDependencyCount: 3,
       components: [
-        ["@arkcompat", "contracts", "0.1.1"],
-        ["@arkcompat", "core", "0.1.1"],
-        ["@arkcompat", "knowledge", "0.1.1"],
+        ["@arkcompat", "contracts", "0.2.2"],
+        ["@arkcompat", "core", "0.2.2"],
+        ["@arkcompat", "knowledge", "0.2.2"],
         ["@yarnpkg", "lockfile", "1.1.0"],
         [undefined, "ajv", "8.20.0"],
         [undefined, "balanced-match", "4.0.4"],
@@ -285,7 +284,7 @@ it("rehearses verified upgrade, rollback, offline execution and uninstall", asyn
       encoding: "utf8",
       timeout: 30_000,
     });
-    expect(build.status, build.stderr).toBe(0);
+    expect(build.status, `${build.stdout}\n${build.stderr}`.trim()).toBe(0);
     await cp(first, second, { recursive: true, verbatimSymlinks: true });
 
     await symlink(join("releases", "first"), current, "dir");
@@ -354,8 +353,9 @@ it("rehearses verified upgrade, rollback, offline execution and uninstall", asyn
 
     const switchTo = async (target: string) => {
       const next = `${current}.next`;
-      await unlink(next).catch(() => undefined);
+      await rm(next, { force: true });
       await symlink(join("releases", target), next, "dir");
+      if (process.platform === "win32") await rm(current, { force: true });
       await rename(next, current);
     };
     await switchTo("second");
@@ -366,7 +366,7 @@ it("rehearses verified upgrade, rollback, offline execution and uninstall", asyn
     expect(await readlink(current)).toBe(join("releases", "first"));
     expect(runCurrent().status).toBe(0);
 
-    await unlink(current);
+    await rm(current, { force: true });
     await rm(releases, { recursive: true, force: true });
     await expect(lstat(current)).rejects.toMatchObject({ code: "ENOENT" });
     expect((await lstat(parent)).isDirectory()).toBe(true);

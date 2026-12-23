@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "0.1.0",
+  "origin": "developer-fixture",
+  "acceptance": "not-adjudicated",
+  "independence": "unverified",
+  "datasets": [
+    {
+      "datasetId": "developer-v1-api",
+      "labelsSha256": "cd46e2664477ac411d7306d6a79d895d8937440911b92089369b736f2b14d2ac",
+      "predictionsSha256": "10d1deed038039c518a6965ce3224e287d6a1ebe1bede2fb02cea6bd7977e040",
+      "recordedScanner": {
+        "version": "0.1.1",
+        "rules": "harmonyos-6.0-api20-public-static-v1",
+        "knowledge": "none",
+        "binding": {
+          "scope": "incompatible-api",
+          "casesSha256": "20c078f675bf3cb79b2a6b30dee3fe102a8ebe7734bb1a76450be5dd0fb89ab2",
+          "scanReportSha256": "45c4608569d8c6722795cfbee095fae533c9cfcf8ea5382b8fde9711f8e54356",
+          "rulesSha256": "c7a3629690decb8d54b09cde5d12e3fc346b7b401bcae53e3a26605eb684c537"
+        }
+      }
+    },
+    {
+      "datasetId": "developer-v1-mapping",
+      "labelsSha256": "ed49cf72a1338ff2514d1903dfa1674bd3eade0d3268f8a308526f0a9a67e8d5",
+      "predictionsSha256": "018ba333ce3d8e4515909b323098c875eaf35c93ea5e31e6f64401ece0ba74a2",
+      "recordedScanner": {
+        "version": "0.1.1",
+        "rules": "none",
+        "knowledge": "arkcompat-developer-reviewed-v2-2026-12-22",
+        "binding": {
+          "scope": "replacement-mapping",
+          "casesSha256": "b06f910b59ae12055a31e981413c3ba8267e163c26fde96250fc659f9b91606e",
+          "knowledgeSha256": "9862be6c6f2f28dd3da2c365f5c78524061472a9fea449c86e03ec2cd556ab3b",
+          "asOf": "2026-12-22T12:00:00Z"
+        }
+      }
+    },
+    {
+      "datasetId": "developer-v1-npm",
+      "labelsSha256": "46b1f123948c215f6f52c4a57aca524e99f1d8df1ca27d8cf4e68692e2506e7e",
+      "predictionsSha256": "5129d91cb4f4884123d0550f02a9dd6b369f96d82dc5bdf613a5299d94120559",
+      "recordedScanner": {
+        "version": "0.1.1",
+        "rules": "none",
+        "knowledge": "none",
+        "binding": {
+          "scope": "dependency-graph",
+          "casesSha256": "8a6a5bb663d8191452bfdca3b4244e1d75b810dc1f3acc04e9f01c39c920cc26",
+          "scanReportSha256": "536d9574748fc36724fca54156c7df0ebeae8f6a24cd4635bad4f6c8fc8dec53"
+        }
+      }
+    },
+    {
+      "datasetId": "developer-v1-port",
+      "labelsSha256": "0dddddb51a4210348eed7d52b70d028fafad6664c9fab58edbb01e160f0b24a5",
+      "predictionsSha256": "6792e461f43d38dcae65671217bb2d8c2a3f14b6924dca005124da346675c656",
+      "recordedScanner": {
+        "version": "0.1.1",
+        "rules": "none",
+        "knowledge": "arkcompat-developer-reviewed-v2-2026-12-22",
+        "binding": {
+          "scope": "missing-port",
+          "casesSha256": "3111b3289e6d91c5b696a1afefb9c2a14a23b5ce12ea7bdf4c534d983eec12b7",
+          "knowledgeSha256": "9862be6c6f2f28dd3da2c365f5c78524061472a9fea449c86e03ec2cd556ab3b",
+          "asOf": "2026-12-22T12:00:00Z"
+        }
+      }
+    },
+    {
+      "datasetId": "developer-v1-yarn",
+      "labelsSha256": "135e578c87ef2ae9d56816f015891ad4dcc89c32db03dfc4a0039b5eb1c23906",
+      "predictionsSha256": "4a7471dccbc719561d29ee26e39bdcf2c9afacbc5b3a8a4eefecc19abae6a9b1",
+      "recordedScanner": {
+        "version": "0.1.1",
+        "rules": "none",
+        "knowledge": "none",
+        "binding": {
+          "scope": "dependency-graph",
+          "casesSha256": "ebae390deed8760922ecc625ef7238b35ca8761a344cc030ec30e1f172c5baa9",
+          "scanReportSha256": "f87df8cbf60068addf1c7afad1cf6ec4ca37cd2f83fb49aea6250a462022cebd"
+        }
+      }
+    }
+  ],
+  "categories": {
+    "dependency-graph": {
+      "labeled": 16,
+      "positive": 8,
+      "negative": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8,
+      "abstained": 0,
+      "abstainedPositive": 0,
+      "abstainedNegative": 0,
+      "missingPredictions": 0,
+      "positivePredictions": 8,
+      "positivePredictionRate": 0.5,
+      "abstentionRate": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "coverage": 1,
+      "falsePositiveRate": 0
+    },
+    "incompatible-api": {
+      "labeled": 15,
+      "positive": 12,
+      "negative": 3,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "abstained": 0,
+      "abstainedPositive": 0,
+      "abstainedNegative": 0,
+      "missingPredictions": 0,
+      "positivePredictions": 12,
+      "positivePredictionRate": 0.8,
+      "abstentionRate": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1,
+      "coverage": 1,
+      "falsePositiveRate": 0
+    },
+    "missing-port": {
+      "labeled": 5,
+      "positive": 1,
+      "negative": 4,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "abstained": 1,
+      "abstainedPositive": 0,
+      "abstainedNegative": 1,
+      "missingPredictions": 0,
+      "positivePredictions": 1,
+      "positivePredictionRate": 0.2,
+      "abstentionRate": 0.2,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 0.8,
+      "coverage": 0.8,
+      "falsePositiveRate": 0
+    },
+    "replacement-mapping": {
+      "labeled": 6,
+      "positive": 3,
+      "negative": 3,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "tn": 2,
+      "abstained": 2,
+      "abstainedPositive": 1,
+      "abstainedNegative": 1,
+      "missingPredictions": 0,
+      "positivePredictions": 2,
+      "positivePredictionRate": 0.3333333333333333,
+      "abstentionRate": 0.3333333333333333,
+      "precision": 1,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "accuracy": 0.6666666666666666,
+      "coverage": 0.6666666666666666,
+      "falsePositiveRate": 0
+    }
+  }
+}

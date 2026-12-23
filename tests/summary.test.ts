@@ -122,7 +122,7 @@ it("distinguishes unreviewed candidate hits from reviewed substitutes in assessm
   });
   const scan = await scanProject(root, target);
   const store = await loadKnowledgeStore(
-    "data/knowledge/curated-provenance-snapshot.json",
+    "fixtures/developer/legacy-data/curated-provenance-snapshot.json",
     "2026-12-13T23:59:59Z",
   );
   const assessment = assessReport(scan, {
@@ -319,9 +319,9 @@ it("supports CLI scan/assess --format summary and offline summarize command", as
       "--api-level",
       "20",
       "--rules",
-      "data/rules/harmonyos-6.0-api20-rules.json",
+      "fixtures/developer/legacy-data/harmonyos-6.0-api20-rules.json",
       "--knowledge",
-      "data/knowledge/curated-provenance-snapshot.json",
+      "fixtures/developer/legacy-data/curated-provenance-snapshot.json",
       "--as-of",
       "2026-12-13T23:59:59Z",
       "--format",

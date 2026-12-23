@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { constants } from "node:fs";
-import { open } from "node:fs/promises";
+import { lstat, open } from "node:fs/promises";
 import { Ajv } from "ajv";
 import { minVersion, satisfies, validRange } from "semver";
 import type {
@@ -13,7 +13,7 @@ import { readFirstAvailableSchema } from "./schema-file.js";
 import { cleanText, exactVersion, timestamp } from "./validation.js";
 export { inspectOhpmCapture, ohpmCaptureByteLimit } from "./ohpm-evidence.js";
 
-export const knowledgeSnapshotByteLimit = 2 * 1024 * 1024;
+export const knowledgeSnapshotByteLimit = 32 * 1024 * 1024;
 // Workspace builds resolve the sibling contracts package. A bundled
 // single-file consumer (local Web viewer artifact) ships the schema next to its
 // entry point instead of the workspace layout.
@@ -77,6 +77,7 @@ export interface KnowledgeQueryResult {
 export interface KnowledgeStore {
   query(request: KnowledgeQuery): KnowledgeQueryResult;
   snapshotInfo(): { id: string; sha256: string };
+  findById?(id: string): KnowledgeRecord | undefined;
 }
 
 export function isKnowledgeTimestamp(value: unknown): value is string {
@@ -86,6 +87,7 @@ function selector(value: string) {
   return (
     value.length <= 256 &&
     cleanText(value) &&
+    value.split("||").every((part) => Boolean(part.trim())) &&
     validRange(value) !== null &&
     minVersion(value) !== null
   );
@@ -94,7 +96,7 @@ function check(snapshot: KnowledgeSnapshot) {
   if (
     !timestamp(snapshot.generatedAt) ||
     !cleanText(snapshot.snapshotId) ||
-    snapshot.records.length > 1000
+    snapshot.records.length > 10000
   )
     return false;
   const ids = new Set<string>();
@@ -171,12 +173,17 @@ export async function readKnowledgeSnapshot(
 ): Promise<KnowledgeSnapshot> {
   let file;
   try {
-    file = await open(
-      path,
-      constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
-    );
+    const flags =
+      constants.O_RDONLY |
+      (constants.O_NOFOLLOW ?? 0) |
+      (constants.O_NONBLOCK ?? 0);
+    const pre = constants.O_NOFOLLOW === undefined ? await lstat(path) : null;
+    if (pre && (pre.isSymbolicLink() || !pre.isFile())) throw new Error();
+    file = await open(path, flags);
     const stat = await file.stat();
     if (!stat.isFile() || stat.size > knowledgeSnapshotByteLimit)
+      throw new Error();
+    if (pre && (pre.dev !== stat.dev || pre.ino !== stat.ino))
       throw new Error();
     const bytes = Buffer.alloc(knowledgeSnapshotByteLimit + 1);
     let length = 0;
@@ -205,9 +212,19 @@ export async function readKnowledgeSnapshot(
   }
 }
 
+export interface KnowledgeQueryOptions {
+  /**
+   * Opt-in cumulative API level matching: accept reviewed records where
+   * `record.profile.apiLevel <= target.apiLevel`, selecting the highest
+   * matching apiLevel per query when multiple versions exist.
+   * Defaults to false (exact apiLevel match).
+   */
+  cumulativeApiLevel?: boolean;
+}
 export async function loadKnowledgeStore(
   path: string,
   asOf: string,
+  options: KnowledgeQueryOptions = {},
 ): Promise<KnowledgeStore> {
   if (!isKnowledgeTimestamp(asOf))
     throw new Error(
@@ -216,8 +233,9 @@ export async function loadKnowledgeStore(
   const snapshot = await readKnowledgeSnapshot(path);
   const sha256 = createHash("sha256").update(exported(snapshot)).digest("hex");
   return {
-    query: (request) => queryKnowledge(snapshot, request, asOf),
+    query: (request) => queryKnowledge(snapshot, request, asOf, options),
     snapshotInfo: () => ({ id: snapshot.snapshotId, sha256 }),
+    findById: (id) => snapshot.records.find((r) => r.id === id),
   };
 }
 function checked(value: unknown) {
@@ -251,7 +269,9 @@ export function queryKnowledge(
   value: unknown,
   request: unknown,
   asOf: string,
+  options: KnowledgeQueryOptions = {},
 ): KnowledgeQueryResult {
+  const cumulative = options.cumulativeApiLevel === true;
   const snapshot = checked(value);
   if (
     !validateQuery(request) ||
@@ -281,11 +301,29 @@ export function queryKnowledge(
       reasons.push("runtime-mismatch");
     if (!satisfies(request.target.release, record.profile.releaseRange))
       reasons.push("release-mismatch");
-    // No unverified inference from OS release to API level or a minimum-level claim.
-    if (record.profile.apiLevel !== request.target.apiLevel)
-      reasons.push("api-level-mismatch");
+    // Exact apiLevel equality by default; cumulative mode requires explicit opt-in.
+    const apiMatches = cumulative
+      ? request.target.apiLevel !== undefined &&
+        record.profile.apiLevel <= request.target.apiLevel
+      : record.profile.apiLevel === request.target.apiLevel;
+    if (!apiMatches) reasons.push("api-level-mismatch");
     if (reasons.length) excluded.push({ id: record.id, reasons });
     else matches.push(record);
+  }
+  if (cumulative && matches.length > 1) {
+    const highestApi = Math.max(...matches.map((r) => r.profile.apiLevel));
+    const superseded = matches.filter((r) => r.profile.apiLevel < highestApi);
+    if (superseded.length) {
+      excluded.push(
+        ...superseded.map((record) => ({
+          id: record.id,
+          reasons: ["api-level-mismatch" as const],
+        })),
+      );
+      const kept = matches.filter((r) => r.profile.apiLevel === highestApi);
+      matches.length = 0;
+      matches.push(...kept);
+    }
   }
   if (matches.length > 1) {
     excluded.push(
@@ -295,6 +333,8 @@ export function queryKnowledge(
       })),
     );
     matches.length = 0;
+    excluded.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  } else if (cumulative && excluded.length > 1) {
     excluded.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
   return {

@@ -7,15 +7,15 @@
     {
       "datasetId": "developer-v1-api",
       "labelsSha256": "cd46e2664477ac411d7306d6a79d895d8937440911b92089369b736f2b14d2ac",
-      "predictionsSha256": "10d1deed038039c518a6965ce3224e287d6a1ebe1bede2fb02cea6bd7977e040",
+      "predictionsSha256": "692469cce0425dda98c381565b9a0358f5330d816e18049139af7a7d34e189a0",
       "recordedScanner": {
-        "version": "0.1.1",
+        "version": "0.2.2",
         "rules": "harmonyos-6.0-api20-public-static-v1",
         "knowledge": "none",
         "binding": {
           "scope": "incompatible-api",
           "casesSha256": "20c078f675bf3cb79b2a6b30dee3fe102a8ebe7734bb1a76450be5dd0fb89ab2",
-          "scanReportSha256": "45c4608569d8c6722795cfbee095fae533c9cfcf8ea5382b8fde9711f8e54356",
+          "scanReportSha256": "955f9291607ac6025a90ca5c8415b1a21dbf1d76ecce770b94048a0f59631244",
           "rulesSha256": "c7a3629690decb8d54b09cde5d12e3fc346b7b401bcae53e3a26605eb684c537"
         }
       }
@@ -23,9 +23,9 @@
     {
       "datasetId": "developer-v1-mapping",
       "labelsSha256": "ed49cf72a1338ff2514d1903dfa1674bd3eade0d3268f8a308526f0a9a67e8d5",
-      "predictionsSha256": "6d68ac979e8c5991b5efc27625bdf59af8cd754ef55f8efc9d3f0615ef4583c0",
+      "predictionsSha256": "8342e9830341cb0bf6313796e3286f43eb0b2854fa3e3f3b47eb3656092be4dd",
       "recordedScanner": {
-        "version": "0.1.1",
+        "version": "0.2.2",
         "rules": "none",
         "knowledge": "arkcompat-curated-public-candidates-2026-12-13",
         "binding": {
@@ -39,24 +39,24 @@
     {
       "datasetId": "developer-v1-npm",
       "labelsSha256": "46b1f123948c215f6f52c4a57aca524e99f1d8df1ca27d8cf4e68692e2506e7e",
-      "predictionsSha256": "5129d91cb4f4884123d0550f02a9dd6b369f96d82dc5bdf613a5299d94120559",
+      "predictionsSha256": "faf02cdb594be5957984b71681c20ecc0dd758b1cd2f953d38032f77893a1c9f",
       "recordedScanner": {
-        "version": "0.1.1",
+        "version": "0.2.2",
         "rules": "none",
         "knowledge": "none",
         "binding": {
           "scope": "dependency-graph",
           "casesSha256": "8a6a5bb663d8191452bfdca3b4244e1d75b810dc1f3acc04e9f01c39c920cc26",
-          "scanReportSha256": "536d9574748fc36724fca54156c7df0ebeae8f6a24cd4635bad4f6c8fc8dec53"
+          "scanReportSha256": "0012f5a7cd33b296592bac819f40a937d4f309069625e21e18dacc6f3ca1b1ca"
         }
       }
     },
     {
       "datasetId": "developer-v1-port",
       "labelsSha256": "0dddddb51a4210348eed7d52b70d028fafad6664c9fab58edbb01e160f0b24a5",
-      "predictionsSha256": "6c955ea0c5b9d821ac8bbd4e69ed2a8540a47a491004dc0a2f8ea00fa9b6a34c",
+      "predictionsSha256": "96b9066c8ccd7b65459d6602c8e0164dd2b7feec985738a232e8b4bffd54054a",
       "recordedScanner": {
-        "version": "0.1.1",
+        "version": "0.2.2",
         "rules": "none",
         "knowledge": "arkcompat-curated-public-candidates-2026-12-13",
         "binding": {
@@ -70,15 +70,15 @@
     {
       "datasetId": "developer-v1-yarn",
       "labelsSha256": "135e578c87ef2ae9d56816f015891ad4dcc89c32db03dfc4a0039b5eb1c23906",
-      "predictionsSha256": "4a7471dccbc719561d29ee26e39bdcf2c9afacbc5b3a8a4eefecc19abae6a9b1",
+      "predictionsSha256": "b3194775cb0680ff800972d13a41460efacf120a60394be7b770cdd5df98c489",
       "recordedScanner": {
-        "version": "0.1.1",
+        "version": "0.2.2",
         "rules": "none",
         "knowledge": "none",
         "binding": {
           "scope": "dependency-graph",
           "casesSha256": "ebae390deed8760922ecc625ef7238b35ca8761a344cc030ec30e1f172c5baa9",
-          "scanReportSha256": "f87df8cbf60068addf1c7afad1cf6ec4ca37cd2f83fb49aea6250a462022cebd"
+          "scanReportSha256": "07ecd96af8dec38e3d2afe27b75212960b80b4f8dd7e687e2d613169c87401c9"
         }
       }
     }

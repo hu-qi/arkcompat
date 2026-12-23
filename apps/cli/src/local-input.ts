@@ -1,5 +1,5 @@
 import { constants } from "node:fs";
-import { open } from "node:fs/promises";
+import { lstat, open } from "node:fs/promises";
 
 export async function readLocalUtf8(
   path: string,
@@ -14,12 +14,17 @@ export async function readLocalUtf8(
 ) {
   let file;
   try {
-    file = await open(
-      path,
-      constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
-    );
+    const flags =
+      constants.O_RDONLY |
+      (constants.O_NOFOLLOW ?? 0) |
+      (constants.O_NONBLOCK ?? 0);
+    const pre = constants.O_NOFOLLOW === undefined ? await lstat(path) : null;
+    if (pre && (pre.isSymbolicLink() || !pre.isFile())) throw new Error();
+    file = await open(path, flags);
     const stat = await file.stat();
     if (!stat.isFile() || stat.size > byteLimit) throw new Error();
+    if (pre && (pre.dev !== stat.dev || pre.ino !== stat.ino))
+      throw new Error();
     const bytes = Buffer.alloc(byteLimit + 1);
     let length = 0;
     while (length < bytes.length) {

@@ -4,40 +4,43 @@ layout: home
 hero:
   name: ArkCompat
   text: HarmonyOS 三方库兼容性扫描与迁移评估
-  tagline: 确定性规则 + 版本化知识数据，输出可追溯的兼容性报告
+  tagline: 确定性规则 + 版本化知识库 + 多端 Agent 支持，输出可追溯的迁移报告
   actions:
     - theme: brand
       text: 快速开始
       link: /getting-started
     - theme: alt
-      text: GitHub
-      link: https://github.com/hu-qi/arkcompat
+      text: CLI & Agent 集成
+      link: /integrations
+    - theme: alt
+      text: AtomGit
+      link: https://atomgit.com/huqi/arkcompat
 
 features:
-  - title: 依赖与源码双向分析
-    details: 解析 npm / pnpm / Yarn 锁文件构出部分依赖图，同时用 AST + 符号解析统计 import、require、构造与调用点。
-  - title: 显式的目标画像
-    details: 运行时（arkts / arkweb / react-native）+ 系统版本 + API Level 组合成 target profile，而不是一个模糊的「鸿蒙」。
-  - title: 结论可追溯
-    details: 每条 finding 带规则/数据版本与证据位置；无法判定时输出 unknown，静态观测不会被升级成「兼容」。
-  - title: 一套引擎，多种入口
-    details: CLI、VS Code / Cursor、DevEco Studio、本地 Web 查看器、MCP Server 与 CI action 共用同一个扫描引擎。
+  - title: 零执行离线扫描
+    details: 解析 npm / pnpm / Yarn / OHPM 声明与锁文件，结合 TypeScript 5.9.3 AST 追踪调用点，不安装依赖、不运行脚本。
+  - title: 全版本规则与目录
+    details: 内置 1,266 条静态规则（覆盖 API 12–26、68 个 Node 内置模块与 833 个 DOM 全局 API）、18 条知识记录及 5,311 个 OHPM 包索引。
+  - title: 开箱即用 + 简体中文报告
+    details: 通过 npx @arkcompat/cli assess 一键评估，支持 --lang zh-CN 输出简体中文 Markdown 与摘要报告。
+  - title: 原生适配现代 AI Agent
+    details: 内置 MCP Server（compat.assess / compat.catalog）与便携 arkcompat-migration Skill，支持 Codex、Claude Code、AtomCode 与 DevEco Code。
 ---
 
 ## 这是什么
 
-ArkCompat 是一个兼容性扫描工具链：它读取你的项目，按目标 HarmonyOS 环境产出可复现、可 diff 的清单，并把「能不能用」这个问题拆成可以被证据回答的小问题。
+ArkCompat 是面向 HarmonyOS（ArkTS / ArkWeb）迁移的离线静态分析工具链：无需执行目标项目代码，即可梳理三方依赖与源码 API 调用，匹配官方 API 版本规则与 NPM↔OHPM 替代方案。
 
-核心立场是**不做猜测性结论**。包名相同不等于可用，OHPM 里存在同名包也不等于可替代；缺少证据时输出 `unknown`，而不是乐观的 `compatible`。
+## 当前版本（v0.2.1）
 
-## 当前状态
-
-v0.1.1 早期预览。报告 schema 为实验性的 0.12.0，默认扫描结论为 `unknown`，替代关系知识库当前只有候选数据。详细范围与验收口径见仓库中的[扫描能力说明](https://github.com/hu-qi/arkcompat/blob/main/docs/SCANNER-SLICE.md)。
+- **npm 包已发布**：`npx @arkcompat/cli` / `npm install -g @arkcompat/cli`
+- **内置数据**：1,266 条 API 规则、18 条兼容性知识记录（16 条已核验映射）、5,311 个 OHPM 包与 Top 3,000 npm 包交叉索引
+- **发行产物**：见 [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.1)
 
 ## 从这里开始
 
-- [快速开始](/getting-started)：五分钟跑出第一份报告
-- [CLI 参考](/cli)：全部子命令与参数
-- [能力与限制](/capabilities)：哪些格式支持、哪些明确不做
-- [集成入口](/integrations)：编辑器、Web、MCP 与 CI
-- [贡献指南](/contributing)：如何提交一个可复现的 Issue 或 PR
+- [快速开始](/getting-started)：通过 `npx @arkcompat/cli` 五分钟跑出第一份评估报告
+- [CLI 参考](/cli)：`assess`、`scan`、`catalog`、`summarize`、`--lang zh-CN` 全参数说明
+- [集成入口](/integrations)：VS Code / Cursor、DevEco Studio、Web 查看器、MCP 与 Agent Skills
+- [架构与工作流](/architecture)：核心引擎设计与数据流
+- [贡献指南](/contributing)：如何参与规则扩充与问题反馈

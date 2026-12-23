@@ -74,7 +74,7 @@ it("writes byte-identical canonical CLI output to a runner file without logging 
     stderr: action.stderr,
   }).toEqual({ status: 0, stdout: "", stderr: "" });
   const output = await readFile(f.output, "utf8");
-  expect(output).toMatch(/^report-path=.*\/report\.json\n$/);
+  expect(output).toMatch(/^report-path=.*[\\/]report\.json\n$/);
   const report = await readFile(
     output.trim().slice("report-path=".length),
     "utf8",

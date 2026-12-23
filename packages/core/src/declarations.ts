@@ -11,7 +11,7 @@ const sections: DependencySection[] = [
 export function record(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-export function publicSpecifier(value: string): string {
+export function publicModuleSpecifier(value: string): string {
   // URL declarations may contain registry credentials or signed query parameters.
   if (/:\/\//.test(value) || /^(git@|github:|gitlab:|bitbucket:)/.test(value))
     return "[redacted-url]";
@@ -19,6 +19,11 @@ export function publicSpecifier(value: string): string {
   if (/^(patch:|portal:|exec:|virtual:)/.test(value))
     return "[unsupported-protocol]";
   return value;
+}
+export function publicSpecifier(value: string): string {
+  // Redact relative/home paths (POSIX and Windows separators) in declarations and lockfile edges.
+  if (/^(\.\.?([\\/]|$)|~([\\/]|$))/.test(value)) return "[local-reference]";
+  return publicModuleSpecifier(value);
 }
 export function dependencies(
   manifest: unknown,
