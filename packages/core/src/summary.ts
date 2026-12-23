@@ -5,7 +5,7 @@ import type {
   TargetProfile,
 } from "@arkcompat/contracts";
 
-export const reportInputByteLimit = 32 * 1024 * 1024;
+export const reportInputByteLimit = 64 * 1024 * 1024;
 
 export interface CountEntry {
   key: string;

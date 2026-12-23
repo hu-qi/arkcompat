@@ -1,6 +1,6 @@
 import type { DeclaredDependency, ScanReport } from "@arkcompat/contracts";
 
-export const catalogInputByteLimit = 8 * 1024 * 1024;
+export const catalogInputByteLimit = 32 * 1024 * 1024;
 const PACKAGE_NAME_RE = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/;
 
 export interface CatalogOhpmCandidate {
@@ -427,7 +427,7 @@ export function formatCatalogLookup(
   return lines.join("\n");
 }
 
-export const ohpmRegistryInputByteLimit = 16 * 1024 * 1024;
+export const ohpmRegistryInputByteLimit = 32 * 1024 * 1024;
 const OHPM_NAME_RE = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/i;
 
 export interface OhpmRegistryPackage {

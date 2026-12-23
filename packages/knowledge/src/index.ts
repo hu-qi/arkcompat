@@ -77,6 +77,7 @@ export interface KnowledgeQueryResult {
 export interface KnowledgeStore {
   query(request: KnowledgeQuery): KnowledgeQueryResult;
   snapshotInfo(): { id: string; sha256: string };
+  findById?(id: string): KnowledgeRecord | undefined;
 }
 
 export function isKnowledgeTimestamp(value: unknown): value is string {
@@ -234,6 +235,7 @@ export async function loadKnowledgeStore(
   return {
     query: (request) => queryKnowledge(snapshot, request, asOf, options),
     snapshotInfo: () => ({ id: snapshot.snapshotId, sha256 }),
+    findById: (id) => snapshot.records.find((r) => r.id === id),
   };
 }
 function checked(value: unknown) {

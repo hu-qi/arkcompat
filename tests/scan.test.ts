@@ -179,9 +179,9 @@ describe("offline scan slice", () => {
       });
     },
   );
-  it("fails when the aggregate 32 MiB input limit is exhausted", async () => {
+  it("fails when the aggregate 128 MiB input limit is exhausted", async () => {
     const root = await project();
-    const block = Buffer.alloc(1024 * 1024, 0x20);
+    const block = Buffer.alloc(4 * 1024 * 1024, 0x20);
     block[0] = 0x2f;
     block[1] = 0x2f;
     block[block.length - 1] = 0x0a;
@@ -330,7 +330,7 @@ it("rejects symlinked manifests", async () => {
 });
 it("rejects oversized input instead of returning a partial success", async () => {
   const root = await project();
-  await source(root, " ".repeat(1024 * 1024 + 1));
+  await source(root, " ".repeat(4 * 1024 * 1024 + 1));
   await expect(scanProject(root, target)).rejects.toThrow(/scan limits/);
 });
 it.each([

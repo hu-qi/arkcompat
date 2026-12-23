@@ -1,9 +1,10 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, it } from "vitest";
-import { scanProject } from "../packages/core/src/index.js";
+import { assessReport, scanProject } from "../packages/core/src/index.js";
 import { publicSpecifier } from "../packages/core/src/declarations.js";
 import { npmGraph } from "../packages/core/src/npm-lock.js";
 import {
@@ -12,7 +13,10 @@ import {
 } from "../packages/core/src/pnpm-lock.js";
 import { registryRangeStatus } from "../packages/core/src/registry-range.js";
 import { analyzeSource } from "../packages/core/src/source.js";
-import { importKnowledge } from "../packages/knowledge/src/index.js";
+import {
+  importKnowledge,
+  loadKnowledgeStore,
+} from "../packages/knowledge/src/index.js";
 
 const target = {
   os: "HarmonyOS" as const,
@@ -605,4 +609,106 @@ it("#27: body var fetch does not shadow global fetch in default parameter initia
       location: { path: "index.js", line: 1, column: 22 },
     },
   ]);
+});
+
+it("CLI assess and scan --assess auto-load bundled rules and knowledge without explicit snapshot flags", async () => {
+  const root = await tmpProject();
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({
+      name: "bundled-assess-demo",
+      dependencies: { axios: "1.21.1" },
+    }),
+  );
+  await writeFile(
+    join(root, "package-lock.json"),
+    JSON.stringify({
+      name: "bundled-assess-demo",
+      lockfileVersion: 3,
+      packages: {
+        "": { name: "bundled-assess-demo", dependencies: { axios: "1.21.1" } },
+        "node_modules/axios": { version: "1.21.1" },
+      },
+    }),
+  );
+  await writeFile(
+    join(root, "index.ts"),
+    "import fs from 'node:fs';\nfs.readFileSync('a.txt');\n",
+  );
+
+  for (const args of [
+    ["apps/cli/dist/index.js", "assess", root],
+    ["apps/cli/dist/index.js", "scan", root, "--assess"],
+  ]) {
+    const out = execFileSync(
+      process.execPath,
+      [
+        ...args,
+        "--runtime",
+        "arkts",
+        "--release",
+        "6.0.0",
+        "--api-level",
+        "20",
+      ],
+      { encoding: "utf8" },
+    );
+    const parsed = JSON.parse(out);
+    expect(parsed.snapshots.rules).not.toBe("none");
+    expect(parsed.snapshots.knowledge).not.toBe("none");
+    expect(parsed.summary.apis.incompatible).toBeGreaterThanOrEqual(1);
+    expect(parsed.summary.dependencies.recommendedSubstitutes).toBe(1);
+  }
+});
+
+it("surfaces candidate OHPM target hints in recommendedAction when a candidate record has a target", async () => {
+  const root = await tmpProject();
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({
+      name: "candidate-hint-demo",
+      dependencies: { "@iabtechlabtcf/core": "1.5.21" },
+    }),
+  );
+  await writeFile(
+    join(root, "package-lock.json"),
+    JSON.stringify({
+      name: "candidate-hint-demo",
+      lockfileVersion: 3,
+      packages: {
+        "": {
+          name: "candidate-hint-demo",
+          dependencies: { "@iabtechlabtcf/core": "1.5.21" },
+        },
+        "node_modules/@iabtechlabtcf/core": { version: "1.5.21" },
+      },
+    }),
+  );
+  const scan = await scanProject(root, target);
+  const store = await loadKnowledgeStore(
+    "data/knowledge/package-compatibility.json",
+    "2026-12-22T12:40:00Z",
+  );
+  const report = assessReport(scan, {
+    knowledge: store,
+    asOf: "2026-12-22T12:40:00Z",
+  });
+  expect(report.dependencies[0]?.classification).toBe("unknown");
+  expect(report.dependencies[0]?.recommendedAction).toContain(
+    "@ohos/ohos_iabtcf",
+  );
+});
+
+it("scans a 2 MiB source file within the raised 4 MiB per-file limit", async () => {
+  const root = await tmpProject();
+  await writeFile(join(root, "package.json"), JSON.stringify({ name: "big" }));
+  await writeFile(
+    join(root, "large.ts"),
+    "import fs from 'node:fs';\nfs.readFileSync('a.txt');\n" +
+      " ".repeat(2 * 1024 * 1024),
+  );
+  const report = await scanProject(root, target);
+  expect(report.findings.some((f) => f.location?.path === "large.ts")).toBe(
+    true,
+  );
 });

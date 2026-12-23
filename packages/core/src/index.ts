@@ -113,9 +113,9 @@ const lockfiles = new Set([
   "yarn.lock",
   "oh-package-lock.json5",
 ]);
-const maxFileBytes = 1024 * 1024;
-const maxLockfileBytes = 8 * 1024 * 1024;
-const maxTotalBytes = 32 * maxFileBytes;
+const maxFileBytes = 4 * 1024 * 1024;
+const maxLockfileBytes = 32 * 1024 * 1024;
+const maxTotalBytes = 128 * 1024 * 1024;
 
 export interface ScanProjectOptions {
   timeoutMs?: number;
@@ -473,8 +473,8 @@ export async function scanProject(
     entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     for (const entry of entries) {
       assertDeadline();
-      if (++visitedEntries > 10000)
-        throw new Error("Scan entry limit exceeded (10000)");
+      if (++visitedEntries > 50000)
+        throw new Error("Scan entry limit exceeded (50000)");
       const full = join(dir, entry.name);
       const path = relative(root, full).split(sep).join("/");
       if (entry.isSymbolicLink()) {
