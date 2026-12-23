@@ -54,12 +54,15 @@ try {
     configuration.snapshot && configuration.asOf
       ? await loadKnowledgeStore(configuration.snapshot, configuration.asOf)
       : undefined;
-  const handle = serveStdio(() => createServer(scanner, knowledge), {
-    transport: new StdioServerTransport(process.stdin, process.stdout, {
-      maxBufferSize: 64 * 1024,
-    }),
-    onerror: () => console.error("MCP transport error."),
-  });
+  const handle = serveStdio(
+    () => createServer(scanner, knowledge, configuration.asOf),
+    {
+      transport: new StdioServerTransport(process.stdin, process.stdout, {
+        maxBufferSize: 64 * 1024,
+      }),
+      onerror: () => console.error("MCP transport error."),
+    },
+  );
   for (const signal of ["SIGTERM", "SIGINT"] as const)
     process.once(signal, () => {
       void handle.close();
