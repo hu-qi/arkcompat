@@ -712,3 +712,90 @@ it("scans a 2 MiB source file within the raised 4 MiB per-file limit", async () 
     true,
   );
 });
+
+it("supports --lang zh-CN across scan, assess, and summarize Markdown outputs", async () => {
+  const root = await tmpProject();
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({ name: "zh-demo", dependencies: { axios: "1.21.1" } }),
+  );
+  await writeFile(
+    join(root, "package-lock.json"),
+    JSON.stringify({
+      name: "zh-demo",
+      lockfileVersion: 3,
+      packages: {
+        "": { name: "zh-demo", dependencies: { axios: "1.21.1" } },
+        "node_modules/axios": { version: "1.21.1" },
+      },
+    }),
+  );
+  await writeFile(
+    join(root, "index.ts"),
+    "import fs from 'node:fs';\nfs.readFileSync('a.txt');\n",
+  );
+
+  const scanMd = execFileSync(
+    process.execPath,
+    [
+      "apps/cli/dist/index.js",
+      "scan",
+      root,
+      "--runtime",
+      "arkts",
+      "--release",
+      "6.0.0",
+      "--api-level",
+      "20",
+      "--format",
+      "markdown",
+      "--lang",
+      "zh-CN",
+    ],
+    { encoding: "utf8" },
+  );
+  expect(scanMd).toContain("# ArkCompat 扫描报告");
+
+  const assessMd = execFileSync(
+    process.execPath,
+    [
+      "apps/cli/dist/index.js",
+      "assess",
+      root,
+      "--runtime",
+      "arkts",
+      "--release",
+      "6.0.0",
+      "--api-level",
+      "20",
+      "--format",
+      "markdown",
+      "--lang",
+      "zh-CN",
+    ],
+    { encoding: "utf8" },
+  );
+  expect(assessMd).toContain("# ArkCompat 兼容性评估报告");
+  expect(assessMd).toContain("## 依赖兼容性评估");
+
+  const assessSummaryMd = execFileSync(
+    process.execPath,
+    [
+      "apps/cli/dist/index.js",
+      "assess",
+      root,
+      "--runtime",
+      "arkts",
+      "--release",
+      "6.0.0",
+      "--api-level",
+      "20",
+      "--format",
+      "summary",
+      "--lang",
+      "zh-CN",
+    ],
+    { encoding: "utf8" },
+  );
+  expect(assessSummaryMd).toContain("# ArkCompat 评估摘要");
+});

@@ -1,5 +1,7 @@
 # Agent Integration Guide (MCP & Skills)
 
+English · [简体中文](AGENT-INTEGRATION.zh-CN.md)
+
 ArkCompat ships both a local **MCP stdio server** (`@arkcompat/mcp`) and a portable **Agent Skill** ([skills/arkcompat-migration/SKILL.md](../skills/arkcompat-migration/SKILL.md)) so AI coding agents (**Codex**, **Claude Code**, **AtomCode**, **DevEco Code**, **Cursor**) can analyze, plan, and verify HarmonyOS migrations end-to-end.
 
 ## 1. Install the Agent Skill

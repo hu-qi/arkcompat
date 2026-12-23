@@ -324,58 +324,80 @@ export function buildAssessmentSummary(
   };
 }
 
+import type { ReportLanguage } from "./reports.js";
+
 /** Format a ScanSummary or AssessmentSummary as concise, readable Markdown. */
-export function formatSummaryMarkdown(summary: ReportSummary): string {
+export function formatSummaryMarkdown(
+  summary: ReportSummary,
+  lang: ReportLanguage = "en",
+): string {
+  const zh = lang === "zh-CN";
   const lines: string[] = [];
   if (summary.kind === "scan") {
     lines.push(
-      "# ArkCompat Scan Summary",
+      zh ? "# ArkCompat 扫描摘要" : "# ArkCompat Scan Summary",
       "",
-      "> **Inventory only**: compatibility has not been evaluated. All findings remain `unknown` until rules/knowledge snapshots are applied.",
+      zh
+        ? "> **仅清单**：尚未执行兼容性评估，套用规则/知识库前所有条目标记为 `unknown`。"
+        : "> **Inventory only**: compatibility has not been evaluated. All findings remain `unknown` until rules/knowledge snapshots are applied.",
       "",
-      "## Overview",
+      zh ? "## 概览" : "## Overview",
       "",
-      "| Field | Value |",
+      zh ? "| 字段 | 值 |" : "| Field | Value |",
       "| --- | --- |",
-      `| Target | ${escapeMarkdown(formatTarget(summary.target))} |`,
-      `| Scanner / Schema | ${escapeMarkdown(summary.scannerVersion)} / ${escapeMarkdown(summary.schemaVersion)} |`,
-      `| Snapshots | rules: ${escapeMarkdown(summary.snapshots.rules)}, knowledge: ${escapeMarkdown(summary.snapshots.knowledge)} |`,
-      `| Graph Coverage | ${escapeMarkdown(summary.coverage.dependencyGraph)} |`,
-      `| Source Files Scanned | ${summary.coverage.sourceFiles} |`,
-      `| Declared Dependencies | ${summary.dependencies.declaredTotal} |`,
-      `| Lockfile Nodes / Edges | ${summary.dependencies.uniqueNodes} / ${summary.dependencies.edgesTotal} |`,
-      `| Workspace Modules | ${summary.modules.total} |`,
-      `| Module References / API Usages | ${summary.source.referencesTotal} / ${summary.source.apiUsagesTotal} |`,
-      `| Findings Total | ${summary.findings.total} |`,
-      `| Limitations Total | ${summary.limitations.total} |`,
+      `| ${zh ? "目标环境" : "Target"} | ${escapeMarkdown(formatTarget(summary.target))} |`,
+      `| ${zh ? "扫描器 / Schema" : "Scanner / Schema"} | ${escapeMarkdown(summary.scannerVersion)} / ${escapeMarkdown(summary.schemaVersion)} |`,
+      `| ${zh ? "快照" : "Snapshots"} | rules: ${escapeMarkdown(summary.snapshots.rules)}, knowledge: ${escapeMarkdown(summary.snapshots.knowledge)} |`,
+      `| ${zh ? "依赖图覆盖" : "Graph Coverage"} | ${escapeMarkdown(summary.coverage.dependencyGraph)} |`,
+      `| ${zh ? "已扫描源码文件" : "Source Files Scanned"} | ${summary.coverage.sourceFiles} |`,
+      `| ${zh ? "声明依赖总数" : "Declared Dependencies"} | ${summary.dependencies.declaredTotal} |`,
+      `| ${zh ? "锁文件节点 / 边" : "Lockfile Nodes / Edges"} | ${summary.dependencies.uniqueNodes} / ${summary.dependencies.edgesTotal} |`,
+      `| ${zh ? "Workspace 模块" : "Workspace Modules"} | ${summary.modules.total} |`,
+      `| ${zh ? "模块引用 / API 调用" : "Module References / API Usages"} | ${summary.source.referencesTotal} / ${summary.source.apiUsagesTotal} |`,
+      `| ${zh ? "发现条目总数" : "Findings Total"} | ${summary.findings.total} |`,
+      `| ${zh ? "限制条目总数" : "Limitations Total"} | ${summary.limitations.total} |`,
       "",
-      "## Dependency Graph Resolution",
+      zh ? "## 依赖图解析分布" : "## Dependency Graph Resolution",
       "",
-      "| Resolution | Edges |",
+      zh ? "| 解析状态 | 边数 |" : "| Resolution | Edges |",
       "| --- | ---: |",
       `| locked | ${summary.dependencies.edgesByResolution.locked} |`,
       `| mismatch | ${summary.dependencies.edgesByResolution.mismatch} |`,
       `| missing | ${summary.dependencies.edgesByResolution.missing} |`,
       `| unsupported | ${summary.dependencies.edgesByResolution.unsupported} |`,
       "",
-      "## Findings by Rule",
+      zh ? "## 按规则统计发现" : "## Findings by Rule",
       "",
     );
     if (!summary.findings.byRuleId.length) {
-      lines.push("No inventory findings recorded.");
+      lines.push(
+        zh ? "未记录清单发现条目。" : "No inventory findings recorded.",
+      );
     } else {
-      lines.push("| Rule ID | Count | Status |", "| --- | ---: | --- |");
+      lines.push(
+        zh ? "| 规则 ID | 数量 | 状态 |" : "| Rule ID | Count | Status |",
+        "| --- | ---: | --- |",
+      );
       for (const entry of summary.findings.byRuleId) {
         lines.push(
           `| ${escapeMarkdown(entry.key)} | ${entry.count} | unknown |`,
         );
       }
     }
-    lines.push("", "## Top Imported API Modules", "");
+    lines.push(
+      "",
+      zh ? "## 高频导入 API 模块" : "## Top Imported API Modules",
+      "",
+    );
     if (!summary.source.topApiModules.length) {
-      lines.push("No imported API usages recorded.");
+      lines.push(
+        zh ? "未记录外部 API 调用。" : "No imported API usages recorded.",
+      );
     } else {
-      lines.push("| Module | Usages |", "| --- | ---: |");
+      lines.push(
+        zh ? "| 模块 | 调用次数 |" : "| Module | Usages |",
+        "| --- | ---: |",
+      );
       for (const entry of summary.source.topApiModules) {
         lines.push(`| ${escapeMarkdown(entry.key)} | ${entry.count} |`);
       }
@@ -384,30 +406,34 @@ export function formatSummaryMarkdown(summary: ReportSummary): string {
   } else {
     const rulesDesc =
       summary.snapshots.rules === "none"
-        ? "none"
+        ? zh
+          ? "无"
+          : "none"
         : `${summary.snapshots.rules.id} (${summary.snapshots.rules.sha256.slice(0, 12)})`;
     const knowledgeDesc =
       summary.snapshots.knowledge === "none"
-        ? "none"
+        ? zh
+          ? "无"
+          : "none"
         : `${summary.snapshots.knowledge.id} (${summary.snapshots.knowledge.sha256.slice(0, 12)}, asOf ${summary.snapshots.knowledge.asOf})`;
     lines.push(
-      "# ArkCompat Assessment Summary",
+      zh ? "# ArkCompat 评估摘要" : "# ArkCompat Assessment Summary",
       "",
-      "## Overview",
+      zh ? "## 概览" : "## Overview",
       "",
-      "| Field | Value |",
+      zh ? "| 字段 | 值 |" : "| Field | Value |",
       "| --- | --- |",
-      `| Target | ${escapeMarkdown(formatTarget(summary.target))} |`,
-      `| Scanner / Schema | ${escapeMarkdown(summary.scannerVersion)} / ${escapeMarkdown(summary.schemaVersion)} |`,
-      `| Rules Snapshot | ${escapeMarkdown(rulesDesc)} |`,
-      `| Knowledge Snapshot | ${escapeMarkdown(knowledgeDesc)} |`,
+      `| ${zh ? "目标环境" : "Target"} | ${escapeMarkdown(formatTarget(summary.target))} |`,
+      `| ${zh ? "扫描器 / Schema" : "Scanner / Schema"} | ${escapeMarkdown(summary.scannerVersion)} / ${escapeMarkdown(summary.schemaVersion)} |`,
+      `| ${zh ? "规则快照" : "Rules Snapshot"} | ${escapeMarkdown(rulesDesc)} |`,
+      `| ${zh ? "知识快照" : "Knowledge Snapshot"} | ${escapeMarkdown(knowledgeDesc)} |`,
       "",
-      "## Dependency Classification",
+      zh ? "## 依赖分类统计" : "## Dependency Classification",
       "",
-      "| Category | Count |",
+      zh ? "| 分类 | 数量 |" : "| Category | Count |",
       "| --- | ---: |",
-      `| Total declared | ${summary.dependencies.total} |`,
-      `| Recommended substitutes (reviewed) | ${summary.dependencies.recommendedSubstitutes} |`,
+      `| ${zh ? "声明依赖总计" : "Total declared"} | ${summary.dependencies.total} |`,
+      `| ${zh ? "推荐替代（已核验）" : "Recommended substitutes (reviewed)"} | ${summary.dependencies.recommendedSubstitutes} |`,
       `| OHPM release | ${summary.dependencies.ohpmRelease} |`,
       `| GitCode port | ${summary.dependencies.gitcodePort} |`,
       `| Pure JS usable | ${summary.dependencies.pureJs} |`,
@@ -567,8 +593,9 @@ export function summarizeReportJson(rawJson: string): ReportSummary {
 export function formatReportSummary(
   summary: ReportSummary,
   format: SummaryOutputFormat = "markdown",
+  lang: ReportLanguage = "en",
 ): string {
   if (format === "json") return JSON.stringify(summary, null, 2);
-  if (format === "markdown") return formatSummaryMarkdown(summary);
+  if (format === "markdown") return formatSummaryMarkdown(summary, lang);
   throw new Error("Unsupported summary format");
 }

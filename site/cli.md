@@ -4,84 +4,33 @@ title: CLI 参考
 
 # CLI 参考
 
-入口统一为 `node apps/cli/dist/index.js <command>`，执行前需先 `pnpm build`。
+所有命令均可通过 `npx @arkcompat/cli <command>`、`arkcompat <command>`（全局安装）或源码 `node apps/cli/dist/index.js <command>` 调用。
 
-## 命令总览
+## 命令一览
 
-| 命令 | 作用 |
-| --- | --- |
-| `scan <project>` | 生成确定性兼容性清单，默认 JSON |
-| `api-rules <project>` | 用调用方提供的规则快照评估源码 API 观测 |
-| `explain <project>` | 在同一 target profile 下解释单条 finding |
-| `assess <project>` | 组合扫描、可选规则与可选知识快照，输出评估结果 |
-| `knowledge-export <snapshot.json>` | 校验并导出知识库快照的规范化 JSON |
-| `ohpm-evidence <capture.json> <package> <version> <observed-at-utc>` | 把 OHPM 抓取记录转成带来源的证据条目 |
-| `--version` | 打印版本 |
+| 命令 | 用途 | 常用参数 |
+| --- | --- | --- |
+| `assess` | 汇总依赖图、静态 API 规则与知识库替代建议（默认自动加载内置快照） | `--rules`、`--knowledge`、`--as-of`、`--cumulative-api-level`、`--ohpm-registry`、`--exclude`、`--format json\|markdown\|summary`、`--lang en\|zh-CN` |
+| `scan` | 生成原始依赖与源码调用清单；加 `--assess` 可直接执行内置评估 | `--assess`、`--exclude`、`--timeout-ms`、`--format json\|markdown\|sarif\|summary`、`--lang en\|zh-CN` |
+| `api-rules` | 使用指定规则快照逐条检查 API 兼容性 | `--rules`、`--exclude` |
+| `catalog` | 检索项目依赖或单个包在 OHPM/npm 索引中的候选信息 | `--catalog`、`--ohpm-registry`、`--transitive`、`--format markdown\|json` |
+| `explain` | 依据 64 位 `finding-id` 回溯单条发现的原始证据 | `--finding-id` |
+| `summarize` | 离线将已生成的 `report.json` 汇总为可读摘要 | `--format markdown\|json`、`--lang en\|zh-CN` |
 
-## 公共参数
+## 多语言报告（`--lang`）
 
-| 参数 | 说明 |
-| --- | --- |
-| `--runtime <arkts\|arkweb\|react-native>` | 目标运行时，必填 |
-| `--release <x.y.z>` | 目标系统版本，必填 |
-| `--api-level <integer>` | 可选，只能显式传入；不传则报告中不推断 |
-| `--timeout-ms <milliseconds>` | 可选，扫描超时预算 |
-
-`scan` 额外支持 `--format json|markdown|sarif`；`assess` 支持 `--format json|markdown`，并可选 `--rules <snapshot.json>` 与 `--knowledge <snapshot.json> --as-of <utc>`（两个知识参数必须成对出现）。
-
-## scan
+`assess`、`scan` 与 `summarize` 支持 `--lang en`（默认）与 `--lang zh-CN`（或 `--lang zh`），在输出 Markdown 与 Summary 时切换全部标题、表头、状态说明与建议文本：
 
 ```bash
-node apps/cli/dist/index.js scan <project> \
+arkcompat assess ./my-app \
   --runtime arkts --release 6.0.0 --api-level 20 \
-  --format json
+  --format markdown --lang zh-CN > report.zh-CN.md
+
+arkcompat summarize ./report.json --format markdown --lang zh-CN
 ```
 
-JSON 是唯一事实源，Markdown 与 SARIF 都由同一份清单派生，不改变结论。
+## 常用目标画像（Target Profile）
 
-## api-rules
-
-```bash
-node apps/cli/dist/index.js api-rules <project> \
-  --runtime arkts --release 6.0.0 --api-level 20 \
-  --rules fixtures/developer/api-rules/snapshot.json
-```
-
-规则必须由调用方显式提供：`0.1.0` 精确快照或 `0.2.0` 版本区间快照。默认 `scan` 不加载任何规则，因此默认结论是 `unknown`。仓库自带一份公开文档依据的 API 20 规则集：`data/rules/harmonyos-6.0-api20-rules.json`。
-
-## explain
-
-```bash
-node apps/cli/dist/index.js explain <project> \
-  --finding-id <sha256> --runtime arkts --release 6.0.0
-```
-
-必须与产生该 finding 时使用完全一致的 target profile，否则得到的是另一个问题的答案。
-
-## assess
-
-```bash
-node apps/cli/dist/index.js assess <project> \
-  --runtime arkts --release 6.0.0 --api-level 20 \
-  --rules fixtures/developer/api-rules/snapshot.json \
-  --knowledge fixtures/developer/knowledge/snapshot.json \
-  --as-of 2026-11-07T00:00:00Z
-```
-
-`--as-of` 是固定的求值时刻，不会用当前时间替代；知识快照过期或不匹配时显式失败，而不是静默给出看似有效的结果。
-
-## knowledge-export
-
-```bash
-node apps/cli/dist/index.js knowledge-export fixtures/developer/knowledge/snapshot.json
-```
-
-校验 schema 与语义约束后输出规范化 JSON，用于审查知识库内容是否可被工具链接受。
-
-## ohpm-evidence
-
-```bash
-node apps/cli/dist/index.js ohpm-evidence <capture.json> axios 1.7.7 2026-12-14T00:00:00Z
-```
-
-把一次 OHPM 抓取记录转成带来源与观察时间的证据条目。它记录观察，不据此断言兼容。
+- **HarmonyOS 6.0 / API 20 基线**：`--runtime arkts --release 6.0.0 --api-level 20`
+- **HarmonyOS 7.0 / API 26 累计匹配**：`--runtime arkts --release 7.0.0 --api-level 26 --cumulative-api-level`
+- **ArkWeb 运行时**：`--runtime arkweb --release 6.0.0 --api-level 20`

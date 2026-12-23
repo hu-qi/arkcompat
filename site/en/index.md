@@ -3,41 +3,44 @@ layout: home
 
 hero:
   name: ArkCompat
-  text: Dependency and API compatibility scanning for HarmonyOS
-  tagline: Deterministic rules and versioned knowledge data, with traceable reports
+  text: HarmonyOS Compatibility Scanner & Migration Advisor
+  tagline: Deterministic rules + versioned knowledge + MCP & Agent Skills for ArkTS / ArkWeb migrations
   actions:
     - theme: brand
-      text: Quick start
+      text: Quick Start
       link: /en/getting-started
     - theme: alt
-      text: GitHub
-      link: https://github.com/hu-qi/arkcompat
+      text: CLI & Agent Integration
+      link: /en/integrations
+    - theme: alt
+      text: AtomGit
+      link: https://atomgit.com/huqi/arkcompat
 
 features:
-  - title: Dependencies and source, together
-    details: Parses npm / pnpm / Yarn lockfiles into partial dependency graphs while an AST pass with symbol resolution records imports, requires, constructors and call sites.
-  - title: An explicit target profile
-    details: Runtime (arkts / arkweb / react-native), OS release and API level form a concrete target — not a vague "HarmonyOS".
-  - title: Traceable conclusions
-    details: Every finding carries rule/data versions and evidence locations. When evidence is missing the status is unknown, never an optimistic compatible.
-  - title: One engine, many entry points
-    details: CLI, VS Code / Cursor, DevEco Studio, a local Web viewer, an MCP server and a CI action all share the same scanner.
+  - title: Zero-Execution Offline Scanning
+    details: Parses npm, pnpm, Yarn, and OHPM manifests/lockfiles and traces API usages with the pinned TypeScript 5.9.3 AST without executing project scripts.
+  - title: Broad Rule & Catalog Coverage
+    details: Ships 1,266 API rules (API 12–26, 68 Node built-ins, 833 DOM globals), 18 knowledge records, and 5,311 OHPM + Top-3,000 npm catalog indexes.
+  - title: Out-of-the-Box & Multilingual
+    details: Run npx @arkcompat/cli assess with zero snapshot flags, and export English or Simplified Chinese (--lang zh-CN) Markdown and summary reports.
+  - title: Built for Modern AI Agents
+    details: Ships MCP tools (compat.assess, compat.catalog) and the portable arkcompat-migration Skill for Codex, Claude Code, AtomCode, and DevEco Code.
 ---
 
-## What this is
+## Overview
 
-ArkCompat is a compatibility scanning toolchain. It reads your project, produces a reproducible and diffable inventory for a chosen HarmonyOS target, and turns "will this work?" into smaller questions that evidence can answer.
+ArkCompat is an offline static analysis toolchain for HarmonyOS (**ArkTS** / **ArkWeb**) migrations. It inspects project dependencies and source API calls, evaluates HarmonyOS API version rules, and recommends verified NPM↔OHPM replacements.
 
-The core stance is **no guessing**. A matching package name does not prove compatibility, and a same-named OHPM package does not prove a usable port. Without evidence the output is `unknown` rather than an optimistic `compatible`.
+## Current Release (v0.2.0)
 
-## Status
+- **npm package**: `npx @arkcompat/cli` / `npm install -g @arkcompat/cli`
+- **Bundled data**: 1,266 API rules, 18 compatibility records (16 reviewed), 5,311 OHPM packages & Top-3,000 npm cross-reference index
+- **Downloads**: [AtomGit Releases](https://atomgit.com/huqi/arkcompat/releases/tag/v0.2.0)
 
-Early preview, v0.1.1. The report schema is experimental (0.12.0), default findings are `unknown`, and the replacement knowledge base currently holds candidate records only. See the [scanner scope note](https://github.com/hu-qi/arkcompat/blob/main/docs/SCANNER-SLICE.md) in the repository for the exact boundaries.
+## Next Steps
 
-## Where to start
-
-- [Quick start](/en/getting-started): produce your first report in five minutes
-- [CLI reference](/en/cli): every subcommand and flag
-- [Capabilities and limits](/en/capabilities): what is supported and what is deliberately out of scope
-- [Integrations](/en/integrations): editors, Web, MCP and CI
-- [Contributing](/en/contributing): how to file a reproducible issue or pull request
+- [Quick Start](/en/getting-started): Run your first assessment in 5 minutes via `npx @arkcompat/cli`
+- [CLI Reference](/en/cli): `assess`, `scan`, `catalog`, `summarize`, and `--lang` options
+- [Integrations](/en/integrations): VS Code / Cursor, DevEco Studio, Web viewer, MCP, and Agent Skills
+- [Architecture](/en/architecture): Core engine design and data flow
+- [Contributing](/en/contributing): How to contribute rules, knowledge, or PRs

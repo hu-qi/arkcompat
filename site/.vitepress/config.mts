@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 
-const repo = 'https://github.com/hu-qi/arkcompat'
+const repo = 'https://atomgit.com/huqi/arkcompat'
 const base = '/arkcompat/'
 
 export default defineConfig({
@@ -19,7 +19,7 @@ export default defineConfig({
     },
     editLink: {
       pattern: `${repo}/edit/main/site/:path`,
-      text: '在 GitHub 上编辑此页',
+      text: '在 AtomGit 上编辑此页',
     },
     search: { provider: 'local' },
   },
