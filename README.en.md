@@ -106,7 +106,7 @@ On line 10, a function parameter shadows `read`, so it is excluded from `node:fs
 | --- | --- | --- |
 | **VS Code / Cursor** | Install [`arkcompat-vscode.vsix`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-vscode.vsix), set `arkcompat.nodePath`, and run `ArkCompat: Scan Local Workspace` | [LOCAL-VSCODE.md](docs/LOCAL-VSCODE.md) |
 | **Local Web Viewer** | Extract [`arkcompat-web.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.0/arkcompat-web.tar.gz), run `node server.mjs`, and open `http://127.0.0.1:4318` | [LOCAL-REPORT-VIEWER.md](docs/LOCAL-REPORT-VIEWER.md) |
-| **MCP Server (stdio)** | Run `@arkcompat/mcp` over stdio (`compat.scan`, `compat.explain`, `compat.summarize`, `compat.query_knowledge`) | [LOCAL-MCP.md](docs/LOCAL-MCP.md) · [MCP-NPM.md](docs/MCP-NPM.md) |
+| **MCP Server & Agent Skill** | Connect `@arkcompat/mcp` (`compat.assess`, `compat.catalog`) and the [arkcompat-migration Skill](skills/arkcompat-migration/SKILL.md) to Codex, Claude Code, AtomCode, or DevEco Code | [AGENT-INTEGRATION.md](docs/AGENT-INTEGRATION.md) · [LOCAL-MCP.md](docs/LOCAL-MCP.md) |
 | **DevEco Studio** | Build with `pnpm package:deveco` (tested on macOS arm64 DevEco Studio 26.0.0.865) | [DEVECO-FEASIBILITY.md](docs/DEVECO-FEASIBILITY.md) |
 | **GitHub Actions** | Use `.github/actions/arkcompat-scan` and consume `report-path` | [LOCAL-CI-ACTION.md](docs/LOCAL-CI-ACTION.md) |
 

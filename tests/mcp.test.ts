@@ -98,6 +98,8 @@ it("negotiates real stdio tools and preserves complete core/CLI report parity", 
   const { client, errors } = await connect(root);
   const tools = await client.listTools();
   expect(tools.tools.map((tool) => tool.name).sort()).toEqual([
+    "compat.assess",
+    "compat.catalog",
     "compat.explain",
     "compat.query_knowledge",
     "compat.scan",
@@ -497,4 +499,53 @@ it("supports exclude filtering on compat.scan and rejects invalid exclude patter
     arguments: { project: "project", target, exclude: ["../escape"] },
   });
   expect(invalid.isError).toBe(true);
+});
+
+it("runs compat.assess and compat.catalog with bundled snapshots over stdio", async () => {
+  const root = await mkdtemp(join(tmpdir(), "arkcompat-mcp-assess-"));
+  roots.push(root);
+  await mkdir(join(root, "app"), { recursive: true });
+  await writeFile(
+    join(root, "app", "package.json"),
+    JSON.stringify({ name: "mcp-app", dependencies: { axios: "1.21.1" } }),
+  );
+  await writeFile(
+    join(root, "app", "package-lock.json"),
+    JSON.stringify({
+      name: "mcp-app",
+      lockfileVersion: 3,
+      packages: {
+        "": { name: "mcp-app", dependencies: { axios: "1.21.1" } },
+        "node_modules/axios": { version: "1.21.1" },
+      },
+    }),
+  );
+  await writeFile(
+    join(root, "app", "index.ts"),
+    "import fs from 'node:fs';\nfs.readFileSync('a.txt');\n",
+  );
+  const { client } = await connect(root);
+  const assessed = await client.callTool({
+    name: "compat.assess",
+    arguments: { project: "app", target: { ...target, apiLevel: 20 } },
+  });
+  expect(assessed.isError).not.toBe(true);
+  const assessBody = assessed.structuredContent as {
+    summary: {
+      apis: { incompatible: number };
+      dependencies: { recommendedSubstitutes: number };
+    };
+  };
+  expect(assessBody.summary.apis.incompatible).toBeGreaterThanOrEqual(1);
+  expect(assessBody.summary.dependencies.recommendedSubstitutes).toBe(1);
+
+  const cataloged = await client.callTool({
+    name: "compat.catalog",
+    arguments: { package: "axios" },
+  });
+  expect(cataloged.isError).not.toBe(true);
+  expect(
+    (cataloged.structuredContent as { ohpmRegistryLookup: unknown })
+      .ohpmRegistryLookup,
+  ).toBeTruthy();
 });

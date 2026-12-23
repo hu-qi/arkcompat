@@ -36,6 +36,7 @@ async function respond(
 export function createServer(
   scanner: WorkspaceScanner,
   knowledge?: KnowledgeStore,
+  knowledgeAsOf?: string,
 ) {
   const server = new McpServer({
     name: "arkcompat",
@@ -80,6 +81,74 @@ export function createServer(
           },
           ctx.mcpReq.signal,
           exclude,
+        ),
+      ),
+  );
+  server.registerTool(
+    "compat.assess",
+    {
+      description:
+        "Run full HarmonyOS compatibility assessment (dependency graph + static API rules + replacement knowledge + OHPM registry gap lookup) in the workspace. Requires operator --allow-report-access.",
+      inputSchema: z.strictObject({
+        project: z.string().min(1).max(1024),
+        target: z.strictObject({
+          os: z.literal("HarmonyOS"),
+          release: z
+            .string()
+            .regex(/^\d+\.\d+\.\d+$/)
+            .max(64),
+          runtime: z.enum(["arkts", "arkweb", "react-native"]),
+          apiLevel: z
+            .number()
+            .int()
+            .min(1)
+            .max(Number.MAX_SAFE_INTEGER)
+            .optional(),
+        }),
+        exclude: z.array(z.string().min(1).max(128)).max(32).optional(),
+      }),
+      annotations,
+    },
+    ({ project, target, exclude }, ctx) =>
+      respond(() =>
+        scanner.assess(
+          project,
+          {
+            os: target.os,
+            release: target.release,
+            runtime: target.runtime,
+            ...(target.apiLevel === undefined
+              ? {}
+              : { apiLevel: target.apiLevel }),
+          },
+          ctx.mcpReq.signal,
+          exclude,
+          knowledge,
+          knowledgeAsOf,
+        ),
+      ),
+  );
+  server.registerTool(
+    "compat.catalog",
+    {
+      description:
+        "Look up a package name or workspace project dependencies against the bundled 5,311-package OHPM registry and Top-3,000 npm cross-reference indexes. Project scans require --allow-report-access.",
+      inputSchema: z.strictObject({
+        project: z.string().min(1).max(1024).optional(),
+        package: z.string().min(1).max(214).optional(),
+        includeTransitive: z.boolean().optional(),
+      }),
+      annotations,
+    },
+    ({ project, package: pkg, includeTransitive }, ctx) =>
+      respond(() =>
+        scanner.catalog(
+          {
+            ...(project === undefined ? {} : { project }),
+            ...(pkg === undefined ? {} : { package: pkg }),
+            ...(includeTransitive === undefined ? {} : { includeTransitive }),
+          },
+          ctx.mcpReq.signal,
         ),
       ),
   );

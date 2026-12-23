@@ -118,6 +118,8 @@ async function verifyMcp({ prefix, manifest, checks }) {
     assert.deepEqual(
       tools.tools.map(({ name }) => name).sort(),
       [
+        "compat.assess",
+        "compat.catalog",
         "compat.explain",
         "compat.query_knowledge",
         "compat.scan",
