@@ -9,7 +9,9 @@ import { loadKnowledgeStore } from "../packages/knowledge/src/index.js";
 
 const rulesV2Path = "data/rules/harmonyos-api-rules.json";
 const knowledgeV2Path = "data/knowledge/package-compatibility.json";
-const asOf = "2026-12-22T12:40:00Z";
+const asOf = (
+  JSON.parse(readFileSync(knowledgeV2Path, "utf8")) as { generatedAt: string }
+).generatedAt;
 
 it("flags axios cancelToken usages as incompatible (10505001), marks get/post conditional, and keeps isCancel unknown (#32)", async () => {
   const rulesText = readFileSync(rulesV2Path, "utf8");

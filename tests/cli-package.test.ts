@@ -54,9 +54,9 @@ it("runs the portable CLI after relocation without source, local paths or symlin
     expect(JSON.parse(manifest)).toMatchObject({
       license: "MIT",
       dependencies: {
-        "@arkcompat/contracts": "0.2.1",
-        "@arkcompat/core": "0.2.1",
-        "@arkcompat/knowledge": "0.2.1",
+        "@arkcompat/contracts": "0.2.2",
+        "@arkcompat/core": "0.2.2",
+        "@arkcompat/knowledge": "0.2.2",
       },
     });
     expect(await readdir(join(runtime, "node_modules"))).not.toContain(
@@ -125,9 +125,9 @@ it("runs the portable CLI after relocation without source, local paths or symlin
       specVersion: "1.5",
       rootDependencyCount: 3,
       components: [
-        ["@arkcompat", "contracts", "0.2.1"],
-        ["@arkcompat", "core", "0.2.1"],
-        ["@arkcompat", "knowledge", "0.2.1"],
+        ["@arkcompat", "contracts", "0.2.2"],
+        ["@arkcompat", "core", "0.2.2"],
+        ["@arkcompat", "knowledge", "0.2.2"],
         ["@yarnpkg", "lockfile", "1.1.0"],
         [undefined, "ajv", "8.20.0"],
         [undefined, "balanced-match", "4.0.4"],

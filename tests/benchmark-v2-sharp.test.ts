@@ -11,7 +11,9 @@ import {
 } from "../packages/knowledge/src/index.js";
 
 const v2Path = "data/knowledge/package-compatibility.json";
-const asOf = "2026-12-22T12:40:00Z";
+const asOf = (
+  JSON.parse(readFileSync(v2Path, "utf8")) as { generatedAt: string }
+).generatedAt;
 const target = {
   os: "HarmonyOS" as const,
   release: "6.0.0",

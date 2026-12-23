@@ -1,13 +1,13 @@
 {
   "schemaVersion": "0.1.0",
   "datasetId": "developer-v1-yarn",
-  "scannerVersion": "0.2.1",
+  "scannerVersion": "0.2.2",
   "rulesSnapshot": "none",
   "knowledgeSnapshot": "none",
   "binding": {
     "scope": "dependency-graph",
     "casesSha256": "ebae390deed8760922ecc625ef7238b35ca8761a344cc030ec30e1f172c5baa9",
-    "scanReportSha256": "b8daa41f5f9e01c0575e920c962fb774bb861b5635b97d568f273337edb1c83e"
+    "scanReportSha256": "07ecd96af8dec38e3d2afe27b75212960b80b4f8dd7e687e2d613169c87401c9"
   },
   "predictions": [
     {

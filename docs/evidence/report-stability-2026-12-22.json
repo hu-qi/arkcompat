@@ -21,11 +21,11 @@
     "packages/contracts/assessment-report.schema.json": "38a39846d61c88250dc73133d28e9b3ec79b182384f5b4c76e0d2616143c489e"
   },
   "outputHashes": {
-    "scanJson": "822f7bdfcea04e0ec5492e681e29ed1f191c6edf8b3f9d98b340dec09838a093",
-    "scanMarkdown": "1d778215895773c71ea0ca66c41517efbeecc2ddc0381e1b4a84052642edf2d8",
-    "scanSarif": "5fd2cf1b24f57ecc9a5dc65e890c7ba7b18ea72d49329dbaaac0ddf5e27383ee",
-    "assessmentJson": "f3e4269ae54924ab4c82ffabdd8a7f5975bd15f649845a54be8f0ea0da3b3a36",
-    "assessmentMarkdown": "cfd629fdad565efdf58a4501b6ae1a84a2835a444be4665c03307a012897b835"
+    "scanJson": "aedbdf63738de7622cc048df9091a328f1571af355c125aad79948ca02f2fd78",
+    "scanMarkdown": "08693af757b5aee999df2531bc4594e47be8dea7c764362d4e8ec5d5aa4c6190",
+    "scanSarif": "f5fbb0b9f1b067f77b6c6e00cda3a15a545a2bd49065b1eee433fa52bde48474",
+    "assessmentJson": "106a5ea80f5cdb7d4bd64c420d233d41bd228d13008c1f2d315f8e611dee0879",
+    "assessmentMarkdown": "c5847108011147cd90fb8d2aa6e7da99f3831733b0839476471b6604fa2feb7c"
   },
   "date": "2026-12-22"
 }

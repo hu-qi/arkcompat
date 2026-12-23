@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T12:40:00Z",
+  "generatedAt": "2026-12-23T15:50:00Z",
   "records": [
     {
       "availability": "ohpm-release",
@@ -99,6 +99,43 @@
         "registry": "ohpm",
         "versionRange": "^0.0.1"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.accepts.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.3.9",
+          "url": "https://registry.npmjs.org/accepts/1.3.9"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "accepts",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -2421,6 +2458,56 @@
       "availability": "ohpm-release",
       "features": {
         "excluded": [
+          "native-addon-parity",
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "ohpm-registry-verified"
+        ]
+      },
+      "id": "npm.bcrypt.to.ohos-rs-bcrypt.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "0.1.0",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40ohos-rs%2Fbcrypt"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "6.0.0",
+          "url": "https://registry.npmjs.org/bcrypt/6.0.0"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "bcrypt",
+        "versionRange": ">=0.0.0"
+      },
+      "target": {
+        "name": "@ohos-rs/bcrypt",
+        "registry": "ohpm",
+        "versionRange": "^0.1.0"
+      },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "ohpm-release",
+      "features": {
+        "excluded": [
           "unverified-edge-apis",
           "runtime-device-test"
         ],
@@ -2465,6 +2552,43 @@
         "registry": "ohpm",
         "versionRange": "^0.0.1"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "native-sqlite-addon",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.better-sqlite3.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "13.2.0",
+          "url": "https://registry.npmjs.org/better-sqlite3/13.2.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "better-sqlite3",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -3418,6 +3542,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.body-parser.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.4.0",
+          "url": "https://registry.npmjs.org/body-parser/2.4.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "body-parser",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -3918,6 +4079,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-process-argv-cli",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.cac.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "7.1.1",
+          "url": "https://registry.npmjs.org/cac/7.1.1"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "cac",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -4065,6 +4263,43 @@
         "registry": "ohpm",
         "versionRange": "^1.1.0"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "native-cairo-pango-addon",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.canvas.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "3.2.5",
+          "url": "https://registry.npmjs.org/canvas/3.2.5"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "canvas",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -4368,6 +4603,48 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-tty-ansi-terminal"
+        ],
+        "included": []
+      },
+      "id": "npm.chalk.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "6.0.1",
+          "url": "https://registry.npmjs.org/chalk/6.0.1"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "absent-2026-12-23",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/chalk"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:50:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "chalk",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -4515,6 +4792,43 @@
         "registry": "ohpm",
         "versionRange": "^0.0.1"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-tty-readline-cli",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.clack-prompts.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "1.9.0",
+          "url": "https://registry.npmjs.org/%40clack%2Fprompts/1.9.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "@clack/prompts",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -4815,6 +5129,49 @@
         "registry": "ohpm",
         "versionRange": "^1.0.0"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-cli-process-argv",
+          "node-fs-help"
+        ],
+        "included": []
+      },
+      "id": "npm.commander.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "15.1.0",
+          "url": "https://registry.npmjs.org/commander/15.1.0"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "absent-2026-12-23",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/commander"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:50:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "commander",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -5718,6 +6075,80 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.content-disposition.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "3.1.0",
+          "url": "https://registry.npmjs.org/content-disposition/3.1.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "content-disposition",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.content-type.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "3.1.1",
+          "url": "https://registry.npmjs.org/content-type/3.1.1"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "content-type",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -5865,6 +6296,80 @@
         "registry": "ohpm",
         "versionRange": "^0.0.1"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-crypto-builtin",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.cookie-signature.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.2.2",
+          "url": "https://registry.npmjs.org/cookie-signature/1.2.2"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "cookie-signature",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.cookie.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.0.2",
+          "url": "https://registry.npmjs.org/cookie/2.0.2"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "cookie",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -7180,6 +7685,45 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.dataloader.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "2.2.3",
+          "url": "https://registry.npmjs.org/dataloader/2.2.3"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "dataloader",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -7875,6 +8419,85 @@
         "registry": "ohpm",
         "versionRange": "^4.2.2"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-runtime-warning-helper",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.depd.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.0.0",
+          "url": "https://registry.npmjs.org/depd/2.0.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "depd",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "browser-indexeddb-storage"
+        ],
+        "included": []
+      },
+      "id": "npm.dexie.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "4.4.7",
+          "url": "https://registry.npmjs.org/dexie/4.4.7"
+        },
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "absent-2026-12-23",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/dexie"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:50:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "dexie",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -9728,6 +10351,45 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.escape-html.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.0.3",
+          "url": "https://registry.npmjs.org/escape-html/1.0.3"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "escape-html",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -9875,6 +10537,43 @@
         "registry": "ohpm",
         "versionRange": "^1.1.0"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-fs-crypto-builtins",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.etag.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.0.0",
+          "url": "https://registry.npmjs.org/etag/2.0.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "etag",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -10225,6 +10924,49 @@
         "registry": "ohpm",
         "versionRange": "^1.0.0"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "node-net-tls"
+        ],
+        "included": []
+      },
+      "id": "npm.express.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "5.3.0",
+          "url": "https://registry.npmjs.org/express/5.3.0"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "absent-2026-12-23",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/express"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:50:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "express",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -11173,6 +11915,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.finalhandler.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.1.1",
+          "url": "https://registry.npmjs.org/finalhandler/2.1.1"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "finalhandler",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -11523,6 +12302,80 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-https-builtins",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.follow-redirects.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.16.3",
+          "url": "https://registry.npmjs.org/follow-redirects/1.16.3"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "follow-redirects",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-stream-http-builtins",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.form-data.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "4.0.7",
+          "url": "https://registry.npmjs.org/form-data/4.0.7"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "form-data",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -11820,6 +12673,80 @@
         "registry": "ohpm",
         "versionRange": "^1.2.6"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.fresh.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "3.0.0",
+          "url": "https://registry.npmjs.org/fresh/3.0.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "fresh",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-fs-test-tooling",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.fs-fixture.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "2.16.2",
+          "url": "https://registry.npmjs.org/fs-fixture/2.16.2"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "fs-fixture",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -12570,6 +13497,49 @@
         "registry": "ohpm",
         "versionRange": "^3.2.42"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-https-stream",
+          "node-dns-net"
+        ],
+        "included": []
+      },
+      "id": "npm.got.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "16.3.2",
+          "url": "https://registry.npmjs.org/got/16.3.2"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "absent-2026-12-23",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/got"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:50:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "got",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -13473,6 +14443,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.http-errors.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.0.1",
+          "url": "https://registry.npmjs.org/http-errors/2.0.1"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "http-errors",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -13573,6 +14580,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-tls-builtins",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.https-proxy-agent.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "9.1.0",
+          "url": "https://registry.npmjs.org/https-proxy-agent/9.1.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "https-proxy-agent",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -13620,6 +14664,45 @@
         "registry": "ohpm",
         "versionRange": "^1.0.0"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.human-id.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "4.2.2",
+          "url": "https://registry.npmjs.org/human-id/4.2.2"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "human-id",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -14170,6 +15253,92 @@
         "registry": "ohpm",
         "versionRange": "^2.0.4"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "ohpm-release",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "ohpm-registry-verified"
+        ]
+      },
+      "id": "npm.immer.to.lv-immer.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT License",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "10.0.3",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40lv%2Fimmer"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "11.2.26",
+          "url": "https://registry.npmjs.org/immer/11.2.26"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "immer",
+        "versionRange": ">=0.0.0"
+      },
+      "target": {
+        "name": "@lv/immer",
+        "registry": "ohpm",
+        "versionRange": "^10.0.3"
+      },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-module-resolution-builtin",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.import-meta-resolve.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "4.2.0",
+          "url": "https://registry.npmjs.org/import-meta-resolve/4.2.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "import-meta-resolve",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -16868,6 +18037,45 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.js-base64.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "BSD-3-Clause",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "3.9.11",
+          "url": "https://registry.npmjs.org/js-base64/3.9.11"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "js-base64",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -17515,6 +18723,45 @@
         "registry": "ohpm",
         "versionRange": "^2.2.3"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.jsonc-parser.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "3.3.1",
+          "url": "https://registry.npmjs.org/jsonc-parser/3.3.1"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "jsonc-parser",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -18268,6 +19515,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-child-process-builtin",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.launch-editor.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "3.0.0",
+          "url": "https://registry.npmjs.org/launch-editor/3.0.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "launch-editor",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -18818,6 +20102,45 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.lie.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "3.3.0",
+          "url": "https://registry.npmjs.org/lie/3.3.0"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "lie",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -19015,6 +20338,43 @@
         "registry": "ohpm",
         "versionRange": "^1.0.3"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "browser-indexeddb-storage",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.localforage.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.10.0",
+          "url": "https://registry.npmjs.org/localforage/1.10.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "localforage",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -19818,6 +21178,48 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "native-cpp-pty-addon"
+        ],
+        "included": []
+      },
+      "id": "npm.lydell-node-pty.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "1.1.0",
+          "url": "https://registry.npmjs.org/%40lydell%2Fnode-pty/1.1.0"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "absent-2026-12-23",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40lydell%2Fnode-pty"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:50:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "@lydell/node-pty",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -19965,6 +21367,43 @@
         "registry": "ohpm",
         "versionRange": "^1.0.0"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-fs-path-cli-tooling",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.manypkg-get-packages.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "3.1.0",
+          "url": "https://registry.npmjs.org/%40manypkg%2Fget-packages/3.1.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "@manypkg/get-packages",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -21268,6 +22707,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.merge-descriptors.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.0.0",
+          "url": "https://registry.npmjs.org/merge-descriptors/2.0.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "merge-descriptors",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -21515,6 +22991,43 @@
         "registry": "ohpm",
         "versionRange": "^1.54.0"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.mime-types.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "3.0.2",
+          "url": "https://registry.npmjs.org/mime-types/3.0.2"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "mime-types",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -22265,6 +23778,45 @@
         "registry": "ohpm",
         "versionRange": "^1.1.0"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.modern-tar.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "0.8.7",
+          "url": "https://registry.npmjs.org/modern-tar/0.8.7"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "modern-tar",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -23618,6 +25170,46 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "node-crypto-randombytes",
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.node-forge.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "(BSD-3-Clause OR GPL-2.0)",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.4.5",
+          "url": "https://registry.npmjs.org/node-forge/1.4.5"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "node-forge",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -24218,6 +25810,80 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-stream-builtins",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.on-finished.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.4.2",
+          "url": "https://registry.npmjs.org/on-finished/2.4.2"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "on-finished",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-helper",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.once.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "ISC",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.4.0",
+          "url": "https://registry.npmjs.org/once/1.4.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "once",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -24365,6 +26031,43 @@
         "registry": "ohpm",
         "versionRange": "^0.2.4"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-fs-cli-tooling",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.package-manager-detector.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "1.10.0",
+          "url": "https://registry.npmjs.org/package-manager-detector/1.10.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "package-manager-detector",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -24765,6 +26468,43 @@
         "registry": "ohpm",
         "versionRange": "^1.0.2"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-url-builtin",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.parseurl.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.3.3",
+          "url": "https://registry.npmjs.org/parseurl/1.3.3"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "parseurl",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -25218,6 +26958,45 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.picomatch.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "4.0.7",
+          "url": "https://registry.npmjs.org/picomatch/4.0.7"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "picomatch",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -25465,6 +27244,45 @@
         "registry": "ohpm",
         "versionRange": "^1.0.0"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.pnpm-deps-graph-sequencer.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "1101.0.1",
+          "url": "https://registry.npmjs.org/%40pnpm%2Fdeps.graph-sequencer/1101.0.1"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "@pnpm/deps.graph-sequencer",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -26218,6 +28036,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-net-http-builtins",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.proxy-addr.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.0.8",
+          "url": "https://registry.npmjs.org/proxy-addr/2.0.8"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "proxy-addr",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -26414,6 +28269,55 @@
         "name": "pvutils",
         "registry": "ohpm",
         "versionRange": "^1.1.3"
+      },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "ohpm-release",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "ohpm-registry-verified"
+        ]
+      },
+      "id": "npm.qs.to.open-qs.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.0.0",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40open%2Fqs"
+        },
+        {
+          "license": "BSD-3-Clause",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "6.17.2",
+          "url": "https://registry.npmjs.org/qs/6.17.2"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "qs",
+        "versionRange": ">=0.0.0"
+      },
+      "target": {
+        "name": "@open/qs",
+        "registry": "ohpm",
+        "versionRange": "^1.0.0"
       },
       "validUntil": "2027-06-23T00:00:00Z"
     },
@@ -26868,6 +28772,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.range-parser.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.0.0",
+          "url": "https://registry.npmjs.org/range-parser/2.0.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "range-parser",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -26915,6 +28856,86 @@
         "registry": "ohpm",
         "versionRange": "^1.0.1"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "browser-dom-renderer",
+          "window-document-api"
+        ],
+        "included": []
+      },
+      "id": "npm.react-dom.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "19.3.1",
+          "url": "https://registry.npmjs.org/react-dom/19.3.1"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:50:00Z",
+          "sourceVersion": "absent-2026-12-23",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/react-dom"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:50:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "react-dom",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "requires-arkweb-or-cross-platform-bridge",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.react.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "19.3.1",
+          "url": "https://registry.npmjs.org/react/19.3.1"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "react",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -27918,6 +29939,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.router.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.3.0",
+          "url": "https://registry.npmjs.org/router/2.3.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "router",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -28368,6 +30426,82 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.semver.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "ISC",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "7.8.6",
+          "url": "https://registry.npmjs.org/semver/7.8.6"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "semver",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-fs-http-builtins",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.send.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.2.1",
+          "url": "https://registry.npmjs.org/send/1.2.1"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "send",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -28465,6 +30599,43 @@
         "registry": "ohpm",
         "versionRange": "^0.0.1"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-fs-http-builtins",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.serve-static.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.2.1",
+          "url": "https://registry.npmjs.org/serve-static/2.2.1"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "serve-static",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -29723,6 +31894,55 @@
           "runtime-device-test"
         ],
         "included": [
+          "ohpm-registry-verified"
+        ]
+      },
+      "id": "npm.socket-io-client.to.yyz116-socket-io-client.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.0.2",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40yyz116%2Fsocket.io-client"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "4.8.4",
+          "url": "https://registry.npmjs.org/socket.io-client/4.8.4"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "socket.io-client",
+        "versionRange": ">=0.0.0"
+      },
+      "target": {
+        "name": "@yyz116/socket.io-client",
+        "registry": "ohpm",
+        "versionRange": "^1.0.2"
+      },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "ohpm-release",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
           "ohos-scoped-official-port",
           "registry-metadata-verified"
         ]
@@ -30166,6 +32386,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "native-sqlite-addon",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.sqlite3.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "BSD-3-Clause",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "6.0.1",
+          "url": "https://registry.npmjs.org/sqlite3/6.0.1"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "sqlite3",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -30313,6 +32570,43 @@
         "registry": "ohpm",
         "versionRange": "^0.0.1"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.statuses.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "3.0.0",
+          "url": "https://registry.npmjs.org/statuses/3.0.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "statuses",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -31616,6 +33910,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-child-process-builtin",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.tinyexec.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.6.0",
+          "url": "https://registry.npmjs.org/tinyexec/1.6.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "tinyexec",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -31966,6 +34297,43 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.type-is.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "3.0.0",
+          "url": "https://registry.npmjs.org/type-is/3.0.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "type-is",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -32163,6 +34531,43 @@
         "registry": "ohpm",
         "versionRange": "^3.0.3"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-type-definitions-not-runtime",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.types-node.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:18:00Z",
+          "sourceVersion": "26.6.12",
+          "url": "https://registry.npmjs.org/%40types%2Fnode/26.6.12"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:18:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "@types/node",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -32773,6 +35178,55 @@
           "runtime-device-test"
         ],
         "included": [
+          "ohpm-registry-verified"
+        ]
+      },
+      "id": "npm.uuid.to.kingtous-uuid.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "1.0.0",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40kingtous%2Fuuid"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "14.0.3",
+          "url": "https://registry.npmjs.org/uuid/14.0.3"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "uuid",
+        "versionRange": ">=0.0.0"
+      },
+      "target": {
+        "name": "@kingtous/uuid",
+        "registry": "ohpm",
+        "versionRange": "^1.0.0"
+      },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "ohpm-release",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
           "ohpm-exact-package-match",
           "registry-metadata-verified"
         ]
@@ -32863,6 +35317,43 @@
         "registry": "ohpm",
         "versionRange": "^1.1.12"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "node-http-server-middleware",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.vary.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "2.0.0",
+          "url": "https://registry.npmjs.org/vary/2.0.0"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "vary",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -33163,6 +35654,43 @@
         "registry": "ohpm",
         "versionRange": "^1.0.0"
       },
+      "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "requires-arkweb-or-cross-platform-bridge",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.vue.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "3.5.48",
+          "url": "https://registry.npmjs.org/vue/3.5.48"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "vue",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
@@ -34354,6 +36882,46 @@
       },
       "target": null,
       "validUntil": "2027-05-12T00:00:00Z"
+    },
+    {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "react-hooks-require-arkweb",
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "zero-native-deps-verified"
+        ]
+      },
+      "id": "npm.zustand.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-23T15:00:00Z",
+          "sourceVersion": "5.1.1",
+          "url": "https://registry.npmjs.org/zustand/5.1.1"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-23T15:00:00Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "zustand",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-23T00:00:00Z"
     },
     {
       "availability": "ohpm-release",
