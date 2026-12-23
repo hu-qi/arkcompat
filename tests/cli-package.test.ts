@@ -11,7 +11,6 @@ import {
   rename,
   rm,
   symlink,
-  unlink,
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -354,8 +353,9 @@ it("rehearses verified upgrade, rollback, offline execution and uninstall", asyn
 
     const switchTo = async (target: string) => {
       const next = `${current}.next`;
-      await unlink(next).catch(() => undefined);
+      await rm(next, { force: true });
       await symlink(join("releases", target), next, "dir");
+      if (process.platform === "win32") await rm(current, { force: true });
       await rename(next, current);
     };
     await switchTo("second");
@@ -366,7 +366,7 @@ it("rehearses verified upgrade, rollback, offline execution and uninstall", asyn
     expect(await readlink(current)).toBe(join("releases", "first"));
     expect(runCurrent().status).toBe(0);
 
-    await unlink(current);
+    await rm(current, { force: true });
     await rm(releases, { recursive: true, force: true });
     await expect(lstat(current)).rejects.toMatchObject({ code: "ENOENT" });
     expect((await lstat(parent)).isDirectory()).toBe(true);
