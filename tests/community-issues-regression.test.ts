@@ -4,7 +4,15 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, it } from "vitest";
-import { assessReport, scanProject } from "../packages/core/src/index.js";
+import {
+  assessReport,
+  buildAssessmentSummary,
+  buildScanSummary,
+  formatAssessmentReport,
+  formatReport,
+  formatReportSummary,
+  scanProject,
+} from "../packages/core/src/index.js";
 import { publicSpecifier } from "../packages/core/src/declarations.js";
 import { npmGraph } from "../packages/core/src/npm-lock.js";
 import {
@@ -798,4 +806,34 @@ it("supports --lang zh-CN across scan, assess, and summarize Markdown outputs", 
     { encoding: "utf8" },
   );
   expect(assessSummaryMd).toContain("# ArkCompat 评估摘要");
+
+  // Exercise empty + populated zh-CN branches in reports.ts & summary.ts
+  const emptyRoot = await tmpProject();
+  await writeFile(
+    join(emptyRoot, "package.json"),
+    JSON.stringify({ name: "empty" }),
+  );
+  const emptyScan = await scanProject(emptyRoot, target);
+  const emptyAssess = assessReport(emptyScan);
+  expect(formatReport(emptyScan, "markdown", "zh-CN")).toContain(
+    "未发现清单条目",
+  );
+  expect(formatAssessmentReport(emptyAssess, "markdown", "zh-CN")).toContain(
+    "未发现声明的依赖",
+  );
+  expect(
+    formatReportSummary(buildScanSummary(emptyScan), "markdown", "zh-CN"),
+  ).toContain("未记录清单发现条目");
+  expect(
+    formatReportSummary(
+      buildAssessmentSummary(emptyAssess),
+      "markdown",
+      "zh-CN",
+    ),
+  ).toContain("# ArkCompat 评估摘要");
+
+  const fullScan = await scanProject(root, target);
+  expect(
+    formatReportSummary(buildScanSummary(fullScan), "markdown", "zh-CN"),
+  ).toContain("## 按规则统计发现");
 });
