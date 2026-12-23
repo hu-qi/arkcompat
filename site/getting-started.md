@@ -6,15 +6,34 @@ title: 快速开始
 
 ## 环境要求
 
-- Node.js `^22.13.0`（22 系列）或 `^24`
-- pnpm `10.34.9`（仓库用 `packageManager` 固定，建议 `corepack enable`）
+- **Node.js `22.13+`**（22 系列）或 **`24.x`**
+- 从源码构建需 **pnpm `10.34.9`**（建议 `corepack enable`）
 
-便携 CLI 与 VSIX **不内嵌 Node**，目标机器须自备上述 Node；DevEco 插件使用 IDE 自带的 `tools/node/bin/node`。
+## 方式一：通过 npm 一键运行（推荐）
 
-## 从源码构建
+`@arkcompat/cli` 已内置静态规则（1,266 条）、知识库（18 条）与 OHPM 注册表索引（5,311 个包），无需手动传参即可直接评估项目：
 
 ```bash
-git clone https://github.com/hu-qi/arkcompat.git
+# 评估项目并输出简体中文 Markdown 报告
+npx @arkcompat/cli assess ./my-app \
+  --runtime arkts --release 6.0.0 --api-level 20 \
+  --format markdown --lang zh-CN > assessment.md
+
+# 或全局安装后使用
+npm install -g @arkcompat/cli
+arkcompat assess ./my-app --runtime arkts --release 7.0.0 --api-level 26 --cumulative-api-level --format summary --lang zh-CN
+```
+
+如需仅生成原始调用清单或使用 `scan` 快捷评估：
+
+```bash
+arkcompat scan ./my-app --runtime arkts --release 6.0.0 --api-level 20 --assess --format markdown --lang zh-CN
+```
+
+## 方式二：从源码构建
+
+```bash
+git clone https://atomgit.com/huqi/arkcompat.git
 cd arkcompat
 corepack enable
 pnpm install --frozen-lockfile --ignore-scripts
@@ -22,45 +41,25 @@ pnpm build
 pnpm check
 ```
 
-`pnpm check` 依次执行格式检查、ESLint、生产与测试类型检查、回归测试、JSON Schema 校验、CLI/core 一致性和文档完整性检查。
-
-## 跑出第一份报告
+## 解释单条发现与检索目录
 
 ```bash
-node apps/cli/dist/index.js scan fixtures/developer/source-api \
-  --runtime arkts --release 6.0.0
-```
-
-默认输出 JSON。需要人能读的版本或 CI 可消费的版本：
-
-```bash
-node apps/cli/dist/index.js scan fixtures/developer/source-api \
-  --runtime arkts --release 6.0.0 --format markdown > report.md
-
-node apps/cli/dist/index.js scan fixtures/developer/source-api \
-  --runtime arkts --release 6.0.0 --format sarif > report.sarif
-```
-
-`--runtime` 可选 `arkts` / `arkweb` / `react-native`；`--api-level` 只能显式传入，不会从 release 推断。传入的 release 是扫描上下文，不是 SDK 实测通过的证明。
-
-## 解释单条 finding
-
-报告里每条 finding 都有稳定的 sha256 标识。把它连同同一个 target profile 交给 `explain`，可以得到该结论的规则、证据与限制：
-
-```bash
+# 根据 64 位 finding-id 回溯单条发现证据
 node apps/cli/dist/index.js explain fixtures/developer/source-api \
-  --finding-id <sha256> --runtime arkts --release 6.0.0
+  --finding-id <sha256> --runtime arkts --release 6.0.0 --api-level 20
+
+# 查询特定包在 OHPM 注册表中的候选替代
+npx @arkcompat/cli catalog axios --ohpm-registry data/catalog/ohpm-registry-index.json
 ```
 
 ## 退出码
 
 | 退出码 | 含义 |
 | --- | --- |
-| `0` | 清单生成成功 —— **不代表**兼容性通过 |
-| `1` | 致命错误：stderr 给诊断，stdout 保持为空 |
+| `0` | 分析或评估执行成功 |
+| `1` | 致命错误：stderr 输出稳定诊断，stdout 为空 |
 
 ## 接下来
 
-- [CLI 参考](/cli)：全部子命令与参数
-- [能力与限制](/capabilities)：支持的格式、明确不做的部分与资源上限
-- [集成入口](/integrations)：编辑器、Web、MCP 与 CI
+- [CLI 参考](/cli)：全部子命令与 `--lang` / `--assess` / `--exclude` 参数
+- [集成入口](/integrations)：MCP Server、Agent Skills（Codex / Claude Code / AtomCode / DevEco Code）、编辑器插件与 CI

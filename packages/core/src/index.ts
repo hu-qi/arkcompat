@@ -15,7 +15,7 @@ export { explainFinding } from "./explanations.js";
 export { formatReport } from "./reports.js";
 export type { ReportFormat } from "./reports.js";
 export { formatAssessmentReport } from "./reports.js";
-export type { AssessmentReportFormat } from "./reports.js";
+export type { AssessmentReportFormat, ReportLanguage } from "./reports.js";
 export {
   buildAssessmentSummary,
   buildScanSummary,
