@@ -236,7 +236,7 @@
     },
     {
       "path": "scripts/runtime-sbom.mjs",
-      "object": "38e0fbd8e1cf2819720c51b8587994c824ccf7a2"
+      "object": "59c105d395e12332245452a97f4760aaac706ac3"
     },
     {
       "path": "scripts/runtime-notices.mjs",

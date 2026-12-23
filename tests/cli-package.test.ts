@@ -28,7 +28,7 @@ it("runs the portable CLI after relocation without source, local paths or symlin
       encoding: "utf8",
       timeout: 30_000,
     });
-    expect(build.status, build.stderr).toBe(0);
+    expect(build.status, `${build.stdout}\n${build.stderr}`.trim()).toBe(0);
     const runtime = join(parent, "relocated");
     await rename(output, runtime);
     const entries = await readdir(runtime, {
@@ -285,7 +285,7 @@ it("rehearses verified upgrade, rollback, offline execution and uninstall", asyn
       encoding: "utf8",
       timeout: 30_000,
     });
-    expect(build.status, build.stderr).toBe(0);
+    expect(build.status, `${build.stdout}\n${build.stderr}`.trim()).toBe(0);
     await cp(first, second, { recursive: true, verbatimSymlinks: true });
 
     await symlink(join("releases", "first"), current, "dir");
