@@ -184,7 +184,7 @@ it("keeps report schemas, bytes, projections and CLI/Web semantics stable", asyn
     assessmentJson:
       "f3e4269ae54924ab4c82ffabdd8a7f5975bd15f649845a54be8f0ea0da3b3a36",
     assessmentMarkdown:
-      "25a225864577236ee06cd9d7fbbcda2453f704bb75d74b6e797647a1790a0f78",
+      "cfd629fdad565efdf58a4501b6ae1a84a2835a444be4665c03307a012897b835",
   });
 
   const evidence = JSON.parse(

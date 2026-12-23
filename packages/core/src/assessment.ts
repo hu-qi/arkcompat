@@ -74,14 +74,17 @@ function resolveModulePackages(graph: DependencyGraph) {
     // A lock node can be installed under an alias. Only trust a declaration
     // that agrees with the recorded package identity and version.
     const rangeStatus = registryRangeStatus(dep.specifier, version);
-    const isTag =
+    const isDistTag = (value: string) =>
       rangeStatus === "unchecked" &&
-      /^[a-zA-Z][a-zA-Z0-9._-]*$/.test(dep.specifier) &&
-      !/\.(?:tgz|tar|tar\.gz)$/i.test(dep.specifier);
+      /^[a-zA-Z][a-zA-Z0-9._-]*$/.test(value) &&
+      !/\.(?:tgz|tar|tar\.gz)$/i.test(value);
+    const aliasPrefix = `npm:${node.name}@`;
     const agrees = dep.specifier.startsWith("npm:")
-      ? dep.specifier.startsWith("npm:" + node.name + "@") &&
-        rangeStatus === "satisfied"
-      : dep.name === node.name && (rangeStatus === "satisfied" || isTag);
+      ? dep.specifier.startsWith(aliasPrefix) &&
+        (rangeStatus === "satisfied" ||
+          isDistTag(dep.specifier.slice(aliasPrefix.length)))
+      : dep.name === node.name &&
+        (rangeStatus === "satisfied" || isDistTag(dep.specifier));
     return { version, source: agrees ? node.name : null };
   };
 }
@@ -348,7 +351,15 @@ function buildDependencyAssessment(
       availability: "unknown",
       classification: "unknown",
       replacement: null,
-      excludedRecordReasons: outcome.excluded,
+      excludedRecordReasons: [
+        ...outcome.excluded,
+        {
+          id: record.id,
+          reasons: [
+            `unsupported-availability-or-relation:${record.availability}/${record.relation}`,
+          ],
+        },
+      ],
       location,
       recommendedAction:
         "Compatibility remains unknown in the reviewed knowledge record.",

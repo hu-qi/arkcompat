@@ -15,10 +15,12 @@ import {
 } from "../packages/core/src/index.js";
 import { publicSpecifier } from "../packages/core/src/declarations.js";
 import { npmGraph } from "../packages/core/src/npm-lock.js";
+import { readOhpmLock } from "../packages/core/src/ohpm-lock.js";
 import {
   pnpmGraph,
   pnpmImporterGraph,
 } from "../packages/core/src/pnpm-lock.js";
+import { predictDependencyGraph } from "../packages/evaluation/src/index.js";
 import { registryRangeStatus } from "../packages/core/src/registry-range.js";
 import { analyzeSource } from "../packages/core/src/source.js";
 import {
@@ -836,4 +838,355 @@ it("supports --lang zh-CN across scan, assess, and summarize Markdown outputs", 
   expect(
     formatReportSummary(buildScanSummary(fullScan), "markdown", "zh-CN"),
   ).toContain("## 按规则统计发现");
+});
+
+it("#34 gives each module graphFor() call an independent 20000 edge budget on unified OHPM lockfiles", () => {
+  const pkgCount = 95;
+  const packages: Record<string, unknown> = {};
+  const specifiers: Record<string, string> = {};
+  for (let i = 0; i < pkgCount; i++) {
+    const name = `pkg-${i}`;
+    specifiers[`${name}@1.0.0`] = `${name}@1.0.0`;
+    const deps: Record<string, string> = {};
+    for (let j = 0; j < pkgCount; j++) deps[`pkg-${j}`] = "1.0.0";
+    packages[`${name}@1.0.0`] = {
+      name,
+      version: "1.0.0",
+      registryType: "ohpm",
+      dependencies: deps,
+    };
+  }
+  const lockText = JSON.stringify({
+    lockfileVersion: 3,
+    meta: { enableUnifiedLockfile: true },
+    specifiers,
+    packages,
+  });
+  const lock = readOhpmLock(lockText, true);
+  const rootDeclared = [
+    {
+      name: "pkg-0",
+      specifier: "1.0.0",
+      section: "dependencies" as const,
+      status: "unknown" as const,
+    },
+  ];
+  const g1 = lock.graphFor(rootDeclared, ".");
+  const g2 = lock.graphFor(rootDeclared, "mod1");
+  const g3 = lock.graphFor(rootDeclared, "mod2");
+  expect(g1.graph.edges.length).toBeGreaterThan(8000);
+  expect(g2.graph.edges.length).toBe(g1.graph.edges.length);
+  expect(g3.graph.edges.length).toBe(g1.graph.edges.length);
+});
+
+it("#35 accepts npm: dist-tag aliases when identity matches and still rejects tarball or mismatched aliases", async () => {
+  const root = await tmpProject();
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({
+      name: "npm-alias-dist-tag",
+      dependencies: {
+        myday: "npm:dayjs@latest",
+        badtar: "npm:dayjs@archive.tgz",
+        mismatch: "npm:other@latest",
+      },
+    }),
+  );
+  await writeFile(
+    join(root, "package-lock.json"),
+    JSON.stringify({
+      name: "npm-alias-dist-tag",
+      lockfileVersion: 3,
+      packages: {
+        "": {
+          name: "npm-alias-dist-tag",
+          dependencies: {
+            myday: "npm:dayjs@latest",
+            badtar: "npm:dayjs@archive.tgz",
+            mismatch: "npm:other@latest",
+          },
+        },
+        "node_modules/myday": { name: "dayjs", version: "1.11.23" },
+        "node_modules/badtar": { name: "dayjs", version: "1.11.23" },
+        "node_modules/mismatch": { name: "dayjs", version: "1.11.23" },
+      },
+    }),
+  );
+  const scan = await scanProject(root, target);
+  const queries: string[] = [];
+  const assessed = assessReport(scan, {
+    asOf: "2026-12-23T00:00:00Z",
+    knowledge: {
+      query(q) {
+        queries.push(q.package);
+        return {
+          status: "unknown",
+          snapshotId: "mock-snap",
+          contentHash: "a".repeat(64),
+          totalRecords: 0,
+          consideredRecords: 0,
+          matches: [],
+          excluded: [],
+          limitation: "mock",
+        };
+      },
+    },
+  });
+  expect(queries).toEqual(["dayjs"]);
+  expect(
+    assessed.dependencies.find((d) => d.name === "badtar")
+      ?.excludedRecordReasons[0]?.reasons,
+  ).toContain("package-identity-conflict");
+  expect(
+    assessed.dependencies.find((d) => d.name === "mismatch")
+      ?.excludedRecordReasons[0]?.reasons,
+  ).toContain("package-identity-conflict");
+});
+
+it("#36 filters transitive dependency predictions by item.section", async () => {
+  const root = await tmpProject();
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({
+      name: "transitive-section",
+      devDependencies: { parent: "1.0.0" },
+    }),
+  );
+  await writeFile(
+    join(root, "package-lock.json"),
+    JSON.stringify({
+      name: "transitive-section",
+      lockfileVersion: 3,
+      packages: {
+        "": {
+          name: "transitive-section",
+          devDependencies: { parent: "1.0.0" },
+        },
+        "node_modules/parent": {
+          version: "1.0.0",
+          dependencies: { child: "2.0.0" },
+        },
+        "node_modules/child": { version: "2.0.0" },
+      },
+    }),
+  );
+  const cases = JSON.stringify({
+    schemaVersion: "0.1.0",
+    datasetId: "transitive-section-check",
+    target,
+    cases: [
+      {
+        id: "wrong-section",
+        kind: "transitive",
+        name: "child",
+        section: "dependencies",
+        resolvedVersion: "2.0.0",
+      },
+      {
+        id: "right-section",
+        kind: "transitive",
+        name: "child",
+        section: "devDependencies",
+        resolvedVersion: "2.0.0",
+      },
+      {
+        id: "any-section",
+        kind: "transitive",
+        name: "child",
+        resolvedVersion: "2.0.0",
+      },
+    ],
+  });
+  const result = await predictDependencyGraph(root, cases);
+  // parent -> child is declared under parent.dependencies, not devDependencies
+  expect(result.predictions).toEqual([
+    { id: "wrong-section", actual: "positive" },
+    { id: "right-section", actual: "negative" },
+    { id: "any-section", actual: "positive" },
+  ]);
+});
+
+it("#37/#39/#40 render excludedRecordReasons alongside replacements, show API severity/rationale, and explain unsupported reviewed records", async () => {
+  const root = await tmpProject();
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({
+      name: "report-fields",
+      dependencies: { axios: "1.21.1", oddpkg: "1.0.0" },
+    }),
+  );
+  await writeFile(
+    join(root, "package-lock.json"),
+    JSON.stringify({
+      name: "report-fields",
+      lockfileVersion: 3,
+      packages: {
+        "": {
+          name: "report-fields",
+          dependencies: { axios: "1.21.1", oddpkg: "1.0.0" },
+        },
+        "node_modules/axios": { version: "1.21.1" },
+        "node_modules/oddpkg": { version: "1.0.0" },
+      },
+    }),
+  );
+  await writeFile(
+    join(root, "index.ts"),
+    'import mod from "demo-mod";\nmod.bad();\n',
+  );
+  const scan = await scanProject(root, target);
+  const rulesText = JSON.stringify({
+    schemaVersion: "0.2.0",
+    snapshotId: "test-v2-rules",
+    generatedAt: "2026-12-23T00:00:00Z",
+    rules: [
+      {
+        id: "r.demo.bad",
+        selector: {
+          module: "demo-mod",
+          path: ["default", "bad"],
+          kind: "call",
+          pathMatch: "exact",
+        },
+        profile: {
+          releaseRange: ">=6.0.0",
+          runtime: "arkts",
+          minApiLevel: 20,
+        },
+        classification: "incompatible",
+        severity: "critical",
+        priority: 100,
+        rationale: "DEPRECATED_API_TEST",
+        recommendedAction: "USE_ALT_TEST",
+        source: {
+          url: "https://example.com/rule",
+          revision: "rev1",
+        },
+      },
+    ],
+  });
+  const assessed = assessReport(scan, {
+    rulesText,
+    asOf: "2026-12-23T00:00:00Z",
+    knowledge: {
+      query(q) {
+        if (q.package === "axios") {
+          return {
+            status: "unknown",
+            snapshotId: "mock-snap",
+            contentHash: "b".repeat(64),
+            totalRecords: 2,
+            consideredRecords: 2,
+            matches: [
+              {
+                id: "rec-axios-reviewed",
+                source: { name: "axios", versionRange: ">=1.0.0 <2.0.0" },
+                target: {
+                  registry: "ohpm",
+                  name: "@ohos/axios",
+                  versionRange: "^2.2.15",
+                },
+                availability: "ohpm-release",
+                relation: "partial",
+                features: { included: ["get"], excluded: ["cancelToken"] },
+                profile: {
+                  os: "HarmonyOS",
+                  releaseRange: ">=6.0.0",
+                  runtime: "arkts",
+                  apiLevel: 20,
+                },
+                provenance: [
+                  {
+                    url: "https://example.com/axios",
+                    sourceVersion: "2.2.15",
+                    retrievedAt: "2026-12-23T00:00:00Z",
+                    license: "MIT",
+                  },
+                ],
+                review: {
+                  state: "reviewed",
+                  reviewer: "huqi",
+                  reviewedAt: "2026-12-23T00:00:00Z",
+                },
+                validUntil: "2027-12-23T00:00:00Z",
+              },
+            ],
+            excluded: [
+              {
+                id: "rec-axios-old",
+                reasons: ["not-reviewed", "source-version-mismatch"],
+              },
+            ],
+            limitation: "mock",
+          };
+        }
+        return {
+          status: "unknown",
+          snapshotId: "mock-snap",
+          contentHash: "b".repeat(64),
+          totalRecords: 1,
+          consideredRecords: 1,
+          matches: [
+            {
+              id: "rec-odd-reviewed",
+              source: { name: "oddpkg", versionRange: ">=1.0.0" },
+              target: null,
+              availability: "unknown",
+              relation: "none",
+              features: { included: [], excluded: [] },
+              profile: {
+                os: "HarmonyOS",
+                releaseRange: ">=6.0.0",
+                runtime: "arkts",
+                apiLevel: 20,
+              },
+              provenance: [
+                {
+                  url: "https://example.com/odd",
+                  sourceVersion: "1.0.0",
+                  retrievedAt: "2026-12-23T00:00:00Z",
+                  license: "MIT",
+                },
+              ],
+              review: {
+                state: "reviewed",
+                reviewer: "huqi",
+                reviewedAt: "2026-12-23T00:00:00Z",
+              },
+              validUntil: "2027-12-23T00:00:00Z",
+            },
+          ],
+          excluded: [],
+          limitation: "mock",
+        };
+      },
+    },
+  });
+
+  // #40: unsupported reviewed record must populate excludedRecordReasons
+  const odd = assessed.dependencies.find((d) => d.name === "oddpkg");
+  expect(odd?.excludedRecordReasons).toEqual([
+    {
+      id: "rec-odd-reviewed",
+      reasons: ["unsupported-availability-or-relation:unknown/none"],
+    },
+  ]);
+
+  // #37 & #39: Markdown preserves excludedRecordReasons with replacement + API severity/rationale
+  const md = formatAssessmentReport(assessed, "markdown");
+  expect(md).toContain("cancelToken");
+  expect(md).toContain(
+    "rec\\-axios\\-old: not\\-reviewed/source\\-version\\-mismatch",
+  );
+  expect(md).toContain("| Severity |");
+  expect(md).toContain("| Rationale |");
+  expect(md).toContain("critical");
+  expect(md).toContain("DEPRECATED\\_API\\_TEST");
+
+  const mdZh = formatAssessmentReport(assessed, "markdown", "zh-CN");
+  expect(mdZh).toContain("| 严重度 |");
+  expect(mdZh).toContain("| 判定理由 |");
+  expect(mdZh).toContain(
+    "rec\\-axios\\-old: not\\-reviewed/source\\-version\\-mismatch",
+  );
 });
