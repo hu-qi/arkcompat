@@ -370,9 +370,13 @@ async function main(args: string[]) {
     const knowledgePath =
       explicitKnowledgePath ??
       resolveBundledDataPath("knowledge/package-compatibility.json");
+    const format = options.get("--format") ?? "json";
+    if (format === "sarif") throw new Error(fullUsage);
     const ohpmRegistryPath =
       options.get("--ohpm-registry") ??
-      resolveBundledDataPath("catalog/ohpm-registry-index.json");
+      (format === "markdown"
+        ? resolveBundledDataPath("catalog/ohpm-registry-index.json")
+        : undefined);
     const rulesText = rulesPath
       ? await readLocalUtf8(
           rulesPath,
@@ -411,8 +415,6 @@ async function main(args: string[]) {
         cumulativeApiLevel,
       });
     }
-    const format = options.get("--format") ?? "json";
-    if (format === "sarif") throw new Error(fullUsage);
     const scan = await scanProject(project, target, scanOptions);
     const report = assessReport(scan, {
       ...(rulesText === undefined ? {} : { rulesText }),
