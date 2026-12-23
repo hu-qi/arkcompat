@@ -150,7 +150,7 @@ describe("cumulativeApiLevel opt-in knowledge matching", () => {
     const snapshot = JSON.parse(
       await readFile("data/knowledge/package-compatibility.json", "utf8"),
     ) as KnowledgeSnapshot;
-    const asOf = "2026-12-22T23:59:59Z";
+    const asOf = snapshot.generatedAt;
 
     // Default exact match rejects API 23 for API 20 record.
     const exact23 = queryKnowledge(

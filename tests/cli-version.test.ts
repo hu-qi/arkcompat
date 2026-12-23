@@ -30,7 +30,7 @@ it("keeps help output and rejects an unknown version flag", () => {
   expect(() => run(["--version", "extra"])).toThrow();
 });
 
-it("ships release 0.2.1 consistently across runtime, packages and the DevEco descriptor", () => {
+it("ships release 0.2.2 consistently across runtime, packages and the DevEco descriptor", () => {
   const packagePaths = [
     "package.json",
     "apps/cli/package.json",
@@ -54,6 +54,6 @@ it("ships release 0.2.1 consistently across runtime, packages and the DevEco des
     )?.[1] ?? "missing",
   );
   expect(versions).toEqual(
-    packagePaths.concat("runtime", "deveco").map(() => "0.2.1"),
+    packagePaths.concat("runtime", "deveco").map(() => "0.2.2"),
   );
 });

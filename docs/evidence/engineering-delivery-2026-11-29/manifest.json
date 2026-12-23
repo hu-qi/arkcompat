@@ -2,13 +2,15 @@
   "schemaVersion": 1,
   "scope": "engineering-delivery",
   "formalAcceptanceClaim": false,
-  "version": "0.2.1",
+  "version": "0.2.2",
   "releaseCommit": "f3c57e0e5f19832a9acf8111669f21377f9af46b",
   "groups": [
     {
       "id": "E1",
       "complete": true,
-      "evidence": ["docs/ENGINEERING-DELIVERY.md"]
+      "evidence": [
+        "docs/ENGINEERING-DELIVERY.md"
+      ]
     },
     {
       "id": "E2",
@@ -186,7 +188,7 @@
     },
     {
       "path": "docs/evidence/benchmark-v1-2026-12-15/summary.json",
-      "sha256": "da7e7a71c1e71c1f0743c0f5441dc62d50a07b5f043c3ff5010011d4c517ef6b"
+      "sha256": "ee856a54243ef65e3abaf8e5bd72070041040a73915d2c6b008f5b024410bd48"
     },
     {
       "path": "docs/CANDIDATE-REVIEW-2026-12-15.md",
@@ -196,11 +198,11 @@
   "runtimeBindings": [
     {
       "path": "apps",
-      "object": "b284183ca6fc097f7b4dc8442d76b025c27eb5da"
+      "object": "cbdd82d5d08a67de7d834447e34e4ab6cca0f782"
     },
     {
       "path": "packages",
-      "object": "ea91411508f8f9ada94fce39802065f0e502cb96"
+      "object": "d054f29122d86ceb256a10cd976fbf64c095ed37"
     },
     {
       "path": ".github/actions",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.2.0",
   "snapshotId": "harmonyos-api-rules",
-  "generatedAt": "2026-12-22T19:11:49Z",
+  "generatedAt": "2026-12-23T15:50:00Z",
   "rules": [
     {
       "id": "arkts.axios-cjs-cancel-token",
@@ -33163,6 +33163,994 @@
         "url": "https://nodejs.org/api/sqlite.html",
         "revision": "nodejs-22.23.4-builtins",
         "title": "Node.js built-in module node:sqlite"
+      }
+    },
+    {
+      "id": "arkts.test-runtime.jsr-std-assert",
+      "selector": {
+        "module": "@std/assert",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "@std/assert is a non-HarmonyOS test runtime module unavailable in arkts.",
+      "recommendedAction": "Replace with @ohos/hypium assertions in HarmonyOS tests.",
+      "source": {
+        "url": "https://jsr.io/",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Non-HarmonyOS test module @std/assert"
+      }
+    },
+    {
+      "id": "arkweb.test-runtime.jsr-std-assert",
+      "selector": {
+        "module": "@std/assert",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "@std/assert is a non-HarmonyOS test runtime module unavailable in arkweb.",
+      "recommendedAction": "Replace with @ohos/hypium assertions in HarmonyOS tests.",
+      "source": {
+        "url": "https://jsr.io/",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Non-HarmonyOS test module @std/assert"
+      }
+    },
+    {
+      "id": "arkts.node-only-pkg.form-data",
+      "selector": {
+        "module": "form-data",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 90,
+      "rationale": "form-data depends on Node.js runtime built-ins unavailable in arkts.",
+      "recommendedAction": "Use standard FormData / @kit.NetworkKit HTTP multipart in ArkTS.",
+      "source": {
+        "url": "https://www.npmjs.com/package/form-data",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Node-only package form-data"
+      }
+    },
+    {
+      "id": "arkts.node-only-pkg.https-proxy-agent",
+      "selector": {
+        "module": "https-proxy-agent",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 90,
+      "rationale": "https-proxy-agent depends on Node.js runtime built-ins unavailable in arkts.",
+      "recommendedAction": "Configure proxy options via @kit.NetworkKit http.HttpRequestOptions.",
+      "source": {
+        "url": "https://www.npmjs.com/package/https-proxy-agent",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Node-only package https-proxy-agent"
+      }
+    },
+    {
+      "id": "arkts.node-only-pkg.tinyexec",
+      "selector": {
+        "module": "tinyexec",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 90,
+      "rationale": "tinyexec depends on Node.js runtime built-ins unavailable in arkts.",
+      "recommendedAction": "Remove Node child_process spawning; HarmonyOS apps cannot spawn arbitrary shell binaries.",
+      "source": {
+        "url": "https://www.npmjs.com/package/tinyexec",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Node-only package tinyexec"
+      }
+    },
+    {
+      "id": "arkts.node-only-pkg.clack-prompts",
+      "selector": {
+        "module": "@clack/prompts",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 90,
+      "rationale": "@clack/prompts depends on Node.js runtime built-ins unavailable in arkts.",
+      "recommendedAction": "Replace Node TTY CLI prompts with ArkUI dialogs/inputs.",
+      "source": {
+        "url": "https://www.npmjs.com/",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Node-only package @clack/prompts"
+      }
+    },
+    {
+      "id": "arkts.node-only-pkg.manypkg-get-packages",
+      "selector": {
+        "module": "@manypkg/get-packages",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 90,
+      "rationale": "@manypkg/get-packages depends on Node.js runtime built-ins unavailable in arkts.",
+      "recommendedAction": "Remove Node filesystem monorepo discovery from app runtime.",
+      "source": {
+        "url": "https://www.npmjs.com/",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Node-only package @manypkg/get-packages"
+      }
+    },
+    {
+      "id": "arkweb.node-only-pkg.form-data",
+      "selector": {
+        "module": "form-data",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 90,
+      "rationale": "form-data depends on Node.js runtime built-ins unavailable in arkweb.",
+      "recommendedAction": "Use standard FormData / @kit.NetworkKit HTTP multipart in ArkTS.",
+      "source": {
+        "url": "https://www.npmjs.com/package/form-data",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Node-only package form-data"
+      }
+    },
+    {
+      "id": "arkweb.node-only-pkg.https-proxy-agent",
+      "selector": {
+        "module": "https-proxy-agent",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 90,
+      "rationale": "https-proxy-agent depends on Node.js runtime built-ins unavailable in arkweb.",
+      "recommendedAction": "Configure proxy options via @kit.NetworkKit http.HttpRequestOptions.",
+      "source": {
+        "url": "https://www.npmjs.com/package/https-proxy-agent",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Node-only package https-proxy-agent"
+      }
+    },
+    {
+      "id": "arkweb.node-only-pkg.tinyexec",
+      "selector": {
+        "module": "tinyexec",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 90,
+      "rationale": "tinyexec depends on Node.js runtime built-ins unavailable in arkweb.",
+      "recommendedAction": "Remove Node child_process spawning; HarmonyOS apps cannot spawn arbitrary shell binaries.",
+      "source": {
+        "url": "https://www.npmjs.com/package/tinyexec",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Node-only package tinyexec"
+      }
+    },
+    {
+      "id": "arkweb.node-only-pkg.clack-prompts",
+      "selector": {
+        "module": "@clack/prompts",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 90,
+      "rationale": "@clack/prompts depends on Node.js runtime built-ins unavailable in arkweb.",
+      "recommendedAction": "Replace Node TTY CLI prompts with ArkUI dialogs/inputs.",
+      "source": {
+        "url": "https://www.npmjs.com/",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Node-only package @clack/prompts"
+      }
+    },
+    {
+      "id": "arkweb.node-only-pkg.manypkg-get-packages",
+      "selector": {
+        "module": "@manypkg/get-packages",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "medium",
+      "priority": 90,
+      "rationale": "@manypkg/get-packages depends on Node.js runtime built-ins unavailable in arkweb.",
+      "recommendedAction": "Remove Node filesystem monorepo discovery from app runtime.",
+      "source": {
+        "url": "https://www.npmjs.com/",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Node-only package @manypkg/get-packages"
+      }
+    },
+    {
+      "id": "arkts.native-addon.sharp",
+      "selector": {
+        "module": "sharp",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "sharp relies on native C++/Node-API bindings unavailable in arkts.",
+      "recommendedAction": "Replace with @kit.ImageKit (@ohos.multimedia.image) for image processing.",
+      "source": {
+        "url": "https://registry.npmjs.org/sharp",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon sharp"
+      }
+    },
+    {
+      "id": "arkweb.native-addon.sharp",
+      "selector": {
+        "module": "sharp",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "sharp relies on native C++/Node-API bindings unavailable in arkweb.",
+      "recommendedAction": "Replace with @kit.ImageKit (@ohos.multimedia.image) for image processing.",
+      "source": {
+        "url": "https://registry.npmjs.org/sharp",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon sharp"
+      }
+    },
+    {
+      "id": "arkts.native-addon.better-sqlite3",
+      "selector": {
+        "module": "better-sqlite3",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "better-sqlite3 relies on native C++/Node-API bindings unavailable in arkts.",
+      "recommendedAction": "Replace with @kit.ArkData relationalStore for local SQLite storage.",
+      "source": {
+        "url": "https://registry.npmjs.org/better-sqlite3",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon better-sqlite3"
+      }
+    },
+    {
+      "id": "arkweb.native-addon.better-sqlite3",
+      "selector": {
+        "module": "better-sqlite3",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "better-sqlite3 relies on native C++/Node-API bindings unavailable in arkweb.",
+      "recommendedAction": "Replace with @kit.ArkData relationalStore for local SQLite storage.",
+      "source": {
+        "url": "https://registry.npmjs.org/better-sqlite3",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon better-sqlite3"
+      }
+    },
+    {
+      "id": "arkts.native-addon.sqlite3",
+      "selector": {
+        "module": "sqlite3",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "sqlite3 relies on native C++/Node-API bindings unavailable in arkts.",
+      "recommendedAction": "Replace with @kit.ArkData relationalStore for local SQLite storage.",
+      "source": {
+        "url": "https://registry.npmjs.org/sqlite3",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon sqlite3"
+      }
+    },
+    {
+      "id": "arkweb.native-addon.sqlite3",
+      "selector": {
+        "module": "sqlite3",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "sqlite3 relies on native C++/Node-API bindings unavailable in arkweb.",
+      "recommendedAction": "Replace with @kit.ArkData relationalStore for local SQLite storage.",
+      "source": {
+        "url": "https://registry.npmjs.org/sqlite3",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon sqlite3"
+      }
+    },
+    {
+      "id": "arkts.native-addon.canvas",
+      "selector": {
+        "module": "canvas",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "canvas relies on native C++/Node-API bindings unavailable in arkts.",
+      "recommendedAction": "Replace with ArkUI Canvas component or @kit.ArkGraphics2D.",
+      "source": {
+        "url": "https://registry.npmjs.org/canvas",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon canvas"
+      }
+    },
+    {
+      "id": "arkweb.native-addon.canvas",
+      "selector": {
+        "module": "canvas",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "canvas relies on native C++/Node-API bindings unavailable in arkweb.",
+      "recommendedAction": "Replace with ArkUI Canvas component or @kit.ArkGraphics2D.",
+      "source": {
+        "url": "https://registry.npmjs.org/canvas",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon canvas"
+      }
+    },
+    {
+      "id": "arkts.native-addon.bcrypt",
+      "selector": {
+        "module": "bcrypt",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "bcrypt relies on native C++/Node-API bindings unavailable in arkts.",
+      "recommendedAction": "Migrate to @ohos-rs/bcrypt on OHPM or @kit.CryptoArchitectureKit PBKDF2/scrypt.",
+      "source": {
+        "url": "https://registry.npmjs.org/bcrypt",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon bcrypt"
+      }
+    },
+    {
+      "id": "arkweb.native-addon.bcrypt",
+      "selector": {
+        "module": "bcrypt",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "bcrypt relies on native C++/Node-API bindings unavailable in arkweb.",
+      "recommendedAction": "Migrate to @ohos-rs/bcrypt on OHPM or @kit.CryptoArchitectureKit PBKDF2/scrypt.",
+      "source": {
+        "url": "https://registry.npmjs.org/bcrypt",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon bcrypt"
+      }
+    },
+    {
+      "id": "arkts.native-addon.lydell-node-pty",
+      "selector": {
+        "module": "@lydell/node-pty",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "@lydell/node-pty relies on native C++/Node-API bindings unavailable in arkts.",
+      "recommendedAction": "Native C++ PTY addon is unsupported in HarmonyOS; remove or isolate behind CLI-only host adapter.",
+      "source": {
+        "url": "https://github.com/lydell/node-pty",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon @lydell/node-pty"
+      }
+    },
+    {
+      "id": "arkweb.native-addon.lydell-node-pty",
+      "selector": {
+        "module": "@lydell/node-pty",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkweb",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 100,
+      "rationale": "@lydell/node-pty relies on native C++/Node-API bindings unavailable in arkweb.",
+      "recommendedAction": "Native C++ PTY addon is unsupported in HarmonyOS; remove or isolate behind CLI-only host adapter.",
+      "source": {
+        "url": "https://github.com/lydell/node-pty",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Native C++ addon @lydell/node-pty"
+      }
+    },
+    {
+      "id": "arkts.browser-lib.localforage",
+      "selector": {
+        "module": "localforage",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 95,
+      "rationale": "localforage depends on browser DOM/IndexedDB APIs unavailable in arkts.",
+      "recommendedAction": "Replace with @kit.ArkData preferences or relationalStore in arkts.",
+      "source": {
+        "url": "https://registry.npmjs.org/localforage",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Browser-only library localforage"
+      }
+    },
+    {
+      "id": "arkts.browser-lib.dexie",
+      "selector": {
+        "module": "dexie",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 95,
+      "rationale": "dexie depends on browser DOM/IndexedDB APIs unavailable in arkts.",
+      "recommendedAction": "Replace IndexedDB wrapper with @kit.ArkData relationalStore in arkts.",
+      "source": {
+        "url": "https://registry.npmjs.org/dexie",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Browser-only library dexie"
+      }
+    },
+    {
+      "id": "arkts.browser-lib.react-dom",
+      "selector": {
+        "module": "react-dom",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 95,
+      "rationale": "react-dom depends on browser DOM/IndexedDB APIs unavailable in arkts.",
+      "recommendedAction": "Replace React DOM renderer with ArkUI declarative components in arkts.",
+      "source": {
+        "url": "https://registry.npmjs.org/react-dom",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Browser-only library react-dom"
+      }
+    },
+    {
+      "id": "arkts.browser-lib.react-dom-client",
+      "selector": {
+        "module": "react-dom/client",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 95,
+      "rationale": "react-dom/client depends on browser DOM/IndexedDB APIs unavailable in arkts.",
+      "recommendedAction": "Replace React DOM client renderer with ArkUI declarative components in arkts.",
+      "source": {
+        "url": "https://registry.npmjs.org/react-dom",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "Browser-only library react-dom/client"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.crypto-js",
+      "selector": {
+        "module": "crypto-js",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "medium",
+      "priority": 70,
+      "rationale": "crypto-js requires OHPM port or ArkTS runtime verification.",
+      "recommendedAction": "Migrate to @ohos/crypto-js on OHPM or @kit.CryptoArchitectureKit.",
+      "source": {
+        "url": "https://registry.npmjs.org/crypto-js",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "NPM package crypto-js HarmonyOS migration rule"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.jsonwebtoken",
+      "selector": {
+        "module": "jsonwebtoken",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "medium",
+      "priority": 70,
+      "rationale": "jsonwebtoken requires OHPM port or ArkTS runtime verification.",
+      "recommendedAction": "Migrate to @ohos/jsonwebtoken on OHPM; avoid Node crypto/fs key loading.",
+      "source": {
+        "url": "https://registry.npmjs.org/jsonwebtoken",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "NPM package jsonwebtoken HarmonyOS migration rule"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.socket.io-client",
+      "selector": {
+        "module": "socket.io-client",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "medium",
+      "priority": 70,
+      "rationale": "socket.io-client requires OHPM port or ArkTS runtime verification.",
+      "recommendedAction": "Migrate to @yyz116/socket.io-client on OHPM or @kit.NetworkKit WebSocket.",
+      "source": {
+        "url": "https://registry.npmjs.org/socket.io-client",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "NPM package socket.io-client HarmonyOS migration rule"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.qs",
+      "selector": {
+        "module": "qs",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "medium",
+      "priority": 70,
+      "rationale": "qs requires OHPM port or ArkTS runtime verification.",
+      "recommendedAction": "Migrate to @open/qs on OHPM.",
+      "source": {
+        "url": "https://registry.npmjs.org/qs",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "NPM package qs HarmonyOS migration rule"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.uuid",
+      "selector": {
+        "module": "uuid",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "medium",
+      "priority": 70,
+      "rationale": "uuid requires OHPM port or ArkTS runtime verification.",
+      "recommendedAction": "Migrate to @kingtous/uuid on OHPM or @ohos.util.generateRandomUUID.",
+      "source": {
+        "url": "https://registry.npmjs.org/uuid",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "NPM package uuid HarmonyOS migration rule"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.pako",
+      "selector": {
+        "module": "pako",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "medium",
+      "priority": 70,
+      "rationale": "pako requires OHPM port or ArkTS runtime verification.",
+      "recommendedAction": "Migrate to OHPM pako package or @kit.CoreFileKit zlib.",
+      "source": {
+        "url": "https://registry.npmjs.org/pako",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "NPM package pako HarmonyOS migration rule"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.node-forge",
+      "selector": {
+        "module": "node-forge",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "medium",
+      "priority": 70,
+      "rationale": "node-forge requires OHPM port or ArkTS runtime verification.",
+      "recommendedAction": "Pure-JS crypto works in part; replace PRNG/TLS socket calls with @kit.CryptoArchitectureKit / @kit.NetworkKit.",
+      "source": {
+        "url": "https://registry.npmjs.org/node-forge",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "NPM package node-forge HarmonyOS migration rule"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.lodash",
+      "selector": {
+        "module": "lodash",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "medium",
+      "priority": 70,
+      "rationale": "lodash requires OHPM port or ArkTS runtime verification.",
+      "recommendedAction": "Migrate to OHPM lodash package and verify ES module imports.",
+      "source": {
+        "url": "https://registry.npmjs.org/lodash",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "NPM package lodash HarmonyOS migration rule"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.dayjs",
+      "selector": {
+        "module": "dayjs",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "medium",
+      "priority": 70,
+      "rationale": "dayjs requires OHPM port or ArkTS runtime verification.",
+      "recommendedAction": "Pure-JS date library; verify locale/plugin imports in ArkTS.",
+      "source": {
+        "url": "https://registry.npmjs.org/dayjs",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "NPM package dayjs HarmonyOS migration rule"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.js-base64",
+      "selector": {
+        "module": "js-base64",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "medium",
+      "priority": 70,
+      "rationale": "js-base64 requires OHPM port or ArkTS runtime verification.",
+      "recommendedAction": "Pure-JS Base64 works; consider @ohos.util.Base64Helper for native performance.",
+      "source": {
+        "url": "https://registry.npmjs.org/js-base64",
+        "revision": "eval-runtime-audit-2026-12-23",
+        "title": "NPM package js-base64 HarmonyOS migration rule"
       }
     }
   ]

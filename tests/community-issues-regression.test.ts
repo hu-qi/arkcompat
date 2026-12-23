@@ -1263,14 +1263,15 @@ it("classifies node:test built-in calls and labels workspace:^ deps as workspace
   );
   const scan = await scanProject(root, target);
   const rulesText = readFileSync("data/rules/harmonyos-api-rules.json", "utf8");
-  const store = await loadKnowledgeStore(
-    "data/knowledge/package-compatibility.json",
-    "2026-12-23T00:00:00Z",
-  );
+  const knowledgePath = "data/knowledge/package-compatibility.json";
+  const snapshotAsOf = (
+    JSON.parse(readFileSync(knowledgePath, "utf8")) as { generatedAt: string }
+  ).generatedAt;
+  const store = await loadKnowledgeStore(knowledgePath, snapshotAsOf);
   const assessed = assessReport(scan, {
     rulesText,
     knowledge: store,
-    asOf: "2026-12-23T00:00:00Z",
+    asOf: snapshotAsOf,
   });
   expect(
     assessed.dependencies.find((d) => d.name === "lodash")?.classification,
