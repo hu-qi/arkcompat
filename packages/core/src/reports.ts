@@ -260,11 +260,17 @@ export function formatAssessmentReport(
         const sub = dep.replacement
           ? `${dep.replacement.registry}:${dep.replacement.name} (${dep.replacement.versionRange}, ${dep.replacement.relation})`
           : "-";
+        const excludedRecords = dep.excludedRecordReasons.map(
+          (r) => `${r.id}: ${r.reasons.join("/")}`,
+        );
         const limits = dep.replacement
-          ? dep.replacement.excludedFeatures.join(", ") || (zh ? "无" : "none")
-          : dep.excludedRecordReasons
-              .map((r) => `${r.id}: ${r.reasons.join("/")}`)
-              .join("; ") || "-";
+          ? [
+              ...(dep.replacement.excludedFeatures.length
+                ? [dep.replacement.excludedFeatures.join(", ")]
+                : []),
+              ...excludedRecords,
+            ].join("; ") || (zh ? "无" : "none")
+          : excludedRecords.join("; ") || "-";
         const loc = dep.location
           ? `${dep.location.path}:${dep.location.line}:${dep.location.column}`
           : "-";
@@ -279,9 +285,9 @@ export function formatAssessmentReport(
     } else {
       lines.push(
         zh
-          ? "| 位置 | 模块 | 调用路径 | 状态 | 规则 / 原因 | 证据来源 | 建议操作 |"
-          : "| Location | Module | Path | Status | Rule / Reason | Source | Recommended action |",
-        "|---|---|---|---|---|---|---|",
+          ? "| 位置 | 模块 | 调用路径 | 状态 | 严重度 | 规则 / 原因 | 判定理由 | 证据来源 | 建议操作 |"
+          : "| Location | Module | Path | Status | Severity | Rule / Reason | Rationale | Source | Recommended action |",
+        "|---|---|---|---|---|---|---|---|---|",
       );
       for (const api of report.apiAssessments) {
         const loc = `${api.location.path}:${api.location.line}:${api.location.column}`;
@@ -290,7 +296,7 @@ export function formatAssessmentReport(
           ? `${api.source.revision} (${api.source.url})`
           : "-";
         lines.push(
-          `| ${[loc, api.module, api.path.join("."), api.status, ruleOrReason, src, api.recommendedAction].map(markdown).join(" | ")} |`,
+          `| ${[loc, api.module, api.path.join("."), api.status, api.severity ?? "-", ruleOrReason, api.rationale ?? "-", src, api.recommendedAction].map(markdown).join(" | ")} |`,
         );
       }
     }
