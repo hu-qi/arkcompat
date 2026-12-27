@@ -57058,6 +57058,708 @@
         "revision": "real-apps-batch3-audit-2026-12-27",
         "title": "@ohos.hiSysEvent"
       }
+    },
+    {
+      "id": "arkts.npm-pkg.electron",
+      "selector": {
+        "module": "electron",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Electron desktop runtime (Chromium + Node.js IPC/Window/App) unavailable in HarmonyOS ArkTS; migrate to HarmonyOS Kits, @kit.ArkUI, and @kit.ArkWeb.",
+      "recommendedAction": "Exclude electron from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.electronjs.org/docs/latest/",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "electron"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.electron-better-ipc",
+      "selector": {
+        "module": "electron-better-ipc",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Electron IPC helper unavailable in HarmonyOS ArkTS; use HarmonyOS worker/emitter/JSProxy for ArkWeb.",
+      "recommendedAction": "Exclude electron-better-ipc from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/electron-better-ipc",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "electron-better-ipc"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.electron-util",
+      "selector": {
+        "module": "electron-util",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Electron desktop utility helper unavailable in HarmonyOS ArkTS.",
+      "recommendedAction": "Exclude electron-util from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/electron-util",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "electron-util"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.electron-updater",
+      "selector": {
+        "module": "electron-updater",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Electron auto-updater unavailable in HarmonyOS; distribute updates via AppGallery / ArkTS update APIs.",
+      "recommendedAction": "Exclude electron-updater from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.electron.build/auto-update",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "electron-updater"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.electron-remote-main",
+      "selector": {
+        "module": "@electron/remote/main",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Electron remote IPC bridge unavailable in HarmonyOS ArkTS.",
+      "recommendedAction": "Exclude @electron/remote/main from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://github.com/electron/remote",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "@electron/remote/main"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.electron-store",
+      "selector": {
+        "module": "electron-store",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Electron JSON store relying on node:fs and Electron app.getPath(); use @kit.ArkData preferences.",
+      "recommendedAction": "Exclude electron-store from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/electron-store",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "electron-store"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.electron-debug",
+      "selector": {
+        "module": "electron-debug",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "Electron dev-tools debug helper unavailable in HarmonyOS ArkTS.",
+      "recommendedAction": "Exclude electron-debug from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/electron-debug",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "electron-debug"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.electron-asar",
+      "selector": {
+        "module": "@electron/asar",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Electron ASAR archive tool relying on node:fs, unavailable in HarmonyOS ArkTS app runtime.",
+      "recommendedAction": "Exclude @electron/asar from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://github.com/electron/asar",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "@electron/asar"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.tarojs-taro",
+      "selector": {
+        "module": "@tarojs/taro",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Taro cross-platform runtime API; requires Taro HarmonyOS/ArkUI platform plugin or rewriting calls to HarmonyOS Kits.",
+      "recommendedAction": "Verify @tarojs/taro compatibility for HarmonyOS 6.0+ (https://taro-docs.jd.com/).",
+      "source": {
+        "url": "https://taro-docs.jd.com/",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "@tarojs/taro"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.tarojs-shared",
+      "selector": {
+        "module": "@tarojs/shared",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "medium",
+      "priority": 70,
+      "rationale": "Taro shared runtime utilities; verify compatibility with Taro HarmonyOS platform adapter.",
+      "recommendedAction": "Verify @tarojs/shared compatibility for HarmonyOS 6.0+ (https://taro-docs.jd.com/).",
+      "source": {
+        "url": "https://taro-docs.jd.com/",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "@tarojs/shared"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.tarojs-helper",
+      "selector": {
+        "module": "@tarojs/helper",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "Taro CLI/build-time helper relying on Node.js APIs; exclude from HarmonyOS app bundle.",
+      "recommendedAction": "Exclude @tarojs/helper from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://taro-docs.jd.com/",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "@tarojs/helper"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.react-redux",
+      "selector": {
+        "module": "react-redux",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "React Web Redux bindings; host inside @kit.ArkWeb or migrate state to ArkUI @State/@StorageLink.",
+      "recommendedAction": "Verify react-redux compatibility for HarmonyOS 6.0+ (https://react-redux.js.org/).",
+      "source": {
+        "url": "https://react-redux.js.org/",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "react-redux"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.react-router-dom",
+      "selector": {
+        "module": "react-router-dom",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "React DOM browser router; host inside @kit.ArkWeb or migrate navigation to ArkUI Navigation.",
+      "recommendedAction": "Verify react-router-dom compatibility for HarmonyOS 6.0+ (https://reactrouter.com/).",
+      "source": {
+        "url": "https://reactrouter.com/",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "react-router-dom"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.msw",
+      "selector": {
+        "module": "msw",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "API mocking test library unavailable in HarmonyOS app runtime; exclude from release HAP.",
+      "recommendedAction": "Exclude msw from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://mswjs.io/",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "msw"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.mswjs-data",
+      "selector": {
+        "module": "@mswjs/data",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "MSW test data factory unavailable in HarmonyOS app runtime.",
+      "recommendedAction": "Exclude @mswjs/data from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://mswjs.io/",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "@mswjs/data"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.testing-library-user-event",
+      "selector": {
+        "module": "@testing-library/user-event",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "Browser testing user-event helper unavailable in HarmonyOS app runtime.",
+      "recommendedAction": "Exclude @testing-library/user-event from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://testing-library.com/",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "@testing-library/user-event"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.typescript",
+      "selector": {
+        "module": "typescript",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "TypeScript build-time compiler unavailable in HarmonyOS app runtime.",
+      "recommendedAction": "Exclude typescript from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.typescriptlang.org/",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "typescript"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.gulp",
+      "selector": {
+        "module": "gulp",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "Node.js build-time task runner unavailable in HarmonyOS app runtime.",
+      "recommendedAction": "Exclude gulp from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://gulpjs.com/",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "gulp"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.fs-extra",
+      "selector": {
+        "module": "fs-extra",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Node.js extended filesystem helper relying on node:fs; replace with @kit.CoreFileKit (@ohos.file.fs).",
+      "recommendedAction": "Exclude fs-extra from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/fs-extra",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "fs-extra"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.chalk",
+      "selector": {
+        "module": "chalk",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "Node.js terminal ANSI color helper unavailable in HarmonyOS app runtime.",
+      "recommendedAction": "Exclude chalk from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/chalk",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "chalk"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.rollup-plugin-ts",
+      "selector": {
+        "module": "rollup-plugin-ts",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "Build-time Rollup plugin unavailable in HarmonyOS app runtime.",
+      "recommendedAction": "Exclude rollup-plugin-ts from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/rollup-plugin-ts",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "rollup-plugin-ts"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.minimist",
+      "selector": {
+        "module": "minimist",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "low",
+      "priority": 100,
+      "rationale": "Node.js CLI argument parser unavailable in HarmonyOS app runtime.",
+      "recommendedAction": "Exclude minimist from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/minimist",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "minimist"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.mkdirp",
+      "selector": {
+        "module": "mkdirp",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Node.js recursive mkdir relying on node:fs; replace with @kit.CoreFileKit fs.mkdirSync.",
+      "recommendedAction": "Exclude mkdirp from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/mkdirp",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "mkdirp"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.chokidar",
+      "selector": {
+        "module": "chokidar",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Node.js file watcher relying on node:fs; unavailable in HarmonyOS ArkTS app runtime.",
+      "recommendedAction": "Exclude chokidar from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/chokidar",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "chokidar"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.tar",
+      "selector": {
+        "module": "tar",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Node.js tar archive library relying on node:fs and streams; use @kit.CoreFileKit zlib or native C++ NAPI if needed.",
+      "recommendedAction": "Exclude tar from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/tar",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "tar"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.glob",
+      "selector": {
+        "module": "glob",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "incompatible",
+      "severity": "high",
+      "priority": 70,
+      "rationale": "Node.js filesystem glob matcher relying on node:fs; unavailable in HarmonyOS ArkTS app runtime.",
+      "recommendedAction": "Exclude glob from HarmonyOS ArkTS app bundle or replace with native HarmonyOS Kits.",
+      "source": {
+        "url": "https://www.npmjs.com/package/glob",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "glob"
+      }
+    },
+    {
+      "id": "arkts.npm-pkg.mockjs",
+      "selector": {
+        "module": "mockjs",
+        "path": [
+          "*"
+        ],
+        "kind": "any",
+        "pathMatch": "module"
+      },
+      "profile": {
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts",
+        "minApiLevel": 20
+      },
+      "classification": "conditional",
+      "severity": "low",
+      "priority": 70,
+      "rationale": "JS mock data generator; typically used in dev/tests, verify exclusion from release HAP.",
+      "recommendedAction": "Verify mockjs compatibility for HarmonyOS 6.0+ (https://www.npmjs.com/package/mockjs).",
+      "source": {
+        "url": "https://www.npmjs.com/package/mockjs",
+        "revision": "real-apps-batch5-audit-2026-12-27",
+        "title": "mockjs"
+      }
     }
   ]
 }
