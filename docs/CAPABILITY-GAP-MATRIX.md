@@ -41,3 +41,17 @@
    target profiles; keep conflict precedence and unknown propagation visible.
 3. **5-way missing-port classifier & verified public-metadata knowledge pipeline (`B4`, `B6`, `B7`)**: Enforce strict provenance, review gating, and zero name-absence-to-missing fallacy.
 4. **Five label-blind evaluation adapters and holdout isolation (`B8`, `B9`)**: Adapters are implemented; obtain licensed labels and a frozen manifest before formal scoring.
+
+## 5. Commercial-Readiness Update · 2026-12-27
+
+The table above captures the original `2026-11-12` Stage 2 baseline. As of `2026-12-27`, the following gaps are closed in `packages/core`, `apps/*`, `data/*`, and `scripts/*`:
+
+| Area | Implemented on `2026-12-27` | Still Open / External Gate |
+| --- | --- | --- |
+| **pnpm & Lockfiles** | pnpm v6/v9–v12 (including two-document YAML headers and `catalog:` / `catalog:<name>` resolution) | Yarn Berry v10, npm v1, `dynamicDependencies` / `parameterFile`, negated workspace exclusions |
+| **Source / Alias Resolution** | Flow `.js` fallback, `.d.ts` skip, ArkTS API 12+ `import lazy`, `tsconfig`/`jsconfig`/`babel.config.js` (`module-resolver`) + `baseUrl: "./"` `src/*`, Node.js `package.json` `"imports"` `#subpath` conditional maps | Non-literal `import(expr)`, cross-file barrel tracing, full ArkUI DSL type-checking |
+| **Rules & Knowledge** | Active `data/rules/harmonyos-api-rules.json` (**2,219** rules) & `data/knowledge/package-compatibility.json` (**768** total / **766** reviewed / **2** candidates; negative controls `zod` and `axios.isCancel` preserved) | Device-run HarmonyOS verification for newly added 8 static-audit records & broader ecosystem coverage; independent human reviewer sign-off |
+| **Advisory Triage & Plans** | `advisoryTriage` multi-source reverse BFS (`graph-taint` with build-tool/watcher stop-list and `ts-jest` `dev-tooling` rule), offline `manifest-static`, `namespace-pattern`, `section-scope`, and P0–P4 `compat.plan` | Advisory output is explicitly non-verified and never overrides deterministic rule/KB verdicts |
+| **Multi-Entry & Scale** | Standalone bundled `data/` in CLI/MCP npm packagers, 8 MCP tools (`compat.assess`, `compat.plan`, `compat.triage`, `compat.catalog`, etc.), in-worker assessment + `>4 MiB` auto-compaction for mega-repos, `assess --format sarif`, VS Code `arkcompat.assessLocal`, CI `mode: assess` + `fail-on-incompatible`, Web dual-format viewer | DevEco macOS strict `codesign` detritus on local `/Applications/DevEco-Studio.app`, Windows/Linux host packaging runs, marketplace publishing, license/trademark/data-import approvals |
+
+See [Commercial Readiness Assessment (2026-12-27)](COMMERCIAL-READINESS-2026-12-27.md) for verified counts and remaining owner-only items.

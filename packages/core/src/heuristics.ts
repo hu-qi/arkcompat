@@ -499,6 +499,7 @@ function classifyNamespacePattern(specifier: string): {
     root.startsWith("@jest/") ||
     root === "jest" ||
     root.startsWith("jest-") ||
+    root === "ts-jest" ||
     root.startsWith("@testing-library/") ||
     root.startsWith("@playwright/") ||
     root === "playwright" ||

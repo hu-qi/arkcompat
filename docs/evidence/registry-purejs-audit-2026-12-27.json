@@ -1,0 +1,161 @@
+{
+  "observedAt": "2026-12-27T04:39:09Z",
+  "scope": "Read-only registry metadata and static tarball Node/DOM inspection; no untrusted scripts executed; no HarmonyOS device run for these new packages.",
+  "packages": [
+    {
+      "npm": {
+        "name": "clsx",
+        "version": "2.1.1",
+        "license": "MIT",
+        "deps": [],
+        "peers": [],
+        "url": "https://registry.npmjs.org/clsx/2.1.1",
+        "metadataSha256": "9c31182e5608173479a064c05a10bfe600724781ae83fad18336a0945839b70a",
+        "tarballUrl": "https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz",
+        "tarballSha256": "6320104b491ca645120e8f99589ce663ff1fb337ba80066719a011bd95320303"
+      },
+      "ohpm": null
+    },
+    {
+      "npm": {
+        "name": "mitt",
+        "version": "3.0.1",
+        "license": "MIT",
+        "deps": [],
+        "peers": [],
+        "url": "https://registry.npmjs.org/mitt/3.0.1",
+        "metadataSha256": "62d087e68cce44f574d8f2bb926318ee9c5e36264b08087ca6599857967094e6",
+        "tarballUrl": "https://registry.npmjs.org/mitt/-/mitt-3.0.1.tgz",
+        "tarballSha256": "2ef69c669574ad5b86fdb8b30aed8c8c1705931f19a68bc4b1b234c6d26d7306"
+      },
+      "ohpm": null
+    },
+    {
+      "npm": {
+        "name": "crc-32",
+        "version": "1.2.2",
+        "license": "Apache-2.0",
+        "deps": [],
+        "peers": [],
+        "url": "https://registry.npmjs.org/crc-32/1.2.2",
+        "metadataSha256": "6bd348b29cc28443901060a4d582e1aa2e20b249a3825b83d6adb9f056a7ca24",
+        "tarballUrl": "https://registry.npmjs.org/crc-32/-/crc-32-1.2.2.tgz",
+        "tarballSha256": "997be573c3d33817c9e01aba3f4f71ad2ad425f375e846e39f0d0e8b3b24c657"
+      },
+      "ohpm": null
+    },
+    {
+      "npm": {
+        "name": "lodash.throttle",
+        "version": "4.1.1",
+        "license": "MIT",
+        "deps": [],
+        "peers": [],
+        "url": "https://registry.npmjs.org/lodash.throttle/4.1.1",
+        "metadataSha256": "e69ab573311c110dcbb5e1ef462b78b6ae68c572114bc79d033834752d156911",
+        "tarballUrl": "https://registry.npmjs.org/lodash.throttle/-/lodash.throttle-4.1.1.tgz",
+        "tarballSha256": "1fc83367c8959627885a11258ed7ae4f87ae3d845705e9ea8631099517cbafcd"
+      },
+      "ohpm": null
+    },
+    {
+      "npm": {
+        "name": "date-fns",
+        "version": "4.4.0",
+        "license": "MIT",
+        "deps": [],
+        "peers": [],
+        "url": "https://registry.npmjs.org/date-fns/4.4.0",
+        "metadataSha256": "1c978cbe2a71dabfb5290843911f55192e14234bd7b7ec30351e39ec9b29cbc2",
+        "tarballUrl": "https://registry.npmjs.org/date-fns/-/date-fns-4.4.0.tgz"
+      },
+      "ohpm": {
+        "name": "@wolfx/date-fns",
+        "version": "1.0.1",
+        "license": "MIT",
+        "repository": "https://gitcode.com/wolfx/ohos_date_fns",
+        "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40wolfx%2Fdate-fns",
+        "metadataSha256": "b0ec1af1ec6c5aab681f6781a3089c09e016a73efa27e3a64d656c9f7cd339a9"
+      }
+    },
+    {
+      "npm": {
+        "name": "fuse.js",
+        "version": "7.5.0",
+        "license": "Apache-2.0",
+        "deps": [],
+        "peers": [],
+        "url": "https://registry.npmjs.org/fuse.js/7.5.0",
+        "metadataSha256": "a421394cfb9a2df2c96bdf4c11194d47f52ef151c18710de08a24ba96a37be7f",
+        "tarballUrl": "https://registry.npmjs.org/fuse.js/-/fuse.js-7.5.0.tgz"
+      },
+      "ohpm": {
+        "name": "@isrc/fuse.js",
+        "version": "1.0.1",
+        "license": "Apache-2.0",
+        "repository": "https://gitee.com/pommejason/isrc_fuse.js",
+        "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40isrc%2Ffuse.js",
+        "metadataSha256": "dbe7dc88c8c3b1ec3ac771576d6fd8658fe7cdd5eb04607280903c57127c6665"
+      }
+    },
+    {
+      "npm": {
+        "name": "vue-router",
+        "version": "5.7.7",
+        "license": "MIT",
+        "deps": [
+          "pathe",
+          "confbox",
+          "nostics",
+          "unplugin",
+          "picomatch",
+          "tinyglobby",
+          "@vue/devtools-api"
+        ],
+        "peers": [
+          "vue",
+          "vite",
+          "pinia",
+          "@pinia/colada",
+          "@vue/compiler-sfc"
+        ],
+        "url": "https://registry.npmjs.org/vue-router/5.7.7",
+        "metadataSha256": "2d7f018bd41971d1444209aa6d51365196b326164aa7a614e7e6196dc991acb2",
+        "tarballUrl": "https://registry.npmjs.org/vue-router/-/vue-router-5.7.7.tgz"
+      },
+      "ohpm": null
+    },
+    {
+      "npm": {
+        "name": "pinia",
+        "version": "4.1.1",
+        "license": "MIT",
+        "deps": [
+          "nostics"
+        ],
+        "peers": [
+          "vue",
+          "typescript",
+          "@vue/devtools-api"
+        ],
+        "url": "https://registry.npmjs.org/pinia/4.1.1",
+        "metadataSha256": "3e7ebc6a70e31d3e715c88385768eab58c08814f07a19a56333820838740abce",
+        "tarballUrl": "https://registry.npmjs.org/pinia/-/pinia-4.1.1.tgz"
+      },
+      "ohpm": null
+    },
+    {
+      "npm": {
+        "name": "highlight.js",
+        "version": "11.13.0",
+        "license": "BSD-3-Clause",
+        "deps": [],
+        "peers": [],
+        "url": "https://registry.npmjs.org/highlight.js/11.13.0",
+        "metadataSha256": "ccb93b17a156d918c56e63c663c93889e3bc2855ee08dd129a21a01fc073345d",
+        "tarballUrl": "https://registry.npmjs.org/highlight.js/-/highlight.js-11.13.0.tgz"
+      },
+      "ohpm": null
+    }
+  ]
+}
