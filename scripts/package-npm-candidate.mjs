@@ -63,7 +63,9 @@ export async function packageNpm({
     await stageRuntime(stage);
     const checks = verifySnapshots(root);
     const files = checks
-      .filter((entry) => app === "cli" || entry.kind === "knowledge")
+      .filter(
+        (entry) => app === "cli" || app === "mcp" || entry.kind === "knowledge",
+      )
       .map((entry) => entry.path);
     for (const path of files) {
       const destination = join(stage, path);

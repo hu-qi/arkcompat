@@ -1,9 +1,14 @@
-import type { KnowledgeRecord, ScanReport } from "@arkcompat/contracts";
+import type {
+  AssessmentReport,
+  KnowledgeRecord,
+  ScanReport,
+} from "@arkcompat/contracts";
 import {
+  filterApiAssessments,
   filterFindings,
   maxReportBytes,
   maxVisibleRows,
-  parseReport,
+  parseAnyReport,
 } from "./model.js";
 
 function element<T extends HTMLElement>(id: string): T {
@@ -23,6 +28,7 @@ const file = element<HTMLInputElement>("file"),
   knowledgeStatus = element<HTMLParagraphElement>("knowledge-status"),
   knowledgeResult = element<HTMLPreElement>("knowledge-result");
 let report: ScanReport | null = null;
+let assessmentReport: AssessmentReport | null = null;
 let generation = 0;
 let knowledgeGeneration = 0;
 interface KnowledgeResponse {
@@ -134,7 +140,71 @@ function parseKnowledgeResponse(value: unknown): KnowledgeResponse | null {
     return null;
   return candidate as KnowledgeResponse;
 }
+function setFilterOptions(kind: "scan" | "assessment") {
+  const options =
+    kind === "scan"
+      ? [
+          ["all", "All rules"],
+          ["inventory.dependency", "Dependencies"],
+          ["inventory.module-reference", "Module references"],
+          ["inventory.api-usage", "API sites"],
+        ]
+      : [
+          ["all", "All statuses"],
+          ["incompatible", "Incompatible"],
+          ["conditional", "Conditional"],
+          ["potential-risk", "Potential risk"],
+          ["unknown", "Unknown"],
+        ];
+  rule.replaceChildren(
+    ...options.map(([value, label]) => {
+      const opt = document.createElement("option");
+      opt.value = value!;
+      opt.textContent = label!;
+      return opt;
+    }),
+  );
+  rule.value = "all";
+}
 function render() {
+  if (assessmentReport) {
+    const apis = filterApiAssessments(
+      assessmentReport.apiAssessments,
+      search.value,
+      rule.value,
+    );
+    const rows = document.createDocumentFragment();
+    for (const api of apis.slice(0, maxVisibleRows)) {
+      const row = document.createElement("tr"),
+        identity = document.createElement("td"),
+        sub = document.createElement("small");
+      identity.textContent = `${api.module} · ${api.path.join(".")}`;
+      sub.textContent = api.ruleId ?? api.reason ?? "";
+      identity.append(sub);
+      row.append(identity);
+      const status = document.createElement("td"),
+        badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = api.status;
+      status.append(badge);
+      row.append(status);
+      for (const value of [
+        `${api.location.path}:${api.location.line}:${api.location.column}`,
+        api.rationale ?? api.recommendedAction,
+      ]) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
+      rows.append(row);
+    }
+    element("rows").replaceChildren(rows);
+    text(
+      "count",
+      `Showing ${Math.min(apis.length, maxVisibleRows)} of ${apis.length} matching API assessments (${assessmentReport.apiAssessments.length} total).`,
+    );
+    return;
+  }
   if (!report) return;
   const findings = filterFindings(report.findings, search.value, rule.value);
   const rows = document.createDocumentFragment();
@@ -173,10 +243,17 @@ function render() {
 function clear() {
   generation++;
   report = null;
+  assessmentReport = null;
   file.value = "";
   search.value = "";
-  rule.value = "all";
+  setFilterOptions("scan");
   element("rows").replaceChildren();
+  element("substitutes-rows").replaceChildren();
+  element("triage-rows").replaceChildren();
+  element("assessment-overview").hidden = true;
+  element("substitutes-wrap").hidden = true;
+  element("triage-wrap").hidden = true;
+  text("triage-summary", "");
   element("limitations").replaceChildren();
   for (const id of ["target", "coverage", "count", "error"]) text(id, "");
   for (const id of ["dependencies", "references", "api-sites", "total"])
@@ -191,46 +268,144 @@ file.addEventListener("change", async () => {
   if (!selected) return;
   const token = ++generation;
   report = null;
+  assessmentReport = null;
   element("report").hidden = true;
+  element("assessment-overview").hidden = true;
+  element("substitutes-wrap").hidden = true;
+  element("triage-wrap").hidden = true;
   element("rows").replaceChildren();
   element("error").hidden = true;
   text("status", "Reading local report…");
   try {
     if (selected.size > maxReportBytes)
       throw new Error("Report exceeds 8 MiB limit");
-    const imported = parseReport(await selected.text());
+    const loaded = parseAnyReport(await selected.text());
     if (token !== generation) return;
-    report = imported;
     search.value = "";
-    rule.value = "all";
-    text(
-      "target",
-      `HarmonyOS ${report.target.release} · ${report.target.runtime} · API ${report.target.apiLevel ?? "unspecified"} · Scanner ${report.scannerVersion} · Schema ${report.schemaVersion}`,
-    );
-    for (const [id, count] of [
-      ["dependencies", report.dependencies.length],
-      ["references", report.references.length],
-      ["api-sites", report.apiUsages.length],
-      ["total", report.findings.length],
-    ] as const)
-      text(id, count);
-    text(
-      "coverage",
-      `${report.coverage.dependencyGraph} · ${report.coverage.sourceFiles} source files · ${report.coverage.compatibility}`,
-    );
-    element("limitations").replaceChildren(
-      ...report.coverage.limitations.map((limitation) => {
-        const item = document.createElement("li");
-        item.textContent = `${limitation.code}${limitation.path ? ` · ${limitation.path}` : ""}`;
-        return item;
-      }),
-    );
+    if (loaded.kind === "scan") {
+      report = loaded.report;
+      setFilterOptions("scan");
+      text(
+        "report-notice",
+        "Inventory only · Compatibility has not been evaluated. A metadata match is not a verified replacement.",
+      );
+      text(
+        "target",
+        `HarmonyOS ${report.target.release} · ${report.target.runtime} · API ${report.target.apiLevel ?? "unspecified"} · Scanner ${report.scannerVersion} · Schema ${report.schemaVersion}`,
+      );
+      for (const [id, count] of [
+        ["dependencies", report.dependencies.length],
+        ["references", report.references.length],
+        ["api-sites", report.apiUsages.length],
+        ["total", report.findings.length],
+      ] as const)
+        text(id, count);
+      text(
+        "coverage",
+        `${report.coverage.dependencyGraph} · ${report.coverage.sourceFiles} source files · ${report.coverage.compatibility}`,
+      );
+      element("limitations").replaceChildren(
+        ...report.coverage.limitations.map((limitation) => {
+          const item = document.createElement("li");
+          item.textContent = `${limitation.code}${limitation.path ? ` · ${limitation.path}` : ""}`;
+          return item;
+        }),
+      );
+      knowledgeRelease.value = report.target.release;
+      knowledgeRuntime.value = report.target.runtime;
+      if (report.target.apiLevel !== undefined)
+        knowledgeApiLevel.value = String(report.target.apiLevel);
+    } else {
+      assessmentReport = loaded.report;
+      setFilterOptions("assessment");
+      text(
+        "report-notice",
+        "Static assessment · Verified rules and reviewed knowledge only. Structural advisory triage shown below is unreviewed and NOT verified.",
+      );
+      text(
+        "target",
+        `Assessment · HarmonyOS ${assessmentReport.target.release} · ${assessmentReport.target.runtime} · API ${assessmentReport.target.apiLevel ?? "unspecified"} · Scanner ${assessmentReport.scannerVersion} · Schema ${assessmentReport.schemaVersion}`,
+      );
+      for (const [id, count] of [
+        ["dependencies", assessmentReport.summary.dependencies.total],
+        [
+          "references",
+          assessmentReport.summary.dependencies.recommendedSubstitutes,
+        ],
+        ["api-sites", assessmentReport.summary.apis.incompatible],
+        ["total", assessmentReport.summary.apis.unknown],
+      ] as const)
+        text(id, count);
+      const triage = assessmentReport.advisoryTriage;
+      text(
+        "triage-summary",
+        triage
+          ? `Unreviewed structural advisory triage (NOT verified): ${triage.summary.triagedRuntimeDeps}/${triage.summary.totalUnknownRuntimeDeps} unknown runtime deps triaged (${triage.summary.unclassifiedRuntimeDeps} residual); ${triage.summary.triagedExternalApiCalls}/${triage.summary.totalUnknownExternalApiCalls} unknown external API calls triaged (${triage.summary.unclassifiedExternalApiCalls} residual).`
+          : "No advisoryTriage attached to this assessment report.",
+      );
+      const verifiedDeps = assessmentReport.dependencies.filter(
+        (d) => d.classification !== "unknown",
+      );
+      if (verifiedDeps.length) {
+        element("substitutes-rows").replaceChildren(
+          ...verifiedDeps.slice(0, maxVisibleRows).map((dep) => {
+            const tr = document.createElement("tr");
+            const sub = dep.replacement
+              ? `${dep.replacement.registry}:${dep.replacement.name} (${dep.replacement.versionRange})`
+              : "-";
+            for (const val of [
+              dep.name,
+              dep.classification,
+              sub,
+              dep.recommendedAction,
+            ]) {
+              const td = document.createElement("td");
+              td.textContent = val;
+              tr.append(td);
+            }
+            return tr;
+          }),
+        );
+        element("substitutes-wrap").hidden = false;
+      }
+      if (triage && triage.dependencies.length) {
+        element("triage-rows").replaceChildren(
+          ...triage.dependencies.slice(0, 100).map((item) => {
+            const tr = document.createElement("tr");
+            for (const val of [
+              item.name,
+              item.tier,
+              item.category,
+              item.via?.length ? item.via.join(" → ") : item.evidence,
+            ]) {
+              const td = document.createElement("td");
+              td.textContent = val;
+              tr.append(td);
+            }
+            return tr;
+          }),
+        );
+        element("triage-wrap").hidden = false;
+      }
+      element("assessment-overview").hidden = false;
+      text(
+        "coverage",
+        `Verified APIs: ${assessmentReport.summary.apis.incompatible} incompatible · ${assessmentReport.summary.apis.conditional} conditional · ${assessmentReport.summary.apis.potentialRisk} potential-risk · ${assessmentReport.summary.apis.unknown} unknown`,
+      );
+      element("limitations").replaceChildren(
+        ...assessmentReport.limitations.map((limitation) => {
+          const item = document.createElement("li");
+          item.textContent = `${limitation.code}${limitation.path ? ` · ${limitation.path}` : ""}`;
+          return item;
+        }),
+      );
+      knowledgeRelease.value = assessmentReport.target.release;
+      knowledgeRuntime.value = assessmentReport.target.runtime;
+      if (assessmentReport.target.apiLevel !== undefined)
+        knowledgeApiLevel.value = String(assessmentReport.target.apiLevel);
+    }
     element("report").hidden = false;
     text("status", `Loaded ${selected.name} locally. No upload.`);
-    knowledgeRelease.value = report.target.release;
-    knowledgeRuntime.value = report.target.runtime;
-    if (report.target.apiLevel !== undefined)
-      knowledgeApiLevel.value = String(report.target.apiLevel);
     render();
   } catch (error) {
     if (token !== generation) return;
@@ -238,7 +413,7 @@ file.addEventListener("change", async () => {
       "error",
       error instanceof Error && error.message.includes("8 MiB")
         ? "Report exceeds 8 MiB limit. Nothing loaded."
-        : "Report must match ArkCompat schema 0.12.0. Nothing loaded.",
+        : "Report must match ArkCompat schema 0.12.0 or assessment schema 0.1.0. Nothing loaded.",
     );
     element("error").hidden = false;
     text("status", "Report rejected.");

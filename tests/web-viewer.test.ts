@@ -4,10 +4,12 @@ import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { scanProject } from "@arkcompat/core";
+import { assessReport, scanProject } from "@arkcompat/core";
 import type { KnowledgeSnapshot } from "@arkcompat/contracts";
 import {
+  filterApiAssessments,
   filterFindings,
+  parseAnyReport,
   parseReport,
   maxReportBytes,
   maxVisibleRows,
@@ -341,4 +343,38 @@ it("rejects POST and serves HEAD without body", async () => {
 it("produces a standalone bundle without runtime code generation", async () => {
   const bundle = await readFile("apps/web/dist/app.js", "utf8");
   expect(/new Function\(|eval\(/.test(bundle)).toBe(false);
+});
+it("parses and filters both ScanReport (0.12.0) and AssessmentReport (0.1.0) with advisoryTriage", async () => {
+  const scan = await scanProject("fixtures/developer/source-api", {
+    os: "HarmonyOS",
+    release: "6.0.0",
+    runtime: "arkts",
+    apiLevel: 20,
+  });
+  const rulesText = await readFile(
+    "data/rules/harmonyos-api-rules.json",
+    "utf8",
+  );
+  const assessment = assessReport(scan, {
+    rulesText,
+    enableHeuristics: true,
+    projectDir: "fixtures/developer/source-api",
+  });
+  expect(parseAnyReport(JSON.stringify(scan)).kind).toBe("scan");
+  const loaded = parseAnyReport(JSON.stringify(assessment));
+  expect(loaded.kind).toBe("assessment");
+  if (loaded.kind === "assessment") {
+    expect(loaded.report.summary.apis.incompatible).toBeGreaterThanOrEqual(1);
+    expect(loaded.report.advisoryTriage).toBeDefined();
+    expect(
+      filterApiAssessments(loaded.report.apiAssessments, "fs", "incompatible")
+        .length,
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      filterApiAssessments(loaded.report.apiAssessments, "no-such-api", "all"),
+    ).toEqual([]);
+  }
+  expect(() => parseAnyReport('{"schemaVersion":"99.0.0"}')).toThrow(
+    /0.12.0 or assessment schema 0.1.0/,
+  );
 });

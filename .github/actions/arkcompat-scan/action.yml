@@ -1,5 +1,5 @@
-name: ArkCompat local inventory
-description: Run the pinned ArkCompat source CLI without executing the scanned project.
+name: ArkCompat local scan & compatibility assessment
+description: Run the pinned ArkCompat source CLI (inventory scan or full HarmonyOS assessment) without executing the scanned project.
 inputs:
   project:
     description: Relative directory inside the checked-out workspace, or .
@@ -13,10 +13,28 @@ inputs:
   api-level:
     description: Optional explicit positive API level.
     default: ""
+  mode:
+    description: "scan (inventory only, default) or assess (rules + knowledge + advisoryTriage)."
+    default: scan
+  format:
+    description: "Output format: json (default), markdown, or summary (assess mode)."
+    default: json
+  lang:
+    description: "Report language for markdown/summary output: en (default) or zh-CN."
+    default: en
+  exclude:
+    description: "Optional comma-separated relative directories or paths to exclude."
+    default: ""
+  fail-on-incompatible:
+    description: "If true in assess JSON mode, fail the step when incompatible API usages > 0."
+    default: "false"
 outputs:
   report-path:
-    description: Canonical JSON in a private runner temporary directory.
+    description: Canonical report file in a private runner temporary directory.
     value: ${{ steps.scan.outputs.report-path }}
+  incompatible-count:
+    description: Incompatible API usage count (assess JSON mode only).
+    value: ${{ steps.scan.outputs.incompatible-count }}
 runs:
   using: composite
   steps:
@@ -30,7 +48,7 @@ runs:
         fi
         pnpm install --frozen-lockfile --ignore-scripts
         pnpm exec tsc -b apps/cli
-    - name: Scan the workspace without executing it
+    - name: Scan or assess the workspace without executing it
       id: scan
       shell: bash
       env:
@@ -39,4 +57,9 @@ runs:
         ARKCOMPAT_SCAN_RUNTIME: ${{ inputs.runtime }}
         ARKCOMPAT_SCAN_RELEASE: ${{ inputs.release }}
         ARKCOMPAT_SCAN_API_LEVEL: ${{ inputs.api-level }}
+        ARKCOMPAT_SCAN_MODE: ${{ inputs.mode }}
+        ARKCOMPAT_SCAN_FORMAT: ${{ inputs.format }}
+        ARKCOMPAT_SCAN_LANG: ${{ inputs.lang }}
+        ARKCOMPAT_SCAN_EXCLUDE: ${{ inputs.exclude }}
+        ARKCOMPAT_FAIL_ON_INCOMPATIBLE: ${{ inputs.fail-on-incompatible }}
       run: node "$ARKCOMPAT_ACTION_PATH/run.mjs"

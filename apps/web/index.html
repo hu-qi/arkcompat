@@ -13,9 +13,9 @@
         <div class="brand">ArkCompat <span>LOCAL REPORT VIEWER</span></div>
         <h1>Read the evidence.<br />Keep the uncertainty.</h1>
         <p>
-          Open a scan report on this device. No source execution or report
-          upload. Optional knowledge metadata lookups use only the loopback
-          viewer process.
+          Open a scan or assessment report on this device. No source execution
+          or report upload. Optional knowledge metadata lookups use only the
+          loopback viewer process.
         </p>
       </header>
       <section class="import-panel" aria-label="Import report">
@@ -26,7 +26,10 @@
             accept=".json,application/json"
         /></label>
         <button id="reset" type="button">Clear report</button>
-        <p>Schema {{schemaVersion}} · Up to 8 MiB · Data stays in this tab</p>
+        <p>
+          Schema {{schemaVersion}} · Assessment 0.1.0 · Up to 8 MiB · Data stays
+          in this tab
+        </p>
       </section>
       <p id="error" role="alert" hidden></p>
       <p id="status" role="status">No report loaded.</p>
@@ -88,7 +91,7 @@
         <pre id="knowledge-result" hidden></pre>
       </section>
       <section id="report" hidden>
-        <div class="notice">
+        <div id="report-notice" class="notice">
           Inventory only · Compatibility has not been evaluated. A metadata
           match is not a verified replacement.
         </div>
@@ -105,6 +108,40 @@
             <strong id="total">0</strong><span>Findings · unknown</span>
           </div>
         </div>
+        <section
+          id="assessment-overview"
+          hidden
+          aria-label="Assessment overview"
+        >
+          <h2>Dependencies &amp; Advisory Triage</h2>
+          <p id="triage-summary" class="metadata"></p>
+          <div id="substitutes-wrap" class="table-scroll" hidden>
+            <table>
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th>Classification</th>
+                  <th>OHPM Substitute</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="substitutes-rows"></tbody>
+            </table>
+          </div>
+          <div id="triage-wrap" class="table-scroll" hidden>
+            <table>
+              <thead>
+                <tr>
+                  <th>Package / Module</th>
+                  <th>Tier</th>
+                  <th>Category</th>
+                  <th>Evidence / Chain (Unreviewed)</th>
+                </tr>
+              </thead>
+              <tbody id="triage-rows"></tbody>
+            </table>
+          </div>
+        </section>
         <section class="findings" aria-label="Canonical findings">
           <h2>Findings</h2>
           <div class="filters">

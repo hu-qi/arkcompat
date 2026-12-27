@@ -753,3 +753,44 @@ it("partially analyzes Flow-annotated JS files instead of aborting, while still 
     /broken\.ts:1:\d+: source syntax error/,
   );
 });
+
+it("normalizes ArkTS import lazy syntax in .ts files while preserving JS default import lazy", async () => {
+  const root = await fixture(
+    [
+      "import lazy { RdbStoreHelper } from './RdbStoreHelper';",
+      "import lazy * as fileIo from '@kit.CoreFileKit';",
+      "fileIo.openSync('a');",
+      "new RdbStoreHelper();",
+    ].join("\n"),
+    "RdbTaskPool.ts",
+  );
+  await writeFile(
+    join(root, "plain-js-lazy.ts"),
+    ["import lazy from 'lazy';", "lazy();"].join("\n"),
+  );
+  const report = await scanProject(root, target);
+  expect(
+    report.apiUsages.map((u) => [
+      u.location.path,
+      u.module,
+      u.path,
+      u.location.line,
+      u.location.column,
+    ]),
+  ).toEqual([
+    ["RdbTaskPool.ts", "@kit.CoreFileKit", ["*", "openSync"], 3, 1],
+    ["RdbTaskPool.ts", "./RdbStoreHelper", ["RdbStoreHelper"], 4, 1],
+    ["plain-js-lazy.ts", "lazy", ["default"], 2, 1],
+  ]);
+  expect(report.coverage.limitations).toContainEqual({
+    code: "arkts-lazy-import-normalized",
+    path: "RdbTaskPool.ts",
+  });
+  expect(
+    report.coverage.limitations.some(
+      (l) =>
+        l.code === "arkts-lazy-import-normalized" &&
+        l.path === "plain-js-lazy.ts",
+    ),
+  ).toBe(false);
+});

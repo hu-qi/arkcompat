@@ -40,6 +40,7 @@ it("runs the portable CLI after relocation without source, local paths or symlin
       "SBOM.cdx.json",
       "SHA256SUMS",
       "THIRD-PARTY-NOTICES.json",
+      "data",
       "dist",
       "node_modules",
       "package.json",
@@ -243,6 +244,76 @@ it("runs the portable CLI after relocation without source, local paths or symlin
     ).toEqual(
       await readFile("packages/contracts/finding-explanation.schema.json"),
     );
+
+    // Ensure standalone portable CLI auto-loads bundled rules, knowledge, and OHPM registry snapshots.
+    const autoProject = join(parent, "auto-assess");
+    await mkdir(autoProject);
+    await writeFile(
+      join(autoProject, "package.json"),
+      JSON.stringify({
+        name: "auto-assess",
+        dependencies: { axios: "1.21.1" },
+      }),
+    );
+    await writeFile(
+      join(autoProject, "package-lock.json"),
+      JSON.stringify({
+        name: "auto-assess",
+        lockfileVersion: 3,
+        packages: {
+          "": { name: "auto-assess", dependencies: { axios: "1.21.1" } },
+          "node_modules/axios": { version: "1.21.1" },
+        },
+      }),
+    );
+    await writeFile(
+      join(autoProject, "index.ts"),
+      "import fs from 'node:fs';\nfs.readFileSync('a.txt');\n",
+    );
+    const autoAssess = spawnSync(
+      process.execPath,
+      ["dist/index.js", "assess", autoProject, ...target],
+      {
+        cwd: runtime,
+        encoding: "utf8",
+        env: { ...process.env, NODE_PATH: "" },
+      },
+    );
+    expect(autoAssess.status, autoAssess.stderr).toBe(0);
+    const autoReport = JSON.parse(autoAssess.stdout) as {
+      snapshots: { rules: unknown; knowledge: unknown };
+      summary: {
+        apis: { incompatible: number };
+        dependencies: { recommendedSubstitutes: number };
+      };
+      advisoryTriage?: unknown;
+    };
+    expect(autoReport.snapshots.rules).not.toBe("none");
+    expect(autoReport.snapshots.knowledge).not.toBe("none");
+    expect(autoReport.summary.apis.incompatible).toBeGreaterThanOrEqual(1);
+    expect(autoReport.summary.dependencies.recommendedSubstitutes).toBe(1);
+    expect(autoReport.advisoryTriage).toBeDefined();
+
+    const autoMarkdown = spawnSync(
+      process.execPath,
+      [
+        "dist/index.js",
+        "assess",
+        autoProject,
+        ...target,
+        "--format",
+        "markdown",
+      ],
+      {
+        cwd: runtime,
+        encoding: "utf8",
+        env: { ...process.env, NODE_PATH: "" },
+      },
+    );
+    expect(autoMarkdown.status, autoMarkdown.stderr).toBe(0);
+    expect(autoMarkdown.stdout).toContain("Prioritized migration plan");
+    expect(autoMarkdown.stdout).toContain("axios → @ohos/axios");
+    expect(autoMarkdown.stdout).toContain("OHPM");
   } finally {
     await rm(parent, { recursive: true, force: true });
   }

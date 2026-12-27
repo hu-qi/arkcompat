@@ -425,8 +425,12 @@ export function pnpmImporterGraph(
       : `${declaration.name}@${entry.version}`;
     const identity = registryIdentity(key);
     const node = identity ? nodes.get(`pnpm:${key}`) : undefined;
-    const expectedName = declaration.specifier.startsWith("npm:")
-      ? npmAliasTarget(declaration.specifier)
+    const isCatalog =
+      declaration.specifier === "catalog:" ||
+      /^catalog:[a-zA-Z0-9._-]+$/.test(declaration.specifier);
+    const rangeSpecifier = isCatalog ? entry.specifier : declaration.specifier;
+    const expectedName = rangeSpecifier.startsWith("npm:")
+      ? npmAliasTarget(rangeSpecifier)
       : declaration.name;
     const identityMismatch =
       node !== undefined &&
@@ -434,12 +438,11 @@ export function pnpmImporterGraph(
     return {
       to: node?.id ?? null,
       resolution:
-        !identity || isNonRegistrySpecifier(declaration.specifier)
+        !identity || isNonRegistrySpecifier(rangeSpecifier)
           ? "unsupported"
           : node
             ? identityMismatch ||
-              registryRangeStatus(declaration.specifier, node.version!) ===
-                "mismatch"
+              registryRangeStatus(rangeSpecifier, node.version!) === "mismatch"
               ? "mismatch"
               : "locked"
             : "missing",

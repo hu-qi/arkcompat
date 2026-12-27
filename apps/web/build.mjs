@@ -17,10 +17,24 @@ const schema = JSON.parse(
     "utf8",
   ),
 );
+const assessmentSchema = JSON.parse(
+  await readFile(
+    new URL(
+      "../../packages/contracts/assessment-report.schema.json",
+      import.meta.url,
+    ),
+    "utf8",
+  ),
+);
 const ajv = new Ajv({ code: { source: true, esm: true } });
 await writeFile(
   join(dist, "validator.mjs"),
   standaloneCode(ajv, ajv.compile(schema)),
+);
+const assessmentAjv = new Ajv({ code: { source: true, esm: true } });
+await writeFile(
+  join(dist, "assessment-validator.mjs"),
+  standaloneCode(assessmentAjv, assessmentAjv.compile(assessmentSchema)),
 );
 await build({
   entryPoints: [join(root, "src/main.ts")],

@@ -29,9 +29,12 @@ fi
 
 ## Assess with the included data
 
-The npm package includes static API rules and a compatibility knowledge snapshot.
-Pass the files explicitly. Use the snapshot creation time below for a repeatable
-first run. For later assessments choose a UTC decision time and check expiry.
+The npm package includes static API rules (`data/rules/harmonyos-api-rules.json`),
+a compatibility knowledge snapshot (`data/knowledge/package-compatibility.json`),
+and the OHPM registry index (`data/catalog/ohpm-registry-index.json`).
+`arkcompat assess` auto-loads them by default (enabling unreviewed structural
+`advisoryTriage` in reports); you can also pass snapshot files explicitly to pin
+a repeatable UTC decision time:
 
 ```sh
 pkg=./node_modules/@arkcompat/cli

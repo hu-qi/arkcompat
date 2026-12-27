@@ -167,3 +167,44 @@ it("requires runner context rather than writing to an implicit working directory
     output: await readFile(f.output, "utf8"),
   }).toEqual({ status: 1, output: "" });
 });
+it("supports assess mode with incompatible-count output, markdown summary, and fail-on-incompatible gate", async () => {
+  const f = await fixture();
+  const assess = run(f, {
+    ARKCOMPAT_SCAN_MODE: "assess",
+    ARKCOMPAT_SCAN_EXCLUDE: "dist,coverage",
+  });
+  expect(assess.status, assess.stderr).toBe(0);
+  const out = await readFile(f.output, "utf8");
+  expect(out).toMatch(
+    /^report-path=.*report\.json\nincompatible-count=[1-9]\d*\n$/,
+  );
+  const jsonPath = out.split("\n")[0]!.slice("report-path=".length);
+  const report = JSON.parse(await readFile(jsonPath, "utf8"));
+  expect(report.schemaVersion).toBe("0.1.0");
+  expect(report.advisoryTriage).toBeDefined();
+
+  await writeFile(f.output, "");
+  const gated = run(f, {
+    ARKCOMPAT_SCAN_MODE: "assess",
+    ARKCOMPAT_FAIL_ON_INCOMPATIBLE: "true",
+  });
+  expect(gated.status).toBe(1);
+  expect(gated.stderr).toContain("incompatible API usage(s)");
+
+  await writeFile(f.output, "");
+  const md = run(f, {
+    ARKCOMPAT_SCAN_MODE: "assess",
+    ARKCOMPAT_SCAN_FORMAT: "summary",
+    ARKCOMPAT_SCAN_LANG: "zh-CN",
+  });
+  expect(md.status, md.stderr).toBe(0);
+  const mdOut = await readFile(f.output, "utf8");
+  const mdPath = mdOut.trim().slice("report-path=".length);
+  expect(mdPath).toMatch(/report\.md$/);
+  expect(await readFile(mdPath, "utf8")).toContain("ArkCompat 评估摘要");
+
+  await writeFile(f.output, "");
+  expect(run(f, { ARKCOMPAT_SCAN_MODE: "invalid" }).status).toBe(1);
+  expect(run(f, { ARKCOMPAT_SCAN_EXCLUDE: "../escape" }).status).toBe(1);
+  expect(run(f, { ARKCOMPAT_SCAN_FORMAT: "summary" }).status).toBe(1);
+});

@@ -106,6 +106,15 @@ function packageCli() {
     for (const dir of runtimePaths) {
       cpSync(dir, join(output, relative(stage, dir)), { recursive: true });
     }
+    for (const relData of [
+      "data/rules/harmonyos-api-rules.json",
+      "data/knowledge/package-compatibility.json",
+      "data/catalog/ohpm-registry-index.json",
+    ]) {
+      const dst = join(output, relData);
+      mkdirSync(dirname(dst), { recursive: true });
+      cpSync(join(root, relData), dst);
+    }
     cpSync(join(root, "LICENSE"), join(output, "LICENSE"));
     writeFileSync(
       join(output, "THIRD-PARTY-NOTICES.json"),

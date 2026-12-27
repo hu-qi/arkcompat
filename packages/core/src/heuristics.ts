@@ -462,6 +462,10 @@ function classifyNamespacePattern(specifier: string): {
     root === "rollup" ||
     root.startsWith("rollup-") ||
     root.startsWith("@rollup/") ||
+    root === "@vue/test-utils" ||
+    root.startsWith("@vue/devtools") ||
+    root.startsWith("@faker-js/") ||
+    root === "faker" ||
     root === "webpack" ||
     root.startsWith("webpack-") ||
     root.startsWith("@webpack-cli/") ||
@@ -533,6 +537,7 @@ function classifyNamespacePattern(specifier: string): {
     root.startsWith("koa-") ||
     root === "hono" ||
     root.startsWith("@hono/") ||
+    root === "h3" ||
     root.startsWith("@grpc/") ||
     root === "prisma" ||
     root.startsWith("@prisma/") ||

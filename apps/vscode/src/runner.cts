@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { dirname, isAbsolute } from "node:path";
 import { promisify } from "node:util";
 import type {
+  AssessmentReport,
   ScanReport,
   SourceLocation,
   TargetProfile,
@@ -73,6 +74,56 @@ export async function scanWithCli(
   } catch {
     throw new Error(
       "Local scanner failed; check the target, inputs and scan limits.",
+    );
+  }
+}
+
+export async function assessWithCli(
+  node: string,
+  cli: string,
+  project: string,
+  target: TargetProfile,
+  signal?: AbortSignal,
+): Promise<AssessmentReport> {
+  if (!isAbsolute(node))
+    throw new Error("Configure an absolute Node executable path.");
+  try {
+    const args = [
+      cli,
+      "assess",
+      project,
+      "--runtime",
+      target.runtime,
+      "--release",
+      target.release,
+    ];
+    if (target.apiLevel !== undefined)
+      args.push("--api-level", String(target.apiLevel));
+    const env = { ...process.env };
+    delete env.NODE_OPTIONS;
+    delete env.NODE_PATH;
+    delete env.NODE_CHANNEL_FD;
+    const { stdout } = await exec(node, args, {
+      cwd: dirname(cli),
+      env,
+      encoding: "utf8",
+      timeout: 30000,
+      maxBuffer: 8 * 1024 * 1024,
+      killSignal: "SIGKILL",
+      ...(signal ? { signal } : {}),
+    });
+    const report = JSON.parse(stdout) as AssessmentReport;
+    if (
+      report?.schemaVersion !== "0.1.0" ||
+      !Array.isArray(report.dependencies) ||
+      !Array.isArray(report.apiAssessments) ||
+      typeof report.summary?.apis?.incompatible !== "number"
+    )
+      throw new Error();
+    return report;
+  } catch {
+    throw new Error(
+      "Local assessment failed; check the target, inputs and scan limits.",
     );
   }
 }

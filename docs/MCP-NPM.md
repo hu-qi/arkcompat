@@ -17,7 +17,7 @@ snapshot's creation time. Use a fresh UTC time when checking current validity.
   "args": [
     "--workspace", "/path/to/project",
     "--knowledge-snapshot", "/opt/arkcompat/node_modules/@arkcompat/mcp/data/knowledge/package-compatibility.json",
-    "--knowledge-as-of", "2026-12-23T15:50:00Z"
+    "--knowledge-as-of", "2026-12-25T15:00:00Z"
   ]
 }
 ```
@@ -42,8 +42,7 @@ the host access to its metadata.
 
 Only add `--allow-report-access` if the host may receive project data. A host
 can forward results to a remote model. Review its data policy first.
-Use `compat.scan` with `project` set to `.` and the target above. Then call
-`compat.explain` with a `findingId` from the latest successful scan.
+Use `compat.assess` (or `compat.scan`) with `project` set to `.` and the target above, then call `compat.plan` (`{ "lang": "en" | "zh-CN" }`), `compat.triage` (`{ "tier": ..., "category": ..., "limit": ... }`), `compat.summarize`, or `compat.explain`.
 
 See [workspace limits and privacy](https://github.com/hu-qi/arkcompat/blob/main/docs/LOCAL-MCP.md)
 and the [snapshot register](https://github.com/hu-qi/arkcompat/blob/main/docs/DATA-PROVENANCE-REGISTER.md).

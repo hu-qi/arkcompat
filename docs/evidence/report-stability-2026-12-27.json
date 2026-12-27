@@ -1,0 +1,27 @@
+{
+  "issue": 5,
+  "amends": "report-stability-2026-12-22.json",
+  "sourceCommit": "4507759",
+  "scope": "Assessment Markdown now includes the P0-P4 prioritized migration plan (added in 355ff0b) and assessment-report.schema.json adds optional advisoryTriage (added in 4507759); JSON/SARIF/scan outputs and default assessmentJson without enableHeuristics remain byte-identical.",
+  "assessmentDelta": ["assessmentMarkdown", "assessment-report.schema.json"],
+  "commands": [
+    "pnpm verify:data-snapshots",
+    "pnpm exec vitest run tests/report-stability.test.ts tests/assessment.test.ts tests/data-snapshots.test.ts tests/evaluation-adapters.test.ts"
+  ],
+  "inputHashes": {
+    "fixtures/developer/source-api/package.json": "c895a5fd035bd0359784268cfd8086e675003807da76f00f5d9929a58dd3623e",
+    "fixtures/developer/source-api/src/imports.ts": "ff65581b74fd88a410b481d18e25dd09fb9b6de1514cf16f5f736694c8e9e7ce",
+    "fixtures/developer/source-api/src/loader.cjs": "a67140da0241386b963db836995437d9baaf75d8cbf0a3410013dd4424b08f96",
+    "fixtures/developer/legacy-data/curated-provenance-snapshot.json": "054100a90fb203feede64d17ae892b2b94a92d44730b40e7a1c6a8198fb1091f",
+    "packages/contracts/scan-report.schema.json": "7c56bb38aaecd2d382665d2ced0f58290c0327e82d826754e5dce04b76a8ff85",
+    "packages/contracts/assessment-report.schema.json": "851ac41aea7620c4a42038ac032e7449fc6ebf6f2e6bda1d675c7d716ef74e00"
+  },
+  "outputHashes": {
+    "scanJson": "aedbdf63738de7622cc048df9091a328f1571af355c125aad79948ca02f2fd78",
+    "scanMarkdown": "08693af757b5aee999df2531bc4594e47be8dea7c764362d4e8ec5d5aa4c6190",
+    "scanSarif": "f5fbb0b9f1b067f77b6c6e00cda3a15a545a2bd49065b1eee433fa52bde48474",
+    "assessmentJson": "106a5ea80f5cdb7d4bd64c420d233d41bd228d13008c1f2d315f8e611dee0879",
+    "assessmentMarkdown": "0540d9cc52acaa4371b9ff85e45ad690b8fdb69c4fdc6c5e1c107cf9ae8ebc98"
+  },
+  "date": "2026-12-27"
+}

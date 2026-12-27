@@ -847,3 +847,65 @@ it("schema rejects pnpm module coverage mismatches", async () => {
   })) as typeof invalid.modules;
   expect(new Ajv().compile(schema)(invalid)).toBe(false);
 });
+
+it("resolves pnpm workspace catalog: and catalog:<name> specifiers against locked ranges", async () => {
+  const path = await root(
+    { name: "workspace-root", private: true },
+    { packages: ["apps/*"] },
+  );
+  await workspace(path, "apps/web", {
+    name: "@fixture/web",
+    version: "1.0.0",
+    dependencies: {
+      vue: "catalog:",
+      pinia: "catalog:ui",
+    },
+  });
+  await workspace(path, "apps/bad", {
+    name: "@fixture/bad",
+    version: "1.0.0",
+    dependencies: {
+      vue: "catalog:",
+    },
+  });
+  await lock(path, {
+    lockfileVersion: "9.0",
+    importers: {
+      ".": {},
+      "apps/web": {
+        dependencies: {
+          vue: { specifier: "3.5.48", version: "3.5.48" },
+          pinia: { specifier: "^4.1.1", version: "4.1.1" },
+        },
+      },
+      "apps/bad": {
+        dependencies: {
+          vue: { specifier: "workspace:*", version: "link:../web" },
+        },
+      },
+    },
+    packages: {
+      "vue@3.5.48": {},
+      "pinia@4.1.1": {},
+    },
+    snapshots: {
+      "vue@3.5.48": {},
+      "pinia@4.1.1": {},
+    },
+  });
+  const report = await scanProject(path, target);
+  const web = report.modules?.find((m) => m.path === "apps/web");
+  expect(web?.coverage).toBe("pnpm-lockfile-partial");
+  expect(
+    web?.dependencyGraph.edges.map((e) => [e.name, e.to, e.resolution]),
+  ).toEqual([
+    ["pinia", "pnpm:pinia@4.1.1", "locked"],
+    ["vue", "pnpm:vue@3.5.48", "locked"],
+  ]);
+  const bad = report.modules?.find((m) => m.path === "apps/bad");
+  expect(bad?.coverage).toBe("declarations-only");
+  expect(report.coverage.limitations).toContainEqual({
+    code: "pnpm-workspace-manifest-lock-mismatch",
+    path: "apps/bad/package.json",
+  });
+});

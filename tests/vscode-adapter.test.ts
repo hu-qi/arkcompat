@@ -1,7 +1,11 @@
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { expect, it } from "vitest";
-import { scanWithCli, editorLocation } from "../apps/vscode/dist/runner.cjs";
+import {
+  assessWithCli,
+  scanWithCli,
+  editorLocation,
+} from "../apps/vscode/dist/runner.cjs";
 const cli = resolve("apps/cli/dist/index.js");
 const project = resolve("fixtures/developer/source-api");
 const target = {
@@ -61,4 +65,38 @@ it("converts canonical one-based UTF-16 locations without changing file identity
   expect(
     editorLocation({ path: "src/example.ts", line: 7, column: 13 }),
   ).toEqual({ parts: ["src", "example.ts"], line: 6, column: 12 });
+});
+it("runs assessWithCli with bundled rules/knowledge/advisoryTriage and matches CLI bytes", async () => {
+  const expected = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        cli,
+        "assess",
+        project,
+        "--runtime",
+        "arkts",
+        "--release",
+        "6.0.0",
+        "--api-level",
+        "20",
+      ],
+      { encoding: "utf8" },
+    ),
+  );
+  const actual = await assessWithCli(process.execPath, cli, project, target);
+  expect(actual).toEqual(expected);
+  expect(actual.summary.apis.incompatible).toBeGreaterThanOrEqual(1);
+  expect(actual.advisoryTriage).toBeDefined();
+  await expect(assessWithCli("node", cli, project, target)).rejects.toThrow(
+    "Configure an absolute Node executable path.",
+  );
+  await expect(
+    assessWithCli(process.execPath, cli, project, {
+      ...target,
+      release: "PRIVATE_INVALID_RELEASE",
+    }),
+  ).rejects.toThrow(
+    "Local assessment failed; check the target, inputs and scan limits.",
+  );
 });

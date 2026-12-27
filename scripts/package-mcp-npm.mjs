@@ -70,6 +70,15 @@ function stageMcp(stage) {
     mkdirSync(stage);
     renameSync(join(runtime, "dist"), join(stage, "dist"));
     renameSync(dependencies, join(stage, "node_modules"));
+    for (const relData of [
+      "data/rules/harmonyos-api-rules.json",
+      "data/knowledge/package-compatibility.json",
+      "data/catalog/ohpm-registry-index.json",
+    ]) {
+      const dst = join(stage, relData);
+      mkdirSync(dirname(dst), { recursive: true });
+      copyFileSync(join(root, relData), dst);
+    }
     writeFileSync(
       join(stage, "package.json"),
       JSON.stringify(manifest, null, 2) + "\n",
@@ -125,9 +134,11 @@ async function verifyMcp({ prefix, manifest, checks }) {
         "compat.assess",
         "compat.catalog",
         "compat.explain",
+        "compat.plan",
         "compat.query_knowledge",
         "compat.scan",
         "compat.summarize",
+        "compat.triage",
       ],
       "Installed MCP server did not register the expected tools.",
     );
@@ -166,6 +177,50 @@ async function verifyMcp({ prefix, manifest, checks }) {
       summarized.structuredContent?.findings?.total,
       expected.findings.length,
       "Installed MCP summarize findings count differs from CLI report.",
+    );
+    const assessed = await call("compat.assess", {
+      project: ".",
+      target: expected.target,
+    });
+    assert.notEqual(
+      assessed.isError,
+      true,
+      "Installed MCP compat.assess failed.",
+    );
+    assert.notEqual(
+      assessed.structuredContent?.snapshots?.rules,
+      "none",
+      "Installed MCP compat.assess did not load bundled rules.",
+    );
+    assert.notEqual(
+      assessed.structuredContent?.snapshots?.knowledge,
+      "none",
+      "Installed MCP compat.assess did not load bundled knowledge.",
+    );
+    assert.ok(
+      assessed.structuredContent?.advisoryTriage,
+      "Installed MCP compat.assess did not include advisoryTriage.",
+    );
+    assert.ok(
+      assessed.structuredContent?.ohpmGapLookup,
+      "Installed MCP compat.assess did not include ohpmGapLookup.",
+    );
+    const plan = await call("compat.plan", { lang: "zh-CN" });
+    assert.notEqual(plan.isError, true, "Installed MCP compat.plan failed.");
+    assert.match(
+      plan.structuredContent?.markdown ?? "",
+      /## 迁移行动清单/,
+      "Installed MCP compat.plan did not emit prioritized plan.",
+    );
+    const triage = await call("compat.triage", { limit: 10 });
+    assert.notEqual(
+      triage.isError,
+      true,
+      "Installed MCP compat.triage failed.",
+    );
+    assert.ok(
+      triage.structuredContent?.disclaimer,
+      "Installed MCP compat.triage missing disclaimer.",
     );
     const knowledge = await call("compat.query_knowledge", {
       package: "undeclared-probe",

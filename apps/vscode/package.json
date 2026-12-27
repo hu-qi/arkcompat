@@ -23,6 +23,10 @@
       {
         "command": "arkcompat.scanLocal",
         "title": "ArkCompat: Scan Local Workspace"
+      },
+      {
+        "command": "arkcompat.assessLocal",
+        "title": "ArkCompat: Assess HarmonyOS Compatibility"
       }
     ],
     "configuration": {
