@@ -110,7 +110,7 @@ The historical Stage 2 sections above remain intact for audit traceability. The 
 | Path | Snapshot / Generated At | Counts | Evidence & Notes |
 | --- | --- | --- | --- |
 | `data/rules/harmonyos-api-rules.json` | `harmonyos-api-rules` | **2,219** static rules | All 68 Node built-ins (`arkts` + `arkweb`), 844 unambiguous DOM globals, SDK API 21–26 `@since`/`@deprecated` gates |
-| `data/knowledge/package-compatibility.json` | `arkcompat-api20-api26-v3-2026-12-23` / `generatedAt: "2026-12-27T17:03:00Z"` | **778** total (**776** `reviewed`, **2** `candidate`) | Negative controls retained (`zod` stays `candidate: unknown`; `fuse.js@7.x` excluded from v6 port) |
+| `data/knowledge/package-compatibility.json` | `arkcompat-api20-api26-v3-2026-12-23` / `generatedAt: "2026-12-27T17:17:00Z"` | **785** total (**783** `reviewed`, **2** `candidate`) | Negative controls retained (`zod` stays `candidate: unknown`; `fuse.js@7.x` excluded from v6 port) |
 
 On **2026-12-27T04:39:09Z**, eight evidence-backed records were added using read-only registry metadata and static npm tarball inspection (zero script execution), pinned in [registry-purejs-audit-2026-12-27.json](evidence/registry-purejs-audit-2026-12-27.json):
 
@@ -133,5 +133,7 @@ Later on **2026-12-27T16:02:57Z**, an extended API 26 physical-device probe ([ph
 - **`@vueuse/core@15.1.0`** and **`vue-i18n@11.7.1`** were recorded as `missing-port` (peer `vue` is `missing-port`, 0 OHPM index/detail hits; not run on device and retain `"runtime-device-test"`).
 
 On **2026-12-27T17:03:00Z**, a third API 26 physical-device probe ([phone-api26-6pkg-2026-12-28.json](evidence/phone-api26-6pkg-2026-12-28.json)) added **6** zero-dep `pure-js` records (`colord@2.14.1`, `destr@2.0.5`, `radix3@1.1.2`, `thenby@1.4.1`, `lz-string@1.5.0` excl. `cli-bin-requires-fs`, `lru-cache@11.6.8` browser entry excl. `node:diagnostics_channel`) with **11/11** outputs matching Node.js, while explicitly rejecting `tiny-invariant@1.3.3` due to unguarded module-level `process.env.NODE_ENV`.
+
+On **2026-12-27T17:17:00Z**, a fourth API 26 physical-device probe ([phone-api26-7pkg-2026-12-28.json](evidence/phone-api26-7pkg-2026-12-28.json)) added **7** zero-dep `pure-js` records (`base-64@1.0.0`, `klona@2.0.6`, `lodash.debounce@4.0.8` incl. async timer, `redux@5.0.1` browser entry, `marked@18.4.4`, `acorn@8.19.2`, `path-browserify@1.0.1`). It empirically caught and **excluded** `@braintree/sanitize-url@7.1.2` (`ReferenceError: URL is not defined`) and `jwt-decode@4.0.0` (`atob is not defined`), and statically rejected `bcryptjs@3.0.3` (imports Node `crypto`).
 
 Engineering Precision/Recall/FPR sanity checks are recorded separately in [precision-fpr-benchmark-2026-12-27.json](evidence/precision-fpr-benchmark-2026-12-27.json) (`labelProvenance: "author-curated-engineering-benchmark"`).

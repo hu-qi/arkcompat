@@ -58,7 +58,7 @@ claude mcp add arkcompat -- node /path/to/arkcompat/apps/mcp/dist/index.js \
 
 | Tool | Purpose | Requires `--allow-report-access` |
 | --- | --- | --- |
-| `compat.assess` | Full assessment using bundled 2,219 API rules, 778 knowledge records (776 reviewed), structural `advisoryTriage`, and 5,311 OHPM gap lookup | Yes |
+| `compat.assess` | Full assessment using bundled 2,219 API rules, 785 knowledge records (783 reviewed), structural `advisoryTriage`, and 5,311 OHPM gap lookup | Yes |
 | `compat.plan` | Compact P0→P4 prioritized migration plan (`lang: "en" \| "zh-CN"`) separating verified results, advisory triage, and `local-internal-module` calls | Yes |
 | `compat.triage` | Filter unreviewed structural triage (`graph-taint`, `manifest-static`, `namespace-pattern`, `section-scope`) by `tier`, `category`, and `limit` | Yes |
 | `compat.catalog` | Look up a single package (`package`) or project dependencies (`project`) in OHPM & npm Top-3000 catalogs | Only when `project` is passed |

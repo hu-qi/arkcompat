@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "0.1.0",
+  "verifiedAt": "2026-12-27T17:17:00Z",
+  "device": {
+    "model": "EMA-AL00U",
+    "system": "OpenHarmony-7.0.0.130",
+    "apiLevel": 26,
+    "bundle": "org.arkcompat.zodprobe"
+  },
+  "build": {
+    "devecoCli": "1.3.10",
+    "hvigor": "6.24.2",
+    "ohpm": "6.1.2.268",
+    "minAPIVersion": 60000020,
+    "targetAPIVersion": 60000020,
+    "apiReleaseType": "Release",
+    "signedHapSha256": "72a6083252724276faff98e113a440266edd34e7c0857afd73efae32d96752a3",
+    "buildResult": "BUILD SUCCESSFUL in 1 s 230 ms",
+    "warnings": [
+      "Duplicate file names warning on CJS constants.js?commonjs-proxy / ?commonjs-exports (@braintree/sanitize-url)"
+    ]
+  },
+  "nodeReference": {
+    "version": "v22.23.4",
+    "base64.enc": "YXJrY29tcGF0",
+    "base64.dec": "arkcompat",
+    "klona.iso": "2->99",
+    "sanitize.xss": "about:blank",
+    "sanitize.ok": "https://atomgit.com/huqi/arkcompat",
+    "debounce.done": "1:3",
+    "jwt.sub": "arkcompat",
+    "redux.state": "2",
+    "marked.html": "<p><strong>hi</strong></p>",
+    "acorn.type": "Program:VariableDeclaration",
+    "path.join": "/a/c/index.ts"
+  },
+  "deviceOutputs": {
+    "base64.enc": "YXJrY29tcGF0",
+    "base64.dec": "arkcompat",
+    "klona.iso": "2->99",
+    "sanitize.xss": "about:blank",
+    "sanitize.ok": "ERR:ReferenceError: URL is not defined",
+    "jwt.sub": "ERR:InvalidTokenError: Invalid token specified: invalid base64 for part #2 (atob is not defined)",
+    "redux.state": "2",
+    "marked.html": "<p><strong>hi</strong></p>",
+    "acorn.type": "Program:VariableDeclaration",
+    "path.join": "/a/c/index.ts",
+    "debounce.done": "1:3",
+    "DONE": "true"
+  },
+  "verifiedPackages": [
+    {
+      "name": "base-64",
+      "version": "1.0.0",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/base-64/1.0.0",
+      "metadataSha256": "24b1fd4b05398c6019300e410c0b8bf6cde897599c4131281bb73dc24be0ae1f",
+      "tarballSha256": "7c802f0bd45f4710866a377496376e3b541e663e8b544c5ecc64ab196d69a1ed",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM hits; encode/decode round-trip matched Node without global atob/btoa."
+    },
+    {
+      "name": "klona",
+      "version": "2.0.6",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/klona/2.0.6",
+      "metadataSha256": "b8d8e160ddbde0347cbdee7ed36e0a721bb3d73d5dbc29eb445eef78bce7a93f",
+      "tarballSha256": "d88f1971bbe433d6601c014927a7c4fba4c24a806a60bb5eef0e0f44497d4c6b",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps; deep clone isolation matched Node (only comment mentions Buffer.slice)."
+    },
+    {
+      "name": "lodash.debounce",
+      "version": "4.0.8",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/lodash.debounce/4.0.8",
+      "metadataSha256": "96d7a3af547a420497ff037d3d5fca027ff4bd9c17dec184153afe8e4be274da",
+      "tarballSha256": "a518384c6f5694f12c752ff708869ce5790c32dbf01a47acdd53546be0980ba0",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Renamed index.js -> lodashDebounce.js to avoid hvigor 10311011; async trailing debounce timer matched Node (1:3)."
+    },
+    {
+      "name": "redux",
+      "version": "5.0.1",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/redux/5.0.1",
+      "metadataSha256": "dad3d19eb6f0ba5f2c3b65c90d3eec3bcd2cbe7dab96146603209dc03cc2d0bf",
+      "tarballSha256": "adacd4f8a377e638a3feb568e45e8b8ff22c926516941db25b1acfc34d94398b",
+      "mode": "js-bridge-browser-entry",
+      "status": "pass-partial",
+      "note": "dist/redux.browser.mjs has zero process.env reads and matched Node state dispatch. Default dist/redux.mjs reads process.env.NODE_ENV and is excluded."
+    },
+    {
+      "name": "marked",
+      "version": "18.4.4",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/marked/18.4.4",
+      "metadataSha256": "1a672bc55f4fca4b2cf5273de765d1ef4d0a7fc59a108a01d52c738551748fe4",
+      "tarballSha256": "b898c1a4e6ffe46070b9ce2463947c11fa1a0d6c7b4fd532be280fa909cef3d1",
+      "mode": "js-bridge",
+      "status": "pass-partial",
+      "note": "lib/marked.esm.js parsed Markdown identically to Node. CLI bin/main.js (requires node:fs/path/os/module) is excluded."
+    },
+    {
+      "name": "acorn",
+      "version": "8.19.2",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/acorn/8.19.2",
+      "metadataSha256": "59302677e3cf8ed05218158a21fca057d102e88cfe8c38a2941d8ca190b9a207",
+      "tarballSha256": "1ba033910f0e1ad8619193ab37c1319eaea004a103501f346585732f4bf1cba8",
+      "mode": "js-bridge",
+      "status": "pass-partial",
+      "note": "dist/acorn.mjs parsed ES2022 AST identically to Node. CLI dist/bin.js (requires fs/path) is excluded."
+    },
+    {
+      "name": "path-browserify",
+      "version": "1.0.1",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/path-browserify/1.0.1",
+      "metadataSha256": "93729b30dbf074ba0272f63b302bdc276418b526d255de11bb0b3b2d9eb081e8",
+      "tarballSha256": "74ad6965c6f8cb61d17b1798d48095c3238eca5707b517640a12150f17b8f93d",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM hits; path.join matched Node."
+    }
+  ],
+  "failedOnDevice": [
+    {
+      "name": "@braintree/sanitize-url",
+      "version": "7.1.2",
+      "license": "MIT",
+      "metadataSha256": "47d32549c03ed7470eedef8620b879374f799fcb500066583d45af00f0669b4e",
+      "tarballSha256": "fd9a220c24c5cdd406433cce1c3db7f09222d8f7977f0fe087aec914e1a63dc0",
+      "error": "ReferenceError: URL is not defined (URL.canParse called for https:// URLs)"
+    },
+    {
+      "name": "jwt-decode",
+      "version": "4.0.0",
+      "license": "MIT",
+      "metadataSha256": "43ebd9c062c86d9a93747cb7f8cbd7154f7ba90eb9b1c1426f23d69b31e966dc",
+      "tarballSha256": "d16dfbf80fa1f084be989d790e89c496cb71ec3f96c278fbbe4801a5ccb4e6eb",
+      "error": "InvalidTokenError: invalid base64 for part #2 (atob is not defined)"
+    }
+  ],
+  "rejectedStatically": [
+    {
+      "name": "bcryptjs",
+      "version": "3.0.3",
+      "license": "BSD-3-Clause",
+      "metadataSha256": "9e15fc0a0d344237c298b6cb31f5af17cde72c299f6c514f4c2ab67f64282914",
+      "tarballSha256": "419a1c3122155f61c46eda54e851ba238272f8bd3859005a91b891020b0efc2c",
+      "reason": "Static import nodeCrypto from 'crypto' at index.js:32 (and require('crypto') in umd/index.js:13)."
+    }
+  ],
+  "parity": "8/8 outputs matched Node for 7 passing packages; 2 packages caught real ArkTS global gaps (URL, atob)",
+  "limitations": [
+    "Executed on API 26 physical device (OpenHarmony-7.0.0.130) with HAP min/target API 20; native API 20 physical-device behavior remains untested."
+  ]
+}
