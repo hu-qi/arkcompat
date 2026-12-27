@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T15:16:02Z",
+  "generatedAt": "2026-12-27T16:02:57Z",
   "records": [
     {
       "availability": "ohpm-release",
@@ -5107,11 +5107,17 @@
           "retrievedAt": "2026-12-27T15:16:02Z",
           "sourceVersion": "2.1.1",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "2.1.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-extended-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewedAt": "2026-12-27T16:02:57Z",
         "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
@@ -6801,11 +6807,17 @@
           "retrievedAt": "2026-12-27T15:16:02Z",
           "sourceVersion": "1.2.2",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
+        },
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "1.2.2",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-extended-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewedAt": "2026-12-27T16:02:57Z",
         "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
@@ -8011,11 +8023,17 @@
           "retrievedAt": "2026-12-27T15:16:02Z",
           "sourceVersion": "1.0.1",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "1.0.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-extended-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewedAt": "2026-12-27T16:02:57Z",
         "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
@@ -13153,11 +13171,17 @@
           "retrievedAt": "2026-12-27T15:16:02Z",
           "sourceVersion": "1.0.1",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
+        },
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "1.0.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-extended-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewedAt": "2026-12-27T16:02:57Z",
         "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
@@ -14514,6 +14538,55 @@
         "versionRange": "^0.5.1"
       },
       "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "dom-highlightAll-excluded",
+          "requires-explicit-language-registration",
+          "unverified-edge-apis",
+          "api20-runtime-unverified"
+        ],
+        "included": [
+          "zero-deps",
+          "core-highlight-no-dom",
+          "api26-phone-verified-js-bridge"
+        ]
+      },
+      "id": "npm.highlight-js.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "BSD-3-Clause",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "11.13.0",
+          "url": "https://registry.npmjs.org/highlight.js/11.13.0"
+        },
+        {
+          "license": "BSD-3-Clause",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "11.13.0",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-extended-2026-12-27.json"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-27T16:02:57Z",
+        "reviewer": "agent:arkcompat-phone-api26-probe",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "highlight.js",
+        "versionRange": ">=11.0.0 <12.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-27T00:00:00Z"
     },
     {
       "availability": "ohpm-release",
@@ -20805,14 +20878,14 @@
       "features": {
         "excluded": [
           "rename-entry-avoid-10311011",
-          "trailing-timer-untested",
           "unverified-edge-apis",
           "api20-runtime-unverified"
         ],
         "included": [
           "zero-deps",
           "no-node-or-dom-imports-static-audit",
-          "api26-phone-verified-js-bridge"
+          "api26-phone-verified-js-bridge",
+          "trailing-timer-and-cancel-verified"
         ]
       },
       "id": "npm.lodash-throttle.pure-js.api20",
@@ -20840,11 +20913,17 @@
           "retrievedAt": "2026-12-27T15:16:02Z",
           "sourceVersion": "4.1.1",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "4.1.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-extended-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewedAt": "2026-12-27T16:02:57Z",
         "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
@@ -23647,11 +23726,17 @@
           "retrievedAt": "2026-12-27T15:16:02Z",
           "sourceVersion": "3.0.1",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "3.0.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-extended-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewedAt": "2026-12-27T16:02:57Z",
         "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
@@ -33914,6 +33999,53 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "api20-runtime-unverified"
+        ],
+        "included": [
+          "zero-deps",
+          "no-node-or-dom-imports-static-audit",
+          "api26-phone-verified-direct-ets-and-js-bridge"
+        ]
+      },
+      "id": "npm.tailwind-merge.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "3.7.3",
+          "url": "https://registry.npmjs.org/tailwind-merge/3.7.3"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "3.7.3",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-extended-2026-12-27.json"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-27T16:02:57Z",
+        "reviewer": "agent:arkcompat-phone-api26-probe",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "tailwind-merge",
+        "versionRange": ">=3.0.0 <4.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-27T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -36219,6 +36351,49 @@
         ],
         "included": []
       },
+      "id": "npm.vue-i18n.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "11.7.1",
+          "url": "https://registry.npmjs.org/vue-i18n/11.7.1"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "11.7.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-extended-2026-12-27.json"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-27T16:02:57Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "vue-i18n",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-27T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "requires-arkweb-or-cross-platform-bridge",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
       "id": "npm.vue-router.missing-port.api20",
       "profile": {
         "apiLevel": 20,
@@ -36289,6 +36464,49 @@
       },
       "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "requires-arkweb-or-cross-platform-bridge",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.vueuse-core.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "15.1.0",
+          "url": "https://registry.npmjs.org/%40vueuse%2Fcore/15.1.0"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T16:02:57Z",
+          "sourceVersion": "15.1.0",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-extended-2026-12-27.json"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-27T16:02:57Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "@vueuse/core",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-27T00:00:00Z"
     },
     {
       "availability": "ohpm-release",
