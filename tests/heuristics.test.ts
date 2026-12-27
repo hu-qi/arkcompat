@@ -487,6 +487,11 @@ it("classifies namespace patterns, devDependencies section scope, and skips loca
     "@codemirror/state",
     "jsdom",
     "@ohos/lottie",
+    "@vue/test-utils",
+    "@vue/devtools-api",
+    "@faker-js/faker",
+    "faker",
+    "h3",
     "./local",
     "internal-pkg",
     "totally-unknown-pkg",
@@ -547,6 +552,11 @@ it("classifies namespace patterns, devDependencies section scope, and skips loca
   expect(modMap.get("@codemirror/state")).toBe("ui-heavy-widget");
   expect(modMap.get("jsdom")).toBe("browser-dom");
   expect(modMap.get("@ohos/lottie")).toBe("harmonyos-sdk");
+  expect(modMap.get("@vue/test-utils")).toBe("dev-tooling");
+  expect(modMap.get("@vue/devtools-api")).toBe("dev-tooling");
+  expect(modMap.get("@faker-js/faker")).toBe("dev-tooling");
+  expect(modMap.get("faker")).toBe("dev-tooling");
+  expect(modMap.get("h3")).toBe("node-server");
   expect(modMap.has("./local")).toBe(false);
   expect(modMap.has("internal-pkg")).toBe(false);
   expect(modMap.has("totally-unknown-pkg")).toBe(false);
@@ -667,4 +677,44 @@ it("extracts babel-plugin-module-resolver and jsconfig aliases while skipping no
   expect(matchesTsconfigAlias("#utils/date", patterns)).toBe(true);
   expect(matchesTsconfigAlias("@vendor/pkg", patterns)).toBe(false);
   expect(matchesTsconfigAlias("crypto", patterns)).toBe(false);
+});
+
+it("handles baseUrl src/*, malformed configs, symlinks, and non-module-resolver babel configs safely", async () => {
+  const dir = await makeTempDir();
+  const outside = await makeTempDir("arkcompat-outside-ts-");
+  await mkdir(join(dir, "src"), { recursive: true });
+  await mkdir(join(dir, "nested"), { recursive: true });
+  await writeFile(
+    join(dir, "tsconfig.json"),
+    JSON.stringify({ compilerOptions: { baseUrl: "./" } }),
+  );
+  await writeFile(join(dir, "tsconfig.bad.json"), "{ invalid json");
+  await writeFile(join(dir, "tsconfig.null.json"), "null");
+  await writeFile(join(dir, "tsconfig.noopts.json"), JSON.stringify({}));
+  await writeFile(
+    join(dir, "tsconfig.nopaths.json"),
+    JSON.stringify({ compilerOptions: { strict: true } }),
+  );
+  await writeFile(
+    join(dir, "tsconfig.badpaths.json"),
+    JSON.stringify({ compilerOptions: { paths: "not-an-object" } }),
+  );
+  await writeFile(
+    join(dir, "nested", "babel.config.js"),
+    "module.exports = { plugins: ['other-plugin'] };",
+  );
+  await writeFile(
+    join(dir, "babel.config.cjs"),
+    "module.exports = { plugins: ['module-resolver'] };",
+  );
+  const extCfg = join(outside, "tsconfig.ext.json");
+  await writeFile(
+    extCfg,
+    JSON.stringify({ compilerOptions: { paths: { "@ext/*": ["./src/*"] } } }),
+  );
+  await symlink(extCfg, join(dir, "tsconfig.link.json"));
+  const patterns = collectTsconfigAliasPatterns(dir);
+  expect(patterns).toEqual(["src/*"]);
+  expect(matchesTsconfigAlias("src/utils", patterns)).toBe(true);
+  expect(matchesTsconfigAlias("@ext/foo", patterns)).toBe(false);
 });

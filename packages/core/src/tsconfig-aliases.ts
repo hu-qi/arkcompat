@@ -1,5 +1,5 @@
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 const maxTsconfigBytes = 1024 * 1024;
 const maxSearchDepth = 2;
@@ -21,7 +21,11 @@ function stripJsonCommentsAndTrailingCommas(raw: string): string {
     .replace(/,(\s*[}\]])/g, "$1");
 }
 
-function collectAliasPatternsFromText(raw: string, out: Set<string>): void {
+function collectAliasPatternsFromText(
+  raw: string,
+  configDir: string,
+  out: Set<string>,
+): void {
   let parsed: unknown;
   try {
     parsed = JSON.parse(stripJsonCommentsAndTrailingCommas(raw));
@@ -32,6 +36,17 @@ function collectAliasPatternsFromText(raw: string, out: Set<string>): void {
   const compilerOptions = (parsed as { compilerOptions?: unknown })
     .compilerOptions;
   if (!compilerOptions || typeof compilerOptions !== "object") return;
+  const baseUrl = (compilerOptions as { baseUrl?: unknown }).baseUrl;
+  if (baseUrl === "." || baseUrl === "./") {
+    try {
+      const srcStat = lstatSync(join(configDir, "src"));
+      if (srcStat.isDirectory() && !srcStat.isSymbolicLink()) {
+        out.add("src/*");
+      }
+    } catch {
+      // Ignore missing or unreadable src directory.
+    }
+  }
   const paths = (compilerOptions as { paths?: unknown }).paths;
   if (!paths || typeof paths !== "object" || Array.isArray(paths)) return;
   for (const [pattern, targets] of Object.entries(paths)) {
@@ -103,7 +118,11 @@ export function collectTsconfigAliasPatterns(projectDir: string): string[] {
           const stat = lstatSync(full);
           if (!stat.isFile() || stat.isSymbolicLink()) continue;
           if (stat.size > maxTsconfigBytes) continue;
-          collectAliasPatternsFromText(readFileSync(full, "utf8"), patterns);
+          collectAliasPatternsFromText(
+            readFileSync(full, "utf8"),
+            dirname(full),
+            patterns,
+          );
         } catch {
           // Ignore unreadable tsconfig/jsconfig files.
         }

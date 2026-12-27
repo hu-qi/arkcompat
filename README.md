@@ -15,11 +15,12 @@
 ## 核心特性
 
 - **零执行安全扫描**：纯本地文件读取，不运行 `preinstall`/`postinstall`/`prepare` 等生命周期脚本，不执行被扫源码，默认不联网、不上传源码。
-- **多生态依赖解析**：支持 **npm (v2/v3)**、**pnpm (v9)**、**Yarn Classic (v1)**、**Yarn Berry (v8)** 与 **OHPM (v3)** 声明与锁文件，校验声明版本与锁定版本一致性并标记 `mismatch` / 未解析项。
-- **精确源码 API 清单**：基于固定 TypeScript 5.9.3 Compiler API 追踪默认/具名/命名空间导入、CommonJS `require`、`await import()`、最多 32 层 `const` 别名及 `.ets` 部分语法，使用词法符号区分同名局部变量遮蔽。
-- **全版本静态规则引擎**：内置 [harmonyos-api-rules.json](data/rules/harmonyos-api-rules.json)（**1,266** 条规则），覆盖 **API 12–26**、68 个 Node 内置模块（`arkts` + `arkweb`）及 833 个明确 DOM 全局 API。
-- **证据驱动的知识库与目录索引**：内置 [package-compatibility.json](data/knowledge/package-compatibility.json)（**18** 条记录，含 **16** 条已核验替代映射）以及 **5,311** 个全量 OHPM 包与 **Top 3,000** npm 包交叉检索索引。
-- **多端薄入口**：单一引擎 `@arkcompat/core` 驱动 CLI、VS Code / Cursor、DevEco Studio、本地 Web 查看器、MCP stdio 服务与 CI 工作流。
+- **多生态依赖解析**：支持 **npm (v2/v3)**、**pnpm (v6/v9–v12，含双文档头与 `catalog:` 协议)**、**Yarn Classic (v1)**、**Yarn Berry (v8)** 与 **OHPM (v3)** 声明与锁文件，校验声明版本与锁定版本一致性并标记 `mismatch` / 未解析项。
+- **精确源码 API 清单**：基于固定 TypeScript 5.9.3 Compiler API 追踪默认/具名/命名空间导入、CommonJS `require`、`await import()`、最多 32 层 `const` 别名、`.ets` 与 HarmonyOS API 12+ `import lazy` 语法、Flow `.js` 容错分析及 `tsconfig`/`jsconfig`/`babel.config.js` 内部别名（跳过 `.d.ts`）。
+- **全版本静态规则引擎**：内置 [harmonyos-api-rules.json](data/rules/harmonyos-api-rules.json)（**2,219** 条规则），按目标环境预过滤并按模块建立索引，覆盖 **API 12–26**、68 个 Node 内置模块（`arkts` + `arkweb`）及 833 个明确 DOM 全局 API。
+- **证据驱动的知识库与目录索引**：内置 [package-compatibility.json](data/knowledge/package-compatibility.json)（**760** 条记录，含 **758** 条已核验映射与 **2** 条未复核候选）以及 **5,311** 个全量 OHPM 包与 **Top 3,000** npm 包交叉检索索引。
+- **结构化启发式分流（与已验证严格分离）**：内置可选 `advisoryTriage`（CLI / MCP 默认启用），结合多源反向 BFS 传递依赖污染链（`graph-taint`）、离线本地 `node_modules` 清单特征（`manifest-static`）、生态命名空间（`namespace-pattern`）与 `devDependencies` 作用域（`section-scope`），输出 P0–P4 迁移行动清单且绝不覆盖已验证结论。
+- **多端薄入口**：单一引擎 `@arkcompat/core` 驱动 CLI、VS Code / Cursor、DevEco Studio、本地 Web 查看器、MCP stdio 服务（含 `compat.assess` / `compat.plan` / `compat.triage` / `compat.catalog`）与 CI 工作流。
 
 ---
 
@@ -100,7 +101,7 @@ npx @arkcompat/cli assess ./my-app \
 | --- | --- | --- |
 | **VS Code / Cursor** | 下载安装 [`arkcompat-vscode.vsix`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-vscode.vsix)，配置 `arkcompat.nodePath` 后执行 `ArkCompat: Scan Local Workspace` | [LOCAL-VSCODE.md](docs/LOCAL-VSCODE.md) |
 | **本地 Web 查看器** | 解压 [`arkcompat-web.tar.gz`](https://atomgit.com/huqi/arkcompat/releases/download/v0.2.1/arkcompat-web.tar.gz)，运行 `node server.mjs` 并访问 `http://127.0.0.1:4318` | [LOCAL-REPORT-VIEWER.md](docs/LOCAL-REPORT-VIEWER.md) |
-| **MCP Server & Agent Skill** | 基于 `@arkcompat/mcp`（含 `compat.assess`、`compat.catalog`）与 [arkcompat-migration Skill](skills/arkcompat-migration/SKILL.md) 接入 Codex / Claude Code / AtomCode / DevEco Code | [AGENT-INTEGRATION.zh-CN.md](docs/AGENT-INTEGRATION.zh-CN.md) · [LOCAL-MCP.md](docs/LOCAL-MCP.md) |
+| **MCP Server & Agent Skill** | 基于 `@arkcompat/mcp`（含 `compat.assess`、`compat.plan`、`compat.triage`、`compat.catalog` 等 8 个只读工具）与 [arkcompat-migration Skill](skills/arkcompat-migration/SKILL.md) 接入 Codex / Claude Code / AtomCode / DevEco Code | [AGENT-INTEGRATION.zh-CN.md](docs/AGENT-INTEGRATION.zh-CN.md) · [LOCAL-MCP.md](docs/LOCAL-MCP.md) |
 | **DevEco Studio** | 参考打包脚本 `pnpm package:deveco`（已验证 macOS arm64 DevEco Studio 26.0.0.865） | [DEVECO-FEASIBILITY.md](docs/DEVECO-FEASIBILITY.md) |
 | **GitHub Actions** | 使用仓库复合 Action `.github/actions/arkcompat-scan` 输出 `report-path` | [LOCAL-CI-ACTION.md](docs/LOCAL-CI-ACTION.md) |
 
@@ -159,12 +160,12 @@ arkcompat/
 │   └── evaluation/  评测预测与指标计算
 ├── apps/            cli / mcp / vscode / deveco / web / evaluate
 ├── data/
-│   ├── rules/       harmonyos-api-rules.json（1,266 条规则）
-│   ├── knowledge/   package-compatibility.json（18 条记录）
+│   ├── rules/       harmonyos-api-rules.json（2,219 条规则）
+│   ├── knowledge/   package-compatibility.json（760 条记录，758 已核验）
 │   └── catalog/     OHPM 全量索引（5,311）与 npm Top 3000 交叉索引
 ├── fixtures/        回归与协议样例（不用于衡量真实项目准确率）
 ├── scripts/         规则提取、目录采集、文档/快照/发行校验脚本
-├── tests/           65 个测试文件（733 个用例）
+├── tests/           66 个测试文件（764 个用例）
 └── docs/            PRD、架构、测试方法论、实测报告与交付证据
 ```
 

@@ -63,6 +63,12 @@ function addLimitation(
   }
 }
 
+function isCatalogSpecifier(specifier: string): boolean {
+  return (
+    specifier === "catalog:" || /^catalog:[a-zA-Z0-9._-]+$/.test(specifier)
+  );
+}
+
 function declarationsMatchManifest(
   importer: PnpmImporterRecord,
   declared: ReturnType<typeof effectiveDependencies>,
@@ -77,7 +83,15 @@ function declarationsMatchManifest(
     const key = JSON.stringify([section, dependency.name]);
     const entry = importer.entries.get(key);
     if (dependency.section === "peerDependencies" && !entry) continue;
-    if (!entry || entry.specifier !== dependency.specifier) mismatch = true;
+    const catalogMatch =
+      entry !== undefined &&
+      isCatalogSpecifier(dependency.specifier) &&
+      entry.specifier.length > 0 &&
+      !/^(?:workspace:|link:|file:|patch:|portal:|git\+|git:|https?:)/.test(
+        entry.specifier,
+      );
+    if (!entry || (!catalogMatch && entry.specifier !== dependency.specifier))
+      mismatch = true;
     consumed.add(key);
   }
   return (

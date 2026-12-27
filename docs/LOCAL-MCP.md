@@ -94,7 +94,7 @@ Absolute, drive/UNC, URL, parent-traversal, backslash and control-character proj
 - One scan worker at a time, no queued scan jobs. Concurrent scans fail explicitly.
 -30second deadline; cancellation, timeout and worker failure terminate that worker before releasing its slot. Request cancellation/disconnect is forwarded from SDK context. SIGINT/SIGTERM close the transport.
 - Worker V8 heap limits:256MiB old generation and32MiB young generation. This is not a bound on whole-process RSS or all native allocations.
-- Canonical serialized report limit2MiB UTF-8, checked in the worker before returning/caching it. Oversize reports fail without partial results; JSON text plus structured representation has additional wire overhead (below the SDK client's default10MiB buffer for this cap).
+- Canonical serialized report limit 8 MiB UTF-8 (aligned with the local Web viewer), checked in the worker before returning/caching it. Oversize reports fail without partial results; large repositories should still use `exclude` and `compat.plan` to stay context-friendly.
 - Incoming stdio buffer limit64KiB; SDK closes oversized messages. This is not a throughput/rate limit against a hostile host.
 - Knowledge snapshots use the existing2MiB byte limit; query inputs are strict and bounded by the tool schema. No background reload, watcher or remote update exists.
 - Existing core input limits:1MiB per file,32MiB aggregate reads,10000entries,64directory depth. Those failures produce an explicit tool error, not a successful partial compatibility claim.

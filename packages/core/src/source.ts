@@ -29,6 +29,23 @@ const trackedHostGlobals = new Set([
  * declaration token with a same-length class form so source offsets remain stable.
  * ArkUI DSL blocks can still produce syntax diagnostics and are handled below.
  */
+function normalizeArkTsLazyImports(text: string): {
+  text: string;
+  changed: boolean;
+} {
+  let changed = false;
+  // HarmonyOS API 12+ ArkTS `import lazy { ... }` / `import lazy * as ...`.
+  // Replace `lazy` with 4 spaces to preserve exact line/column offsets.
+  // Never rewrite standard JS default imports like `import lazy from "pkg"`.
+  const normalized = text.replace(
+    /(^|\r?\n)([ \t]*import[ \t]+)lazy(?=[ \t]+(?:\{|\*))/g,
+    (_match, lineBreak: string, prefix: string) => {
+      changed = true;
+      return `${lineBreak}${prefix}    `;
+    },
+  );
+  return { text: normalized, changed };
+}
 function prepareEtsSource(text: string): string {
   return text.replace(
     /(^|\r?\n)([ \t]*)struct(?=[ \t]+[A-Za-z_])/g,
@@ -85,9 +102,13 @@ export function analyzeSource(
   limitations: Limitation[];
 } {
   const ets = options.ets === true;
+  const lazyNormalized = normalizeArkTsLazyImports(text);
+  const preparedText = ets
+    ? prepareEtsSource(lazyNormalized.text)
+    : lazyNormalized.text;
   const source = ts.createSourceFile(
     path,
-    ets ? prepareEtsSource(text) : text,
+    preparedText,
     ts.ScriptTarget.Latest,
     true,
   );
@@ -150,6 +171,7 @@ export function analyzeSource(
     }
   }
   if (ets) limitation("ets-arkui-dsl-not-analyzed");
+  if (lazyNormalized.changed) limitation("arkts-lazy-import-normalized");
   if (errors.length) {
     limitation(
       ets

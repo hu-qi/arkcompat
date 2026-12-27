@@ -12,7 +12,7 @@ Copy or symlink `skills/arkcompat-migration` into your agent's skill directory:
 - **Claude Code**: `~/.claude/skills/arkcompat-migration` (or project `.claude/skills/arkcompat-migration`)
 - **Cross-agent (`.agents/skills`)**: `~/.agents/skills/arkcompat-migration`
 
-Once installed, the agent automatically uses `compat.assess`, `compat.catalog`, and `npx @arkcompat/cli` to run a closed-loop **assess → refactor → build → re-assess** migration workflow.
+Once installed, the agent automatically uses `compat.assess`, `compat.plan`, `compat.triage`, `compat.catalog`, and `npx @arkcompat/cli` to run a closed-loop **assess → plan/triage → refactor → build → re-assess** migration workflow.
 
 ## 2. Configure the MCP Server
 
@@ -58,7 +58,9 @@ claude mcp add arkcompat -- node /path/to/arkcompat/apps/mcp/dist/index.js \
 
 | Tool | Purpose | Requires `--allow-report-access` |
 | --- | --- | --- |
-| `compat.assess` | Full assessment using bundled 1,266 API rules, 18 knowledge records, and 5,311 OHPM gap lookup | Yes |
+| `compat.assess` | Full assessment using bundled 2,219 API rules, 760 knowledge records (758 reviewed), structural `advisoryTriage`, and 5,311 OHPM gap lookup | Yes |
+| `compat.plan` | Compact P0→P4 prioritized migration plan (`lang: "en" \| "zh-CN"`) separating verified results, advisory triage, and `local-internal-module` calls | Yes |
+| `compat.triage` | Filter unreviewed structural triage (`graph-taint`, `manifest-static`, `namespace-pattern`, `section-scope`) by `tier`, `category`, and `limit` | Yes |
 | `compat.catalog` | Look up a single package (`package`) or project dependencies (`project`) in OHPM & npm Top-3000 catalogs | Only when `project` is passed |
 | `compat.scan` | Raw dependency and API inventory (`unknown` status) | Yes |
 | `compat.summarize` | Executive summary of the latest `compat.assess` or `compat.scan` | Yes |
