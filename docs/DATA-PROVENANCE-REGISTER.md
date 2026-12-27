@@ -110,7 +110,7 @@ The historical Stage 2 sections above remain intact for audit traceability. The 
 | Path | Snapshot / Generated At | Counts | Evidence & Notes |
 | --- | --- | --- | --- |
 | `data/rules/harmonyos-api-rules.json` | `harmonyos-api-rules` | **2,219** static rules | All 68 Node built-ins (`arkts` + `arkweb`), 844 unambiguous DOM globals, SDK API 21–26 `@since`/`@deprecated` gates |
-| `data/knowledge/package-compatibility.json` | `arkcompat-api20-api26-v3-2026-12-23` / `generatedAt: "2026-12-27T15:16:02Z"` | **768** total (**766** `reviewed`, **2** `candidate`) | Negative controls retained (`zod` stays `candidate: unknown`; `highlight.js` not promoted; `fuse.js@7.x` excluded from v6 port) |
+| `data/knowledge/package-compatibility.json` | `arkcompat-api20-api26-v3-2026-12-23` / `generatedAt: "2026-12-27T16:02:57Z"` | **772** total (**770** `reviewed`, **2** `candidate`) | Negative controls retained (`zod` stays `candidate: unknown`; `fuse.js@7.x` excluded from v6 port) |
 
 On **2026-12-27T04:39:09Z**, eight evidence-backed records were added using read-only registry metadata and static npm tarball inspection (zero script execution), pinned in [registry-purejs-audit-2026-12-27.json](evidence/registry-purejs-audit-2026-12-27.json):
 
@@ -124,5 +124,12 @@ These eight additions carry automated static-audit / device-probe reviewer label
 - `fuse.js` tightened from `>=0.0.0` to **`>=6.0.0 <7.0.0`** (`@isrc/fuse.js@1.0.1` `README.OpenSource`: `v6.6.2`; device score `0.2649` matched `fuse.js@6.6.2`, diverging from `7.5.0`'s `0.5146`; `src/entry.js` mutates `globalThis.process` and triggers hvigor `page_show` conflict warning).
 - `mitt@3.0.1` passed via JS bridge (direct `.ets` generic call hit ArkTS `10605999`); `lodash.throttle@4.1.1` passed via JS bridge after renaming `index.js` to avoid hvigor `10311011`; `clsx@2.1.1` passed both direct `.ets` and JS bridge; `crc-32@1.2.2` passed via JS bridge.
 - `vue-router` and `pinia` were **not** executed on device (peer `vue` is `missing-port`) and retain `"runtime-device-test"` in `features.excluded`.
+
+Later on **2026-12-27T16:02:57Z**, an extended API 26 physical-device probe ([phone-api26-extended-2026-12-27.json](evidence/phone-api26-extended-2026-12-27.json)) passed **25/25** outputs matching Node.js (plus async `DONE=true`):
+
+- Edge cases passed for all 6 previously verified packages, including **`lodash.throttle` async trailing timer (`1:1 -> 2:3` after 260ms) and `cancel()`** (removing `trailing-timer-untested`), `mitt` wildcard/`all.clear()`, `crc-32` Chinese UTF-8/empty/unsigned, `clsx` nested arrays, `date-fns`/`@wolfx/date-fns` leap year/invalid/cross-year/`startOfMonth`, and `fuse.js`/`@isrc/fuse.js` Chinese Unicode/exact threshold `0.0`/empty query.
+- **`tailwind-merge@3.7.3`** (`>=3.0.0 <4.0.0`, `MIT`, `pure-js`, `partial`) passed direct `.ets` and JS bridge (`@ymhc/tailwind@1.0.1` is an ArkUI style modifier, **not** mapped as a substitute).
+- **`highlight.js@11.13.0`** (`>=11.0.0 <12.0.0`, `BSD-3-Clause`, `pure-js`, `partial`) passed `lib/core.js` + `lib/languages/javascript.js` via JS bridge; DOM-coupled `highlightAll()`/`highlightElement()` and unregistered languages stay explicitly excluded (`@hxa-atpc/highlightjs@1.0.0` is an API 22+ WebView HTML wrapper, **not** mapped).
+- **`@vueuse/core@15.1.0`** and **`vue-i18n@11.7.1`** were recorded as `missing-port` (peer `vue` is `missing-port`, 0 OHPM index/detail hits; not run on device and retain `"runtime-device-test"`).
 
 Engineering Precision/Recall/FPR sanity checks are recorded separately in [precision-fpr-benchmark-2026-12-27.json](evidence/precision-fpr-benchmark-2026-12-27.json) (`labelProvenance: "author-curated-engineering-benchmark"`).

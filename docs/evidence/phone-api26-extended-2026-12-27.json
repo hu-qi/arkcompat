@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "0.1.0",
+  "verifiedAt": "2026-12-27T16:02:57Z",
+  "device": {
+    "model": "EMA-AL00U",
+    "system": "OpenHarmony-7.0.0.130",
+    "apiLevel": 26,
+    "bundle": "org.arkcompat.zodprobe"
+  },
+  "build": {
+    "devecoCli": "1.3.10",
+    "hvigor": "6.24.2",
+    "ohpm": "6.1.2.268",
+    "minAPIVersion": 60000020,
+    "targetAPIVersion": 60000020,
+    "apiReleaseType": "Release",
+    "signedHapSha256": "159a2b94ceb35a2c14aa9eff413c5293bb9b435cf98a95ca29220fcc90825951",
+    "buildResult": "BUILD SUCCESSFUL in 1 s 130 ms",
+    "warnings": [
+      "@isrc/fuse.js@1.0.1: resource 'page_show' conflict (from earlier probe build)"
+    ]
+  },
+  "nodeReference": {
+    "version": "v22.23.4",
+    "clsx.deep": "a b c",
+    "mitt.wild": "alpha:1,beta:2",
+    "mitt.clear": "1->0",
+    "crc32.empty": "0",
+    "crc32.zh": "1769583603",
+    "crc32.unsigned": "3924048542",
+    "throttle.leadingState": "1:1",
+    "throttle.trailingState": "2:3",
+    "throttle.afterCancel": "1",
+    "dateFns.leap2024": "2024-03-01",
+    "dateFns.nonLeap2025": "2025-03-01",
+    "dateFns.invalid": "false",
+    "dateFns.crossYear": "2026-12-31",
+    "dateFns.startOfMonth": "2026-12-01",
+    "fuse.zhTop": "鸿蒙 ArkTS 迁移指南",
+    "fuse.exactCount": "1",
+    "fuse.exactTop": "ArkTS",
+    "fuse.empty": "0",
+    "twMerge.conflict": "p-3 bg-blue-600",
+    "twMerge.responsive": "md:text-lg text-xl",
+    "twMerge.hover": "hover:bg-blue-500",
+    "twMerge.empty": "",
+    "hljs.lang": "javascript",
+    "hljs.value": "<span class=\"hljs-keyword\">const</span> x = <span class=\"hljs-number\">42</span>;"
+  },
+  "deviceOutputs": {
+    "ets.twMerge": "p-4 bg-blue-500",
+    "dateFns.leap2024": "2024-03-01",
+    "dateFns.nonLeap2025": "2025-03-01",
+    "dateFns.invalid": "false",
+    "dateFns.crossYear": "2026-12-31",
+    "dateFns.startOfMonth": "2026-12-01",
+    "clsx.deep": "a b c",
+    "mitt.wild": "alpha:1,beta:2",
+    "mitt.clear": "1->0",
+    "crc32.empty": "0",
+    "crc32.zh": "1769583603",
+    "crc32.unsigned": "3924048542",
+    "fuse.zhTop": "鸿蒙 ArkTS 迁移指南",
+    "fuse.exactCount": "1",
+    "fuse.exactTop": "ArkTS",
+    "fuse.empty": "0",
+    "twMerge.conflict": "p-3 bg-blue-600",
+    "twMerge.responsive": "md:text-lg text-xl",
+    "twMerge.hover": "hover:bg-blue-500",
+    "twMerge.empty": "",
+    "hljs.lang": "javascript",
+    "hljs.value": "<span class=\"hljs-keyword\">const</span> x = <span class=\"hljs-number\">42</span>;",
+    "throttle.leadingState": "1:1",
+    "throttle.trailingState": "2:3",
+    "throttle.afterCancel": "1",
+    "DONE": "true"
+  },
+  "npmMetadataPins": {
+    "tailwind-merge@3.7.3": {
+      "url": "https://registry.npmjs.org/tailwind-merge/3.7.3",
+      "metadataSha256": "276197c209f8ffab7554eecb874ad31ed60001c8266da02387fb1c9a3168035f",
+      "tarballSha256": "c57a257c8b3e583e33cd72447c3b09188614fa3a72be245d4ddc3a9e6dcd7313",
+      "license": "MIT",
+      "deps": [],
+      "peers": []
+    },
+    "highlight.js@11.13.0": {
+      "url": "https://registry.npmjs.org/highlight.js/11.13.0",
+      "metadataSha256": "ccb93b17a156d918c56e63c663c93889e3bc2855ee08dd129a21a01fc073345d",
+      "tarballSha256": "5bf3421e28736e40c988eee2a50d449a1d5827d98fd5106bbcef6a028bd9e449",
+      "license": "BSD-3-Clause",
+      "deps": [],
+      "peers": []
+    },
+    "@vueuse/core@15.1.0": {
+      "url": "https://registry.npmjs.org/%40vueuse%2Fcore/15.1.0",
+      "metadataSha256": "a2e556110272fb47a7b7404ca5961b189cb1324dfec20e26a06224937b32c476",
+      "license": "MIT",
+      "deps": ["@vueuse/shared", "@vueuse/metadata", "@types/web-bluetooth"],
+      "peers": { "vue": "^3.5.0" }
+    },
+    "vue-i18n@11.7.1": {
+      "url": "https://registry.npmjs.org/vue-i18n/11.7.1",
+      "metadataSha256": "8195a3cbfb1fb74e2fde98c1f8fc780be544b5ee52f80e34bc51c42047975d66",
+      "license": "MIT",
+      "deps": ["@intlify/shared", "@vue/devtools-api", "@intlify/core-base", "@intlify/devtools-types"],
+      "peers": { "vue": "^3.0.0" }
+    }
+  },
+  "ohpmCandidatesNotMapped": [
+    {
+      "name": "@hxa-atpc/highlightjs",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "ohPackageJson5Sha256": "14fd1b3157d5d5c98cc549fdb0cef70251f986375dcb72ca24aba220724fbe68",
+      "compatibleSdkVersion": 22,
+      "reason": "WebView HTML wrapper adapted from highlightjs-android (API 22+); not a drop-in API 20 substitute for npm highlight.js core."
+    },
+    {
+      "name": "@ymhc/tailwind",
+      "version": "1.0.1",
+      "license": "MIT",
+      "ohPackageJson5Sha256": "19ada9106e0f2d68e8b99362ef35a91600b5e38d2485789217fd22499541c3f8",
+      "compatibleSdkVersion": 20,
+      "reason": "ArkUI .attributeModifier(tw('...')) style mapper; not a substitute for npm tailwind-merge class-conflict resolver."
+    }
+  ],
+  "newDeviceVerifiedPackages": [
+    {
+      "name": "tailwind-merge",
+      "version": "3.7.3",
+      "mode": "direct-ets-and-js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM hits in dist/; direct .ets import (tailwindMerge.mjs + tailwindMerge.d.mts) and JS bridge both passed conflict, responsive, hover, and empty cases."
+    },
+    {
+      "name": "highlight.js",
+      "version": "11.13.0",
+      "mode": "js-bridge-core-only",
+      "status": "pass-partial",
+      "note": "Zero deps; self-contained lib/core.js + lib/languages/javascript.js passed highlight() via JS bridge. DOM-coupled highlightAll()/highlightElement() (lib/core.js:2373-2384) remain excluded."
+    }
+  ],
+  "edgeCasesExtendedOnDevice": [
+    "clsx: nested arrays, falsy/0, empty object",
+    "mitt: wildcard '*' listener and all.clear()",
+    "crc-32: empty string, Chinese UTF-8, unsigned >>> 0",
+    "lodash.throttle: async trailing timer (1:1 -> 2:3 after 260ms) and cancel() (stays 1)",
+    "date-fns / @wolfx/date-fns: leap year 2024-02-29, non-leap 2025-02-28, invalid parseISO, cross-year subDays, startOfMonth",
+    "fuse.js / @isrc/fuse.js: Chinese Unicode query, threshold 0.0 exact match, empty query"
+  ],
+  "notExecutedOnDevice": [
+    {
+      "name": "@vueuse/core",
+      "version": "15.1.0",
+      "classification": "missing-port",
+      "reason": "Peer dependency requires vue (^3.5.0), zero OHPM index/detail hits; vue is missing-port in ArkTS."
+    },
+    {
+      "name": "vue-i18n",
+      "version": "11.7.1",
+      "classification": "missing-port",
+      "reason": "Peer dependency requires vue (^3.0.0), zero OHPM index/detail hits; vue is missing-port in ArkTS."
+    }
+  ],
+  "parity": "25/25 device outputs matched expected Node reference (plus DONE=true async timer completion)",
+  "limitations": [
+    "Executed on API 26 physical device (OpenHarmony-7.0.0.130) with HAP min/target API 20; native API 20 physical-device behavior remains untested.",
+    "highlight.js core only verified with explicit language registration (JavaScript); other 190+ languages and DOM highlightAll()/highlightElement() are untested/excluded."
+  ]
+}
