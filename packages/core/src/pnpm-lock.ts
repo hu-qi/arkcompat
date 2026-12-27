@@ -53,6 +53,11 @@ function registryIdentity(text: string): RegistryIdentity | null {
         end += hexPeer[0].length;
         continue;
       }
+      const patchHash = /^\(patch_hash=[0-9a-f]{32,64}\)/.exec(text.slice(end));
+      if (patchHash) {
+        end += patchHash[0].length;
+        continue;
+      }
       const peer = part(end + 1, depth + 1);
       if (!peer || text[peer.end] !== ")") return null;
       end = peer.end + 1;
@@ -182,7 +187,7 @@ export function pnpmGraph(
   )
     return fail("expected a numeric lockfileVersion");
   graph.lockfileVersion = Number(lock.lockfileVersion);
-  if (graph.lockfileVersion !== 9)
+  if (graph.lockfileVersion !== 6 && graph.lockfileVersion !== 9)
     return {
       graph,
       parsed: false,
@@ -192,7 +197,26 @@ export function pnpmGraph(
         { code: "transitive-dependencies-not-analyzed" },
       ],
     };
-  const importers = table(lock.importers, "importers");
+  const isV6 = graph.lockfileVersion === 6;
+  const rawImporters =
+    lock.importers !== undefined
+      ? table(lock.importers, "importers")
+      : isV6
+        ? {
+            ".": {
+              ...(lock.dependencies !== undefined
+                ? { dependencies: lock.dependencies }
+                : {}),
+              ...(lock.devDependencies !== undefined
+                ? { devDependencies: lock.devDependencies }
+                : {}),
+              ...(lock.optionalDependencies !== undefined
+                ? { optionalDependencies: lock.optionalDependencies }
+                : {}),
+            },
+          }
+        : table(lock.importers, "importers");
+  const importers = rawImporters;
   if (!record(importers["."])) return fail('expected the root importer "."');
   if (Object.keys(importers).length > 10000)
     return fail("package/importer count limit exceeded (10000)");
@@ -224,8 +248,20 @@ export function pnpmGraph(
   const importer = importerRecords.find(
     (record) => record.path === ".",
   )!.entries;
-  const packages = table(lock.packages, "packages");
-  const snapshots = table(lock.snapshots, "snapshots");
+  const rawPackages = table(lock.packages, "packages");
+  let packages: Record<string, unknown>;
+  if (isV6) {
+    packages = {};
+    for (const [k, v] of Object.entries(rawPackages)) {
+      const normalized = k.startsWith("/") ? k.slice(1) : k;
+      if (Object.prototype.hasOwnProperty.call(packages, normalized))
+        return fail("duplicate normalized package key in v6 lockfile");
+      packages[normalized] = v;
+    }
+  } else {
+    packages = rawPackages;
+  }
+  const snapshots = isV6 ? packages : table(lock.snapshots, "snapshots");
   if (
     Object.keys(packages).length > 10000 ||
     Object.keys(snapshots).length > 10000
@@ -248,7 +284,7 @@ export function pnpmGraph(
       });
       continue;
     }
-    if (!record(packages[identity.base])) {
+    if (!record(packages[isV6 ? key : identity.base])) {
       limitations.push({ code: "pnpm-package-metadata-missing", path: source });
       continue;
     }
@@ -345,7 +381,10 @@ export function pnpmGraph(
   for (const [key, node] of nodes) {
     const snapshot = snapshots[key] as Record<string, unknown>;
     const identity = registryIdentity(key)!;
-    const metadata = packages[identity.base] as Record<string, unknown>;
+    const metadata = packages[isV6 ? key : identity.base] as Record<
+      string,
+      unknown
+    >;
     const peerDeclarations = dependencies(metadata, source).filter(
       (d) => d.section === "peerDependencies",
     );

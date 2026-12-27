@@ -1,6 +1,6 @@
-# Yarn Berry v8 descriptor inventory · Issue #3 / M1
+# Yarn Berry v8/v10 descriptor inventory · Issue #3 / M1
 
-The offline scanner now recognizes Berry `yarn.lock` with `__metadata.version: 8` and reports `yarn-berry-lockfile-partial`. Classic v1 retains its separate parser/coverage. This is a registry descriptor inventory, not an installed/PnP tree, runtime compatibility verification or complete workspace graph.
+The offline scanner recognizes Berry `yarn.lock` with `__metadata.version: 8` or `10` and reports `yarn-berry-lockfile-partial`. Classic v1 retains its separate parser/coverage. This is a registry descriptor inventory, not an installed/PnP tree, runtime compatibility verification or complete workspace graph.
 
 ## Reproduce without installing scanned packages
 
@@ -23,7 +23,7 @@ The implementation follows [Yarn's pinned lockfile reader/writer](https://github
 - Safe `name@workspace:path`/soft-link entries are parsed as descriptor metadata, but the root registry graph omits them. Selected manifests receive separate manifest-validated module projections, including exact workspace descriptor edges and local transitive workspace edges; see [Yarn workspaces](YARN-WORKSPACES.md). Patch/portal/file/URL/virtual and archive-parameterized locators remain unsupported. A recorded unsupported locator yields an unsupported edge rather than a missing descriptor.
 - Versionless registry entries are inventoried but unsupported edge targets; contradictory name/version locator metadata aborts rather than choosing a winner. Other unsupported protocols produce explicit limitations.
 
-Versions other than8 yield declaration-only coverage with unsupported-version and transitive-not-analyzed limitations. Legacy pre-v4 descriptor normalization is not implemented. A mixed Classic/Berry header is ambiguous and fails. Actual package-manager/OS/API support is not inferred from manifest/lock version numbers.
+Versions other than 8 or 10 yield declaration-only coverage with unsupported-version and transitive-not-analyzed limitations. Unquoted non-negative integer `peerDependencies` ranges emitted by Berry v10 YAML (such as `tslib: 2`) are normalized to strings without relaxing checks on `dependencies`/`devDependencies`/`optionalDependencies`; version-qualified registry `dependenciesMeta` entries (such as `{ unplugged: true }`) are ignored for optional-edge flags unless the key is a valid unqualified package name. Legacy pre-v4 descriptor normalization is not implemented. A mixed Classic/Berry header is ambiguous and fails. Actual package-manager/OS/API support is not inferred from manifest/lock version numbers.
 
 ## Failure and privacy boundaries
 
@@ -44,6 +44,6 @@ Rollback by reverting the scoped range-validation PR, rebuilding all consumers a
 [Observation record and input/report hashes](evidence/yarn-berry-public-2026-11-07.json) pins two official Yarn repository commits. Only package.json/yarn.lock were downloaded into separate temporary directories as data; no source/plugin/package scripts were run and nothing was installed from those projects. Source manifests declare BSD-2-Clause. These are developer parser observations, not independent labels, installed trees or runtime support.
 
 - Yarn4.0.0 tag resolves to `c6764b28f8e8dbdac7ad318d6d98b5d5f0f4679e`: actual v8 metadata yields29root declarations,2317logical descriptor nodes and5311edges (4937locked,1missing,373unsupported); schema0.6 is valid, sourceFiles0, all findings unknown.
-- Upstream `8f638c0806ec8f3758adb13d93567fc782f9c903` uses actual v10 metadata:24root declarations,0nodes/edges and declaration-only coverage with explicit unsupported-version/transitive-not-analyzed limitations. It was not passed off as a v8 graph.
+- Upstream `8f638c0806ec8f3758adb13d93567fc782f9c903` uses actual v10 metadata: historical observation (2026-11-07, prior to v10 support) recorded 24 root declarations, 0 nodes/edges and declaration-only coverage; v10 descriptor parsing was subsequently added and live-verified against `actual/yarn.lock` (see `arkcompat-evals`).
 
 The first v8 probe exposed version-qualified workspace build metadata being validated as registry optional flags. A negative fixture reproduced it before the fix: registry optional interpretation remains limited to analyzed registry entries, and selected workspace metadata follows the separate validated module adapter. The public metadata record retains its historical descriptor-only counts and full missing/unsupported denominators; it does not establish installation or independent accuracy.

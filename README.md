@@ -15,10 +15,10 @@
 ## 核心特性
 
 - **零执行安全扫描**：纯本地文件读取，不运行 `preinstall`/`postinstall`/`prepare` 等生命周期脚本，不执行被扫源码，默认不联网、不上传源码。
-- **多生态依赖解析**：支持 **npm (v2/v3)**、**pnpm (v6/v9–v12，含双文档头与 `catalog:` 协议)**、**Yarn Classic (v1)**、**Yarn Berry (v8)** 与 **OHPM (v3)** 声明与锁文件，校验声明版本与锁定版本一致性并标记 `mismatch` / 未解析项。
+- **多生态依赖解析**：支持 **npm (v2/v3)**、**pnpm (v6/v9–v12，含双文档头、`patch_hash` 与 `catalog:` 协议)**、**Yarn Classic (v1)**、**Yarn Berry (v8/v10)** 与 **OHPM (v3)** 声明与锁文件，校验声明版本与锁定版本一致性并标记 `mismatch` / 未解析项。
 - **精确源码 API 清单**：基于固定 TypeScript 5.9.3 Compiler API 追踪默认/具名/命名空间导入、CommonJS `require`、`await import()`、最多 32 层 `const` 别名、`.ets` 与 HarmonyOS API 12+ `import lazy` 语法、Flow `.js` 容错分析及 `tsconfig`/`jsconfig`/`babel.config.js` 内部别名（跳过 `.d.ts`）。
 - **全版本静态规则引擎**：内置 [harmonyos-api-rules.json](data/rules/harmonyos-api-rules.json)（**2,219** 条规则），按目标环境预过滤并按模块建立索引，覆盖 **API 12–26**、68 个 Node 内置模块（`arkts` + `arkweb`）及 833 个明确 DOM 全局 API。
-- **证据驱动的知识库与目录索引**：内置 [package-compatibility.json](data/knowledge/package-compatibility.json)（**785** 条记录，含 **783** 条已核验映射与 **2** 条未复核候选）以及 **5,311** 个全量 OHPM 包与 **Top 3,000** npm 包交叉检索索引。
+- **证据驱动的知识库与目录索引**：内置 [package-compatibility.json](data/knowledge/package-compatibility.json)（**793** 条记录，含 **791** 条已核验映射与 **2** 条未复核候选）以及 **5,311** 个全量 OHPM 包与 **Top 3,000** npm 包交叉检索索引。
 - **结构化启发式分流（与已验证严格分离）**：内置可选 `advisoryTriage`（CLI / MCP 默认启用），结合多源反向 BFS 传递依赖污染链（`graph-taint`）、离线本地 `node_modules` 清单特征（`manifest-static`）、生态命名空间（`namespace-pattern`）与 `devDependencies` 作用域（`section-scope`），输出 P0–P4 迁移行动清单且绝不覆盖已验证结论。
 - **多端薄入口**：单一引擎 `@arkcompat/core` 驱动 CLI、VS Code / Cursor、DevEco Studio、本地 Web 查看器、MCP stdio 服务（含 `compat.assess` / `compat.plan` / `compat.triage` / `compat.catalog`）与 CI 工作流。
 
@@ -161,7 +161,7 @@ arkcompat/
 ├── apps/            cli / mcp / vscode / deveco / web / evaluate
 ├── data/
 │   ├── rules/       harmonyos-api-rules.json（2,219 条规则）
-│   ├── knowledge/   package-compatibility.json（785 条记录，783 已核验）
+│   ├── knowledge/   package-compatibility.json（793 条记录，791 已核验）
 │   └── catalog/     OHPM 全量索引（5,311）与 npm Top 3000 交叉索引
 ├── fixtures/        回归与协议样例（不用于衡量真实项目准确率）
 ├── scripts/         规则提取、目录采集、文档/快照/发行校验脚本

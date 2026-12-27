@@ -319,6 +319,72 @@ it("scans the documented Berry fixture with the complete missing/unsupported den
   });
 });
 
+it("records Berry v10 grouped registry descriptors and exact direct/transitive edges", async () => {
+  const report = await scanProject(
+    await fixture(
+      grouped,
+      { dependencies: { a: "^1", shared: "^1" } },
+      "__metadata:\n  version: 10\n  cacheKey: 10\n",
+    ),
+    target,
+  );
+  expect({
+    coverage: report.coverage.dependencyGraph,
+    lockfileVersion: report.dependencyGraph.lockfileVersion,
+    nodes: report.dependencyGraph.nodes.map((n) => n.id),
+    edges: report.dependencyGraph.edges.map((e) => [
+      e.from,
+      e.to,
+      e.resolution,
+    ]),
+  }).toEqual({
+    coverage: "yarn-berry-lockfile-partial",
+    lockfileVersion: 10,
+    nodes: [
+      "yarn-berry:a@npm:^1",
+      "yarn-berry:shared@npm:^1",
+      "yarn-berry:shared@npm:~1",
+    ],
+    edges: [
+      ["", "yarn-berry:a@npm:^1", "locked"],
+      ["", "yarn-berry:shared@npm:^1", "locked"],
+      ["yarn-berry:a@npm:^1", "yarn-berry:shared@npm:~1", "locked"],
+    ],
+  });
+});
+
+it("accepts unquoted integer peerDependencies ranges emitted by Berry v10 YAML while rejecting invalid dependencies", async () => {
+  const report = await scanProject(
+    await fixture(
+      '"a@npm:^1":\n  version: 1.0.0\n  resolution: "a@npm:1.0.0"\n  peerDependencies:\n    tslib: 2\n  dependenciesMeta:\n    "tool@1.2.3":\n      unplugged: true\n  linkType: hard\n',
+      { dependencies: { a: "^1" } },
+      "__metadata:\n  version: 10\n  cacheKey: 10\n",
+    ),
+    target,
+  );
+  expect(
+    report.dependencyGraph.edges.map((e) => [
+      e.name,
+      e.section,
+      e.specifier,
+      e.resolution,
+    ]),
+  ).toEqual([
+    ["a", "dependencies", "^1", "locked"],
+    ["tslib", "peerDependencies", "2", "unsupported"],
+  ]);
+  await expect(
+    scanProject(
+      await fixture(
+        '"a@npm:^1":\n  version: 1.0.0\n  resolution: "a@npm:1.0.0"\n  peerDependencies:\n    tslib: -1\n  linkType: hard\n',
+        { dependencies: { a: "^1" } },
+        "__metadata:\n  version: 10\n  cacheKey: 10\n",
+      ),
+      target,
+    ),
+  ).rejects.toThrow(/yarn\.lock/);
+});
+
 it("does not validate unused workspace build metadata as registry optional flags", async () => {
   const body =
     '"root@workspace:.":\n  version: 0.0.0-use.local\n  resolution: "root@workspace:."\n  dependenciesMeta:\n    "synthetic-build-tool@2.1.0":\n      unplugged: true\n  linkType: soft\n' +

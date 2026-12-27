@@ -258,7 +258,7 @@ it("accepts root-only empty lockfiles without package/snapshot tables", async ()
     nodes: report.dependencyGraph.nodes,
   }).toEqual({ coverage: "pnpm-lockfile-partial", nodes: [] });
 });
-it.each(["6.0", "9.1"])(
+it.each(["5.4", "9.1"])(
   "marks unimplemented pnpm version %s unknown",
   async (version) => {
     const report = await scanProject(
@@ -607,7 +607,7 @@ it("rejects arbitrary multi-document pnpm-lock.yaml files", async () => {
   );
 });
 
-it("accepts pnpm 32-hex abbreviated peer hash suffixes without merging patch_hash", async () => {
+it("accepts pnpm 32-hex abbreviated peer hash suffixes", async () => {
   const hash = "07f8e9b3361ca7b13f96c0d3e79b9aad";
   const root = await fixture(
     lock(
@@ -631,4 +631,135 @@ it("accepts pnpm 32-hex abbreviated peer hash suffixes without merging patch_has
       link: false,
     },
   ]);
+});
+
+it("accepts pnpm v9 patch_hash suffixes including nested peer contexts", async () => {
+  const patchA =
+    "048b023dd171acd9e15d7b779f45b0057f0e38ddc0c2eff8b190ada8ed3dc5b2";
+  const patchB =
+    "fdb292fc9c44b4e141cd220c56aec6cc4f71a21af5d7c57bc2a095b72778310e";
+  const coreKey = `@tiptap/core@3.35.0(patch_hash=${patchA})`;
+  const extKey = `@tiptap/extension@3.35.0(patch_hash=${patchB})(${coreKey})`;
+  const root = await fixture(
+    lock(
+      {
+        dependencies: {
+          "@tiptap/core": {
+            specifier: "3.35.0",
+            version: `3.35.0(patch_hash=${patchA})`,
+          },
+          "@tiptap/extension": {
+            specifier: "3.35.0",
+            version: `3.35.0(patch_hash=${patchB})(${coreKey})`,
+          },
+        },
+      },
+      {
+        "@tiptap/core@3.35.0": {},
+        "@tiptap/extension@3.35.0": {
+          peerDependencies: { "@tiptap/core": "^3.0.0" },
+        },
+      },
+      {
+        [coreKey]: {},
+        [extKey]: {
+          dependencies: { "@tiptap/core": `3.35.0(patch_hash=${patchA})` },
+        },
+      },
+    ),
+    {
+      dependencies: {
+        "@tiptap/core": "3.35.0",
+        "@tiptap/extension": "3.35.0",
+      },
+    },
+  );
+  const report = await scanProject(root, target);
+  expect(report.dependencyGraph.nodes.map((n) => n.id)).toEqual([
+    `pnpm:${coreKey}`,
+    `pnpm:${extKey}`,
+  ]);
+  expect(
+    report.dependencyGraph.edges.map((e) => [e.from, e.to, e.resolution]),
+  ).toEqual([
+    ["", `pnpm:${coreKey}`, "locked"],
+    ["", `pnpm:${extKey}`, "locked"],
+    [`pnpm:${extKey}`, `pnpm:${coreKey}`, "locked"],
+  ]);
+});
+
+it("parses pnpm v6 lockfiles with leading slash package keys, both importers and top-level deps", async () => {
+  const withImporters = await fixture(
+    {
+      lockfileVersion: "6.0",
+      importers: {
+        ".": {
+          dependencies: {
+            a: { specifier: "^1.0.0", version: "1.0.0(peer@2.0.0)" },
+          },
+        },
+      },
+      packages: {
+        "/a@1.0.0(peer@2.0.0)": {
+          dependencies: { peer: "2.0.0" },
+          peerDependencies: { peer: "^2.0.0" },
+        },
+        "/peer@2.0.0": {},
+      },
+    },
+    { dependencies: { a: "^1.0.0" } },
+  );
+  const r1 = await scanProject(withImporters, target);
+  expect(r1.coverage.dependencyGraph).toBe("pnpm-lockfile-partial");
+  expect(r1.dependencyGraph.lockfileVersion).toBe(6);
+  expect(r1.dependencyGraph.nodes.map((n) => n.id)).toEqual([
+    "pnpm:a@1.0.0(peer@2.0.0)",
+    "pnpm:peer@2.0.0",
+  ]);
+  expect(
+    r1.dependencyGraph.edges.map((e) => [
+      e.from,
+      e.to,
+      e.section,
+      e.resolution,
+    ]),
+  ).toEqual([
+    ["", "pnpm:a@1.0.0(peer@2.0.0)", "dependencies", "locked"],
+    [
+      "pnpm:a@1.0.0(peer@2.0.0)",
+      "pnpm:peer@2.0.0",
+      "peerDependencies",
+      "locked",
+    ],
+  ]);
+
+  const topLevel = await fixture(
+    {
+      lockfileVersion: "6.0",
+      dependencies: {
+        a: { specifier: "^1.0.0", version: "1.0.0" },
+      },
+      packages: {
+        "/a@1.0.0": {},
+      },
+    },
+    { dependencies: { a: "^1.0.0" } },
+  );
+  const r2 = await scanProject(topLevel, target);
+  expect(r2.dependencyGraph.nodes.map((n) => n.id)).toEqual(["pnpm:a@1.0.0"]);
+
+  const duplicate = await fixture(
+    {
+      lockfileVersion: "6.0",
+      importers: { ".": {} },
+      packages: {
+        "/a@1.0.0": {},
+        "a@1.0.0": {},
+      },
+    },
+    { dependencies: {} },
+  );
+  await expect(scanProject(duplicate, target)).rejects.toThrow(
+    /duplicate normalized package key/,
+  );
 });

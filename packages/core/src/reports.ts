@@ -427,6 +427,44 @@ export function formatAssessmentReport(
         : shown;
     };
 
+    const fmtP1 = (items: AssessmentReport["dependencies"]): string => {
+      if (!items.length) return zh ? "无" : "none";
+      return items
+        .map((d) => {
+          const exc = d.replacement!.excludedFeatures;
+          const note = exc.length
+            ? ` [${zh ? "注意" : "caveats"}: ${exc.map(markdown).join(", ")}]`
+            : "";
+          return `${markdown(d.name)} → ${markdown(d.replacement!.name)} (${markdown(d.replacement!.versionRange)})${note}`;
+        })
+        .join(zh ? "、" : ", ");
+    };
+
+    const fmtPureJs = (
+      items: AssessmentReport["dependencies"],
+      limit = 12,
+    ): string => {
+      if (!items.length) return zh ? "无" : "none";
+      const shown = items
+        .slice(0, limit)
+        .map((d) => {
+          const match = /verify excluded features \(([^)]+)\)/.exec(
+            d.recommendedAction,
+          );
+          const exc = match?.[1]?.trim();
+          const note =
+            exc && exc !== "none"
+              ? ` [${zh ? "注意" : "caveats"}: ${markdown(exc)}]`
+              : "";
+          return `${markdown(d.name)}${note}`;
+        })
+        .join(zh ? "、" : ", ");
+      const more = items.length - limit;
+      return more > 0
+        ? `${shown}${zh ? ` 等共 ${items.length} 个` : ` (+${more} more, ${items.length} total)`}`
+        : shown;
+    };
+
     const lines = zh
       ? [
           "# ArkCompat 兼容性评估报告",
@@ -451,9 +489,9 @@ export function formatAssessmentReport(
                 `- **P0 · 高频不兼容 API 模块（Top 10）**：${topIncompatibleMods.map(([m, c]) => `${markdown(m)} (${c})`).join("、")}`,
               ]
             : []),
-          `- **P1 · 已核验可直接替换的 OHPM 替代包（${p1Subs.length}）**：${p1Subs.length ? p1Subs.map((d) => `${markdown(d.name)} → ${markdown(d.replacement!.name)} (${markdown(d.replacement!.versionRange)})`).join("、") : "无"}`,
+          `- **P1 · 已核验可直接替换的 OHPM 替代包（${p1Subs.length}）**：${fmtP1(p1Subs)}`,
           `- **P2 · 需架构决策（未人工复核启发式，非已验证结论）**：RN/Expo 桥接 (${p2RnExpo.length})：${fmtNames(p2RnExpo)}；Web UI 框架 (${p2WebUi.length})：${fmtNames(p2WebUi)}；Node 服务端/网络/DB (${p2NodeServer.length})：${fmtNames(p2NodeServer)}`,
-          `- **P3 · 纯 JS 可用/待验证**：已核验 (${p3PureJsVerified.length})：${fmtNames(p3PureJsVerified)}；未复核 i18n/UI 插件线索 (${p3I18nUi.length})：${fmtNames(p3I18nUi)}`,
+          `- **P3 · 纯 JS 可用/待验证**：已核验 (${p3PureJsVerified.length})：${fmtPureJs(p3PureJsVerified)}；未复核 i18n/UI 插件线索 (${p3I18nUi.length})：${fmtNames(p3I18nUi)}`,
           `- **P4 · 长尾待人工确认（${p4LongTail.length}）**：${fmtNames(p4LongTail)}`,
           ...(triage ? formatAdvisoryBlock(triage, true) : []),
           "",
@@ -483,9 +521,9 @@ export function formatAssessmentReport(
                 `- **P0 · Top incompatible API modules**: ${topIncompatibleMods.map(([m, c]) => `${markdown(m)} (${c})`).join(", ")}`,
               ]
             : []),
-          `- **P1 · Verified OHPM substitutes (${p1Subs.length})**: ${p1Subs.length ? p1Subs.map((d) => `${markdown(d.name)} → ${markdown(d.replacement!.name)} (${markdown(d.replacement!.versionRange)})`).join(", ") : "none"}`,
+          `- **P1 · Verified OHPM substitutes (${p1Subs.length})**: ${fmtP1(p1Subs)}`,
           `- **P2 · Architecture decisions (unreviewed heuristic, not verified)**: RN/Expo bridge (${p2RnExpo.length}): ${fmtNames(p2RnExpo)}; Web UI (${p2WebUi.length}): ${fmtNames(p2WebUi)}; Node server/network/DB (${p2NodeServer.length}): ${fmtNames(p2NodeServer)}`,
-          `- **P3 · Pure-JS candidates**: verified (${p3PureJsVerified.length}): ${fmtNames(p3PureJsVerified)}; unreviewed i18n/UI leads (${p3I18nUi.length}): ${fmtNames(p3I18nUi)}`,
+          `- **P3 · Pure-JS candidates**: verified (${p3PureJsVerified.length}): ${fmtPureJs(p3PureJsVerified)}; unreviewed i18n/UI leads (${p3I18nUi.length}): ${fmtNames(p3I18nUi)}`,
           `- **P4 · Long-tail unknown (${p4LongTail.length})**: ${fmtNames(p4LongTail)}`,
           ...(triage ? formatAdvisoryBlock(triage, false) : []),
           "",
