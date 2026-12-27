@@ -616,7 +616,8 @@ function classifyNamespacePattern(specifier: string): {
     root.startsWith("@iconify/") ||
     root === "lucide-react" ||
     root === "lucide-vue-next" ||
-    root.startsWith("@heroicons/")
+    root.startsWith("@heroicons/") ||
+    root.startsWith("@emotion/")
   ) {
     return {
       category: "web-ui-framework",
@@ -1137,9 +1138,23 @@ export function buildAdvisoryTriage(
     if (manifestHit && manifestHit.confidence === "high") return manifestHit;
 
     const taintHit = graphIndex.taintByPkgName.get(pkgName);
+    const nsHit = classifyNamespacePattern(pkgName);
+    if (
+      nsHit &&
+      nsHit.category === "dev-tooling" &&
+      nsHit.confidence === "high" &&
+      (!taintHit || taintHit.category === "node-server")
+    ) {
+      return {
+        tier: "namespace-pattern",
+        category: nsHit.category,
+        confidence: nsHit.confidence,
+        evidence: nsHit.rule,
+        recommendedAction: categoryActions[nsHit.category],
+      };
+    }
     if (taintHit) return taintHit;
 
-    const nsHit = classifyNamespacePattern(pkgName);
     if (nsHit) {
       return {
         tier: "namespace-pattern",

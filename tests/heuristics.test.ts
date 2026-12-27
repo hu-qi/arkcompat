@@ -718,3 +718,68 @@ it("handles baseUrl src/*, malformed configs, symlinks, and non-module-resolver 
   expect(matchesTsconfigAlias("src/utils", patterns)).toBe(true);
   expect(matchesTsconfigAlias("@ext/foo", patterns)).toBe(false);
 });
+
+it("extracts Node.js package.json #subpath imports (including conditional maps) while skipping node_modules targets", async () => {
+  const dir = await makeTempDir();
+  await writeFile(
+    join(dir, "package.json"),
+    JSON.stringify({
+      name: "subpath-demo",
+      imports: {
+        "#redux": "./src/redux/index.ts",
+        "#platform/server/sqlite": {
+          electron: "./src/platform/sqlite.electron.ts",
+          default: "./src/platform/sqlite.ts",
+        },
+        "#shared/*": "./src/shared/*.ts",
+        "#vendor/*": "./node_modules/vendor/*.js",
+        "#bad-type": 123,
+        "#mid/*/end": "./src/*.ts",
+        invalidBare: "./src/bad.ts",
+      },
+    }),
+  );
+  const patterns = collectTsconfigAliasPatterns(dir);
+  expect(patterns).toEqual(["#platform/server/sqlite", "#redux", "#shared/*"]);
+  expect(matchesTsconfigAlias("#redux", patterns)).toBe(true);
+  expect(matchesTsconfigAlias("#platform/server/sqlite", patterns)).toBe(true);
+  expect(matchesTsconfigAlias("#shared/months", patterns)).toBe(true);
+  expect(matchesTsconfigAlias("#vendor/foo", patterns)).toBe(false);
+  expect(matchesTsconfigAlias("invalidBare", patterns)).toBe(false);
+});
+
+it("keeps high-confidence dev-tooling packages as dev-tooling when graph-taint only hits node-server utilities", () => {
+  const nodes = ["eslint", "glob"].map((name) => ({
+    id: `${name}@1.0.0`,
+    name,
+    installName: name,
+    version: "1.0.0",
+    link: false,
+  }));
+  const triage = buildAdvisoryTriage({
+    report: emptyScan({
+      dependencyGraph: {
+        source: "package-lock.json",
+        lockfileVersion: 3,
+        nodes,
+        edges: [
+          {
+            from: "eslint@1.0.0",
+            to: "glob@1.0.0",
+            name: "glob",
+            specifier: "1.0.0",
+            section: "dependencies",
+            resolution: "locked",
+          },
+        ],
+      },
+    }),
+    dependencies: [unknownDep("eslint")],
+    apiAssessments: [],
+  });
+  expect(triage.dependencies[0]).toMatchObject({
+    name: "eslint",
+    tier: "namespace-pattern",
+    category: "dev-tooling",
+  });
+});
