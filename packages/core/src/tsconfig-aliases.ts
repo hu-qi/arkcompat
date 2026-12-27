@@ -57,7 +57,29 @@ function collectAliasPatternsFromText(raw: string, out: Set<string>): void {
   }
 }
 
-/** Safely collect internal compilerOptions.paths alias patterns from tsconfig*.json (depth <= 2, no symlinks). */
+function collectBabelModuleResolverAliases(
+  raw: string,
+  out: Set<string>,
+): void {
+  // Static-only match for babel-plugin-module-resolver `alias: { '@foo': './path' }` blocks.
+  if (!raw.includes("module-resolver")) return;
+  const aliasBlock = /alias\s*:\s*\{([\s\S]{0,16384}?)\}/.exec(raw);
+  if (!aliasBlock) return;
+  const pairRe =
+    /['"]([#@~][a-zA-Z0-9._/-]+)['"]\s*:\s*['"](\.{1,2}\/[^'"]*)['"]/g;
+  let match: RegExpExecArray | null;
+  while ((match = pairRe.exec(aliasBlock[1]!)) !== null) {
+    const key = match[1]!;
+    const target = match[2]!;
+    if (/(?:^|[\\/])(?:node_modules|oh_modules)(?:[\\/]|$)/.test(target)) {
+      continue;
+    }
+    out.add(key);
+    out.add(`${key}/*`);
+  }
+}
+
+/** Safely collect internal compilerOptions.paths and babel module-resolver alias patterns (depth <= 2, no symlinks). */
 export function collectTsconfigAliasPatterns(projectDir: string): string[] {
   const patterns = new Set<string>();
   const visit = (dir: string, depth: number) => {
@@ -73,14 +95,32 @@ export function collectTsconfigAliasPatterns(projectDir: string): string[] {
       if (entry.isSymbolicLink()) continue;
       if (skippedDirs.has(entry.name)) continue;
       const full = join(dir, entry.name);
-      if (entry.isFile() && /^tsconfig.*\.json$/i.test(entry.name)) {
+      if (
+        entry.isFile() &&
+        /^(?:tsconfig|jsconfig).*\.json$/i.test(entry.name)
+      ) {
         try {
           const stat = lstatSync(full);
           if (!stat.isFile() || stat.isSymbolicLink()) continue;
           if (stat.size > maxTsconfigBytes) continue;
           collectAliasPatternsFromText(readFileSync(full, "utf8"), patterns);
         } catch {
-          // Ignore unreadable tsconfig files.
+          // Ignore unreadable tsconfig/jsconfig files.
+        }
+      } else if (
+        entry.isFile() &&
+        /^babel\.config\.(?:[cm]?js)$/i.test(entry.name)
+      ) {
+        try {
+          const stat = lstatSync(full);
+          if (!stat.isFile() || stat.isSymbolicLink()) continue;
+          if (stat.size > maxTsconfigBytes) continue;
+          collectBabelModuleResolverAliases(
+            readFileSync(full, "utf8"),
+            patterns,
+          );
+        } catch {
+          // Ignore unreadable babel config files.
         }
       } else if (entry.isDirectory() && depth < maxSearchDepth) {
         visit(full, depth + 1);

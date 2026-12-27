@@ -178,13 +178,60 @@ export function createServer(
     "compat.plan",
     {
       description:
-        "Return a compact, context-friendly P0-P4 prioritized HarmonyOS migration plan (separating verified substitutes, unreviewed heuristics, incompatible APIs, and local-internal-module calls) from the last successful compat.assess run.",
+        "Return a compact, context-friendly P0-P4 prioritized HarmonyOS migration plan (separating verified substitutes, graph-taint/manifest/namespace advisory triage, incompatible APIs, and local-internal-module calls) from the last successful compat.assess run.",
       inputSchema: z.strictObject({
         lang: z.enum(["en", "zh-CN"]).optional(),
       }),
       annotations,
     },
     ({ lang }) => respond(() => scanner.plan(lang ?? "en")),
+  );
+  server.registerTool(
+    "compat.triage",
+    {
+      description:
+        "Inspect unreviewed structural advisory triage (transitive lockfile graph-taint chains, offline manifest-static signals, namespace/scope patterns, and devDependencies scope) from the last compat.assess run. Never overrides verified rules or knowledge.",
+      inputSchema: z.strictObject({
+        tier: z
+          .enum([
+            "graph-taint",
+            "manifest-static",
+            "namespace-pattern",
+            "section-scope",
+          ])
+          .optional(),
+        category: z
+          .enum([
+            "native-addon",
+            "node-builtin",
+            "node-server",
+            "desktop-electron",
+            "rn-expo-bridge",
+            "cross-platform-miniapp",
+            "browser-extension",
+            "web-ui-framework",
+            "browser-dom",
+            "i18n-library",
+            "ui-heavy-widget",
+            "dev-tooling",
+            "harmonyos-sdk",
+            "harmonyos-legacy-system",
+            "bun-deno-builtin",
+            "pure-js-candidate",
+          ])
+          .optional(),
+        limit: z.number().int().min(1).max(200).optional(),
+      }),
+      annotations,
+    },
+    (args) =>
+      respond(() =>
+        scanner.triage({
+          ...(args.tier === undefined ? {} : { tier: args.tier }),
+          ...(args.category === undefined ? {} : { category: args.category }),
+          ...(args.limit === undefined ? {} : { limit: args.limit }),
+        }),
+      ),
   );
   server.registerTool(
     "compat.query_knowledge",

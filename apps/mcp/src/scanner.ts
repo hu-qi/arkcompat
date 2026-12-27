@@ -134,7 +134,7 @@ export class WorkspaceScanner {
               path,
               target,
               exclude,
-              maxReportBytes: this.limits.maxReportBytes ?? 2 * 1024 * 1024,
+              maxReportBytes: this.limits.maxReportBytes ?? 8 * 1024 * 1024,
             },
             resourceLimits: {
               maxOldGenerationSizeMb: 256,
@@ -233,7 +233,43 @@ export class WorkspaceScanner {
       summary: this.lastAssessment.summary,
       localInternalModuleCalls,
       externalUnknownApiCalls,
+      ...(this.lastAssessment.advisoryTriage
+        ? { advisoryTriageSummary: this.lastAssessment.advisoryTriage.summary }
+        : {}),
       markdown: compactPlan,
+    };
+  }
+
+  triage(options: { tier?: string; category?: string; limit?: number } = {}) {
+    if (!this.lastAssessment) {
+      throw new Error(
+        "Advisory triage is unavailable; run compat.assess on this workspace first.",
+      );
+    }
+    const triage = this.lastAssessment.advisoryTriage;
+    if (!triage) {
+      throw new Error(
+        "Advisory triage was not enabled for the last assessment.",
+      );
+    }
+    const limit = Math.min(Math.max(options.limit ?? 30, 1), 200);
+    const deps = triage.dependencies.filter(
+      (d) =>
+        (!options.tier || d.tier === options.tier) &&
+        (!options.category || d.category === options.category),
+    );
+    const mods = triage.apiModules.filter(
+      (m) =>
+        (!options.tier || m.tier === options.tier) &&
+        (!options.category || m.category === options.category),
+    );
+    return {
+      disclaimer: triage.disclaimer,
+      summary: triage.summary,
+      dependencies: deps.slice(0, limit),
+      dependenciesTotalMatched: deps.length,
+      apiModules: mods.slice(0, limit),
+      apiModulesTotalMatched: mods.length,
     };
   }
 
@@ -309,6 +345,8 @@ export class WorkspaceScanner {
               activeAsOf ?? new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
           }),
       ...(tsconfigAliases.length ? { tsconfigAliases } : {}),
+      enableHeuristics: true,
+      projectDir: resolvedProject,
     });
     this.lastAssessment = report;
     const ohpmRegistry = this.getBundledOhpmRegistry();

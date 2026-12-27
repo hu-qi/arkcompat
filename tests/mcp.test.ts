@@ -105,6 +105,7 @@ it("negotiates real stdio tools and preserves complete core/CLI report parity", 
     "compat.query_knowledge",
     "compat.scan",
     "compat.summarize",
+    "compat.triage",
   ]);
   const preSummary = await client.callTool({
     name: "compat.summarize",
@@ -532,6 +533,12 @@ it("runs compat.assess and compat.catalog with bundled snapshots over stdio", as
   });
   expect(planBefore.isError).toBe(true);
 
+  const triageBefore = await client.callTool({
+    name: "compat.triage",
+    arguments: {},
+  });
+  expect(triageBefore.isError).toBe(true);
+
   const assessed = await client.callTool({
     name: "compat.assess",
     arguments: { project: "app", target: { ...target, apiLevel: 20 } },
@@ -569,6 +576,25 @@ it("runs compat.assess and compat.catalog with bundled snapshots over stdio", as
   expect((planZh.structuredContent as { markdown: string }).markdown).toContain(
     "## 迁移行动清单（按优先级排序）",
   );
+  expect(
+    (planZh.structuredContent as { advisoryTriageSummary?: unknown })
+      .advisoryTriageSummary,
+  ).toBeTruthy();
+
+  const triaged = await client.callTool({
+    name: "compat.triage",
+    arguments: { tier: "graph-taint", limit: 10 },
+  });
+  expect(triaged.isError).not.toBe(true);
+  expect(
+    (
+      triaged.structuredContent as {
+        disclaimer: string;
+        dependencies: unknown[];
+        dependenciesTotalMatched: number;
+      }
+    ).disclaimer,
+  ).toContain("Unreviewed structural advisory triage");
 
   const cataloged = await client.callTool({
     name: "compat.catalog",

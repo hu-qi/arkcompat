@@ -441,6 +441,8 @@ async function main(args: string[]) {
       ...(knowledge === undefined ? {} : { knowledge }),
       ...(asOf === undefined ? {} : { asOf }),
       ...(tsconfigAliases.length ? { tsconfigAliases } : {}),
+      enableHeuristics: true,
+      projectDir: project,
     });
     if (ohpmRegistry && format !== "summary") {
       const gap = matchUnknownDependenciesInOhpmRegistry(

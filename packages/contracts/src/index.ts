@@ -274,6 +274,67 @@ export interface ApiAssessment {
   source?: { url: string; revision: string; title?: string };
 }
 
+export type HeuristicCategory =
+  | "native-addon"
+  | "node-builtin"
+  | "node-server"
+  | "desktop-electron"
+  | "rn-expo-bridge"
+  | "cross-platform-miniapp"
+  | "browser-extension"
+  | "web-ui-framework"
+  | "browser-dom"
+  | "i18n-library"
+  | "ui-heavy-widget"
+  | "dev-tooling"
+  | "harmonyos-sdk"
+  | "harmonyos-legacy-system"
+  | "bun-deno-builtin"
+  | "pure-js-candidate";
+
+export type HeuristicTier =
+  "graph-taint" | "manifest-static" | "namespace-pattern" | "section-scope";
+
+export interface DependencyHeuristicTriage {
+  modulePath: string;
+  name: string;
+  section: DependencySection;
+  tier: HeuristicTier;
+  category: HeuristicCategory;
+  confidence: "high" | "medium" | "low";
+  evidence: string;
+  via?: string[];
+  recommendedAction: string;
+}
+
+export interface ApiModuleHeuristicTriage {
+  module: string;
+  packageRoot: string;
+  callCount: number;
+  tier: HeuristicTier;
+  category: HeuristicCategory;
+  confidence: "high" | "medium" | "low";
+  evidence: string;
+  via?: string[];
+  recommendedAction: string;
+}
+
+export interface AdvisoryTriage {
+  disclaimer: string;
+  dependencies: DependencyHeuristicTriage[];
+  apiModules: ApiModuleHeuristicTriage[];
+  summary: {
+    totalUnknownRuntimeDeps: number;
+    triagedRuntimeDeps: number;
+    unclassifiedRuntimeDeps: number;
+    totalUnknownExternalApiCalls: number;
+    triagedExternalApiCalls: number;
+    unclassifiedExternalApiCalls: number;
+    byCategory: { key: string; count: number }[];
+    byTier: { key: string; count: number }[];
+  };
+}
+
 export interface AssessmentReport {
   schemaVersion: "0.1.0";
   /** Producer release; any semantic version is readable by consumers. */
@@ -304,4 +365,6 @@ export interface AssessmentReport {
     };
   };
   limitations: Limitation[];
+  /** Optional unreviewed structural triage (graph taint, static manifest, namespace/section heuristics). Never overrides verified fields. */
+  advisoryTriage?: AdvisoryTriage;
 }

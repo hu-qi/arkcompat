@@ -11,12 +11,13 @@ Use **ArkCompat** as your deterministic compatibility engine when helping develo
 
 ### Option A: MCP Server (`arkcompat-mcp`)
 If the `arkcompat` MCP server is connected, prefer its structured tools:
-1. `compat.assess` — Full assessment (dependency graph incl. npm / pnpm v9–v12 two-document / Yarn / OHPM + static API rules + replacement knowledge + `local-internal-module` separation + OHPM registry gap lookup).
-2. `compat.plan` — **Compact P0→P4 prioritized migration plan** (`lang: "en" | "zh-CN"`). Call this right after `compat.assess` on large repositories so you do not flood your context window with thousands of flat rows.
-3. `compat.summarize` — Compact executive summary of the most recent assessment or scan.
-4. `compat.catalog` — Query any npm or OHPM package name (or workspace project) against the 5,311-package OHPM registry and Top-3,000 npm cross-reference index.
-5. `compat.query_knowledge` — Query exact semver + target profile replacement records.
-6. `compat.scan` / `compat.explain` — Raw inventory and single-finding evidence trace.
+1. `compat.assess` — Full assessment (dependency graph incl. npm / pnpm v9–v12 two-document & `catalog:` / Yarn / OHPM + static API rules + replacement knowledge + `tsconfig`/`jsconfig`/`babel.config.js` alias & `local-internal-module` separation + structural `advisoryTriage` + OHPM registry gap lookup).
+2. `compat.plan` — **Compact P0→P4 prioritized migration plan** (`lang: "en" | "zh-CN"`). Call this right after `compat.assess` on large repositories so you do not flood your context window with thousands of flat rows. Includes `advisoryTriageSummary` separating verified conclusions from unreviewed structural triage.
+3. `compat.triage` — **Drill into unreviewed structural advisory triage** (`tier?: "graph-taint" | "manifest-static" | "namespace-pattern" | "section-scope"`, `category?`, `limit?`). Returns transitive lockfile taint chains (`via`), offline `node_modules` manifest signals, namespace/scope classifications, and `devDependencies` scope separations for unknown dependencies and API modules.
+4. `compat.summarize` — Compact executive summary of the most recent assessment or scan (incl. optional `advisoryTriage` counts).
+5. `compat.catalog` — Query any npm or OHPM package name (or workspace project) against the 5,311-package OHPM registry and Top-3,000 npm cross-reference index.
+6. `compat.query_knowledge` — Query exact semver + target profile replacement records.
+7. `compat.scan` / `compat.explain` — Raw inventory and single-finding evidence trace.
 
 ### Option B: CLI (`@arkcompat/cli`)
 If MCP is not configured, run the CLI directly via `npx` or global `arkcompat`:
@@ -32,10 +33,16 @@ npx @arkcompat/cli assess <project> --runtime arkts --release 7.0.0 --api-level 
 
 Follow this 4-step loop until all incompatible APIs and unmigrated dependencies are resolved:
 
-1. **Baseline Assessment & Compact Plan**
-   - Run `compat.assess` (or `arkcompat assess`), then call `compat.plan` (`lang: "zh-CN"` or `"en"`) on large projects to get the **P0→P4 prioritized action plan**.
-   - Check **P0 blockers** (`missing-port` dependencies + top `incompatible` API modules), **P1 verified OHPM substitutes**, **P2 architecture decisions** (unreviewed heuristic: RN/Expo bridge, Web UI, Node server/DB), **P3 pure-JS candidates**, and **P4 long-tail unknown**.
-   - Ignore `local-internal-module` calls when picking external replacements — those are the project's own `file:`/`workspace:`/`link:` sub-modules; inspect their source files directly.
+1. **Baseline Assessment, Plan & Structural Triage**
+   - Run `compat.assess` (or `arkcompat assess`), then call `compat.plan` (`lang: "zh-CN"` or `"en"`) on large projects to get the **P0→P4 prioritized action plan** (plus `advisoryTriageSummary`).
+   - Call `compat.triage` with filters (e.g., `tier: "graph-taint"` or `category: "native-addon"`) to inspect why unknown dependencies/APIs were bucketed:
+     - `graph-taint`: transitive lockfile path (`via`) reaches a native addon, Electron, RN/Expo, Node server, or reviewed `missing-port` package.
+     - `manifest-static`: local offline `package.json` / entry check (`gypfile`/`binding.gyp`, `peerDependencies`, `node:` dep, or zero-dep `pure-js-candidate` vs Node/DOM imports; symlinks skipped).
+     - `namespace-pattern`: systematic ecosystem prefixes (`node:*`, `bun:`, `@kit.*`/`@ohos.*`, `@system.*`, `@electron/*`, `@react-native*`, `@tarojs/*`, `@nestjs/*`, `@vitejs/*`, etc.).
+     - `section-scope`: packages declared only in `devDependencies`.
+   - Check **P0 blockers** (`missing-port` dependencies + top `incompatible` API modules), **P1 verified OHPM substitutes**, **P2 architecture decisions** (unreviewed heuristic: native/Node/Electron/RN-Expo/Web UI/dev-tooling), **P3 pure-JS candidates**, and **P4 unclassified residual unknown**.
+   - Ignore `local-internal-module` calls when picking external replacements — those are the project's own `file:`/`workspace:`/`link:` sub-modules or `tsconfig`/`jsconfig`/`babel.config.js` aliases; inspect their source files directly.
+   - Always report **verified**, **advisory triage (unreviewed)**, and **unclassified residual unknown** separately — never present heuristic triage as verified compatibility or an approved OHPM replacement.
    - Always verify `externalUnknownApiCalls` vs `localInternalModuleCalls`, and use `exclude` (e.g., `["dist", "test", "coverage"]`) on large monorepos to focus on production source.
 
 2. **Dependency Replacement Selection**

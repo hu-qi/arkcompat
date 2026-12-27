@@ -1,4 +1,9 @@
-import type { AssessmentReport, ScanReport } from "@arkcompat/contracts";
+import type {
+  AdvisoryTriage,
+  AssessmentReport,
+  DependencyHeuristicTriage,
+  ScanReport,
+} from "@arkcompat/contracts";
 
 export type ReportFormat = "json" | "markdown" | "sarif";
 export type AssessmentReportFormat = "json" | "markdown";
@@ -273,21 +278,127 @@ export function formatAssessmentReport(
     const unreviewedRuntime = actionableRuntimeDeps.filter(
       (d) => d.classification === "unknown",
     );
-    const p2RnExpo = unreviewedRuntime.filter(
-      (d) => heuristicRuntimeCategory(d.name) === "rn-expo",
-    );
-    const p2WebUi = unreviewedRuntime.filter(
-      (d) => heuristicRuntimeCategory(d.name) === "web-ui",
-    );
-    const p2NodeServer = unreviewedRuntime.filter(
-      (d) => heuristicRuntimeCategory(d.name) === "node-server",
-    );
-    const p3I18nUi = unreviewedRuntime.filter(
-      (d) => heuristicRuntimeCategory(d.name) === "i18n-ui",
-    );
-    const p4LongTail = unreviewedRuntime.filter(
-      (d) => heuristicRuntimeCategory(d.name) === "other",
-    );
+    const triage = report.advisoryTriage;
+    const depTriageByKey = new Map<string, DependencyHeuristicTriage>();
+    if (triage) {
+      for (const item of triage.dependencies) {
+        depTriageByKey.set(
+          `${item.modulePath}\0${item.section}\0${item.name}`,
+          item,
+        );
+      }
+    }
+    const triageOf = (d: AssessmentReport["dependencies"][number]) =>
+      depTriageByKey.get(`${d.modulePath}\0${d.section}\0${d.name}`);
+    const p2RnExpo = triage
+      ? unreviewedRuntime.filter((d) =>
+          ["rn-expo-bridge", "cross-platform-miniapp"].includes(
+            triageOf(d)?.category ?? "",
+          ),
+        )
+      : unreviewedRuntime.filter(
+          (d) => heuristicRuntimeCategory(d.name) === "rn-expo",
+        );
+    const p2WebUi = triage
+      ? unreviewedRuntime.filter((d) =>
+          ["web-ui-framework", "browser-dom", "browser-extension"].includes(
+            triageOf(d)?.category ?? "",
+          ),
+        )
+      : unreviewedRuntime.filter(
+          (d) => heuristicRuntimeCategory(d.name) === "web-ui",
+        );
+    const p2NodeServer = triage
+      ? unreviewedRuntime.filter((d) =>
+          [
+            "native-addon",
+            "node-builtin",
+            "bun-deno-builtin",
+            "desktop-electron",
+            "node-server",
+          ].includes(triageOf(d)?.category ?? ""),
+        )
+      : unreviewedRuntime.filter(
+          (d) => heuristicRuntimeCategory(d.name) === "node-server",
+        );
+    const p2DevTooling = triage
+      ? unreviewedRuntime.filter((d) => triageOf(d)?.category === "dev-tooling")
+      : [];
+    const p3I18nUi = triage
+      ? unreviewedRuntime.filter((d) =>
+          [
+            "i18n-library",
+            "ui-heavy-widget",
+            "pure-js-candidate",
+            "harmonyos-sdk",
+            "harmonyos-legacy-system",
+          ].includes(triageOf(d)?.category ?? ""),
+        )
+      : unreviewedRuntime.filter(
+          (d) => heuristicRuntimeCategory(d.name) === "i18n-ui",
+        );
+    const p4LongTail = triage
+      ? unreviewedRuntime.filter((d) => !triageOf(d))
+      : unreviewedRuntime.filter(
+          (d) => heuristicRuntimeCategory(d.name) === "other",
+        );
+    const formatAdvisoryBlock = (
+      advisory: AdvisoryTriage,
+      isZh: boolean,
+    ): string[] => {
+      const s = advisory.summary;
+      const tierDesc = s.byTier.length
+        ? s.byTier
+            .map((t) => `${markdown(t.key)}: ${t.count}`)
+            .join(isZh ? "、" : ", ")
+        : isZh
+          ? "无"
+          : "none";
+      const catDesc = s.byCategory.length
+        ? s.byCategory
+            .slice(0, 8)
+            .map((c) => `${markdown(c.key)}: ${c.count}`)
+            .join(isZh ? "、" : ", ")
+        : isZh
+          ? "无"
+          : "none";
+      const taintItems = advisory.dependencies
+        .filter((d) => d.tier === "graph-taint" && d.via?.length)
+        .slice(0, 6);
+      const manifestItems = advisory.dependencies
+        .filter((d) => d.tier === "manifest-static")
+        .slice(0, 6);
+      const devToolLine = p2DevTooling.length
+        ? [
+            isZh
+              ? `- **P2 · 开发/构建工具误入或混在运行时依赖（建议从发布 HAP 排除，未人工复核启发式，${p2DevTooling.length}）**：${fmtNames(p2DevTooling)}`
+              : `- **P2 · Dev/build tooling in runtime deps (exclude from release HAP; unreviewed heuristic, ${p2DevTooling.length})**: ${fmtNames(p2DevTooling)}`,
+          ]
+        : [];
+      return [
+        ...devToolLine,
+        isZh
+          ? `- **结构化分流（未人工复核启发式，不计入已验证覆盖率）**：运行时 unknown 依赖 ${s.totalUnknownRuntimeDeps} 个中已分流 ${s.triagedRuntimeDeps} 个（残余未分类 ${s.unclassifiedRuntimeDeps} 个）；外部 unknown API 调用 ${s.totalUnknownExternalApiCalls} 处中已分流 ${s.triagedExternalApiCalls} 处（残余未分类 ${s.unclassifiedExternalApiCalls} 处）。`
+          : `- **Advisory structural triage (unreviewed heuristic, NOT counted as verified)**: runtime unknown deps triaged ${s.triagedRuntimeDeps}/${s.totalUnknownRuntimeDeps} (${s.unclassifiedRuntimeDeps} unclassified residual); external unknown API calls triaged ${s.triagedExternalApiCalls}/${s.totalUnknownExternalApiCalls} (${s.unclassifiedExternalApiCalls} unclassified residual).`,
+        isZh
+          ? `  - 证据层级（按 API 调用数）：${tierDesc}；主要类别：${catDesc}。`
+          : `  - Evidence tiers (by API calls): ${tierDesc}; top categories: ${catDesc}.`,
+        ...(taintItems.length
+          ? [
+              isZh
+                ? `  - 传递依赖污染链示例（graph-taint，Top ${taintItems.length}）：${taintItems.map((d) => `${markdown(d.name)} [${markdown(d.category)}: ${markdown(d.via!.join(" → "))}]`).join("；")}`
+                : `  - Sample transitive taint chains (graph-taint, top ${taintItems.length}): ${taintItems.map((d) => `${markdown(d.name)} [${markdown(d.category)}: ${markdown(d.via!.join(" → "))}]`).join("; ")}`,
+            ]
+          : []),
+        ...(manifestItems.length
+          ? [
+              isZh
+                ? `  - 本地清单静态信号示例（manifest-static，Top ${manifestItems.length}）：${manifestItems.map((d) => `${markdown(d.name)} [${markdown(d.category)}]`).join("、")}`
+                : `  - Sample offline manifest signals (manifest-static, top ${manifestItems.length}): ${manifestItems.map((d) => `${markdown(d.name)} [${markdown(d.category)}]`).join(", ")}`,
+            ]
+          : []),
+      ];
+    };
 
     const incompatibleByMod = new Map<string, number>();
     for (const api of report.apiAssessments) {
@@ -344,6 +455,7 @@ export function formatAssessmentReport(
           `- **P2 · 需架构决策（未人工复核启发式，非已验证结论）**：RN/Expo 桥接 (${p2RnExpo.length})：${fmtNames(p2RnExpo)}；Web UI 框架 (${p2WebUi.length})：${fmtNames(p2WebUi)}；Node 服务端/网络/DB (${p2NodeServer.length})：${fmtNames(p2NodeServer)}`,
           `- **P3 · 纯 JS 可用/待验证**：已核验 (${p3PureJsVerified.length})：${fmtNames(p3PureJsVerified)}；未复核 i18n/UI 插件线索 (${p3I18nUi.length})：${fmtNames(p3I18nUi)}`,
           `- **P4 · 长尾待人工确认（${p4LongTail.length}）**：${fmtNames(p4LongTail)}`,
+          ...(triage ? formatAdvisoryBlock(triage, true) : []),
           "",
           "## 依赖兼容性评估",
           "",
@@ -375,6 +487,7 @@ export function formatAssessmentReport(
           `- **P2 · Architecture decisions (unreviewed heuristic, not verified)**: RN/Expo bridge (${p2RnExpo.length}): ${fmtNames(p2RnExpo)}; Web UI (${p2WebUi.length}): ${fmtNames(p2WebUi)}; Node server/network/DB (${p2NodeServer.length}): ${fmtNames(p2NodeServer)}`,
           `- **P3 · Pure-JS candidates**: verified (${p3PureJsVerified.length}): ${fmtNames(p3PureJsVerified)}; unreviewed i18n/UI leads (${p3I18nUi.length}): ${fmtNames(p3I18nUi)}`,
           `- **P4 · Long-tail unknown (${p4LongTail.length})**: ${fmtNames(p4LongTail)}`,
+          ...(triage ? formatAdvisoryBlock(triage, false) : []),
           "",
           "## Dependency assessments",
           "",

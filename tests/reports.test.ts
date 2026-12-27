@@ -376,3 +376,136 @@ it("renders prioritized migration plan (P0-P4) and separates local-internal-modu
     "外部 unknown 未知 1，工程内部模块 local-internal-module 1",
   );
 });
+
+it("renders advisoryTriage chains, manifest signals, and dev-tooling separation in EN and zh-CN", () => {
+  const assessment: AssessmentReport = {
+    schemaVersion: "0.1.0",
+    scannerVersion: "0.2.2",
+    target: {
+      os: "HarmonyOS",
+      release: "6.0.0",
+      runtime: "arkts",
+      apiLevel: 20,
+    },
+    snapshots: { rules: "none", knowledge: "none" },
+    dependencies: [
+      {
+        modulePath: ".",
+        name: "img-wrapper",
+        section: "dependencies",
+        specifier: "^1.0.0",
+        resolvedVersion: "1.0.0",
+        availability: "unknown",
+        classification: "unknown",
+        replacement: null,
+        excludedRecordReasons: [],
+        location: null,
+        recommendedAction: "review",
+      },
+      {
+        modulePath: ".",
+        name: "local-gyp-pkg",
+        section: "dependencies",
+        specifier: "^1.0.0",
+        resolvedVersion: "1.0.0",
+        availability: "unknown",
+        classification: "unknown",
+        replacement: null,
+        excludedRecordReasons: [],
+        location: null,
+        recommendedAction: "review",
+      },
+      {
+        modulePath: ".",
+        name: "eslint-helper",
+        section: "dependencies",
+        specifier: "^1.0.0",
+        resolvedVersion: "1.0.0",
+        availability: "unknown",
+        classification: "unknown",
+        replacement: null,
+        excludedRecordReasons: [],
+        location: null,
+        recommendedAction: "review",
+      },
+    ],
+    apiAssessments: [],
+    summary: {
+      dependencies: {
+        total: 3,
+        ohpmRelease: 0,
+        gitcodePort: 0,
+        pureJs: 0,
+        missingPort: 0,
+        unknown: 3,
+        recommendedSubstitutes: 0,
+      },
+      apis: {
+        total: 0,
+        incompatible: 0,
+        conditional: 0,
+        potentialRisk: 0,
+        unknown: 0,
+      },
+    },
+    limitations: [],
+    advisoryTriage: {
+      disclaimer: "Unreviewed heuristic",
+      dependencies: [
+        {
+          modulePath: ".",
+          name: "img-wrapper",
+          section: "dependencies",
+          tier: "graph-taint",
+          category: "native-addon",
+          confidence: "high",
+          via: ["img-wrapper", "sharp"],
+          evidence: "reaches sharp",
+          recommendedAction: "replace",
+        },
+        {
+          modulePath: ".",
+          name: "local-gyp-pkg",
+          section: "dependencies",
+          tier: "manifest-static",
+          category: "native-addon",
+          confidence: "high",
+          evidence: "gypfile",
+          recommendedAction: "replace",
+        },
+        {
+          modulePath: ".",
+          name: "eslint-helper",
+          section: "dependencies",
+          tier: "namespace-pattern",
+          category: "dev-tooling",
+          confidence: "high",
+          evidence: "tooling",
+          recommendedAction: "exclude",
+        },
+      ],
+      apiModules: [],
+      summary: {
+        totalUnknownRuntimeDeps: 3,
+        triagedRuntimeDeps: 3,
+        unclassifiedRuntimeDeps: 0,
+        totalUnknownExternalApiCalls: 5,
+        triagedExternalApiCalls: 4,
+        unclassifiedExternalApiCalls: 1,
+        byTier: [{ key: "graph-taint", count: 4 }],
+        byCategory: [{ key: "native-addon", count: 4 }],
+      },
+    },
+  };
+  const en = formatAssessmentReport(assessment, "markdown", "en");
+  expect(en).toContain("Dev/build tooling in runtime deps");
+  expect(en).toContain("Advisory structural triage");
+  expect(en).toContain("img\\-wrapper → sharp");
+  expect(en).toContain("local\\-gyp\\-pkg");
+  expect(en).toContain("triaged 3/3");
+
+  const zh = formatAssessmentReport(assessment, "markdown", "zh-CN");
+  expect(zh).toContain("结构化分流（未人工复核启发式");
+  expect(zh).toContain("传递依赖污染链示例");
+  expect(zh).toContain("本地清单静态信号示例");
+});
