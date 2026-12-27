@@ -109,7 +109,20 @@ export function analyzeSource(
     host,
   );
   const errors = program.getSyntacticDiagnostics(source);
-  if (errors.length && !ets) {
+  const isJsFile = /\.(?:[cm]?js|jsx)$/i.test(path);
+  const hasFlowPragma =
+    isJsFile &&
+    (() => {
+      const lead = /^(?:\s*(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/))+/.exec(
+        text.slice(0, 4096),
+      );
+      return lead ? /@flow\b/.test(lead[0]) : false;
+    })();
+  const isFlowInJsOnly =
+    isJsFile &&
+    errors.length > 0 &&
+    (hasFlowPragma || errors.every((e) => e.code >= 8000 && e.code <= 8020));
+  if (errors.length && !ets && !isFlowInJsOnly) {
     const error = errors[0]!;
     const pos = source.getLineAndCharacterOfPosition(error.start ?? 0);
     throw new Error(
@@ -137,7 +150,13 @@ export function analyzeSource(
     }
   }
   if (ets) limitation("ets-arkui-dsl-not-analyzed");
-  if (errors.length) limitation("ets-source-syntax-partially-analyzed");
+  if (errors.length) {
+    limitation(
+      ets
+        ? "ets-source-syntax-partially-analyzed"
+        : "js-flow-syntax-partially-analyzed",
+    );
+  }
   function symbolAtLocation(node: ts.Node): ts.Symbol | undefined {
     try {
       return checker.getSymbolAtLocation(node);

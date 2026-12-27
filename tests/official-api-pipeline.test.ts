@@ -352,6 +352,21 @@ describe("OHPM full-registry crossref and gap hints", () => {
     const md = formatUnknownOhpmGapMarkdown(gap);
     expect(md).toContain("Unreviewed");
     expect(md).toContain("definitely\\-nonexistent\\-pkg\\-xyz");
+    const mdZh = formatUnknownOhpmGapMarkdown(gap, "zh-CN");
+    expect(mdZh).toContain("未审核");
+    expect(mdZh).toContain("适配缺口线索");
+    expect(mdZh).toContain("definitely\\-nonexistent\\-pkg\\-xyz");
+    const emptyGap = {
+      totalUnknownRuntimeDeps: 0,
+      totalUnknownToolingDeps: 0,
+      candidateHits: [],
+      runtimeGapLeads: [],
+      toolingGapLeads: [],
+    };
+    expect(formatUnknownOhpmGapMarkdown(emptyGap, "en")).toContain("none");
+    expect(formatUnknownOhpmGapMarkdown(emptyGap, "zh-CN")).toContain(
+      "未在 OHPM 索引中找到未知依赖的未审核候选",
+    );
   });
 
   it("statically inspects oh_modules without executing package code", async () => {

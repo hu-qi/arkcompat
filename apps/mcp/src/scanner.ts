@@ -7,6 +7,8 @@ import {
   assessReport,
   buildAssessmentSummary,
   buildScanSummary,
+  collectTsconfigAliasPatterns,
+  formatAssessmentReport,
   isValidOhpmQuery,
   isValidPackageName,
   lookupCatalogPackage,
@@ -204,6 +206,37 @@ export class WorkspaceScanner {
     return buildScanSummary(this.report);
   }
 
+  plan(lang: "en" | "zh-CN" = "en") {
+    if (!this.lastAssessment) {
+      throw new Error(
+        "Migration plan is unavailable; run compat.assess on this workspace first.",
+      );
+    }
+    const localInternalModuleCalls = this.lastAssessment.apiAssessments.filter(
+      (a) => a.status === "unknown" && a.reason === "local-internal-module",
+    ).length;
+    const externalUnknownApiCalls =
+      this.lastAssessment.summary.apis.unknown - localInternalModuleCalls;
+    const fullMarkdown = formatAssessmentReport(
+      this.lastAssessment,
+      "markdown",
+      lang,
+    );
+    const detailHeading =
+      lang === "zh-CN" ? "## 依赖兼容性评估" : "## Dependency assessments";
+    const splitIdx = fullMarkdown.indexOf(detailHeading);
+    const compactPlan =
+      splitIdx > 0 ? fullMarkdown.slice(0, splitIdx).trim() : fullMarkdown;
+    return {
+      target: this.lastAssessment.target,
+      snapshots: this.lastAssessment.snapshots,
+      summary: this.lastAssessment.summary,
+      localInternalModuleCalls,
+      externalUnknownApiCalls,
+      markdown: compactPlan,
+    };
+  }
+
   private getBundledRulesText(): string | undefined {
     if (this.cachedRulesText !== undefined) return this.cachedRulesText;
     const path = resolveBundledDataPath("rules/harmonyos-api-rules.json");
@@ -264,6 +297,8 @@ export class WorkspaceScanner {
         activeAsOf = bundled.asOf;
       }
     }
+    const resolvedProject = await this.projectPath(project);
+    const tsconfigAliases = collectTsconfigAliasPatterns(resolvedProject);
     const report = assessReport(scan, {
       ...(rulesText === undefined ? {} : { rulesText }),
       ...(activeKnowledge === undefined
@@ -273,6 +308,7 @@ export class WorkspaceScanner {
             asOf:
               activeAsOf ?? new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
           }),
+      ...(tsconfigAliases.length ? { tsconfigAliases } : {}),
     });
     this.lastAssessment = report;
     const ohpmRegistry = this.getBundledOhpmRegistry();

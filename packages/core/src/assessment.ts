@@ -13,6 +13,7 @@ import { valid } from "semver";
 import { effectiveDependencies } from "./declarations.js";
 import { registryRangeStatus } from "./registry-range.js";
 import { evaluateApiRules } from "./api-rules.js";
+import { matchesTsconfigAlias } from "./tsconfig-aliases.js";
 
 export interface KnowledgeQueryOutcome {
   status: "unknown";
@@ -39,6 +40,7 @@ export interface AssessReportOptions {
   rulesText?: string;
   knowledge?: KnowledgeQueryProvider;
   asOf?: string;
+  tsconfigAliases?: readonly string[];
 }
 
 function exactVersion(value: string) {
@@ -444,6 +446,28 @@ export function assessReport(
     }
   }
 
+  const localInternalModules = new Set<string>();
+  for (const scope of moduleScopes) {
+    for (const dep of scope.declarations) {
+      if (
+        dep.specifier === "[local-reference]" ||
+        dep.specifier.startsWith("file:") ||
+        dep.specifier.startsWith("workspace:") ||
+        dep.specifier.startsWith("link:")
+      ) {
+        localInternalModules.add(dep.name);
+      }
+    }
+  }
+  const tsconfigAliases = options.tsconfigAliases ?? [];
+  const isLocalInternalModule = (moduleName: string) => {
+    if (localInternalModules.has(moduleName)) return true;
+    for (const name of localInternalModules) {
+      if (moduleName.startsWith(`${name}/`)) return true;
+    }
+    return matchesTsconfigAlias(moduleName, tsconfigAliases);
+  };
+
   let rulesSnapshot: { id: string; sha256: string } | "none" = "none";
   let apiAssessments: ApiAssessment[];
   if (options.rulesText !== undefined) {
@@ -451,6 +475,9 @@ export function assessReport(
     rulesSnapshot = evaluated.snapshot;
     apiAssessments = evaluated.results.map((item) => {
       if (item.status === "unknown") {
+        const localModule =
+          item.reason === "no-exact-rule" &&
+          isLocalInternalModule(item.usage.module);
         return {
           location: item.usage.location,
           module: item.usage.module,
@@ -458,9 +485,10 @@ export function assessReport(
           kind: item.usage.kind,
           optional: item.usage.optional,
           status: "unknown",
-          reason: item.reason,
-          recommendedAction:
-            item.reason === "missing-api-level"
+          reason: localModule ? "local-internal-module" : item.reason,
+          recommendedAction: localModule
+            ? "Local file/workspace module declared inside this project; review its source files directly instead of querying external npm rules."
+            : item.reason === "missing-api-level"
               ? "Supply an explicit --api-level to evaluate target-aware API rules."
               : item.reason === "ambiguous-rule"
                 ? "Multiple equal-priority rules matched this call; inspect rule definitions before modifying code."

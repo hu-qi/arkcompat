@@ -546,3 +546,89 @@ it("scans the documented pnpm fixture with an alias, peer and missing optional e
     mismatch: false,
   });
 });
+
+it("parses pnpm v12 two-document lockfiles with a packageManagerDependencies header", async () => {
+  const header = [
+    "---",
+    "lockfileVersion: '9.0'",
+    "importers:",
+    "  .:",
+    "    configDependencies: {}",
+    "    packageManagerDependencies:",
+    "      pnpm:",
+    "        specifier: 12.25.1",
+    "        version: 12.25.1",
+    "packages: {}",
+    "snapshots: {}",
+    "---",
+    "lockfileVersion: '9.0'",
+    "importers:",
+    "  .:",
+    "    dependencies:",
+    "      a:",
+    "        specifier: ^1.0.0",
+    "        version: 1.0.0",
+    "packages:",
+    "  a@1.0.0: {}",
+    "snapshots:",
+    "  a@1.0.0: {}",
+    "",
+  ].join("\n");
+  const root = await fixture(header, { dependencies: { a: "^1.0.0" } });
+  const report = await scanProject(root, target);
+  expect(report.dependencyGraph.nodes.map((n) => n.id)).toEqual([
+    "pnpm:a@1.0.0",
+  ]);
+});
+
+it("rejects arbitrary multi-document pnpm-lock.yaml files", async () => {
+  const badTwoDoc = [
+    "---",
+    "lockfileVersion: '9.0'",
+    "importers:",
+    "  .:",
+    "    dependencies:",
+    "      x:",
+    "        specifier: 1.0.0",
+    "        version: 1.0.0",
+    "---",
+    "lockfileVersion: '9.0'",
+    "importers: {}",
+    "",
+  ].join("\n");
+  const root = await fixture(badTwoDoc, { dependencies: {} });
+  await expect(scanProject(root, target)).rejects.toThrow(
+    /Invalid or unsupported YAML/,
+  );
+  const threeDoc = "---\n{}\n---\n{}\n---\n{}\n";
+  const root3 = await fixture(threeDoc, { dependencies: {} });
+  await expect(scanProject(root3, target)).rejects.toThrow(
+    /Invalid or unsupported YAML/,
+  );
+});
+
+it("accepts pnpm 32-hex abbreviated peer hash suffixes without merging patch_hash", async () => {
+  const hash = "07f8e9b3361ca7b13f96c0d3e79b9aad";
+  const root = await fixture(
+    lock(
+      {
+        dependencies: {
+          a: { specifier: "^1.0.0", version: `1.0.0(${hash})` },
+        },
+      },
+      { "a@1.0.0": {} },
+      { [`a@1.0.0(${hash})`]: {} },
+    ),
+    { dependencies: { a: "^1.0.0" } },
+  );
+  const report = await scanProject(root, target);
+  expect(report.dependencyGraph.nodes).toEqual([
+    {
+      id: `pnpm:a@1.0.0(${hash})`,
+      name: "a",
+      installName: "a",
+      version: "1.0.0",
+      link: false,
+    },
+  ]);
+});

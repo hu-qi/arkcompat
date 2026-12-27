@@ -168,11 +168,23 @@ export function createServer(
     "compat.summarize",
     {
       description:
-        "Return a deterministic executive summary (dependency counts, graph nodes/edges, top API hits, files) from the last successful scan. Each accepted scan clears the previous cache.",
+        "Return a deterministic executive summary (dependency counts, graph nodes/edges, top API hits, files) from the last successful scan or assessment. Each accepted scan clears the previous cache.",
       inputSchema: z.strictObject({}),
       annotations,
     },
     () => respond(() => scanner.summarize()),
+  );
+  server.registerTool(
+    "compat.plan",
+    {
+      description:
+        "Return a compact, context-friendly P0-P4 prioritized HarmonyOS migration plan (separating verified substitutes, unreviewed heuristics, incompatible APIs, and local-internal-module calls) from the last successful compat.assess run.",
+      inputSchema: z.strictObject({
+        lang: z.enum(["en", "zh-CN"]).optional(),
+      }),
+      annotations,
+    },
+    ({ lang }) => respond(() => scanner.plan(lang ?? "en")),
   );
   server.registerTool(
     "compat.query_knowledge",

@@ -174,6 +174,40 @@ export function formatReport(
 }
 
 /** Pure adapters for advisory assessment reports; no source, network or filesystem reads. */
+function heuristicRuntimeCategory(
+  name: string,
+): "rn-expo" | "web-ui" | "node-server" | "i18n-ui" | "other" {
+  if (
+    /^(react-native|@react-native|expo|@expo|@react-navigation|@shopify\/react-native|@gorhom\/|@sentry\/react-native)/.test(
+      name,
+    )
+  ) {
+    return "rn-expo";
+  }
+  if (
+    /^(vue|@vue|pinia|element-plus|@element-plus|naive-ui|@vitejs|unocss|@unocss|@soybeanjs|nprogress|echarts|chart\.js|@tanstack\/)/.test(
+      name,
+    )
+  ) {
+    return "web-ui";
+  }
+  if (
+    /^(ws|better-auth|@better-auth\/|nodemailer|multer|passport|knex|typeorm|prisma|sequelize|pg|mysql2?|redis|ioredis|mongodb|mongoose|chokidar|execa|node-cron|pm2|helmet|cors|compression|morgan|cookie-parser|express-|fastify|koa|hono|socket\.io|dotenv|winston|pino|bunyan|prom-client)/.test(
+      name,
+    )
+  ) {
+    return "node-server";
+  }
+  if (
+    /^(@formatjs\/|intl-|i18next|vue-i18n|react-intl|@codemirror\/|@tiptap\/|@radix-ui\/|lucide-|@heroicons\/|prismjs|highlight\.js|markdown-it|marked)/.test(
+      name,
+    )
+  ) {
+    return "i18n-ui";
+  }
+  return "other";
+}
+
 export function formatAssessmentReport(
   report: AssessmentReport,
   format: AssessmentReportFormat = "json",
@@ -210,6 +244,78 @@ export function formatAssessmentReport(
     });
     const rt = countDeps(runtimeDeps);
     const dv = countDeps(devDeps);
+    const localApiCalls = report.apiAssessments.filter(
+      (a) => a.status === "unknown" && a.reason === "local-internal-module",
+    ).length;
+    const externalUnknownApiCalls = report.summary.apis.unknown - localApiCalls;
+
+    // Prioritized migration plan buckets (runtime deps only, excluding workspace/ohpm-source)
+    const isInternalDep = (d: AssessmentReport["dependencies"][number]) =>
+      d.specifier === "[local-reference]" ||
+      d.specifier.startsWith("workspace:") ||
+      d.specifier.startsWith("file:") ||
+      d.specifier.startsWith("link:") ||
+      d.excludedRecordReasons.some(
+        (r) =>
+          r.reasons.includes("ohpm-source") ||
+          r.reasons.includes("workspace-protocol"),
+      );
+    const actionableRuntimeDeps = runtimeDeps.filter((d) => !isInternalDep(d));
+    const p0Missing = actionableRuntimeDeps.filter(
+      (d) => d.classification === "missing-port",
+    );
+    const p1Subs = actionableRuntimeDeps.filter(
+      (d) => d.classification === "recommended-substitute" && d.replacement,
+    );
+    const p3PureJsVerified = actionableRuntimeDeps.filter(
+      (d) => d.classification === "pure-js-usable",
+    );
+    const unreviewedRuntime = actionableRuntimeDeps.filter(
+      (d) => d.classification === "unknown",
+    );
+    const p2RnExpo = unreviewedRuntime.filter(
+      (d) => heuristicRuntimeCategory(d.name) === "rn-expo",
+    );
+    const p2WebUi = unreviewedRuntime.filter(
+      (d) => heuristicRuntimeCategory(d.name) === "web-ui",
+    );
+    const p2NodeServer = unreviewedRuntime.filter(
+      (d) => heuristicRuntimeCategory(d.name) === "node-server",
+    );
+    const p3I18nUi = unreviewedRuntime.filter(
+      (d) => heuristicRuntimeCategory(d.name) === "i18n-ui",
+    );
+    const p4LongTail = unreviewedRuntime.filter(
+      (d) => heuristicRuntimeCategory(d.name) === "other",
+    );
+
+    const incompatibleByMod = new Map<string, number>();
+    for (const api of report.apiAssessments) {
+      if (api.status !== "incompatible") continue;
+      incompatibleByMod.set(
+        api.module,
+        (incompatibleByMod.get(api.module) ?? 0) + 1,
+      );
+    }
+    const topIncompatibleMods = [...incompatibleByMod.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 10);
+
+    const fmtNames = (
+      items: AssessmentReport["dependencies"],
+      limit = 12,
+    ): string => {
+      if (!items.length) return zh ? "无" : "none";
+      const shown = items
+        .slice(0, limit)
+        .map((d) => markdown(d.name))
+        .join(zh ? "、" : ", ");
+      const more = items.length - limit;
+      return more > 0
+        ? `${shown}${zh ? ` 等共 ${items.length} 个` : ` (+${more} more, ${items.length} total)`}`
+        : shown;
+    };
+
     const lines = zh
       ? [
           "# ArkCompat 兼容性评估报告",
@@ -224,7 +330,20 @@ export function formatAssessmentReport(
           `| 运行时依赖 (deps/peer/optional) | ${rt.total} | ${rt.ohpm} | ${rt.gitcode} | ${rt.pureJs} | ${rt.missing} | ${rt.unknown} |`,
           `| 开发工具依赖 (devDependencies) | ${dv.total} | ${dv.ohpm} | ${dv.gitcode} | ${dv.pureJs} | ${dv.missing} | ${dv.unknown} |`,
           "",
-          `API 调用统计：共 ${report.summary.apis.total} 处（incompatible 不兼容 ${report.summary.apis.incompatible}，conditional 条件兼容 ${report.summary.apis.conditional}，potential-risk 潜在风险 ${report.summary.apis.potentialRisk}，unknown 未知 ${report.summary.apis.unknown}）。`,
+          `API 调用统计：共 ${report.summary.apis.total} 处（incompatible 不兼容 ${report.summary.apis.incompatible}，conditional 条件兼容 ${report.summary.apis.conditional}，potential-risk 潜在风险 ${report.summary.apis.potentialRisk}，外部 unknown 未知 ${externalUnknownApiCalls}，工程内部模块 local-internal-module ${localApiCalls}）。`,
+          "",
+          "## 迁移行动清单（按优先级排序）",
+          "",
+          `- **P0 · 阻塞项（已确认缺失移植）**：${fmtNames(p0Missing)}`,
+          ...(topIncompatibleMods.length
+            ? [
+                `- **P0 · 高频不兼容 API 模块（Top 10）**：${topIncompatibleMods.map(([m, c]) => `${markdown(m)} (${c})`).join("、")}`,
+              ]
+            : []),
+          `- **P1 · 已核验可直接替换的 OHPM 替代包（${p1Subs.length}）**：${p1Subs.length ? p1Subs.map((d) => `${markdown(d.name)} → ${markdown(d.replacement!.name)} (${markdown(d.replacement!.versionRange)})`).join("、") : "无"}`,
+          `- **P2 · 需架构决策（未人工复核启发式，非已验证结论）**：RN/Expo 桥接 (${p2RnExpo.length})：${fmtNames(p2RnExpo)}；Web UI 框架 (${p2WebUi.length})：${fmtNames(p2WebUi)}；Node 服务端/网络/DB (${p2NodeServer.length})：${fmtNames(p2NodeServer)}`,
+          `- **P3 · 纯 JS 可用/待验证**：已核验 (${p3PureJsVerified.length})：${fmtNames(p3PureJsVerified)}；未复核 i18n/UI 插件线索 (${p3I18nUi.length})：${fmtNames(p3I18nUi)}`,
+          `- **P4 · 长尾待人工确认（${p4LongTail.length}）**：${fmtNames(p4LongTail)}`,
           "",
           "## 依赖兼容性评估",
           "",
@@ -242,7 +361,20 @@ export function formatAssessmentReport(
           `| Runtime (deps/peer/optional) | ${rt.total} | ${rt.ohpm} | ${rt.gitcode} | ${rt.pureJs} | ${rt.missing} | ${rt.unknown} |`,
           `| Tooling (devDependencies) | ${dv.total} | ${dv.ohpm} | ${dv.gitcode} | ${dv.pureJs} | ${dv.missing} | ${dv.unknown} |`,
           "",
-          `API calls: ${report.summary.apis.total} total (${report.summary.apis.incompatible} incompatible, ${report.summary.apis.conditional} conditional, ${report.summary.apis.potentialRisk} potential-risk, ${report.summary.apis.unknown} unknown).`,
+          `API calls: ${report.summary.apis.total} total (${report.summary.apis.incompatible} incompatible, ${report.summary.apis.conditional} conditional, ${report.summary.apis.potentialRisk} potential-risk, ${externalUnknownApiCalls} external unknown, ${localApiCalls} local-internal-module).`,
+          "",
+          "## Prioritized migration plan",
+          "",
+          `- **P0 · Blockers (confirmed missing-port)**: ${fmtNames(p0Missing)}`,
+          ...(topIncompatibleMods.length
+            ? [
+                `- **P0 · Top incompatible API modules**: ${topIncompatibleMods.map(([m, c]) => `${markdown(m)} (${c})`).join(", ")}`,
+              ]
+            : []),
+          `- **P1 · Verified OHPM substitutes (${p1Subs.length})**: ${p1Subs.length ? p1Subs.map((d) => `${markdown(d.name)} → ${markdown(d.replacement!.name)} (${markdown(d.replacement!.versionRange)})`).join(", ") : "none"}`,
+          `- **P2 · Architecture decisions (unreviewed heuristic, not verified)**: RN/Expo bridge (${p2RnExpo.length}): ${fmtNames(p2RnExpo)}; Web UI (${p2WebUi.length}): ${fmtNames(p2WebUi)}; Node server/network/DB (${p2NodeServer.length}): ${fmtNames(p2NodeServer)}`,
+          `- **P3 · Pure-JS candidates**: verified (${p3PureJsVerified.length}): ${fmtNames(p3PureJsVerified)}; unreviewed i18n/UI leads (${p3I18nUi.length}): ${fmtNames(p3I18nUi)}`,
+          `- **P4 · Long-tail unknown (${p4LongTail.length})**: ${fmtNames(p4LongTail)}`,
           "",
           "## Dependency assessments",
           "",

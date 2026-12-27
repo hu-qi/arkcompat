@@ -14,7 +14,7 @@
     "module": {
       "type": "string",
       "maxLength": 256,
-      "pattern": "^(?:node:)?[a-zA-Z0-9@._/-]+$"
+      "pattern": "^(?:(?:node|bun):)?[a-zA-Z0-9@._/-]+$"
     },
     "pathArray": {
       "type": "array",

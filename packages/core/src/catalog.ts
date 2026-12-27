@@ -861,16 +861,26 @@ export function matchUnknownDependenciesInOhpmRegistry(
 /** Render unreviewed OHPM candidate hints and gap leads as Markdown. */
 export function formatUnknownOhpmGapMarkdown(
   gap: UnknownOhpmGapResult,
+  lang: "en" | "zh-CN" = "en",
 ): string {
+  const zh = lang === "zh-CN";
   const lines: string[] = [
-    "## OHPM Registry Candidates for Unknown Dependencies (Unreviewed)",
+    zh
+      ? "## 未知依赖的 OHPM 候选线索（未审核）"
+      : "## OHPM Registry Candidates for Unknown Dependencies (Unreviewed)",
     "",
   ];
   if (!gap.candidateHits.length) {
-    lines.push("No unreviewed OHPM registry matches found for unknown deps.");
+    lines.push(
+      zh
+        ? "未在 OHPM 索引中找到未知依赖的未审核候选。"
+        : "No unreviewed OHPM registry matches found for unknown deps.",
+    );
   } else {
     lines.push(
-      "| Dependency | Section | Match | OHPM Candidate | Downloads | License |",
+      zh
+        ? "| 依赖 | 分组 | 匹配方式 | OHPM 候选 | 下载量 | 许可证 |"
+        : "| Dependency | Section | Match | OHPM Candidate | Downloads | License |",
       "| --- | --- | --- | --- | ---: | --- |",
     );
     for (const item of gap.candidateHits) {
@@ -883,12 +893,23 @@ export function formatUnknownOhpmGapMarkdown(
       );
     }
   }
-  lines.push("", "## Adaptation Gap Leads (Not Found in OHPM Registry)", "");
   lines.push(
-    `- Runtime dependencies (${gap.runtimeGapLeads.length}): ${gap.runtimeGapLeads.length ? gap.runtimeGapLeads.map(escapeMarkdown).join(", ") : "none"}`,
+    "",
+    zh
+      ? "## 适配缺口线索（OHPM 索引中未找到）"
+      : "## Adaptation Gap Leads (Not Found in OHPM Registry)",
+    "",
+  );
+  const noneLabel = zh ? "无" : "none";
+  lines.push(
+    zh
+      ? `- 运行时依赖 (${gap.runtimeGapLeads.length})：${gap.runtimeGapLeads.length ? gap.runtimeGapLeads.map(escapeMarkdown).join("、") : noneLabel}`
+      : `- Runtime dependencies (${gap.runtimeGapLeads.length}): ${gap.runtimeGapLeads.length ? gap.runtimeGapLeads.map(escapeMarkdown).join(", ") : noneLabel}`,
   );
   lines.push(
-    `- Tooling devDependencies (${gap.toolingGapLeads.length}): ${gap.toolingGapLeads.length ? gap.toolingGapLeads.map(escapeMarkdown).join(", ") : "none"}`,
+    zh
+      ? `- 开发工具依赖 (${gap.toolingGapLeads.length})：${gap.toolingGapLeads.length ? gap.toolingGapLeads.map(escapeMarkdown).join("、") : noneLabel}`
+      : `- Tooling devDependencies (${gap.toolingGapLeads.length}): ${gap.toolingGapLeads.length ? gap.toolingGapLeads.map(escapeMarkdown).join(", ") : noneLabel}`,
   );
   return lines.join("\n");
 }
