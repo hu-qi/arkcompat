@@ -106,10 +106,11 @@ export function createServer(
             .optional(),
         }),
         exclude: z.array(z.string().min(1).max(128)).max(32).optional(),
+        compact: z.boolean().optional(),
       }),
       annotations,
     },
-    ({ project, target, exclude }, ctx) =>
+    ({ project, target, exclude, compact }, ctx) =>
       respond(() =>
         scanner.assess(
           project,
@@ -125,6 +126,7 @@ export function createServer(
           exclude,
           knowledge,
           knowledgeAsOf,
+          Boolean(compact),
         ),
       ),
   );

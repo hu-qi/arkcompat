@@ -204,6 +204,18 @@ it("supports assess mode with incompatible-count output, markdown summary, and f
   expect(await readFile(mdPath, "utf8")).toContain("ArkCompat 评估摘要");
 
   await writeFile(f.output, "");
+  const sarif = run(f, {
+    ARKCOMPAT_SCAN_MODE: "assess",
+    ARKCOMPAT_SCAN_FORMAT: "sarif",
+  });
+  expect(sarif.status, sarif.stderr).toBe(0);
+  const sarifPath = (await readFile(f.output, "utf8"))
+    .trim()
+    .slice("report-path=".length);
+  expect(sarifPath).toMatch(/report\.sarif$/);
+  expect(JSON.parse(await readFile(sarifPath, "utf8")).version).toBe("2.1.0");
+
+  await writeFile(f.output, "");
   expect(run(f, { ARKCOMPAT_SCAN_MODE: "invalid" }).status).toBe(1);
   expect(run(f, { ARKCOMPAT_SCAN_EXCLUDE: "../escape" }).status).toBe(1);
   expect(run(f, { ARKCOMPAT_SCAN_FORMAT: "summary" }).status).toBe(1);

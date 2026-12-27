@@ -57,7 +57,7 @@ export class WorkspaceScanner {
   private lastAssessment: AssessmentReport | undefined;
   private cachedRulesText: string | undefined;
   private cachedBundledKnowledge:
-    { store: KnowledgeStore; asOf: string } | undefined;
+    { store: KnowledgeStore; path: string; asOf: string } | undefined;
   private cachedCatalog: CatalogIndex | undefined;
   private cachedOhpmRegistry: OhpmRegistryIndex | undefined;
   private constructor(
@@ -282,7 +282,7 @@ export class WorkspaceScanner {
   }
 
   private async getBundledKnowledge(): Promise<
-    { store: KnowledgeStore; asOf: string } | undefined
+    { store: KnowledgeStore; path: string; asOf: string } | undefined
   > {
     if (this.cachedBundledKnowledge) return this.cachedBundledKnowledge;
     const path = resolveBundledDataPath("knowledge/package-compatibility.json");
@@ -295,7 +295,7 @@ export class WorkspaceScanner {
         ? raw.generatedAt
         : new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
     const store = await loadKnowledgeStore(path, asOf);
-    this.cachedBundledKnowledge = { store, asOf };
+    this.cachedBundledKnowledge = { store, path, asOf };
     return this.cachedBundledKnowledge;
   }
 
@@ -314,6 +314,90 @@ export class WorkspaceScanner {
     return this.cachedOhpmRegistry;
   }
 
+  private async runAssessInWorker(
+    resolvedProject: string,
+    target: TargetProfile,
+    signal: AbortSignal | undefined,
+    exclude: string[] | undefined,
+    rulesText: string | undefined,
+    knowledgePath: string | undefined,
+    knowledgeAsOf: string | undefined,
+  ): Promise<AssessmentReport> {
+    if (this.busy) throw new Error("A scan is already running.");
+    this.busy = true;
+    this.report = undefined;
+    this.lastAssessment = undefined;
+    try {
+      if (!this.granted)
+        throw new Error(
+          "Report access is disabled; the operator must enable --allow-report-access.",
+        );
+      if (exclude?.length) normalizeExcludes(exclude);
+      if (signal?.aborted) throw new Error("Scan cancelled.");
+      const assessment = await new Promise<AssessmentReport>(
+        (resolve, reject) => {
+          const worker = new Worker(
+            new URL("../dist/worker.js", import.meta.url),
+            {
+              workerData: {
+                mode: "assess",
+                path: resolvedProject,
+                target,
+                exclude,
+                maxReportBytes: this.limits.maxReportBytes ?? 8 * 1024 * 1024,
+                ...(rulesText === undefined ? {} : { rulesText }),
+                ...(knowledgePath === undefined ? {} : { knowledgePath }),
+                ...(knowledgeAsOf === undefined ? {} : { knowledgeAsOf }),
+              },
+              resourceLimits: {
+                maxOldGenerationSizeMb: 512,
+                maxYoungGenerationSizeMb: 64,
+              },
+              stdout: true,
+              stderr: true,
+            },
+          );
+          let settled = false;
+          const finish = (error?: string, result?: AssessmentReport) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            signal?.removeEventListener("abort", cancel);
+            void worker.terminate().then(
+              () => {
+                if (error) reject(new Error(error));
+                else resolve(result!);
+              },
+              () => reject(new Error("Scan worker termination failed.")),
+            );
+          };
+          const cancel = () => finish("Scan cancelled.");
+          const timer = setTimeout(
+            () => finish("Scan time limit exceeded."),
+            this.limits.timeoutMs ?? 90000,
+          );
+          signal?.addEventListener("abort", cancel, { once: true });
+          worker.once(
+            "message",
+            (message: { assessment?: AssessmentReport; error?: string }) =>
+              finish(message.error, message.assessment),
+          );
+          worker.once("error", () =>
+            finish("Scan worker failed; input may exceed resource limits."),
+          );
+          worker.once("exit", () =>
+            finish("Scan worker stopped without a report."),
+          );
+          worker.stdout.resume();
+          worker.stderr.resume();
+        },
+      );
+      return assessment;
+    } finally {
+      this.busy = false;
+    }
+  }
+
   async assess(
     project: string,
     target: TargetProfile,
@@ -321,44 +405,81 @@ export class WorkspaceScanner {
     exclude?: string[],
     knowledge?: KnowledgeStore,
     asOf?: string,
+    compact = false,
   ) {
-    const scan = await this.scan(project, target, signal, exclude);
+    if (!this.granted)
+      throw new Error(
+        "Report access is disabled; the operator must enable --allow-report-access.",
+      );
     const rulesText = this.getBundledRulesText();
-    let activeKnowledge = knowledge;
-    let activeAsOf = asOf;
-    if (!activeKnowledge) {
-      const bundled = await this.getBundledKnowledge();
-      if (bundled) {
-        activeKnowledge = bundled.store;
-        activeAsOf = bundled.asOf;
-      }
-    }
     const resolvedProject = await this.projectPath(project);
-    const tsconfigAliases = collectTsconfigAliasPatterns(resolvedProject);
-    const report = assessReport(scan, {
-      ...(rulesText === undefined ? {} : { rulesText }),
-      ...(activeKnowledge === undefined
-        ? {}
-        : {
-            knowledge: activeKnowledge,
-            asOf:
-              activeAsOf ?? new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
-          }),
-      ...(tsconfigAliases.length ? { tsconfigAliases } : {}),
-      enableHeuristics: true,
-      projectDir: resolvedProject,
-    });
+    let report: AssessmentReport;
+    if (!knowledge) {
+      const bundled = await this.getBundledKnowledge();
+      report = await this.runAssessInWorker(
+        resolvedProject,
+        target,
+        signal,
+        exclude,
+        rulesText,
+        bundled?.path,
+        bundled?.asOf,
+      );
+    } else {
+      const scan = await this.scan(project, target, signal, exclude);
+      const tsconfigAliases = collectTsconfigAliasPatterns(resolvedProject);
+      report = assessReport(scan, {
+        ...(rulesText === undefined ? {} : { rulesText }),
+        knowledge,
+        asOf: asOf ?? new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+        ...(tsconfigAliases.length ? { tsconfigAliases } : {}),
+        enableHeuristics: true,
+        projectDir: resolvedProject,
+      });
+    }
     this.lastAssessment = report;
     const ohpmRegistry = this.getBundledOhpmRegistry();
-    return ohpmRegistry
-      ? {
-          ...report,
-          ohpmGapLookup: matchUnknownDependenciesInOhpmRegistry(
-            ohpmRegistry,
-            report.dependencies,
-          ),
-        }
-      : report;
+    const ohpmGapLookup = ohpmRegistry
+      ? matchUnknownDependenciesInOhpmRegistry(
+          ohpmRegistry,
+          report.dependencies,
+        )
+      : undefined;
+    const full = ohpmGapLookup ? { ...report, ohpmGapLookup } : report;
+    const maxWireBytes = 4 * 1024 * 1024;
+    if (
+      compact ||
+      Buffer.byteLength(JSON.stringify(full), "utf8") > maxWireBytes
+    ) {
+      const localInternalModuleCalls = report.apiAssessments.filter(
+        (a) => a.status === "unknown" && a.reason === "local-internal-module",
+      ).length;
+      return {
+        compact: true,
+        reason: compact ? "requested" : "wire-budget-auto-compacted",
+        schemaVersion: report.schemaVersion,
+        scannerVersion: report.scannerVersion,
+        target: report.target,
+        snapshots: report.snapshots,
+        summary: report.summary,
+        localInternalModuleCalls,
+        externalUnknownApiCalls:
+          report.summary.apis.unknown - localInternalModuleCalls,
+        totalDependencies: report.dependencies.length,
+        totalApiAssessments: report.apiAssessments.length,
+        dependencies: report.dependencies.slice(0, 200),
+        topIncompatibleApis: report.apiAssessments
+          .filter((a) => a.status === "incompatible")
+          .slice(0, 100),
+        ...(report.advisoryTriage
+          ? { advisoryTriageSummary: report.advisoryTriage.summary }
+          : {}),
+        ...(ohpmGapLookup ? { ohpmGapLookup } : {}),
+        limitations: report.limitations.slice(0, 100),
+        note: "Full assessment is cached in memory; call compat.plan or compat.triage for prioritized guidance and filtered drill-down.",
+      };
+    }
+    return full;
   }
 
   async catalog(

@@ -605,4 +605,18 @@ it("runs compat.assess and compat.catalog with bundled snapshots over stdio", as
     (cataloged.structuredContent as { ohpmRegistryLookup: unknown })
       .ohpmRegistryLookup,
   ).toBeTruthy();
+
+  const compactAssess = await client.callTool({
+    name: "compat.assess",
+    arguments: {
+      project: "app",
+      target: { ...target, apiLevel: 20 },
+      compact: true,
+    },
+  });
+  expect(compactAssess.isError).not.toBe(true);
+  expect(compactAssess.structuredContent).toMatchObject({
+    compact: true,
+    reason: "requested",
+  });
 });

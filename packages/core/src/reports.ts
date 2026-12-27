@@ -6,7 +6,7 @@ import type {
 } from "@arkcompat/contracts";
 
 export type ReportFormat = "json" | "markdown" | "sarif";
-export type AssessmentReportFormat = "json" | "markdown";
+export type AssessmentReportFormat = "json" | "markdown" | "sarif";
 export type ReportLanguage = "en" | "zh-CN";
 
 function markdown(value: string): string {
@@ -557,6 +557,90 @@ export function formatAssessmentReport(
       }
     }
     return lines.join("\n");
+  }
+  if (format === "sarif") {
+    const findings = report.apiAssessments.filter(
+      (api) => api.status !== "unknown",
+    );
+    const ruleMap = new Map<string, { id: string; desc: string }>();
+    for (const api of findings) {
+      const id = api.ruleId ?? `arkcompat.${api.status}.${api.module}`;
+      if (!ruleMap.has(id)) {
+        ruleMap.set(id, {
+          id,
+          desc: api.rationale ?? `${api.status}: ${api.module}`,
+        });
+      }
+    }
+    const rules = [...ruleMap.values()];
+    const ruleIndexById = new Map(rules.map((r, i) => [r.id, i]));
+    return JSON.stringify(
+      {
+        $schema:
+          "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json",
+        version: "2.1.0",
+        runs: [
+          {
+            tool: {
+              driver: {
+                name: "ArkCompat",
+                version: report.scannerVersion,
+                rules: rules.map((r) => ({
+                  id: r.id,
+                  shortDescription: { text: r.desc },
+                })),
+              },
+            },
+            columnKind: "utf16CodeUnits",
+            properties: {
+              schemaVersion: report.schemaVersion,
+              target: report.target,
+              snapshots: report.snapshots,
+              summary: report.summary,
+              ...(report.advisoryTriage
+                ? { advisoryTriageSummary: report.advisoryTriage.summary }
+                : {}),
+            },
+            results: findings.map((api) => {
+              const id = api.ruleId ?? `arkcompat.${api.status}.${api.module}`;
+              return {
+                ruleId: id,
+                ruleIndex: ruleIndexById.get(id)!,
+                level:
+                  api.status === "incompatible"
+                    ? "error"
+                    : api.status === "conditional"
+                      ? "warning"
+                      : "note",
+                message: {
+                  text: `${api.status}: ${api.module} (${api.path.join(".")}) — ${api.recommendedAction}`,
+                },
+                locations: [
+                  {
+                    physicalLocation: {
+                      artifactLocation: { uri: artifactUri(api.location.path) },
+                      region: {
+                        startLine: api.location.line,
+                        startColumn: api.location.column,
+                      },
+                    },
+                  },
+                ],
+                properties: {
+                  status: api.status,
+                  severity: api.severity ?? null,
+                  module: api.module,
+                  path: api.path,
+                  source: api.source ?? null,
+                },
+              };
+            }),
+          },
+        ],
+      },
+      null,
+      2,
+    );
   }
   throw new Error("Unsupported assessment report format");
 }
