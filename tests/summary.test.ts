@@ -626,4 +626,7 @@ it("includes optional advisoryTriage summary in EN and zh-CN markdown", () => {
   const zh = formatReportSummary(summary, "markdown", "zh-CN");
   expect(zh).toContain("结构化启发式分流（未人工复核，非已验证结论）");
   expect(zh).toContain("node\\-server");
+  expect(zh).toContain("## API 调用评估");
+  expect(zh).toContain("## 评估限制");
+  expect(zh).toContain("## 建议后续步骤");
 });

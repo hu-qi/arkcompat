@@ -34,11 +34,11 @@ function normalizeArkTsLazyImports(text: string): {
   changed: boolean;
 } {
   let changed = false;
-  // HarmonyOS API 12+ ArkTS `import lazy { ... }` / `import lazy * as ...`.
+  // HarmonyOS API 12+ ArkTS `import lazy { ... }` / `import lazy * as ...` / `import lazy foo from ...`.
   // Replace `lazy` with 4 spaces to preserve exact line/column offsets.
   // Never rewrite standard JS default imports like `import lazy from "pkg"`.
   const normalized = text.replace(
-    /(^|\r?\n)([ \t]*import[ \t]+)lazy(?=[ \t]+(?:\{|\*))/g,
+    /(^|\r?\n)([ \t]*import[ \t]+)lazy(?=[ \t]+(?:\{|\*|[A-Za-z_$][A-Za-z0-9_$]*(?:[ \t]+from\b|[ \t]*,)))/g,
     (_match, lineBreak: string, prefix: string) => {
       changed = true;
       return `${lineBreak}${prefix}    `;

@@ -759,14 +759,23 @@ it("normalizes ArkTS import lazy syntax in .ts files while preserving JS default
     [
       "import lazy { RdbStoreHelper } from './RdbStoreHelper';",
       "import lazy * as fileIo from '@kit.CoreFileKit';",
+      "import lazy bundleManager from '@ohos.bundle.bundleManager';",
+      "import lazy helper, { extra } from './helper';",
       "fileIo.openSync('a');",
       "new RdbStoreHelper();",
+      "bundleManager.getBundleInfoForSelfSync(0);",
+      "helper(); extra();",
     ].join("\n"),
     "RdbTaskPool.ts",
   );
   await writeFile(
     join(root, "plain-js-lazy.ts"),
-    ["import lazy from 'lazy';", "lazy();"].join("\n"),
+    [
+      "import lazy from 'lazy';",
+      "import lazy, { sub } from 'lazy-sub';",
+      "lazy();",
+      "sub();",
+    ].join("\n"),
   );
   const report = await scanProject(root, target);
   expect(
@@ -778,9 +787,19 @@ it("normalizes ArkTS import lazy syntax in .ts files while preserving JS default
       u.location.column,
     ]),
   ).toEqual([
-    ["RdbTaskPool.ts", "@kit.CoreFileKit", ["*", "openSync"], 3, 1],
-    ["RdbTaskPool.ts", "./RdbStoreHelper", ["RdbStoreHelper"], 4, 1],
-    ["plain-js-lazy.ts", "lazy", ["default"], 2, 1],
+    ["RdbTaskPool.ts", "@kit.CoreFileKit", ["*", "openSync"], 5, 1],
+    ["RdbTaskPool.ts", "./RdbStoreHelper", ["RdbStoreHelper"], 6, 1],
+    [
+      "RdbTaskPool.ts",
+      "@ohos.bundle.bundleManager",
+      ["default", "getBundleInfoForSelfSync"],
+      7,
+      1,
+    ],
+    ["RdbTaskPool.ts", "./helper", ["default"], 8, 1],
+    ["RdbTaskPool.ts", "./helper", ["extra"], 8, 11],
+    ["plain-js-lazy.ts", "lazy", ["default"], 3, 1],
+    ["plain-js-lazy.ts", "lazy-sub", ["sub"], 4, 1],
   ]);
   expect(report.coverage.limitations).toContainEqual({
     code: "arkts-lazy-import-normalized",

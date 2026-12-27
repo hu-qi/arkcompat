@@ -458,9 +458,9 @@ export function formatSummaryMarkdown(
     );
     if (summary.dependencies.topSubstitutes.length > 0) {
       lines.push(
-        "### Reviewed Substitutes",
+        zh ? "### 已核验替代包" : "### Reviewed Substitutes",
         "",
-        "| Package | Substitute | Relation |",
+        zh ? "| 包名 | 替代包 | 关系 |" : "| Package | Substitute | Relation |",
         "| --- | --- | --- |",
       );
       for (const item of summary.dependencies.topSubstitutes) {
@@ -472,9 +472,9 @@ export function formatSummaryMarkdown(
     }
     if (summary.dependencies.excludedByReason.length > 0) {
       lines.push(
-        "### Excluded Knowledge Record Reasons",
+        zh ? "### 排除的知识记录原因" : "### Excluded Knowledge Record Reasons",
         "",
-        "| Reason | Occurrences |",
+        zh ? "| 原因 | 次数 |" : "| Reason | Occurrences |",
         "| --- | ---: |",
       );
       for (const entry of summary.dependencies.excludedByReason) {
@@ -483,9 +483,9 @@ export function formatSummaryMarkdown(
       lines.push("");
     }
     lines.push(
-      "## API Assessment",
+      zh ? "## API 调用评估" : "## API Assessment",
       "",
-      "| Status | Count |",
+      zh ? "| 状态 | 数量 |" : "| Status | Count |",
       "| --- | ---: |",
       `| Total observed | ${summary.apis.total} |`,
       `| incompatible | ${summary.apis.incompatible} |`,
@@ -496,9 +496,9 @@ export function formatSummaryMarkdown(
     );
     if (summary.apis.unknownByReason.length > 0) {
       lines.push(
-        "### Unknown API Reasons",
+        zh ? "### 未知 API 原因" : "### Unknown API Reasons",
         "",
-        "| Reason | Count |",
+        zh ? "| 原因 | 数量 |" : "| Reason | Count |",
         "| --- | ---: |",
       );
       for (const entry of summary.apis.unknownByReason) {
@@ -508,9 +508,9 @@ export function formatSummaryMarkdown(
     }
     if (summary.apis.topRiskModules.length > 0) {
       lines.push(
-        "### Top Risk API Modules",
+        zh ? "### 高频风险 API 模块" : "### Top Risk API Modules",
         "",
-        "| Module | Findings |",
+        zh ? "| 模块 | 发现数 |" : "| Module | Findings |",
         "| --- | ---: |",
       );
       for (const entry of summary.apis.topRiskModules) {
@@ -558,17 +558,21 @@ export function formatSummaryMarkdown(
     }
   }
 
-  lines.push("## Limitations", "");
+  lines.push(zh ? "## 评估限制" : "## Limitations", "");
   if (!summary.limitations.byCode.length) {
-    lines.push("None reported. This does not establish compatibility.");
+    lines.push(
+      zh
+        ? "无报告限制（不代表已验证兼容）。"
+        : "None reported. This does not establish compatibility.",
+    );
   } else {
-    lines.push("| Code | Count |", "| --- | ---: |");
+    lines.push(zh ? "| 代码 | 数量 |" : "| Code | Count |", "| --- | ---: |");
     for (const entry of summary.limitations.byCode) {
       lines.push(`| ${escapeMarkdown(entry.key)} | ${entry.count} |`);
     }
   }
 
-  lines.push("", "## Recommended Next Steps", "");
+  lines.push("", zh ? "## 建议后续步骤" : "## Recommended Next Steps", "");
   for (const step of summary.nextSteps) {
     lines.push(`- ${escapeMarkdown(step)}`);
   }

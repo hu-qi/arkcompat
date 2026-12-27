@@ -120,12 +120,11 @@ function metaDependencies(entry: Record<string, unknown>) {
   const optional = new Set<string>();
   for (const [name, value] of Object.entries(raw)) {
     if (
-      !packageName(name) ||
       !record(value) ||
       (value.optional !== undefined && typeof value.optional !== "boolean")
     )
       return fail("invalid optional dependency metadata");
-    if (value.optional === true) optional.add(name);
+    if (packageName(name) && value.optional === true) optional.add(name);
   }
   return optional;
 }
@@ -145,7 +144,28 @@ function workspaceOptionalDependencies(entry: Record<string, unknown>) {
   return optional;
 }
 
-/** v8 descriptor graph. Never loads Yarn configuration, plugins or install state. */
+/** Yarn Berry YAML emits bare major peer ranges like `tslib: 2` unquoted; preserve strict checks on other sections. */
+function berryDependencies(entry: Record<string, unknown>) {
+  const peer = entry.peerDependencies;
+  if (!record(peer)) return dependencies(entry, source);
+  let coerced: Record<string, unknown> | null = null;
+  for (const [name, value] of Object.entries(peer)) {
+    if (
+      typeof value === "number" &&
+      Number.isSafeInteger(value) &&
+      value >= 0
+    ) {
+      coerced ??= { ...peer };
+      coerced[name] = String(value);
+    }
+  }
+  return dependencies(
+    coerced ? { ...entry, peerDependencies: coerced } : entry,
+    source,
+  );
+}
+
+/** v8/v10 descriptor graph. Never loads Yarn configuration, plugins or install state. */
 export function berryGraph(text: string, declared: DeclaredDependency[]) {
   const graph: DependencyGraph = {
     source,
@@ -162,7 +182,7 @@ export function berryGraph(text: string, declared: DeclaredDependency[]) {
   )
     return fail("invalid Berry metadata version");
   graph.lockfileVersion = Number(lock.__metadata.version);
-  if (graph.lockfileVersion !== 8)
+  if (graph.lockfileVersion !== 8 && graph.lockfileVersion !== 10)
     return {
       graph,
       parsed: false,
@@ -226,7 +246,7 @@ export function berryGraph(text: string, declared: DeclaredDependency[]) {
       workspaceEntries.push({
         path: workspace.path,
         selectors: keys,
-        dependencies: dependencies(entry, source).map((dependency) =>
+        dependencies: berryDependencies(entry).map((dependency) =>
           workspaceOptional.has(dependency.name) &&
           dependency.section === "dependencies"
             ? { ...dependency, section: "optionalDependencies" }
@@ -251,7 +271,7 @@ export function berryGraph(text: string, declared: DeclaredDependency[]) {
         continue;
       }
       // Non-registry protocol internals stay outside this registry loader.
-      dependencies(entry, source);
+      berryDependencies(entry);
       metaDependencies(entry);
       if (
         entry.conditions !== undefined &&
@@ -331,7 +351,7 @@ export function berryGraph(text: string, declared: DeclaredDependency[]) {
     const entry = nodeEntries.get(selector)!;
     const optional = metaDependencies(entry);
     for (const dependency of effectiveDependencies(
-      dependencies(entry, source),
+      berryDependencies(entry),
     ).filter((d) => d.section !== "devDependencies")) {
       edge(
         node.id,

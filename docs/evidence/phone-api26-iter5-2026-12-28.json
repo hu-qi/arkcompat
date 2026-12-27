@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "0.1.0",
+  "verifiedAt": "2026-12-27T17:37:15Z",
+  "device": {
+    "model": "EMA-AL00U",
+    "system": "OpenHarmony-7.0.0.130",
+    "apiLevel": 26,
+    "bundle": "org.arkcompat.zodprobe"
+  },
+  "build": {
+    "devecoCli": "1.3.10",
+    "hvigor": "6.24.2",
+    "ohpm": "6.1.2.268",
+    "minAPIVersion": 60000020,
+    "targetAPIVersion": 60000020,
+    "apiReleaseType": "Release",
+    "signedHapSha256": "1de73df5fd86a2f3db59d39051fb198ef995ba05b32be749401440f48e162c49",
+    "buildResult": "BUILD SUCCESSFUL in 2 s 882 ms",
+    "warnings": []
+  },
+  "nodeReference": {
+    "version": "v22.23.4",
+    "clsx1.mix": "a b d e",
+    "marked14.html": "<p><strong>hi</strong></p>",
+    "redux4.state": "2",
+    "acornWalk.ids": "b,c",
+    "ms.parse": "7200000",
+    "ms.fmt": "2m",
+    "bytes.parse": "2048",
+    "bytes.fmt": "1.5KB",
+    "cva.btn": "btn bg-gray extra",
+    "reselect.sum": "6:6:1"
+  },
+  "deviceOutputs": {
+    "clsx1.mix": "a b d e",
+    "marked14.html": "<p><strong>hi</strong></p>",
+    "redux4.state": "2",
+    "acornWalk.ids": "b,c",
+    "ms.parse": "7200000",
+    "ms.fmt": "2m",
+    "bytes.parse": "2048",
+    "bytes.fmt": "1.5KB",
+    "cva.btn": "btn bg-gray extra",
+    "reselect.sum": "6:6:1",
+    "DONE": "true"
+  },
+  "verifiedPackages": [
+    {
+      "name": "clsx",
+      "version": "1.2.1",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/clsx/1.2.1",
+      "metadataSha256": "5d5feabdb4aadc234f119518bc628cade8103fb535a4cb032f9a33858c64df7b",
+      "tarballSha256": "46b9e4c79edcfff507f3155b6c2cdc22e17331fb4ebb0994f62f38eccef8a279",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM/process.env hits; dist/clsx.m.js matched Node output on API 26 device."
+    },
+    {
+      "name": "marked",
+      "version": "14.1.4",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/marked/14.1.4",
+      "metadataSha256": "b12d789bf1e335eb9d20d41bfecb4dd18dfa100d83b4b6dcee88028397b5db37",
+      "tarballSha256": "fdd5f88e39297768b0a18b2b94a5da9abfd2abe4407bcfb44d1fc5d81d587c86",
+      "mode": "js-bridge",
+      "status": "pass-partial",
+      "note": "Zero deps; lib/marked.esm.js parsed Markdown identically to Node. CLI bin requires Node built-ins and is excluded."
+    },
+    {
+      "name": "redux",
+      "version": "4.2.1",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/redux/4.2.1",
+      "metadataSha256": "8b4eaef3e4486632dcf576eeeadfbb1d90c2b11a64ac3462c18725740c1a5480",
+      "tarballSha256": "5d5fa14fa4c2cbdbf0664b2ef1dba72e1fc690cb3ecede364d9d6c0a8a05d3a0",
+      "mode": "js-bridge-browser-umd",
+      "status": "pass-partial",
+      "note": "dist/redux.js UMD bundle has zero process references and matched Node state dispatch. Default lib/redux.js and es/redux.js read process.env.NODE_ENV and are excluded."
+    },
+    {
+      "name": "acorn-walk",
+      "version": "8.3.5",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/acorn-walk/8.3.5",
+      "metadataSha256": "a5883276056f5c6636bc6a1e7afdeedfdbe34738ada05242f7226e9381b978cd",
+      "tarballSha256": "4ee2ff737c58ac95afb2969a3c6134ffc1e78a99e178e75ba54c602aa4d3ffcd",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "dist/walk.mjs paired with acorn@8.19.2 walked Identifier AST nodes identically to Node."
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/ms/2.1.3",
+      "metadataSha256": "9f31c78548e84f877cedb1e0f0652419777d0c036fbb72985da187e2a962b45d",
+      "tarballSha256": "f6616e15e530ed552f9daa2d3ce71963947c6bc7c98c9b64fd3e673fd02622c6",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps; renamed index.js -> msIndex.js to avoid hvigor 10311011; parse and format matched Node."
+    },
+    {
+      "name": "bytes",
+      "version": "3.1.2",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/bytes/3.1.2",
+      "metadataSha256": "2aaac20933dbae7152f56c6a0ff101cad2d650f525e40a4b6673931ec62d0677",
+      "tarballSha256": "835e37ad5a40da45eaed6e32d99847627a15b2a4671741182521fe48dee3c581",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps; renamed index.js -> bytesIndex.js to avoid hvigor 10311011; parse and format matched Node."
+    },
+    {
+      "name": "class-variance-authority",
+      "version": "0.7.1",
+      "license": "Apache-2.0",
+      "url": "https://registry.npmjs.org/class-variance-authority/0.7.1",
+      "metadataSha256": "db80b4d418696ce4d7c3f37fe2c2d7321b5340af3cff66e10ae49721fb61f520",
+      "tarballSha256": "a8bcf3309162b18c914f4f2440d0a5b176e3735e0787108b3be2d4ae7f470611",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "dist/index.mjs with clsx@2.1.1 matched Node variant resolution output."
+    },
+    {
+      "name": "reselect",
+      "version": "5.1.1",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/reselect/5.1.1",
+      "metadataSha256": "7058b410714d5b845f13dcc42cc6d3bf1188ce481504693aee35f13d24ad154b",
+      "tarballSha256": "4c290048eca74d445731822dca4024fb21e13418d394e99e76d2a6164b478062",
+      "mode": "js-bridge-browser-entry",
+      "status": "pass-partial",
+      "note": "dist/reselect.browser.mjs has zero process.env reads and matched Node memoization (6:6:1). Default dist/reselect.mjs and dist/cjs/reselect.cjs read process.env.NODE_ENV and are excluded."
+    }
+  ],
+  "failedOnDevice": [
+    {
+      "name": "jotai",
+      "version": "2.12.5",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/jotai/2.12.5",
+      "metadataSha256": "10925825e43e9453709eb55f8ad929d58287a5b7c0a83342423d35c725904b9d",
+      "tarballSha256": "73b3a53b4a70e321611ec88a5be25c5ea2f54c4184ba7a54f62f557b7fe31980",
+      "stage": "CompileArkTS (es2abc)",
+      "error": "Error: Unimplemented code path [jotaiInternals.js:0:0] The size of programs is expected to be 1251, but is 1249",
+      "note": "esm/vanilla/internals.mjs references import.meta.env, triggering an ArkCompiler es2abc internal error. Not added as pure-js usable."
+    }
+  ],
+  "notTestedOnDevice": [
+    {
+      "name": "yjs",
+      "version": "13.6.30",
+      "license": "MIT",
+      "note": "Depends on lib0 and contains optional DOM _document = document helper (YXmlHook); deferred from this probe."
+    }
+  ],
+  "caveats": [
+    "Executed on physical device EMA-AL00U running OpenHarmony-7.0.0.130 (API 26) with HAP min/target API 20; native API 20 hardware remains unverified (api20-runtime-unverified).",
+    "Only exercised API paths above were executed; edge APIs remain unverified (unverified-edge-apis)."
+  ]
+}

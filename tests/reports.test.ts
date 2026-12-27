@@ -627,3 +627,86 @@ it("formats AssessmentReport as SARIF 2.1.0 with severity levels and omits unkno
   expect(sarif.runs[0].results[1].level).toBe("warning");
   expect(sarif.runs[0].results[3].level).toBe("note");
 });
+
+it("surfaces excludedFeatures caveats inline for P1 substitutes and P3 pure-JS items in EN and zh-CN plans", () => {
+  const baseDep = {
+    modulePath: ".",
+    section: "dependencies" as const,
+    resolvedVersion: "1.0.0",
+    excludedRecordReasons: [],
+    location: null,
+  };
+  const assessment: AssessmentReport = {
+    schemaVersion: "0.1.0",
+    scannerVersion: "0.2.2",
+    target: {
+      os: "HarmonyOS",
+      release: "6.0.0",
+      runtime: "arkts",
+      apiLevel: 20,
+    },
+    snapshots: { rules: "none", knowledge: "none" },
+    dependencies: [
+      {
+        ...baseDep,
+        name: "fuse.js",
+        specifier: "6.6.2",
+        availability: "ohpm-release",
+        classification: "recommended-substitute",
+        replacement: {
+          mappingId: "m.fuse",
+          registry: "ohpm",
+          name: "@isrc/fuse.js",
+          versionRange: "^1.0.1",
+          relation: "partial",
+          includedFeatures: ["ohpm-port-exists"],
+          excludedFeatures: [
+            "upstream-v6-not-v7",
+            "mutates-globalthis-process",
+          ],
+          reviewer: "r",
+          reviewedAt: "2026-12-27T00:00:00Z",
+          provenanceUrls: ["https://ohpm.openharmony.cn/"],
+        },
+        recommendedAction: "Replace",
+      },
+      {
+        ...baseDep,
+        name: "redux",
+        specifier: "5.0.1",
+        availability: "pure-js",
+        classification: "pure-js-usable",
+        replacement: null,
+        recommendedAction:
+          "Reviewed as pure-JS usable (partial) on arkts; verify excluded features (default-entry-reads-process-env, api20-runtime-unverified) against application usage.",
+      },
+    ],
+    apiAssessments: [],
+    summary: {
+      dependencies: {
+        total: 2,
+        ohpmRelease: 1,
+        gitcodePort: 0,
+        pureJs: 1,
+        missingPort: 0,
+        unknown: 0,
+        recommendedSubstitutes: 1,
+      },
+      apis: {
+        total: 0,
+        incompatible: 0,
+        conditional: 0,
+        potentialRisk: 0,
+        unknown: 0,
+      },
+    },
+    limitations: [],
+  };
+  const en = formatAssessmentReport(assessment, "markdown", "en");
+  expect(en).toContain("[caveats: upstream\\-v6\\-not\\-v7");
+  expect(en).toContain("mutates\\-globalthis\\-process");
+  expect(en).toContain("[caveats: default\\-entry\\-reads\\-process\\-env");
+  const zh = formatAssessmentReport(assessment, "markdown", "zh-CN");
+  expect(zh).toContain("[注意: upstream\\-v6\\-not\\-v7");
+  expect(zh).toContain("[注意: default\\-entry\\-reads\\-process\\-env");
+});
