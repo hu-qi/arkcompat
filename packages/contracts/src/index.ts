@@ -265,7 +265,8 @@ export interface ApiAssessment {
     | "missing-api-level"
     | "no-exact-rule"
     | "ambiguous-rule"
-    | "no-rules-snapshot";
+    | "no-rules-snapshot"
+    | "local-internal-module";
   ruleId?: string;
   severity?: "critical" | "high" | "medium" | "low";
   rationale?: string;

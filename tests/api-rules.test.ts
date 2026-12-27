@@ -395,3 +395,43 @@ it("rejects duplicate IDs and invalid semver/apiLevel bounds in 0.2.0 snapshots"
     ),
   ).toThrow(/API level bounds/i);
 });
+
+it("accepts bun: built-in module selectors and rejects unsupported schemes", () => {
+  const parsed = JSON.parse(v2Snapshot);
+  const bunUsage: ApiUsage = {
+    ...usage,
+    module: "bun:test",
+    path: ["expect"],
+  };
+  const bunSnap = JSON.stringify({
+    ...parsed,
+    rules: [
+      {
+        ...parsed.rules[0],
+        id: "arkts.test-build.bun-test",
+        selector: {
+          module: "bun:test",
+          path: ["*"],
+          kind: "any",
+          pathMatch: "module",
+        },
+        classification: "incompatible",
+      },
+    ],
+  });
+  const res = run(target, [bunUsage], bunSnap);
+  expect(res.results[0]).toMatchObject({
+    status: "incompatible",
+    ruleId: "arkts.test-build.bun-test",
+  });
+  const badSnap = JSON.stringify({
+    ...parsed,
+    rules: [
+      {
+        ...parsed.rules[0],
+        selector: { ...parsed.rules[0].selector, module: "file:///etc/passwd" },
+      },
+    ],
+  });
+  expect(() => run(target, [bunUsage], badSnap)).toThrow(/invalid/i);
+});

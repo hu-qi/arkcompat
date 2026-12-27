@@ -1,4 +1,4 @@
-import { parseDocument } from "yaml";
+import { parseAllDocuments } from "yaml";
 import type {
   DeclaredDependency,
   DependencyEdge,
@@ -48,6 +48,11 @@ function registryIdentity(text: string): RegistryIdentity | null {
     if (!match || !packageName(match[1]!)) return null;
     let end = start + match[0].length;
     while (text[end] === "(") {
+      const hexPeer = /^\(([0-9a-f]{32})\)/.exec(text.slice(end));
+      if (hexPeer) {
+        end += hexPeer[0].length;
+        continue;
+      }
       const peer = part(end + 1, depth + 1);
       if (!peer || text[peer.end] !== ")") return null;
       end = peer.end + 1;
@@ -57,16 +62,38 @@ function registryIdentity(text: string): RegistryIdentity | null {
   const identity = part(0, 0);
   return identity?.end === text.length ? identity : null;
 }
+function isPnpmHeaderDoc(value: unknown): boolean {
+  if (!record(value) || value.lockfileVersion === undefined) return false;
+  if (!record(value.importers)) return false;
+  const importerKeys = Object.keys(value.importers);
+  if (importerKeys.length !== 1 || importerKeys[0] !== ".") return false;
+  const rootImporter = value.importers["."];
+  if (!record(rootImporter)) return false;
+  const keys = Object.keys(rootImporter);
+  if (!keys.length) return false;
+  const allowedHeaderKeys = new Set([
+    "configDependencies",
+    "packageManagerDependencies",
+  ]);
+  return keys.every((k) => allowedHeaderKeys.has(k));
+}
 function yamlValue(text: string): unknown {
   try {
-    const doc = parseDocument(text, {
+    const docs = parseAllDocuments(text, {
       prettyErrors: false,
       uniqueKeys: true,
       stringKeys: true,
     });
-    if (doc.errors.length || doc.warnings.length)
+    if (!docs.length || docs.length > 2)
       return fail("Invalid or unsupported YAML");
-    return doc.toJS({ maxAliasCount: 0 });
+    for (const doc of docs) {
+      if (doc.errors.length || doc.warnings.length)
+        return fail("Invalid or unsupported YAML");
+    }
+    if (docs.length === 1) return docs[0]!.toJS({ maxAliasCount: 0 });
+    const header = docs[0]!.toJS({ maxAliasCount: 0 });
+    if (!isPnpmHeaderDoc(header)) return fail("Invalid or unsupported YAML");
+    return docs[1]!.toJS({ maxAliasCount: 0 });
   } catch {
     // Parser errors may contain source snippets, URLs and credentials.
     return fail(

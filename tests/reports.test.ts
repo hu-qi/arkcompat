@@ -3,8 +3,16 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, it } from "vitest";
-import { formatReport, scanProject } from "@arkcompat/core";
-import type { ScanReport, TargetProfile } from "@arkcompat/contracts";
+import {
+  formatAssessmentReport,
+  formatReport,
+  scanProject,
+} from "@arkcompat/core";
+import type {
+  AssessmentReport,
+  ScanReport,
+  TargetProfile,
+} from "@arkcompat/contracts";
 const target: TargetProfile = {
   os: "HarmonyOS",
   release: "6.0.0",
@@ -224,5 +232,147 @@ it("fails fast for an unsupported library formatter argument", async () => {
   const report: ScanReport = await scanProject(await fixture(), target);
   expect(() => formatReport(report, "html" as "json")).toThrow(
     /Unsupported report format/,
+  );
+});
+
+it("renders prioritized migration plan (P0-P4) and separates local-internal-module calls in EN and zh-CN", () => {
+  const baseDep = {
+    modulePath: ".",
+    section: "dependencies" as const,
+    resolvedVersion: "1.0.0",
+    excludedRecordReasons: [],
+    location: null,
+    recommendedAction: "review",
+  };
+  const assessment: AssessmentReport = {
+    schemaVersion: "0.1.0",
+    scannerVersion: "0.2.2",
+    target: {
+      os: "HarmonyOS",
+      release: "6.0.0",
+      runtime: "arkts",
+      apiLevel: 20,
+    },
+    snapshots: { rules: "none", knowledge: "none" },
+    dependencies: [
+      {
+        ...baseDep,
+        name: "sharp",
+        specifier: "0.33.0",
+        availability: "missing-port",
+        classification: "missing-port",
+        replacement: null,
+      },
+      {
+        ...baseDep,
+        name: "axios",
+        specifier: "1.7.9",
+        availability: "ohpm-release",
+        classification: "recommended-substitute",
+        replacement: {
+          mappingId: "m1",
+          registry: "ohpm",
+          name: "@ohos/axios",
+          versionRange: "^2.2.15",
+          relation: "partial",
+          includedFeatures: [],
+          excludedFeatures: [],
+          reviewer: "r",
+          reviewedAt: "2026-12-26T00:00:00Z",
+          provenanceUrls: ["https://ohpm.openharmony.cn/"],
+        },
+      },
+      {
+        ...baseDep,
+        name: "react-native-reanimated",
+        specifier: "3.0.0",
+        availability: "unknown",
+        classification: "unknown",
+        replacement: null,
+      },
+      {
+        ...baseDep,
+        name: "dayjs",
+        specifier: "1.11.13",
+        availability: "pure-js",
+        classification: "pure-js-usable",
+        replacement: null,
+      },
+      {
+        ...baseDep,
+        name: "mystery-lib",
+        specifier: "1.0.0",
+        availability: "unknown",
+        classification: "unknown",
+        replacement: null,
+      },
+    ],
+    apiAssessments: [
+      {
+        location: { path: "src/a.ts", line: 1, column: 1 },
+        module: "node:fs",
+        path: ["readFileSync"],
+        kind: "call",
+        optional: false,
+        status: "incompatible",
+        recommendedAction: "replace",
+      },
+      {
+        location: { path: "src/a.ts", line: 2, column: 1 },
+        module: "common",
+        path: ["helper"],
+        kind: "call",
+        optional: false,
+        status: "unknown",
+        reason: "local-internal-module",
+        recommendedAction: "local",
+      },
+      {
+        location: { path: "src/a.ts", line: 3, column: 1 },
+        module: "mystery-lib",
+        path: ["run"],
+        kind: "call",
+        optional: false,
+        status: "unknown",
+        reason: "no-exact-rule",
+        recommendedAction: "verify",
+      },
+    ],
+    summary: {
+      dependencies: {
+        total: 5,
+        ohpmRelease: 1,
+        gitcodePort: 0,
+        pureJs: 1,
+        missingPort: 1,
+        unknown: 2,
+        recommendedSubstitutes: 1,
+      },
+      apis: {
+        total: 3,
+        incompatible: 1,
+        conditional: 0,
+        potentialRisk: 0,
+        unknown: 2,
+      },
+    },
+    limitations: [],
+  };
+  const en = formatAssessmentReport(assessment, "markdown", "en");
+  expect(en).toContain("## Prioritized migration plan");
+  expect(en).toContain("P0 · Blockers");
+  expect(en).toContain("sharp");
+  expect(en).toContain("node:fs (1)");
+  expect(en).toContain("P1 · Verified OHPM substitutes (1)");
+  expect(en).toContain("axios → @ohos/axios");
+  expect(en).toContain("unreviewed heuristic, not verified");
+  expect(en).toContain("react\\-native\\-reanimated");
+  expect(en).toContain("1 external unknown, 1 local-internal-module");
+
+  const zh = formatAssessmentReport(assessment, "markdown", "zh-CN");
+  expect(zh).toContain("## 迁移行动清单（按优先级排序）");
+  expect(zh).toContain("未人工复核启发式，非已验证结论");
+  expect(zh).toContain(
+    "外部 unknown 未知 1，工程内部模块 local-internal-module 1",
   );
 });

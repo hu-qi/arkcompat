@@ -6,6 +6,10 @@ import ts from "typescript";
 import JSON5 from "json5";
 export { apiRuleSnapshotByteLimit, evaluateApiRules } from "./api-rules.js";
 export { assessReport } from "./assessment.js";
+export {
+  collectTsconfigAliasPatterns,
+  matchesTsconfigAlias,
+} from "./tsconfig-aliases.js";
 export type {
   AssessReportOptions,
   KnowledgeQueryOutcome,
@@ -523,7 +527,8 @@ export async function scanProject(
             path,
           });
         const extension = extname(entry.name);
-        if (sourceExtensions.has(extension)) {
+        const isDeclarationFile = /\.d\.(?:[cm]?ts)$/i.test(entry.name);
+        if (sourceExtensions.has(extension) && !isDeclarationFile) {
           assertDeadline();
           const analyzed = analyzeSource(await read(full), path, {
             ets: extension === ".ets",

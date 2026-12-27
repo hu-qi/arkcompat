@@ -726,3 +726,30 @@ it("keeps conflicting CommonJS export reassignments and cross-file barrels unatt
     ]),
   );
 });
+
+it("partially analyzes Flow-annotated JS files instead of aborting, while still rejecting broken TS", async () => {
+  const root = await fixture(
+    [
+      "// @flow",
+      'import axios from "axios";',
+      "export function load(id: string): Promise<void> {",
+      '  return axios.get("/items/" + id);',
+      "}",
+    ].join("\n"),
+    "flow-file.js",
+  );
+  const report = await scanProject(root, target);
+  expect(report.apiUsages.map((u) => [u.module, u.path])).toEqual([
+    ["axios", ["default", "get"]],
+  ]);
+  expect(report.coverage.limitations).toEqual(
+    expect.arrayContaining([
+      { code: "js-flow-syntax-partially-analyzed", path: "flow-file.js" },
+    ]),
+  );
+
+  const badRoot = await fixture("export const broken = (;", "broken.ts");
+  await expect(scanProject(badRoot, target)).rejects.toThrow(
+    /broken\.ts:1:\d+: source syntax error/,
+  );
+});

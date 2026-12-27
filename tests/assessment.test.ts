@@ -1,11 +1,19 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Ajv } from "ajv";
 import { afterEach, expect, it } from "vitest";
 import {
   assessReport,
+  collectTsconfigAliasPatterns,
   formatAssessmentReport,
   scanProject,
 } from "@arkcompat/core";
@@ -821,3 +829,124 @@ it.each([false, true])(
     });
   },
 );
+
+it("labels file:/workspace:/link: local internal module API calls distinctly from external unknowns", async () => {
+  const root = await mkdtemp(join(tmpdir(), "arkcompat-local-mod-"));
+  try {
+    await writeFile(
+      join(root, "package.json"),
+      JSON.stringify({
+        name: "local-mod-app",
+        dependencies: {
+          common: "file:../common",
+          "@app/shared": "workspace:*",
+          "external-unknown": "1.0.0",
+        },
+      }),
+    );
+    await writeFile(
+      join(root, "index.ts"),
+      [
+        'import { helper } from "common";',
+        'import { util } from "common/utils";',
+        'import { shared } from "@app/shared";',
+        'import { ext } from "external-unknown";',
+        "helper(); util(); shared(); ext();",
+      ].join("\n"),
+    );
+    const scan = await scanProject(root, {
+      os: "HarmonyOS",
+      release: "6.0.0",
+      runtime: "arkts",
+      apiLevel: 20,
+    });
+    const rulesText = JSON.stringify({
+      schemaVersion: "0.2.0",
+      snapshotId: "empty-rules",
+      generatedAt: "2026-12-26T00:00:00Z",
+      rules: [],
+    });
+    const report = assessReport(scan, { rulesText });
+    expect(validateAssessment(report)).toBe(true);
+    const byMod = Object.fromEntries(
+      report.apiAssessments.map((a) => [a.module, a.reason]),
+    );
+    expect(byMod["common"]).toBe("local-internal-module");
+    expect(byMod["common/utils"]).toBe("local-internal-module");
+    expect(byMod["@app/shared"]).toBe("local-internal-module");
+    expect(byMod["external-unknown"]).toBe("no-exact-rule");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+it("collects internal tsconfig path aliases safely and labels matching calls as local-internal-module", async () => {
+  const root = await mkdtemp(join(tmpdir(), "arkcompat-tsconfig-alias-"));
+  const outside = await mkdtemp(join(tmpdir(), "arkcompat-tsconfig-outside-"));
+  try {
+    await writeFile(
+      join(outside, "tsconfig.json"),
+      JSON.stringify({ compilerOptions: { paths: { "@leak/*": ["src/*"] } } }),
+    );
+    await writeFile(
+      join(root, "tsconfig.json"),
+      `{
+        // JSONC comment + trailing comma
+        "compilerOptions": {
+          "paths": {
+            "@/*": ["./src/*"],
+            "#utils": ["./src/utils.ts"],
+            "crypto": ["./src/platform/crypto.ts"],
+            "expo-file-system/build/*": ["./node_modules/expo-file-system/build/*"],
+          }
+        }
+      }`,
+    );
+    await mkdir(join(root, "sub"), { recursive: true });
+    await symlink(
+      join(outside, "tsconfig.json"),
+      join(root, "sub", "tsconfig.json"),
+    );
+    const aliases = collectTsconfigAliasPatterns(root);
+    expect(aliases).toEqual(["@/*", "#utils"]);
+
+    await writeFile(join(root, "package.json"), JSON.stringify({ name: "a" }));
+    await writeFile(
+      join(root, "index.ts"),
+      [
+        'import { helper } from "@/helpers/math";',
+        'import { u } from "#utils";',
+        'import { createHash } from "crypto";',
+        'import { leak } from "@leak/secret";',
+        "helper(); u(); createHash(); leak();",
+      ].join("\n"),
+    );
+    const scan = await scanProject(root, {
+      os: "HarmonyOS",
+      release: "6.0.0",
+      runtime: "arkts",
+      apiLevel: 20,
+    });
+    const rulesText = JSON.stringify({
+      schemaVersion: "0.2.0",
+      snapshotId: "empty-rules",
+      generatedAt: "2026-12-27T00:00:00Z",
+      rules: [],
+    });
+    const report = assessReport(scan, {
+      rulesText,
+      tsconfigAliases: aliases,
+    });
+    expect(validateAssessment(report)).toBe(true);
+    const byMod = Object.fromEntries(
+      report.apiAssessments.map((a) => [a.module, a.reason]),
+    );
+    expect(byMod["@/helpers/math"]).toBe("local-internal-module");
+    expect(byMod["#utils"]).toBe("local-internal-module");
+    expect(byMod["crypto"]).toBe("no-exact-rule");
+    expect(byMod["@leak/secret"]).toBe("no-exact-rule");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+    await rm(outside, { recursive: true, force: true });
+  }
+});

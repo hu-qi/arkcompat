@@ -101,6 +101,7 @@ it("negotiates real stdio tools and preserves complete core/CLI report parity", 
     "compat.assess",
     "compat.catalog",
     "compat.explain",
+    "compat.plan",
     "compat.query_knowledge",
     "compat.scan",
     "compat.summarize",
@@ -525,6 +526,12 @@ it("runs compat.assess and compat.catalog with bundled snapshots over stdio", as
     "import fs from 'node:fs';\nfs.readFileSync('a.txt');\n",
   );
   const { client } = await connect(root);
+  const planBefore = await client.callTool({
+    name: "compat.plan",
+    arguments: {},
+  });
+  expect(planBefore.isError).toBe(true);
+
   const assessed = await client.callTool({
     name: "compat.assess",
     arguments: { project: "app", target: { ...target, apiLevel: 20 } },
@@ -538,6 +545,30 @@ it("runs compat.assess and compat.catalog with bundled snapshots over stdio", as
   };
   expect(assessBody.summary.apis.incompatible).toBeGreaterThanOrEqual(1);
   expect(assessBody.summary.dependencies.recommendedSubstitutes).toBe(1);
+
+  const planEn = await client.callTool({
+    name: "compat.plan",
+    arguments: { lang: "en" },
+  });
+  expect(planEn.isError).not.toBe(true);
+  const planEnBody = planEn.structuredContent as {
+    markdown: string;
+    localInternalModuleCalls: number;
+    externalUnknownApiCalls: number;
+  };
+  expect(planEnBody.markdown).toContain("## Prioritized migration plan");
+  expect(planEnBody.markdown).toContain("axios → @ohos/axios");
+  expect(planEnBody.markdown).not.toContain("## Dependency assessments");
+  expect(planEnBody.localInternalModuleCalls).toBe(0);
+
+  const planZh = await client.callTool({
+    name: "compat.plan",
+    arguments: { lang: "zh-CN" },
+  });
+  expect(planZh.isError).not.toBe(true);
+  expect((planZh.structuredContent as { markdown: string }).markdown).toContain(
+    "## 迁移行动清单（按优先级排序）",
+  );
 
   const cataloged = await client.callTool({
     name: "compat.catalog",

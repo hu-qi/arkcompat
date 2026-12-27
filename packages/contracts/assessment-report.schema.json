@@ -220,7 +220,8 @@
               "missing-api-level",
               "no-exact-rule",
               "ambiguous-rule",
-              "no-rules-snapshot"
+              "no-rules-snapshot",
+              "local-internal-module"
             ]
           },
           "ruleId": { "type": "string", "minLength": 1 },

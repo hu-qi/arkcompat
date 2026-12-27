@@ -1,0 +1,108 @@
+import { lstatSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const maxTsconfigBytes = 1024 * 1024;
+const maxSearchDepth = 2;
+const skippedDirs = new Set([
+  "node_modules",
+  "oh_modules",
+  ".git",
+  "dist",
+  "build",
+  "coverage",
+]);
+
+function stripJsonCommentsAndTrailingCommas(raw: string): string {
+  return raw
+    .replace(
+      /("(?:\\.|[^"\\])*")|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,
+      (match, str: string | undefined) => str ?? "",
+    )
+    .replace(/,(\s*[}\]])/g, "$1");
+}
+
+function collectAliasPatternsFromText(raw: string, out: Set<string>): void {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(stripJsonCommentsAndTrailingCommas(raw));
+  } catch {
+    return;
+  }
+  if (!parsed || typeof parsed !== "object") return;
+  const compilerOptions = (parsed as { compilerOptions?: unknown })
+    .compilerOptions;
+  if (!compilerOptions || typeof compilerOptions !== "object") return;
+  const paths = (compilerOptions as { paths?: unknown }).paths;
+  if (!paths || typeof paths !== "object" || Array.isArray(paths)) return;
+  for (const [pattern, targets] of Object.entries(paths)) {
+    if (!Array.isArray(targets) || targets.length === 0) continue;
+    // Skip any alias that points into node_modules or oh_modules.
+    if (
+      targets.some(
+        (t) =>
+          typeof t === "string" &&
+          /(?:^|[\\/])(?:node_modules|oh_modules)(?:[\\/]|$)/.test(t),
+      )
+    ) {
+      continue;
+    }
+    // Never treat bare unprefixed names (e.g. "crypto") as internal aliases.
+    if (!pattern.includes("*") && !/^[#@~]/.test(pattern)) continue;
+    if (pattern.endsWith("/*")) {
+      const prefix = pattern.slice(0, -1);
+      if (prefix && !prefix.includes("*")) out.add(pattern);
+    } else if (!pattern.includes("*")) {
+      out.add(pattern);
+    }
+  }
+}
+
+/** Safely collect internal compilerOptions.paths alias patterns from tsconfig*.json (depth <= 2, no symlinks). */
+export function collectTsconfigAliasPatterns(projectDir: string): string[] {
+  const patterns = new Set<string>();
+  const visit = (dir: string, depth: number) => {
+    if (depth > maxSearchDepth) return;
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    entries.sort((a, b) => a.name.localeCompare(b.name));
+    for (const entry of entries) {
+      if (entry.isSymbolicLink()) continue;
+      if (skippedDirs.has(entry.name)) continue;
+      const full = join(dir, entry.name);
+      if (entry.isFile() && /^tsconfig.*\.json$/i.test(entry.name)) {
+        try {
+          const stat = lstatSync(full);
+          if (!stat.isFile() || stat.isSymbolicLink()) continue;
+          if (stat.size > maxTsconfigBytes) continue;
+          collectAliasPatternsFromText(readFileSync(full, "utf8"), patterns);
+        } catch {
+          // Ignore unreadable tsconfig files.
+        }
+      } else if (entry.isDirectory() && depth < maxSearchDepth) {
+        visit(full, depth + 1);
+      }
+    }
+  };
+  visit(projectDir, 0);
+  return [...patterns].sort((a, b) => a.localeCompare(b));
+}
+
+/** Match an imported module specifier against collected tsconfig path alias patterns. */
+export function matchesTsconfigAlias(
+  moduleName: string,
+  patterns: readonly string[],
+): boolean {
+  for (const pattern of patterns) {
+    if (pattern.endsWith("/*")) {
+      const prefix = pattern.slice(0, -1);
+      if (moduleName.startsWith(prefix)) return true;
+    } else if (moduleName === pattern) {
+      return true;
+    }
+  }
+  return false;
+}

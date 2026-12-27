@@ -11,11 +11,12 @@ Use **ArkCompat** as your deterministic compatibility engine when helping develo
 
 ### Option A: MCP Server (`arkcompat-mcp`)
 If the `arkcompat` MCP server is connected, prefer its structured tools:
-1. `compat.assess` — Full assessment (dependency graph + static API rules + replacement knowledge + OHPM registry gap lookup).
-2. `compat.summarize` — Compact executive summary of the most recent assessment or scan.
-3. `compat.catalog` — Query any npm or OHPM package name (or workspace project) against the 5,311-package OHPM registry and Top-3,000 npm cross-reference index.
-4. `compat.query_knowledge` — Query exact semver + target profile replacement records.
-5. `compat.scan` / `compat.explain` — Raw inventory and single-finding evidence trace.
+1. `compat.assess` — Full assessment (dependency graph incl. npm / pnpm v9–v12 two-document / Yarn / OHPM + static API rules + replacement knowledge + `local-internal-module` separation + OHPM registry gap lookup).
+2. `compat.plan` — **Compact P0→P4 prioritized migration plan** (`lang: "en" | "zh-CN"`). Call this right after `compat.assess` on large repositories so you do not flood your context window with thousands of flat rows.
+3. `compat.summarize` — Compact executive summary of the most recent assessment or scan.
+4. `compat.catalog` — Query any npm or OHPM package name (or workspace project) against the 5,311-package OHPM registry and Top-3,000 npm cross-reference index.
+5. `compat.query_knowledge` — Query exact semver + target profile replacement records.
+6. `compat.scan` / `compat.explain` — Raw inventory and single-finding evidence trace.
 
 ### Option B: CLI (`@arkcompat/cli`)
 If MCP is not configured, run the CLI directly via `npx` or global `arkcompat`:
@@ -31,10 +32,11 @@ npx @arkcompat/cli assess <project> --runtime arkts --release 7.0.0 --api-level 
 
 Follow this 4-step loop until all incompatible APIs and unmigrated dependencies are resolved:
 
-1. **Baseline Assessment**
-   - Run `compat.assess` (or `arkcompat assess`) on the target project.
-   - Always check `summary.apis.incompatible`, `summary.dependencies`, and `recommendedAction` / `ohpmGapLookup`.
-   - Use `exclude` (e.g., `["dist", "test", "coverage"]`) on large monorepos to focus on production source.
+1. **Baseline Assessment & Compact Plan**
+   - Run `compat.assess` (or `arkcompat assess`), then call `compat.plan` (`lang: "zh-CN"` or `"en"`) on large projects to get the **P0→P4 prioritized action plan**.
+   - Check **P0 blockers** (`missing-port` dependencies + top `incompatible` API modules), **P1 verified OHPM substitutes**, **P2 architecture decisions** (unreviewed heuristic: RN/Expo bridge, Web UI, Node server/DB), **P3 pure-JS candidates**, and **P4 long-tail unknown**.
+   - Ignore `local-internal-module` calls when picking external replacements — those are the project's own `file:`/`workspace:`/`link:` sub-modules; inspect their source files directly.
+   - Always verify `externalUnknownApiCalls` vs `localInternalModuleCalls`, and use `exclude` (e.g., `["dist", "test", "coverage"]`) on large monorepos to focus on production source.
 
 2. **Dependency Replacement Selection**
    - **`recommended-substitute` (`reviewed`)**: Adopt the recommended OHPM package (e.g., `axios` → `@ohos/axios`) and check `features.excluded` notes (e.g., replace legacy `CancelToken` with `AbortController`).

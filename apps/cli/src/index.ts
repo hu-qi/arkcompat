@@ -8,6 +8,7 @@ import {
   buildAssessmentSummary,
   buildScanSummary,
   catalogInputByteLimit,
+  collectTsconfigAliasPatterns,
   evaluateApiRules,
   explainFinding,
   formatAssessmentReport,
@@ -434,10 +435,12 @@ async function main(args: string[]) {
       });
     }
     const scan = await scanProject(project, target, scanOptions);
+    const tsconfigAliases = collectTsconfigAliasPatterns(project);
     const report = assessReport(scan, {
       ...(rulesText === undefined ? {} : { rulesText }),
       ...(knowledge === undefined ? {} : { knowledge }),
       ...(asOf === undefined ? {} : { asOf }),
+      ...(tsconfigAliases.length ? { tsconfigAliases } : {}),
     });
     if (ohpmRegistry && format !== "summary") {
       const gap = matchUnknownDependenciesInOhpmRegistry(
@@ -446,7 +449,7 @@ async function main(args: string[]) {
       );
       if (format === "markdown") {
         console.log(
-          `${formatAssessmentReport(report, "markdown", lang)}\n\n${formatUnknownOhpmGapMarkdown(gap)}`,
+          `${formatAssessmentReport(report, "markdown", lang)}\n\n${formatUnknownOhpmGapMarkdown(gap, lang)}`,
         );
       } else {
         console.log(
