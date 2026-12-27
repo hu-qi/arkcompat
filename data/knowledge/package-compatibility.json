@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T04:39:09Z",
+  "generatedAt": "2026-12-27T15:16:02Z",
   "records": [
     {
       "availability": "ohpm-release",
@@ -5073,12 +5073,13 @@
       "availability": "pure-js",
       "features": {
         "excluded": [
-          "runtime-device-test",
-          "unverified-edge-apis"
+          "unverified-edge-apis",
+          "api20-runtime-unverified"
         ],
         "included": [
           "zero-deps",
-          "no-node-or-dom-imports-static-audit"
+          "no-node-or-dom-imports-static-audit",
+          "api26-phone-verified-direct-ets-and-js-bridge"
         ]
       },
       "id": "npm.clsx.pure-js.api20",
@@ -5100,12 +5101,18 @@
           "retrievedAt": "2026-12-27T04:39:09Z",
           "sourceVersion": "2.1.1",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T15:16:02Z",
+          "sourceVersion": "2.1.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T04:39:09Z",
-        "reviewer": "agent:arkcompat-runtime-audit",
+        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
       "source": {
@@ -6760,12 +6767,13 @@
       "availability": "pure-js",
       "features": {
         "excluded": [
-          "runtime-device-test",
-          "unverified-edge-apis"
+          "unverified-edge-apis",
+          "api20-runtime-unverified"
         ],
         "included": [
           "zero-deps",
-          "no-node-or-dom-imports-static-audit"
+          "no-node-or-dom-imports-static-audit",
+          "api26-phone-verified-js-bridge"
         ]
       },
       "id": "npm.crc-32.pure-js.api20",
@@ -6787,12 +6795,18 @@
           "retrievedAt": "2026-12-27T04:39:09Z",
           "sourceVersion": "1.2.2",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        },
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-27T15:16:02Z",
+          "sourceVersion": "1.2.2",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T04:39:09Z",
-        "reviewer": "agent:arkcompat-runtime-audit",
+        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
       "source": {
@@ -7958,11 +7972,12 @@
       "features": {
         "excluded": [
           "unverified-edge-apis",
-          "runtime-device-test"
+          "api20-runtime-unverified"
         ],
         "included": [
           "ohpm-port-exists",
-          "registry-metadata-verified"
+          "registry-metadata-verified",
+          "api26-phone-verified-direct-ets"
         ]
       },
       "id": "npm.date-fns.to.wolfx-date-fns.api20",
@@ -7981,26 +7996,32 @@
         },
         {
           "license": "MIT",
-          "retrievedAt": "2026-12-27T04:39:09Z",
-          "sourceVersion": "4.4.0",
-          "url": "https://registry.npmjs.org/date-fns/4.4.0"
+          "retrievedAt": "2026-12-27T15:16:02Z",
+          "sourceVersion": "4.1.0",
+          "url": "https://registry.npmjs.org/date-fns/4.1.0"
         },
         {
           "license": "MIT",
           "retrievedAt": "2026-12-27T04:39:09Z",
           "sourceVersion": "1.0.1",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T15:16:02Z",
+          "sourceVersion": "1.0.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T04:39:09Z",
-        "reviewer": "agent:arkcompat-catalog-verifier",
+        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
       "source": {
         "name": "date-fns",
-        "versionRange": ">=0.0.0"
+        "versionRange": ">=4.0.0 <5.0.0"
       },
       "target": {
         "name": "@wolfx/date-fns",
@@ -13089,12 +13110,16 @@
       "availability": "ohpm-release",
       "features": {
         "excluded": [
+          "upstream-v6-not-v7",
+          "mutates-globalthis-process",
+          "resource-page-show-warning",
           "unverified-edge-apis",
-          "runtime-device-test"
+          "api20-runtime-unverified"
         ],
         "included": [
           "ohpm-port-exists",
-          "registry-metadata-verified"
+          "registry-metadata-verified",
+          "api26-phone-verified-js-bridge"
         ]
       },
       "id": "npm.fuse-js.to.isrc-fuse-js.api20",
@@ -13113,26 +13138,32 @@
         },
         {
           "license": "Apache-2.0",
-          "retrievedAt": "2026-12-27T04:39:09Z",
-          "sourceVersion": "7.5.0",
-          "url": "https://registry.npmjs.org/fuse.js/7.5.0"
+          "retrievedAt": "2026-12-27T15:16:02Z",
+          "sourceVersion": "6.6.2",
+          "url": "https://registry.npmjs.org/fuse.js/6.6.2"
         },
         {
           "license": "Apache-2.0",
           "retrievedAt": "2026-12-27T04:39:09Z",
           "sourceVersion": "1.0.1",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        },
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-27T15:16:02Z",
+          "sourceVersion": "1.0.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T04:39:09Z",
-        "reviewer": "agent:arkcompat-catalog-verifier",
+        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
       "source": {
         "name": "fuse.js",
-        "versionRange": ">=0.0.0"
+        "versionRange": ">=6.0.0 <7.0.0"
       },
       "target": {
         "name": "@isrc/fuse.js",
@@ -20773,12 +20804,15 @@
       "availability": "pure-js",
       "features": {
         "excluded": [
-          "runtime-device-test",
-          "unverified-edge-apis"
+          "rename-entry-avoid-10311011",
+          "trailing-timer-untested",
+          "unverified-edge-apis",
+          "api20-runtime-unverified"
         ],
         "included": [
           "zero-deps",
-          "no-node-or-dom-imports-static-audit"
+          "no-node-or-dom-imports-static-audit",
+          "api26-phone-verified-js-bridge"
         ]
       },
       "id": "npm.lodash-throttle.pure-js.api20",
@@ -20800,12 +20834,18 @@
           "retrievedAt": "2026-12-27T04:39:09Z",
           "sourceVersion": "4.1.1",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T15:16:02Z",
+          "sourceVersion": "4.1.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T04:39:09Z",
-        "reviewer": "agent:arkcompat-runtime-audit",
+        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
       "source": {
@@ -23572,12 +23612,14 @@
       "availability": "pure-js",
       "features": {
         "excluded": [
-          "runtime-device-test",
-          "unverified-edge-apis"
+          "arkts-direct-generic-import-10605999",
+          "unverified-edge-apis",
+          "api20-runtime-unverified"
         ],
         "included": [
           "zero-deps",
-          "no-node-or-dom-imports-static-audit"
+          "no-node-or-dom-imports-static-audit",
+          "api26-phone-verified-js-bridge"
         ]
       },
       "id": "npm.mitt.pure-js.api20",
@@ -23599,12 +23641,18 @@
           "retrievedAt": "2026-12-27T04:39:09Z",
           "sourceVersion": "3.0.1",
           "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T15:16:02Z",
+          "sourceVersion": "3.0.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/phone-api26-8pkg-2026-12-27.json"
         }
       ],
       "relation": "partial",
       "review": {
-        "reviewedAt": "2026-12-27T04:39:09Z",
-        "reviewer": "agent:arkcompat-runtime-audit",
+        "reviewedAt": "2026-12-27T15:16:02Z",
+        "reviewer": "agent:arkcompat-phone-api26-probe",
         "state": "reviewed"
       },
       "source": {
