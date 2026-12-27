@@ -950,3 +950,124 @@ it("collects internal tsconfig path aliases safely and labels matching calls as 
     await rm(outside, { recursive: true, force: true });
   }
 });
+
+it("accepts pnpm catalog: and catalog:<name> locked dependencies while rejecting mismatched node identities", async () => {
+  const report: ScanReport = {
+    schemaVersion: "0.12.0",
+    scannerVersion: "0.2.2",
+    snapshots: { rules: "none", knowledge: "none" },
+    target: {
+      os: "HarmonyOS",
+      release: "6.0.0",
+      runtime: "arkts",
+      apiLevel: 20,
+    },
+    dependencies: [
+      {
+        name: "axios",
+        specifier: "catalog:",
+        section: "dependencies",
+        status: "unknown",
+      },
+      {
+        name: "dayjs",
+        specifier: "catalog:utils",
+        section: "dependencies",
+        status: "unknown",
+      },
+      {
+        name: "evil",
+        specifier: "catalog:",
+        section: "dependencies",
+        status: "unknown",
+      },
+    ],
+    dependencyGraph: {
+      source: "pnpm-lock.yaml",
+      lockfileVersion: 9,
+      nodes: [
+        {
+          id: "pnpm:axios@1.21.1",
+          name: "axios",
+          installName: "axios",
+          version: "1.21.1",
+          link: false,
+        },
+        {
+          id: "pnpm:dayjs@1.11.13",
+          name: "dayjs",
+          installName: "dayjs",
+          version: "1.11.13",
+          link: false,
+        },
+        {
+          id: "pnpm:other@1.0.0",
+          name: "other",
+          installName: "other",
+          version: "1.0.0",
+          link: false,
+        },
+      ],
+      edges: [
+        {
+          from: "",
+          name: "axios",
+          section: "dependencies",
+          specifier: "catalog:",
+          to: "pnpm:axios@1.21.1",
+          resolution: "locked",
+        },
+        {
+          from: "",
+          name: "dayjs",
+          section: "dependencies",
+          specifier: "catalog:utils",
+          to: "pnpm:dayjs@1.11.13",
+          resolution: "locked",
+        },
+        {
+          from: "",
+          name: "evil",
+          section: "dependencies",
+          specifier: "catalog:",
+          to: "pnpm:other@1.0.0",
+          resolution: "locked",
+        },
+      ],
+    },
+    modules: [],
+    references: [],
+    apiUsages: [],
+    findings: [],
+    coverage: {
+      dependencyGraph: "pnpm-lockfile-partial",
+      compatibility: "not-evaluated",
+      sourceFiles: 0,
+      limitations: [],
+    },
+  };
+  const queries: string[] = [];
+  const assessed = assessReport(report, {
+    asOf,
+    knowledge: {
+      query(req) {
+        queries.push(`${req.package}@${req.version}`);
+        return {
+          status: "unknown",
+          snapshotId: "s",
+          contentHash: "a".repeat(64),
+          totalRecords: 0,
+          consideredRecords: 0,
+          matches: [],
+          excluded: [],
+          limitation: "mock",
+        };
+      },
+    },
+  });
+  expect(queries).toEqual(["axios@1.21.1", "dayjs@1.11.13"]);
+  expect(
+    assessed.dependencies.find((d) => d.name === "evil")
+      ?.excludedRecordReasons[0]?.reasons,
+  ).toEqual(["package-identity-conflict"]);
+});

@@ -85,13 +85,17 @@ function resolveModulePackages(graph: DependencyGraph) {
       rangeStatus === "unchecked" &&
       /^[a-zA-Z][a-zA-Z0-9._-]*$/.test(value) &&
       !/\.(?:tgz|tar|tar\.gz)$/i.test(value);
+    const isCatalog =
+      rangeStatus === "unchecked" &&
+      (dep.specifier === "catalog:" ||
+        /^catalog:[a-zA-Z0-9._-]+$/.test(dep.specifier));
     const aliasPrefix = `npm:${node.name}@`;
     const agrees = dep.specifier.startsWith("npm:")
       ? dep.specifier.startsWith(aliasPrefix) &&
         (rangeStatus === "satisfied" ||
           isDistTag(dep.specifier.slice(aliasPrefix.length)))
       : dep.name === node.name &&
-        (rangeStatus === "satisfied" || isDistTag(dep.specifier));
+        (rangeStatus === "satisfied" || isDistTag(dep.specifier) || isCatalog);
     return { version, source: agrees ? node.name : null };
   };
 }
