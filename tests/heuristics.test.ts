@@ -966,3 +966,39 @@ it("classifies direct nodeServerSeedPackages (execa, dockerode, testcontainers, 
     });
   }
 });
+
+it("detects SvelteKit $lib aliases without executing svelte.config.js and classifies Batch 9 namespace patterns", async () => {
+  const dir = await makeTempDir("arkcompat-svelte-alias-");
+  await mkdir(join(dir, "src", "lib"), { recursive: true });
+  await writeFile(join(dir, "svelte.config.js"), "export default {};\n");
+  expect(collectTsconfigAliasPatterns(dir)).toEqual(["$lib", "$lib/*"]);
+  expect(matchesTsconfigAlias("$lib/stores/session", ["$lib", "$lib/*"])).toBe(
+    true,
+  );
+
+  const triage = buildAdvisoryTriage({
+    report: emptyScan(),
+    dependencies: [
+      unknownDep("drizzle-orm"),
+      unknownDep("@trpc/server"),
+      unknownDep("@aws-sdk/client-s3"),
+      unknownDep("@mantine/core"),
+      unknownDep("radix-ui"),
+      unknownDep("@xterm/xterm"),
+      unknownDep("@floating-ui/dom"),
+      unknownDep("y-indexeddb"),
+      unknownDep("oxlint"),
+    ],
+    apiAssessments: [],
+  });
+  const map = new Map(triage.dependencies.map((d) => [d.name, d.category]));
+  expect(map.get("drizzle-orm")).toBe("node-server");
+  expect(map.get("@trpc/server")).toBe("node-server");
+  expect(map.get("@aws-sdk/client-s3")).toBe("node-server");
+  expect(map.get("@mantine/core")).toBe("web-ui-framework");
+  expect(map.get("radix-ui")).toBe("web-ui-framework");
+  expect(map.get("@xterm/xterm")).toBe("ui-heavy-widget");
+  expect(map.get("@floating-ui/dom")).toBe("browser-dom");
+  expect(map.get("y-indexeddb")).toBe("browser-dom");
+  expect(map.get("oxlint")).toBe("dev-tooling");
+});

@@ -58,7 +58,7 @@ claude mcp add arkcompat -- node /path/to/arkcompat/apps/mcp/dist/index.js \
 
 | 工具名 | 用途 | 是否需要 `--allow-report-access` |
 | --- | --- | --- |
-| `compat.assess` | 使用内置 2,219 条 API 规则、793 条知识记录（791 已核验）、结构化启发式分流（`advisoryTriage`）与 5,311 个 OHPM 注册表索引执行完整评估 | 是 |
+| `compat.assess` | 使用内置 2,219 条 API 规则、802 条知识记录（800 已核验）、结构化启发式分流（`advisoryTriage`）与 5,311 个 OHPM 注册表索引执行完整评估 | 是 |
 | `compat.plan` | 输出精简 P0→P4 优先级迁移清单（`lang: "en" \| "zh-CN"`），区分已验证结论、启发式分流与 `local-internal-module` | 是 |
 | `compat.triage` | 按 `tier`（`graph-taint` / `manifest-static` / `namespace-pattern` / `section-scope`）、`category`、`limit` 下钻未人工复核启发式分流结果 | 是 |
 | `compat.catalog` | 查询单个包（`package`）或项目依赖（`project`）在 OHPM 与 npm 交叉索引中的候选信息 | 仅传入 `project` 时需要 |

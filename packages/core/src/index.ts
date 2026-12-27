@@ -76,6 +76,7 @@ import type { YarnBerryWorkspaceEntry } from "./yarn-berry.js";
 import type { PnpmImporterRecord } from "./pnpm-lock.js";
 import { analyzeSource } from "./source.js";
 import { dependencies, publicSpecifier, record } from "./declarations.js";
+import { scanBunWorkspaces, type BunWorkspaceRecord } from "./bun-lock.js";
 import { npmGraph } from "./npm-lock.js";
 import type { NpmWorkspaceLockRecord } from "./npm-lock.js";
 import {
@@ -117,6 +118,7 @@ const lockfiles = new Set([
   "npm-shrinkwrap.json",
   "pnpm-lock.yaml",
   "yarn.lock",
+  "bun.lock",
   "oh-package-lock.json5",
 ]);
 const maxFileBytes = 4 * 1024 * 1024;
@@ -357,7 +359,9 @@ export async function scanProject(
   const lockResult =
     source === "oh-package-lock.json5"
       ? ohpmLock!.graphFor(rawDeclared)
-      : source === "pnpm-lock.yaml" || source === "yarn.lock"
+      : source === "pnpm-lock.yaml" ||
+          source === "yarn.lock" ||
+          source === "bun.lock"
         ? parseDependencyGraph(text, source, rawDeclared)
         : npmGraph(text, source, rawDeclared);
   assertDeadline();
@@ -375,15 +379,19 @@ export async function scanProject(
       ? "pnpm"
       : source === "yarn.lock"
         ? "yarn"
-        : source === null && declaredManager === "pnpm"
-          ? "pnpm"
-          : source === null && declaredManager === "yarn"
-            ? "yarn"
-            : source === null &&
-                !declaredManager &&
-                rootEntries.includes("pnpm-workspace.yaml")
-              ? "pnpm"
-              : "npm";
+        : source === "bun.lock"
+          ? "bun"
+          : source === null && declaredManager === "pnpm"
+            ? "pnpm"
+            : source === null && declaredManager === "yarn"
+              ? "yarn"
+              : source === null && declaredManager === "bun"
+                ? "bun"
+                : source === null &&
+                    !declaredManager &&
+                    rootEntries.includes("pnpm-workspace.yaml")
+                  ? "pnpm"
+                  : "npm";
   if (ohpm && source === null)
     limitations.push({ code: "transitive-dependencies-not-analyzed" });
   else limitations.push(...graphLimitations);
@@ -447,6 +455,24 @@ export async function scanProject(
           read,
         })
       : { modules: [], limitations: [] };
+  const bunWorkspaceRecords: BunWorkspaceRecord[] =
+    "workspaces" in lockResult &&
+    source === "bun.lock" &&
+    Array.isArray(lockResult.workspaces)
+      ? (lockResult.workspaces as BunWorkspaceRecord[])
+      : [];
+  const bunWorkspaces =
+    !ohpm && workspaceManager === "bun"
+      ? await scanBunWorkspaces({
+          root,
+          manifest,
+          graph: dependencyGraph,
+          workspaces: bunWorkspaceRecords,
+          parsed,
+          excluded,
+          read,
+        })
+      : { modules: [], limitations: [] };
   assertDeadline();
   const modules = profile
     ? await scanOhpmModules(root, read, excluded, profile, ohpmLock)
@@ -454,7 +480,9 @@ export async function scanProject(
       ? pnpmWorkspaces
       : workspaceManager === "yarn"
         ? yarnWorkspaces
-        : npmWorkspaces;
+        : workspaceManager === "bun"
+          ? bunWorkspaces
+          : npmWorkspaces;
   assertDeadline();
   const moduleFiles = new Set<string>();
   if (modules) {

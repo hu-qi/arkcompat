@@ -188,7 +188,7 @@ it("keeps report schemas, bytes, projections and CLI/Web semantics stable", asyn
   });
 
   const evidence = JSON.parse(
-    await readFile("docs/evidence/report-stability-2026-12-27.json", "utf8"),
+    await readFile("docs/evidence/report-stability-2026-12-28.json", "utf8"),
   );
   expect({
     outputHashes: evidence.outputHashes,

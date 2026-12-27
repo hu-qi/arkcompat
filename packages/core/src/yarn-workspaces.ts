@@ -281,7 +281,8 @@ export async function scanYarnWorkspaces(options: WorkspaceOptions): Promise<{
     if (entry.path !== ".") berryEntriesByPath.set(entry.path, entry);
   const workspaceNodeBySelector = new Map<string, LockedPackage>();
   const validWorkspaceByPath = new Map<string, WorkspaceManifest>();
-  const berry = options.graph.lockfileVersion === 8;
+  const berry =
+    options.graph.lockfileVersion === 8 || options.graph.lockfileVersion === 10;
   for (const workspace of discovery.manifests) {
     if (!workspace.name || !workspace.version) continue;
     if (discovery.duplicateNames.has(workspace.name)) continue;
