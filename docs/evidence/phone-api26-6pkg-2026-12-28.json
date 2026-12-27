@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "0.1.0",
+  "verifiedAt": "2026-12-27T17:03:00Z",
+  "device": {
+    "model": "EMA-AL00U",
+    "system": "OpenHarmony-7.0.0.130",
+    "apiLevel": 26,
+    "bundle": "org.arkcompat.zodprobe"
+  },
+  "build": {
+    "devecoCli": "1.3.10",
+    "hvigor": "6.24.2",
+    "ohpm": "6.1.2.268",
+    "minAPIVersion": 60000020,
+    "targetAPIVersion": 60000020,
+    "apiReleaseType": "Release",
+    "signedHapSha256": "95e4b834b6341456293524670dd4b80b815f7472bdf7ff7989e58b2e536aafa4",
+    "buildResult": "BUILD SUCCESSFUL in 4 s 18 ms"
+  },
+  "nodeReference": {
+    "version": "v22.23.4",
+    "colord.rgb": "rgb(255, 0, 128)",
+    "colord.darken": "#99004d",
+    "destr.obj": "{\"a\":1}",
+    "destr.fallback": "not-json",
+    "destr.proto": "false",
+    "radix3.match": "getUser:42",
+    "radix3.miss": "null",
+    "thenby.order": "1a,1c,2b",
+    "lz.roundtrip": "鸿蒙 ArkCompat 测试 12345!",
+    "lz.len": "52",
+    "lru.evicted": "false:1:3"
+  },
+  "deviceOutputs": {
+    "colord.rgb": "rgb(255, 0, 128)",
+    "colord.darken": "#99004d",
+    "destr.obj": "{\"a\":1}",
+    "destr.fallback": "not-json",
+    "destr.proto": "false",
+    "radix3.match": "getUser:42",
+    "radix3.miss": "null",
+    "thenby.order": "1a,1c,2b",
+    "lz.roundtrip": "鸿蒙 ArkCompat 测试 12345!",
+    "lz.len": "52",
+    "lru.evicted": "false:1:3",
+    "DONE": "true"
+  },
+  "verifiedPackages": [
+    {
+      "name": "colord",
+      "version": "2.14.1",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/colord/2.14.1",
+      "metadataSha256": "f7a868d9ba47d4f891a5c1ec0053b5234ffb6ff7253d72e12bc7f2cfb421db3c",
+      "tarballSha256": "c3c67ba4f92e75358dcfa7e968de37f529338c20faee804104ead2e4045245a7",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM hits; toRgbString and darken().toHex() matched Node."
+    },
+    {
+      "name": "destr",
+      "version": "2.0.5",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/destr/2.0.5",
+      "metadataSha256": "ce33330c8e05e881d4df7353547566a722e1e0e465bdc6987c88bdf9d55cddd7",
+      "tarballSha256": "74e712f47d901d65965728643865cd47c85a59908f48de042deb96823bd20a64",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM hits; JSON parse, raw fallback, and __proto__ pollution drop matched Node."
+    },
+    {
+      "name": "radix3",
+      "version": "1.1.2",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/radix3/1.1.2",
+      "metadataSha256": "b1a4be317b0535c3caa2a54ab5a365259e43ce4d3b77e429a0570f5d6a9a8637",
+      "tarballSha256": "0a52222fae07c436ce682a0236ebb002d0a937af9f9c1600ea7ddd8630899104",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM hits; param route lookup and miss matched Node."
+    },
+    {
+      "name": "thenby",
+      "version": "1.4.1",
+      "license": "Apache-2.0",
+      "url": "https://registry.npmjs.org/thenby/1.4.1",
+      "metadataSha256": "bd559e67dc209691d4edf61eaa97b1ed6cd300b9217878d727413ab1dc098061",
+      "tarballSha256": "bd0e8f7b66ec6801953e3f5ffb4764559e0137e6a207395e6d1aacbc9d350d86",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM hits; firstBy().thenBy() sort order matched Node."
+    },
+    {
+      "name": "lz-string",
+      "version": "1.5.0",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/lz-string/1.5.0",
+      "metadataSha256": "036f8cf08709c1044c4c892ab1d478385550ca6f91afe054789a1b270ebd1edc",
+      "tarballSha256": "ad640cf79fc54bc8035a66edd33974f1334db9ba079c8b845f13e5d54c5e011b",
+      "mode": "js-bridge",
+      "status": "pass-partial",
+      "note": "Zero deps; libs/lz-string.js passed Chinese UTF-8 base64 compress/decompress round-trip. CLI bin/bin.js (requires fs) is excluded."
+    },
+    {
+      "name": "lru-cache",
+      "version": "11.6.8",
+      "license": "BlueOak-1.0.0",
+      "url": "https://registry.npmjs.org/lru-cache/11.6.8",
+      "metadataSha256": "a55d91c68e833381f944e133e44c11348273ef215763ae84dc0739160270a445",
+      "tarballSha256": "ba4681396d7215e36eb35f8ad1c075fd984de8da83376225b0dcf26cd2a52b3e",
+      "mode": "js-bridge-browser-entry",
+      "status": "pass-partial",
+      "note": "Zero deps; dist/esm/browser/index.min.js passed LRU eviction parity without node:diagnostics_channel. Node entry (dist/esm/node/) is excluded."
+    }
+  ],
+  "rejectedAsPureJs": [
+    {
+      "name": "tiny-invariant",
+      "version": "1.3.3",
+      "license": "MIT",
+      "metadataSha256": "e6ed79191fea8dccdf84fd826e745596dac062081d6f66c54e0ababc3ff2b50a",
+      "tarballSha256": "746a0b1c98dafa3f96769e200a23fd10dacece300b312d111d19bb65c85c3d48",
+      "reason": "Unguarded process.env.NODE_ENV read at module load time (dist/esm/tiny-invariant.js:1) throws ReferenceError in ArkTS unless polyfilled/replaced by bundler."
+    }
+  ],
+  "parity": "11/11 device outputs matched expected Node reference (plus DONE=true)",
+  "limitations": [
+    "Executed on API 26 physical device (OpenHarmony-7.0.0.130) with HAP min/target API 20; native API 20 physical-device behavior remains untested.",
+    "Only core interoperability vectors tested; plugin subpaths (colord/plugins/*), TTL timers (lru-cache), and CLI binaries (lz-string/bin) remain unverified/excluded."
+  ]
+}

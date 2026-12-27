@@ -201,6 +201,14 @@ const nodeServerSeedPackages = new Set([
   "convict",
   "cheerio",
   "tough-cookie",
+  "kafkajs",
+  "node-fetch",
+  "postmark",
+  "posthog-node",
+  "maxmind",
+  "is-docker",
+  "is-ci",
+  "morgan",
 ]);
 
 const browserDomSeedPackages = new Set([
@@ -271,6 +279,9 @@ const devToolSeedPackages = new Set([
   "c12",
   "fake-indexeddb",
   "pretty-quick",
+  "tstyche",
+  "benchmark",
+  "mitata",
 ]);
 
 /** Build-tool/watcher/ORM hubs that must not propagate transitive taint onto runtime libraries. */
@@ -415,14 +426,25 @@ function classifyNamespacePattern(specifier: string): {
       rule: "Node.js built-in module prefix (node:)",
     };
   }
-  if (specifier.startsWith("bun:") || specifier.startsWith("deno:")) {
+  if (
+    specifier.startsWith("bun:") ||
+    specifier.startsWith("deno:") ||
+    specifier.startsWith("npm:")
+  ) {
     return {
       category: "bun-deno-builtin",
       confidence: "high",
-      rule: "Bun/Deno runtime built-in prefix",
+      rule: "Bun/Deno runtime built-in or npm: specifier prefix",
     };
   }
   const root = normalizePackageRoot(specifier);
+  if (root.startsWith("@tauri-apps/") || /-wasm32-/.test(root)) {
+    return {
+      category: "native-addon",
+      confidence: "high",
+      rule: `Native desktop/WASM bridge namespace '${root}'`,
+    };
+  }
   if (nodeBuiltinNames.has(root)) {
     return {
       category: "node-builtin",
@@ -588,7 +610,10 @@ function classifyNamespacePattern(specifier: string): {
     root === "cspell" ||
     root === "lefthook" ||
     root === "typescript" ||
-    root === "vue-tsc"
+    root === "vue-tsc" ||
+    root === "tstyche" ||
+    root === "benchmark" ||
+    root === "mitata"
   ) {
     return {
       category: "dev-tooling",
@@ -650,7 +675,17 @@ function classifyNamespacePattern(specifier: string): {
     root === "convict" ||
     root === "cheerio" ||
     root === "tough-cookie" ||
-    root.endsWith("-proxy-agent")
+    root.endsWith("-proxy-agent") ||
+    root.startsWith("@opentelemetry/") ||
+    root.startsWith("@clickhouse/") ||
+    root === "kafkajs" ||
+    root === "node-fetch" ||
+    root === "postmark" ||
+    root === "posthog-node" ||
+    root === "maxmind" ||
+    root === "is-docker" ||
+    root === "is-ci" ||
+    root === "morgan"
   ) {
     return {
       category: "node-server",
@@ -702,7 +737,14 @@ function classifyNamespacePattern(specifier: string): {
     root === "react-aria-components" ||
     root === "tippy.js" ||
     root === "class-variance-authority" ||
-    root.startsWith("contentlayer/")
+    root === "contentlayer" ||
+    root === "next-auth" ||
+    root.startsWith("@next-auth/") ||
+    root === "next-themes" ||
+    root === "next-contentlayer" ||
+    root === "react-hook-form" ||
+    root === "react-day-picker" ||
+    root === "react-editor-js"
   ) {
     return {
       category: "web-ui-framework",
@@ -736,7 +778,9 @@ function classifyNamespacePattern(specifier: string): {
     root === "three" ||
     root.startsWith("@react-three/") ||
     root === "pixi.js" ||
-    root === "konva"
+    root === "konva" ||
+    root.startsWith("@editorjs/") ||
+    root.startsWith("@lezer/")
   ) {
     return {
       category: "ui-heavy-widget",
