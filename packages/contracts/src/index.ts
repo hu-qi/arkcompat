@@ -78,6 +78,7 @@ export interface ScanReport {
       | "pnpm-lockfile-partial"
       | "yarn-classic-lockfile-partial"
       | "yarn-berry-lockfile-partial"
+      | "bun-lockfile-partial"
       | "ohpm-lockfile-partial";
     compatibility: "not-evaluated";
     sourceFiles: number;
@@ -116,7 +117,8 @@ export type ModuleInventory =
   | OhpmModuleInventory
   | NpmModuleInventory
   | PnpmModuleInventory
-  | YarnModuleInventory;
+  | YarnModuleInventory
+  | BunModuleInventory;
 
 interface ModuleInventoryBase {
   path: string;
@@ -147,6 +149,11 @@ export interface YarnModuleInventory extends ModuleInventoryBase {
     | "yarn-berry-lockfile-partial";
 }
 
+export interface BunModuleInventory extends ModuleInventoryBase {
+  kind: "bun";
+  coverage: "declarations-only" | "bun-lockfile-partial";
+}
+
 export interface LockedPackage {
   id: string;
   installName: string;
@@ -173,6 +180,7 @@ export interface DependencyGraph {
     | "npm-shrinkwrap.json"
     | "pnpm-lock.yaml"
     | "yarn.lock"
+    | "bun.lock"
     | "oh-package-lock.json5"
     | null;
   lockfileVersion: number | null;

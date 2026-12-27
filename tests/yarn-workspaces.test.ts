@@ -1020,3 +1020,56 @@ it("scans the documented authored Yarn Berry workspace fixture", async () => {
     unknown: true,
   });
 });
+
+it("projects Yarn Berry v10 workspace modules as Berry instead of Classic", async () => {
+  const root = await mkdtemp(join(tmpdir(), "arkcompat-berry10-ws-"));
+  roots.push(root);
+  await mkdir(join(root, "packages", "app"), { recursive: true });
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({ name: "root", private: true, workspaces: ["packages/*"] }),
+  );
+  await writeFile(
+    join(root, "packages", "app", "package.json"),
+    JSON.stringify({
+      name: "@scope/app",
+      version: "1.0.0",
+      dependencies: { clsx: "^2.1.1" },
+    }),
+  );
+  await writeFile(
+    join(root, "yarn.lock"),
+    [
+      "__metadata:",
+      "  version: 10",
+      "  cacheKey: 10",
+      '"@scope/app@workspace:packages/app":',
+      "  version: 0.0.0-use.local",
+      '  resolution: "@scope/app@workspace:packages/app"',
+      "  dependencies:",
+      '    clsx: "npm:^2.1.1"',
+      "  linkType: soft",
+      '"clsx@npm:^2.1.1":',
+      "  version: 2.1.1",
+      '  resolution: "clsx@npm:2.1.1"',
+      "  linkType: hard",
+      "",
+    ].join("\n"),
+  );
+  const report = await scanProject(root, target);
+  expect(
+    report.modules?.map((m) => [
+      m.path,
+      m.coverage,
+      m.dependencyGraph.lockfileVersion,
+      m.dependencyGraph.nodes.map((n) => n.id),
+    ]),
+  ).toEqual([
+    [
+      "packages/app",
+      "yarn-berry-lockfile-partial",
+      10,
+      ["yarn-berry:clsx@npm:^2.1.1"],
+    ],
+  ]);
+});

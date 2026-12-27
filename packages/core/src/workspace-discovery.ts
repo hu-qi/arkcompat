@@ -29,12 +29,13 @@ interface WorkspaceDiscoveryOptions {
   entries: string[];
   excluded: ReadonlySet<string>;
   read: (path: string) => Promise<string>;
-  codePrefix: "npm-workspace" | "pnpm-workspace" | "yarn-workspace";
+  codePrefix:
+    "npm-workspace" | "pnpm-workspace" | "yarn-workspace" | "bun-workspace";
 }
 
 export function workspaceSelections(
   manifest: Record<string, unknown>,
-  codePrefix: "npm-workspace" | "yarn-workspace",
+  codePrefix: "npm-workspace" | "yarn-workspace" | "bun-workspace",
 ) {
   if (manifest.workspaces === undefined)
     return { entries: [] as string[], limitations: [] as Limitation[] };

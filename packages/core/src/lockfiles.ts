@@ -4,6 +4,7 @@ import type {
   ScanReport,
 } from "@arkcompat/contracts";
 import { record } from "./declarations.js";
+import { bunGraph } from "./bun-lock.js";
 import { npmGraph } from "./npm-lock.js";
 import { pnpmGraph } from "./pnpm-lock.js";
 import { yarnGraph } from "./yarn-lock.js";
@@ -20,6 +21,7 @@ export function selectLockfile(
   if (entries.includes("pnpm-lock.yaml"))
     candidates.set("pnpm", "pnpm-lock.yaml");
   if (entries.includes("yarn.lock")) candidates.set("yarn", "yarn.lock");
+  if (entries.includes("bun.lock")) candidates.set("bun", "bun.lock");
   if (candidates.size <= 1) return candidates.values().next().value ?? null;
   const manager =
     record(manifest) && typeof manifest.packageManager === "string"
@@ -41,6 +43,8 @@ export function parseDependencyGraph(
       return pnpmGraph(text!, declared);
     case "yarn.lock":
       return yarnGraph(text!, declared);
+    case "bun.lock":
+      return bunGraph(text!, declared);
     default:
       return npmGraph(text, source, declared);
   }
@@ -60,6 +64,8 @@ export function graphCoverage(
       return lockfileVersion === 1
         ? "yarn-classic-lockfile-partial"
         : "yarn-berry-lockfile-partial";
+    case "bun.lock":
+      return "bun-lockfile-partial";
     default:
       return "npm-lockfile-partial";
   }

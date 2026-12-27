@@ -230,7 +230,7 @@
         ],
         "properties": {
           "kind": {
-            "enum": ["npm", "ohpm", "pnpm", "yarn"]
+            "enum": ["npm", "ohpm", "pnpm", "yarn", "bun"]
           },
           "path": {
             "type": "string",
@@ -246,6 +246,7 @@
               "pnpm-lockfile-partial",
               "yarn-classic-lockfile-partial",
               "yarn-berry-lockfile-partial",
+              "bun-lockfile-partial",
               "ohpm-lockfile-partial"
             ]
           }
@@ -322,6 +323,23 @@
                 }
               }
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "bun"
+                }
+              },
+              "required": ["kind"]
+            },
+            "then": {
+              "properties": {
+                "coverage": {
+                  "enum": ["declarations-only", "bun-lockfile-partial"]
+                }
+              }
+            }
           }
         ]
       }
@@ -337,6 +355,7 @@
             "pnpm-lockfile-partial",
             "yarn-classic-lockfile-partial",
             "yarn-berry-lockfile-partial",
+            "bun-lockfile-partial",
             "ohpm-lockfile-partial"
           ]
         },
@@ -382,6 +401,7 @@
             "npm-shrinkwrap.json",
             "pnpm-lock.yaml",
             "yarn.lock",
+            "bun.lock",
             "oh-package-lock.json5"
           ]
         },

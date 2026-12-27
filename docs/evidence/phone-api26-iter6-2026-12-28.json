@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "0.1.0",
+  "verifiedAt": "2026-12-27T17:54:35Z",
+  "device": {
+    "model": "EMA-AL00U",
+    "system": "OpenHarmony-7.0.0.130",
+    "apiLevel": 26,
+    "bundle": "org.arkcompat.zodprobe"
+  },
+  "build": {
+    "devecoCli": "1.3.10",
+    "hvigor": "6.24.2",
+    "ohpm": "6.1.2.268",
+    "minAPIVersion": 60000020,
+    "targetAPIVersion": 60000020,
+    "apiReleaseType": "Release",
+    "signedHapSha256": "076d8933c884ab016fe3ad83d1d7a33fc53c4e853b9032e24c98d1e0a8281aad",
+    "buildResult": "BUILD SUCCESSFUL in 3 s 303 ms",
+    "warnings": []
+  },
+  "nodeReference": {
+    "version": "v22.23.4",
+    "marked17.html": "<p><strong>hi</strong></p>",
+    "twm1.merge": "py-1 px-4",
+    "cva04.btn": "btn p-4 x",
+    "crc32v0.str": "-370918754",
+    "yaml.roundtrip": "1:x,y",
+    "linkify.find": "https://atomgit.com/huqi/arkcompat",
+    "rfc6902.patch": "1:2",
+    "fracIdx.mid": "true",
+    "re2js.match": "true"
+  },
+  "deviceOutputs": {
+    "marked17.html": "<p><strong>hi</strong></p>",
+    "twm1.merge": "py-1 px-4",
+    "cva04.btn": "btn p-4 x",
+    "crc32v0.str": "-370918754",
+    "yaml.roundtrip": "1:x,y",
+    "linkify.find": "https://atomgit.com/huqi/arkcompat",
+    "rfc6902.patch": "1:2",
+    "fracIdx.mid": "true",
+    "re2js.match": "true",
+    "DONE": "true"
+  },
+  "verifiedPackages": [
+    {
+      "name": "marked",
+      "version": "17.0.5",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/marked/17.0.5",
+      "metadataSha256": "0779dac93cb452be5e3ea1e2404172435963f480c42f5241098c9d3abae3f8a8",
+      "tarballSha256": "1aebca0400d160cb1bedca2e271daad0e324503b7e0d0b4b23781ca3293bacce",
+      "mode": "js-bridge",
+      "status": "pass-partial",
+      "note": "Zero deps; lib/marked.esm.js parsed Markdown identically to Node. CLI bin requires Node built-ins and is excluded."
+    },
+    {
+      "name": "tailwind-merge",
+      "version": "1.12.0",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/tailwind-merge/1.12.0",
+      "metadataSha256": "f667b5152906e3dbbd55a08bfda54c659a581ae292044399f0fb3e6d258220f",
+      "tarballSha256": "afa2ae2458a103292c8b7a3aadd01b0c05c12f667d3aec9756b70211fea1a3d2",
+      "mode": "js-bridge-esm-entry",
+      "status": "pass-partial",
+      "note": "dist/tailwind-merge.mjs has zero process.env reads and matched Node output. dist/index.js reads process.env and is excluded."
+    },
+    {
+      "name": "class-variance-authority",
+      "version": "0.4.0",
+      "license": "Apache-2.0",
+      "url": "https://registry.npmjs.org/class-variance-authority/0.4.0",
+      "metadataSha256": "bef2f437c64623da68d6f972b2b539a7f2facd67b9169c974f6be6716a86815d",
+      "tarballSha256": "635a56121c3da2e9fad1aab54339e15ba6fa861393baeb6e200f1596b7357681",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps; Apache-2.0 LICENSE file present in tarball (license field omitted in npm metadata). dist/index.esm.js matched Node."
+    },
+    {
+      "name": "crc-32",
+      "version": "0.3.0",
+      "license": "Apache-2.0",
+      "url": "https://registry.npmjs.org/crc-32/0.3.0",
+      "metadataSha256": "0c25f82303257f623e6d72a5d20e252b9808f89c95ce73fc418e4d32c3b2e652",
+      "tarballSha256": "a48da0045d4d1f5e3e6e6799de942ea1277e11ce2d8421cd2ae3c9d584af2472",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM hits; crc32.js str() matched Node."
+    },
+    {
+      "name": "js-yaml",
+      "version": "4.1.0",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/js-yaml/4.1.0",
+      "metadataSha256": "c9aa156ca3bb3160b392260b271b4bcc0e38db9fdf3b73099b1709eef7e2f6c0",
+      "tarballSha256": "0dae332559cf22b21c26ea70e732afd8303ff99412f9c3d9d209faa8882cf2ca",
+      "mode": "js-bridge-esm-entry",
+      "status": "pass-partial",
+      "note": "Self-contained dist/js-yaml.mjs (no argparse import) matched Node load(). CLI bin/js-yaml.js requires fs and is excluded."
+    },
+    {
+      "name": "linkifyjs",
+      "version": "4.3.2",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/linkifyjs/4.3.2",
+      "metadataSha256": "482f7bff7aec432176cf6a311a27ff67e4a4bd0acb4b1c5a282fd3bd4d5df347",
+      "tarballSha256": "895a5bd9a5d2bdc937f670159e38f11099589d40864a5c03592b4e8f0219f8e4",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM hits; dist/linkify.mjs find() matched Node."
+    },
+    {
+      "name": "rfc6902",
+      "version": "5.1.1",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/rfc6902/5.1.1",
+      "metadataSha256": "77c7fe6527e82871c0df36907473db3776356cb983bb6321b753c0f8c288c47c",
+      "tarballSha256": "94e69bb7229555d13d5e0abf9b81537d6b75617a0b978c67a3c2b2abc0993850",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM hits; dist/rfc6902.js applyPatch() matched Node."
+    },
+    {
+      "name": "fractional-indexing-jittered",
+      "version": "1.0.0",
+      "license": "CC0-1.0",
+      "url": "https://registry.npmjs.org/fractional-indexing-jittered/1.0.0",
+      "metadataSha256": "5453313a7b2b6a98db9f3fcb995e1a74b93585baedc92eb7668ed346ddfccbd8",
+      "tarballSha256": "6adb7137debaf84e1210634be990e47b15389102401ee39742b6ebfc3da03371",
+      "mode": "js-bridge",
+      "status": "pass",
+      "note": "Zero deps, zero Node/DOM hits; lib/index.js generateKeyBetween() matched Node."
+    },
+    {
+      "name": "re2js",
+      "version": "1.1.0",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/re2js/1.1.0",
+      "metadataSha256": "0bda845500c0338e5291bd5e9bae5b5883c38b1cafaa1a973f14c5ef59ce96c2",
+      "tarballSha256": "f4847adaa23e4d0ec8e3b55f16475e3ea974bf79bf62c1671e8c55177b687c21",
+      "mode": "js-bridge",
+      "status": "pass-partial",
+      "note": "Zero deps; build/index.esm.js references global TextEncoder/TextDecoder and executed cleanly on OpenHarmony API 26 device EMA-AL00U. Native API 20 TextEncoder/TextDecoder availability remains unverified."
+    }
+  ],
+  "failedOnDevice": [],
+  "notTestedOnDevice": [
+    {
+      "name": "date-fns",
+      "version": "2.29.3",
+      "license": "MIT",
+      "note": "Multi-file esm/ tree deferred to avoid index.js collision packaging overhead; v4 remains mapped to @wolfx/date-fns."
+    },
+    {
+      "name": "mdast-util-from-markdown",
+      "version": "2.0.2",
+      "license": "MIT",
+      "note": "12 transitive dependencies; deferred from single-package probe."
+    }
+  ],
+  "caveats": [
+    "Executed on physical device EMA-AL00U running OpenHarmony-7.0.0.130 (API 26) with HAP min/target API 20; native API 20 hardware remains unverified (api20-runtime-unverified).",
+    "Only exercised API paths above were executed; edge APIs remain unverified (unverified-edge-apis)."
+  ]
+}

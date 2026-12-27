@@ -197,6 +197,19 @@ export function collectTsconfigAliasPatterns(projectDir: string): string[] {
         } catch {
           // Ignore unreadable babel config files.
         }
+      } else if (
+        entry.isFile() &&
+        /^svelte\.config\.(?:[cm]?[jt]s)$/i.test(entry.name)
+      ) {
+        try {
+          const libStat = lstatSync(join(dir, "src", "lib"));
+          if (libStat.isDirectory() && !libStat.isSymbolicLink()) {
+            patterns.add("$lib");
+            patterns.add("$lib/*");
+          }
+        } catch {
+          // Ignore missing src/lib directory.
+        }
       } else if (entry.isDirectory() && depth < maxSearchDepth) {
         visit(full, depth + 1);
       }

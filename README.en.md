@@ -15,10 +15,10 @@
 ## Highlights
 
 - **Zero-Execution Offline Scanning** — Reads local files only. Never installs dependencies, runs lifecycle scripts (`preinstall`, `postinstall`, `prepare`), executes scanned code, or makes network calls.
-- **Multi-Ecosystem Dependency Graph** — Parses **npm (v2/v3)**, **pnpm (v6/v9–v12, incl. two-document headers, `patch_hash` & `catalog:`)**, **Yarn Classic (v1)**, **Yarn Berry (v8/v10)**, and **OHPM (v3)** manifests and lockfiles, verifying locked versions against semver ranges (`mismatch` / unresolved).
+- **Multi-Ecosystem Dependency Graph** — Parses **npm (v2/v3)**, **pnpm (v6/v9–v12, incl. two-document headers, `patch_hash` & `catalog:`)**, **Yarn Classic (v1)**, **Yarn Berry (v8/v10, incl. workspace projection)**, **Bun (`bun.lock` v1 JSONC)**, and **OHPM (v3)** manifests and lockfiles, verifying locked versions against semver ranges (`mismatch` / unresolved).
 - **Accurate Source API Inventory** — Uses the pinned TypeScript 5.9.3 Compiler API to trace default/named/namespace imports, CommonJS `require`, `await import()`, up to 32 levels of `const` aliases, partial `.ets` & HarmonyOS API 12+ `import lazy` syntax, Flow `.js` fallback, and `tsconfig`/`jsconfig`/`babel.config.js` internal aliases (skipping `.d.ts`).
 - **Broad HarmonyOS Rule Coverage** — Ships [harmonyos-api-rules.json](data/rules/harmonyos-api-rules.json) (**2,219** rules) with target pre-filtering and module indexing across **API 12–26**, 68 Node built-in modules (`arkts` + `arkweb`), and 833 unambiguous DOM globals.
-- **Evidence-Backed Knowledge & Catalogs** — Bundles [package-compatibility.json](data/knowledge/package-compatibility.json) (**793** records: **791** reviewed mappings, **2** unreviewed candidates) alongside indexes for **5,311** OHPM packages and the **Top 3,000** npm packages.
+- **Evidence-Backed Knowledge & Catalogs** — Bundles [package-compatibility.json](data/knowledge/package-compatibility.json) (**802** records: **800** reviewed mappings, **2** unreviewed candidates) alongside indexes for **5,311** OHPM packages and the **Top 3,000** npm packages.
 - **Structural Advisory Triage (Separated from Verified Results)** — Optional `advisoryTriage` (enabled by default in CLI and MCP) adds multi-source reverse-BFS `graph-taint` chains, safe offline `node_modules` `manifest-static` signals, `namespace-pattern` rules, and `devDependencies` `section-scope` separation inside P0–P4 migration plans without ever overriding verified results.
 - **One Engine, Multiple Surfaces** — `@arkcompat/core` powers the CLI, VS Code / Cursor extension, DevEco Studio plugin, local Web viewer, stdio MCP server (`compat.assess` / `compat.plan` / `compat.triage` / `compat.catalog`), and CI workflows.
 
@@ -161,7 +161,7 @@ arkcompat/
 ├── apps/            cli / mcp / vscode / deveco / web / evaluate
 ├── data/
 │   ├── rules/       harmonyos-api-rules.json (2,219 rules)
-│   ├── knowledge/   package-compatibility.json (793 records, 791 reviewed)
+│   ├── knowledge/   package-compatibility.json (802 records, 800 reviewed)
 │   └── catalog/     full OHPM index (5,311) & npm Top-3000 cross-reference
 ├── fixtures/        regression & protocol fixtures (not an accuracy benchmark)
 ├── scripts/         rule extraction, catalog collection, docs/snapshot/release verification

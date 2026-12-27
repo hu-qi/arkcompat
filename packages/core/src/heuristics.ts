@@ -229,8 +229,15 @@ const browserDomSeedPackages = new Set([
   "browser-fs-access",
   "sortablejs",
   "clipboard",
+  "copy-to-clipboard",
   "swiper",
   "@sentry/browser",
+  "alpinejs",
+  "y-indexeddb",
+  "sse.js",
+  "@azure/msal-browser",
+  "@astral-sh/ruff-wasm-web",
+  "@contentauth/c2pa-wasm",
 ]);
 
 const devToolSeedPackages = new Set([
@@ -618,7 +625,10 @@ function classifyNamespacePattern(specifier: string): {
     root === "vue-tsc" ||
     root === "tstyche" ||
     root === "benchmark" ||
-    root === "mitata"
+    root === "mitata" ||
+    root === "oxlint" ||
+    root === "oxfmt" ||
+    root === "wrangler"
   ) {
     return {
       category: "dev-tooling",
@@ -691,7 +701,14 @@ function classifyNamespacePattern(specifier: string): {
     root === "maxmind" ||
     root === "is-docker" ||
     root === "is-ci" ||
-    root === "morgan"
+    root === "morgan" ||
+    root === "drizzle-orm" ||
+    root === "kysely" ||
+    root === "@trpc/server" ||
+    root === "resend" ||
+    root === "stripe" ||
+    root === "@hocuspocus/server" ||
+    root.startsWith("@aws-sdk/")
   ) {
     return {
       category: "node-server",
@@ -750,7 +767,12 @@ function classifyNamespacePattern(specifier: string): {
     root === "next-contentlayer" ||
     root === "react-hook-form" ||
     root === "react-day-picker" ||
-    root === "react-editor-js"
+    root === "react-editor-js" ||
+    root === "radix-ui" ||
+    root === "react-error-boundary" ||
+    root === "react-email" ||
+    root === "@trpc/client" ||
+    root.startsWith("@mantine/")
   ) {
     return {
       category: "web-ui-framework",
@@ -786,7 +808,15 @@ function classifyNamespacePattern(specifier: string): {
     root === "pixi.js" ||
     root === "konva" ||
     root.startsWith("@editorjs/") ||
-    root.startsWith("@lezer/")
+    root.startsWith("@lezer/") ||
+    root.startsWith("@xterm/") ||
+    root.startsWith("@xyflow/") ||
+    root.startsWith("@dagrejs/") ||
+    root === "@pixiv/three-vrm" ||
+    root === "@pixiv/three-vrm-animation" ||
+    root === "@novnc/novnc" ||
+    root.startsWith("codemirror-lang-") ||
+    root === "docx-preview"
   ) {
     return {
       category: "ui-heavy-widget",
@@ -797,7 +827,8 @@ function classifyNamespacePattern(specifier: string): {
   if (
     browserDomSeedPackages.has(root) ||
     root.startsWith("@fontsource/") ||
-    root.startsWith("@fontsource-variable/")
+    root.startsWith("@fontsource-variable/") ||
+    root.startsWith("@floating-ui/")
   ) {
     return {
       category: "browser-dom",
