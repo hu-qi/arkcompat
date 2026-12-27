@@ -1,4 +1,5 @@
 import type {
+  AdvisoryTriage,
   AssessmentReport,
   DependencyEdge,
   ScanReport,
@@ -74,6 +75,7 @@ export interface AssessmentSummary {
     unknownByReason: CountEntry[];
     topRiskModules: CountEntry[];
   };
+  advisoryTriage?: AdvisoryTriage["summary"];
   limitations: {
     total: number;
     byCode: CountEntry[];
@@ -293,6 +295,16 @@ export function buildAssessmentSummary(
       `Address ${report.summary.apis.incompatible} incompatible API usage(s) flagged by static rules and verify in target HarmonyOS runtime.`,
     );
   }
+  if (
+    report.advisoryTriage &&
+    (report.advisoryTriage.summary.triagedRuntimeDeps > 0 ||
+      report.advisoryTriage.summary.triagedExternalApiCalls > 0)
+  ) {
+    const s = report.advisoryTriage.summary;
+    nextSteps.push(
+      `Advisory triage (unreviewed structural heuristics, not verified) classified ${s.triagedRuntimeDeps}/${s.totalUnknownRuntimeDeps} unknown runtime dep(s) and ${s.triagedExternalApiCalls}/${s.totalUnknownExternalApiCalls} unknown external API call(s); ${s.unclassifiedRuntimeDeps} dep(s) and ${s.unclassifiedExternalApiCalls} API call(s) remain unclassified residual.`,
+    );
+  }
   if (nextSteps.length === 0) {
     nextSteps.push(
       "Static assessment complete. Validate findings and unknown items in the target HarmonyOS runtime before release.",
@@ -316,6 +328,9 @@ export function buildAssessmentSummary(
       unknownByReason: countBy(unknownApis, (a) => a.reason ?? "unspecified"),
       topRiskModules: countBy(riskApis, (a) => a.module, 10),
     },
+    ...(report.advisoryTriage
+      ? { advisoryTriage: report.advisoryTriage.summary }
+      : {}),
     limitations: {
       total: report.limitations.length,
       byCode: countBy(report.limitations, (l) => l.code),
@@ -502,6 +517,44 @@ export function formatSummaryMarkdown(
         lines.push(`| ${escapeMarkdown(entry.key)} | ${entry.count} |`);
       }
       lines.push("");
+    }
+    if (summary.advisoryTriage) {
+      const t = summary.advisoryTriage;
+      lines.push(
+        zh
+          ? "### 结构化启发式分流（未人工复核，非已验证结论）"
+          : "### Advisory Triage (Unreviewed Structural Heuristics)",
+        "",
+        zh
+          ? "| 指标 | 已分流 | 未分类残余 | 总计 |"
+          : "| Scope | Triaged | Residual Unclassified | Total |",
+        "| --- | ---: | ---: | ---: |",
+        `| ${zh ? "运行时 unknown 依赖" : "Unknown runtime deps"} | ${t.triagedRuntimeDeps} | ${t.unclassifiedRuntimeDeps} | ${t.totalUnknownRuntimeDeps} |`,
+        `| ${zh ? "外部 unknown API 调用" : "Unknown external API calls"} | ${t.triagedExternalApiCalls} | ${t.unclassifiedExternalApiCalls} | ${t.totalUnknownExternalApiCalls} |`,
+        "",
+      );
+      if (t.byTier.length > 0) {
+        lines.push(
+          zh ? "| 证据层级 | API 调用数 |" : "| Evidence Tier | API Calls |",
+          "| --- | ---: |",
+        );
+        for (const entry of t.byTier) {
+          lines.push(`| ${escapeMarkdown(entry.key)} | ${entry.count} |`);
+        }
+        lines.push("");
+      }
+      if (t.byCategory.length > 0) {
+        lines.push(
+          zh
+            ? "| 启发式类别 | API 调用数 |"
+            : "| Heuristic Category | API Calls |",
+          "| --- | ---: |",
+        );
+        for (const entry of t.byCategory) {
+          lines.push(`| ${escapeMarkdown(entry.key)} | ${entry.count} |`);
+        }
+        lines.push("");
+      }
     }
   }
 

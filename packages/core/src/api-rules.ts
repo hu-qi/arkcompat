@@ -90,19 +90,7 @@ function key(selector: Selector, profile: TargetProfile) {
   ]);
 }
 
-function matchesV2(
-  rule: ApiRuleV2,
-  usage: ApiUsage,
-  target: TargetProfile & { apiLevel: number },
-): boolean {
-  if (rule.profile.runtime !== target.runtime) return false;
-  if (target.apiLevel < rule.profile.minApiLevel) return false;
-  if (
-    rule.profile.maxApiLevel !== undefined &&
-    target.apiLevel > rule.profile.maxApiLevel
-  )
-    return false;
-  if (!satisfies(target.release, rule.profile.releaseRange)) return false;
+function matchesV2Selector(rule: ApiRuleV2, usage: ApiUsage): boolean {
   if (rule.selector.module !== usage.module) return false;
   if (rule.selector.kind !== "any" && rule.selector.kind !== usage.kind)
     return false;
@@ -140,16 +128,36 @@ function evaluateV2(
       throw new Error("Invalid API rule API level bounds.");
   }
   const { target, apiUsages } = report;
+  // Pre-filter rules once against the fixed target profile and index by module to avoid O(usages * rules) semver parsing.
+  const rulesByModule = new Map<string, ApiRuleV2[]>();
+  if (target.apiLevel !== undefined) {
+    for (const rule of data.rules) {
+      if (rule.profile.runtime !== target.runtime) continue;
+      if (target.apiLevel < rule.profile.minApiLevel) continue;
+      if (
+        rule.profile.maxApiLevel !== undefined &&
+        target.apiLevel > rule.profile.maxApiLevel
+      )
+        continue;
+      if (!satisfies(target.release, rule.profile.releaseRange)) continue;
+      let bucket = rulesByModule.get(rule.selector.module);
+      if (!bucket) {
+        bucket = [];
+        rulesByModule.set(rule.selector.module, bucket);
+      }
+      bucket.push(rule);
+    }
+  }
   let incompatible = 0;
   let conditional = 0;
   let potentialRisk = 0;
   const results = apiUsages.map((usage): ApiRuleResultV2 => {
     if (target.apiLevel === undefined)
       return { usage, status: "unknown", reason: "missing-api-level" };
-    const targetWithLevel = { ...target, apiLevel: target.apiLevel };
-    const matched = data.rules.filter((rule) =>
-      matchesV2(rule, usage, targetWithLevel),
-    );
+    const candidates = rulesByModule.get(usage.module);
+    if (!candidates?.length)
+      return { usage, status: "unknown", reason: "no-exact-rule" };
+    const matched = candidates.filter((rule) => matchesV2Selector(rule, usage));
     if (!matched.length)
       return { usage, status: "unknown", reason: "no-exact-rule" };
     const topPriority = Math.max(...matched.map((r) => r.priority));

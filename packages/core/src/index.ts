@@ -6,6 +6,8 @@ import ts from "typescript";
 import JSON5 from "json5";
 export { apiRuleSnapshotByteLimit, evaluateApiRules } from "./api-rules.js";
 export { assessReport } from "./assessment.js";
+export { buildAdvisoryTriage, normalizePackageRoot } from "./heuristics.js";
+export type { BuildAdvisoryTriageOptions } from "./heuristics.js";
 export {
   collectTsconfigAliasPatterns,
   matchesTsconfigAlias,

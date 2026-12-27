@@ -571,3 +571,59 @@ it("covers assessment summary fallbacks, sorting, limitations and unsupported fo
   );
   expect(summarizeReportJson(JSON.stringify(scan)).kind).toBe("scan");
 });
+
+it("includes optional advisoryTriage summary in EN and zh-CN markdown", () => {
+  const assessment: AssessmentReport = {
+    schemaVersion: "0.1.0",
+    scannerVersion: "0.2.2",
+    target,
+    snapshots: { rules: "none", knowledge: "none" },
+    dependencies: [],
+    apiAssessments: [],
+    summary: {
+      dependencies: {
+        total: 0,
+        ohpmRelease: 0,
+        gitcodePort: 0,
+        pureJs: 0,
+        missingPort: 0,
+        unknown: 0,
+        recommendedSubstitutes: 0,
+      },
+      apis: {
+        total: 0,
+        incompatible: 0,
+        conditional: 0,
+        potentialRisk: 0,
+        unknown: 0,
+      },
+    },
+    limitations: [],
+    advisoryTriage: {
+      disclaimer: "Unreviewed",
+      dependencies: [],
+      apiModules: [],
+      summary: {
+        totalUnknownRuntimeDeps: 10,
+        triagedRuntimeDeps: 8,
+        unclassifiedRuntimeDeps: 2,
+        totalUnknownExternalApiCalls: 20,
+        triagedExternalApiCalls: 17,
+        unclassifiedExternalApiCalls: 3,
+        byTier: [{ key: "namespace-pattern", count: 17 }],
+        byCategory: [{ key: "node-server", count: 17 }],
+      },
+    },
+  };
+  const summary = buildAssessmentSummary(assessment);
+  expect(summary.advisoryTriage).toEqual(assessment.advisoryTriage!.summary);
+  expect(summary.nextSteps.some((s) => s.includes("Advisory triage"))).toBe(
+    true,
+  );
+  const en = formatReportSummary(summary, "markdown", "en");
+  expect(en).toContain("Advisory Triage (Unreviewed Structural Heuristics)");
+  expect(en).toContain("namespace\\-pattern");
+  const zh = formatReportSummary(summary, "markdown", "zh-CN");
+  expect(zh).toContain("结构化启发式分流（未人工复核，非已验证结论）");
+  expect(zh).toContain("node\\-server");
+});

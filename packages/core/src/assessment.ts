@@ -13,6 +13,7 @@ import { valid } from "semver";
 import { effectiveDependencies } from "./declarations.js";
 import { registryRangeStatus } from "./registry-range.js";
 import { evaluateApiRules } from "./api-rules.js";
+import { buildAdvisoryTriage } from "./heuristics.js";
 import { matchesTsconfigAlias } from "./tsconfig-aliases.js";
 
 export interface KnowledgeQueryOutcome {
@@ -41,6 +42,10 @@ export interface AssessReportOptions {
   knowledge?: KnowledgeQueryProvider;
   asOf?: string;
   tsconfigAliases?: readonly string[];
+  /** Opt in to unreviewed structural advisory triage (graph taint, static manifest, namespace/section heuristics). */
+  enableHeuristics?: boolean;
+  /** Optional local project directory for offline node_modules manifest inspection when enableHeuristics is true. */
+  projectDir?: string;
 }
 
 function exactVersion(value: string) {
@@ -541,6 +546,17 @@ export function assessReport(
     }));
   }
 
+  const advisoryTriage = options.enableHeuristics
+    ? buildAdvisoryTriage({
+        report,
+        dependencies,
+        apiAssessments,
+        ...(options.projectDir === undefined
+          ? {}
+          : { projectDir: options.projectDir }),
+      })
+    : undefined;
+
   return {
     schemaVersion: "0.1.0",
     scannerVersion: report.scannerVersion,
@@ -583,5 +599,6 @@ export function assessReport(
       },
     },
     limitations: report.coverage.limitations,
+    ...(advisoryTriage ? { advisoryTriage } : {}),
   };
 }
