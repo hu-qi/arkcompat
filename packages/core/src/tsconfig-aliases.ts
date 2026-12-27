@@ -72,6 +72,53 @@ function collectAliasPatternsFromText(
   }
 }
 
+function collectTargetStrings(value: unknown, out: string[]): boolean {
+  if (typeof value === "string") {
+    out.push(value);
+    return true;
+  }
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  for (const child of Object.values(value)) {
+    if (!collectTargetStrings(child, out)) return false;
+  }
+  return out.length > 0;
+}
+
+function collectPackageImportsFromText(raw: string, out: Set<string>): void {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return;
+  }
+  if (!parsed || typeof parsed !== "object") return;
+  const imports = (parsed as { imports?: unknown }).imports;
+  if (!imports || typeof imports !== "object" || Array.isArray(imports)) return;
+  for (const [pattern, rawTarget] of Object.entries(imports)) {
+    // Node.js subpath imports strictly start with '#'.
+    if (!pattern.startsWith("#") || pattern.length < 2) continue;
+    const targets: string[] = [];
+    if (!collectTargetStrings(rawTarget, targets) || targets.length === 0) {
+      continue;
+    }
+    if (
+      targets.some(
+        (t) =>
+          !t.startsWith("./") ||
+          /(?:^|[\\/])(?:node_modules|oh_modules)(?:[\\/]|$)/.test(t),
+      )
+    ) {
+      continue;
+    }
+    const starIdx = pattern.indexOf("*");
+    if (starIdx >= 0) {
+      if (starIdx === pattern.length - 1) out.add(pattern);
+    } else {
+      out.add(pattern);
+    }
+  }
+}
+
 function collectBabelModuleResolverAliases(
   raw: string,
   out: Set<string>,
@@ -110,7 +157,16 @@ export function collectTsconfigAliasPatterns(projectDir: string): string[] {
       if (entry.isSymbolicLink()) continue;
       if (skippedDirs.has(entry.name)) continue;
       const full = join(dir, entry.name);
-      if (
+      if (entry.isFile() && entry.name === "package.json") {
+        try {
+          const stat = lstatSync(full);
+          if (!stat.isFile() || stat.isSymbolicLink()) continue;
+          if (stat.size > maxTsconfigBytes) continue;
+          collectPackageImportsFromText(readFileSync(full, "utf8"), patterns);
+        } catch {
+          // Ignore unreadable package.json files.
+        }
+      } else if (
         entry.isFile() &&
         /^(?:tsconfig|jsconfig).*\.json$/i.test(entry.name)
       ) {
@@ -156,7 +212,7 @@ export function matchesTsconfigAlias(
   patterns: readonly string[],
 ): boolean {
   for (const pattern of patterns) {
-    if (pattern.endsWith("/*")) {
+    if (pattern.endsWith("*")) {
       const prefix = pattern.slice(0, -1);
       if (moduleName.startsWith(prefix)) return true;
     } else if (moduleName === pattern) {

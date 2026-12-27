@@ -4,6 +4,22 @@ The source-run composite action builds the pinned ArkCompat CLI and scans a chec
 
 ## Consume the source action
 
+By default (`mode: scan`), the action preserves the inventory-only behavior above. To run full HarmonyOS compatibility assessment with bundled rules, knowledge, and structural `advisoryTriage` (plus optional `exclude`, `format: json|markdown|summary`, `lang: en|zh-CN`, and `fail-on-incompatible: true`), pass `mode: assess`:
+
+```yaml
+      - id: assess
+        uses: hu-qi/arkcompat/.github/actions/arkcompat-scan@VERIFIED_FULL_COMMIT_SHA
+        with:
+          project: .
+          runtime: arkts
+          release: "6.0.0"
+          api-level: "20"
+          mode: assess
+          format: json
+          exclude: dist,coverage
+          fail-on-incompatible: "false"
+```
+
 Supply trusted Node22.13+ (22 line) or Node24 and pnpm10.34.9 on the runner. Replace `VERIFIED_FULL_COMMIT_SHA` with an exact checked commit from this repository. Pin third-party actions by full SHA, keep the token read-only, and do not run this on `pull_request_target` with untrusted input.
 
 ```yaml
