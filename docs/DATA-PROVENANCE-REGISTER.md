@@ -110,7 +110,7 @@ The historical Stage 2 sections above remain intact for audit traceability. The 
 | Path | Snapshot / Generated At | Counts | Evidence & Notes |
 | --- | --- | --- | --- |
 | `data/rules/harmonyos-api-rules.json` | `harmonyos-api-rules` | **2,219** static rules | All 68 Node built-ins (`arkts` + `arkweb`), 844 unambiguous DOM globals, SDK API 21–26 `@since`/`@deprecated` gates |
-| `data/knowledge/package-compatibility.json` | `arkcompat-api20-api26-v3-2026-12-23` / `generatedAt: "2026-12-27T04:39:09Z"` | **768** total (**766** `reviewed`, **2** `candidate`) | Negative controls retained (`zod` stays `candidate: unknown`; `highlight.js` not promoted) |
+| `data/knowledge/package-compatibility.json` | `arkcompat-api20-api26-v3-2026-12-23` / `generatedAt: "2026-12-27T15:16:02Z"` | **768** total (**766** `reviewed`, **2** `candidate`) | Negative controls retained (`zod` stays `candidate: unknown`; `highlight.js` not promoted; `fuse.js@7.x` excluded from v6 port) |
 
 On **2026-12-27T04:39:09Z**, eight evidence-backed records were added using read-only registry metadata and static npm tarball inspection (zero script execution), pinned in [registry-purejs-audit-2026-12-27.json](evidence/registry-purejs-audit-2026-12-27.json):
 
@@ -118,4 +118,11 @@ On **2026-12-27T04:39:09Z**, eight evidence-backed records were added using read
 - **`pure-js` (4)**: `clsx` (`>=2.0.0 <3.0.0`, `MIT`), `mitt` (`>=3.0.0 <4.0.0`, `MIT`), `crc-32` (`>=1.2.0 <2.0.0`, `Apache-2.0`), `lodash.throttle` (`>=4.1.0 <5.0.0`, `MIT`) — verified 0 dependencies and 0 Node/DOM references in the fetched tarballs; `features.excluded` records `["runtime-device-test", "unverified-edge-apis"]`.
 - **`missing-port` (2)**: `vue-router` (`MIT`) and `pinia` (`MIT`) — peer `vue` is already classified `missing-port`; `features.excluded` records `["requires-arkweb-or-cross-platform-bridge", "runtime-device-test"]`.
 
-These eight additions carry automated static-audit reviewer labels (`agent:arkcompat-runtime-audit` / `agent:arkcompat-catalog-verifier`), not human third-party sign-off or HarmonyOS physical-device runs. Engineering Precision/Recall/FPR sanity checks are recorded separately in [precision-fpr-benchmark-2026-12-27.json](evidence/precision-fpr-benchmark-2026-12-27.json) (`labelProvenance: "author-curated-engineering-benchmark"`).
+These eight additions carry automated static-audit / device-probe reviewer labels (`agent:arkcompat-phone-api26-probe` / `agent:arkcompat-runtime-audit`), not human third-party sign-off. Later on **2026-12-27T15:16:02Z**, six of the eight records (`clsx`, `mitt`, `crc-32`, `lodash.throttle`, `date-fns`↔`@wolfx/date-fns`, `fuse.js`↔`@isrc/fuse.js`) were executed on a physical HarmonyOS API 26 phone (`EMA-AL00U`, `OpenHarmony-7.0.0.130`, HAP min/target API 20) in [phone-api26-8pkg-2026-12-27.json](evidence/phone-api26-8pkg-2026-12-27.json) with **18/18** outputs matching Node.js:
+
+- `date-fns` tightened from `>=0.0.0` to **`>=4.0.0 <5.0.0`** (`@wolfx/date-fns@1.0.1` README: adapted based on `date-fns@4.1.0`; direct `.ets` import passed cleanly).
+- `fuse.js` tightened from `>=0.0.0` to **`>=6.0.0 <7.0.0`** (`@isrc/fuse.js@1.0.1` `README.OpenSource`: `v6.6.2`; device score `0.2649` matched `fuse.js@6.6.2`, diverging from `7.5.0`'s `0.5146`; `src/entry.js` mutates `globalThis.process` and triggers hvigor `page_show` conflict warning).
+- `mitt@3.0.1` passed via JS bridge (direct `.ets` generic call hit ArkTS `10605999`); `lodash.throttle@4.1.1` passed via JS bridge after renaming `index.js` to avoid hvigor `10311011`; `clsx@2.1.1` passed both direct `.ets` and JS bridge; `crc-32@1.2.2` passed via JS bridge.
+- `vue-router` and `pinia` were **not** executed on device (peer `vue` is `missing-port`) and retain `"runtime-device-test"` in `features.excluded`.
+
+Engineering Precision/Recall/FPR sanity checks are recorded separately in [precision-fpr-benchmark-2026-12-27.json](evidence/precision-fpr-benchmark-2026-12-27.json) (`labelProvenance: "author-curated-engineering-benchmark"`).

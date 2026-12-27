@@ -1,12 +1,12 @@
 {
   "schemaVersion": "0.1.0",
   "benchmarkId": "precision-fpr-v1",
-  "generatedAt": "2026-12-27T04:41:28Z",
+  "generatedAt": "2026-12-27T15:17:15Z",
   "labelProvenance": "author-curated-engineering-benchmark (NOT a third-party independent audit)",
   "knowledgeSnapshot": {
     "id": "arkcompat-api20-api26-v3-2026-12-23",
     "records": 768,
-    "asOf": "2026-12-27T04:39:09Z"
+    "asOf": "2026-12-27T15:16:02Z"
   },
   "suites": {
     "apiIncompatibility": {
@@ -21,10 +21,10 @@
       "failures": []
     },
     "dependencyClassification": {
-      "total": 15,
+      "total": 16,
       "tp": 12,
       "fp": 0,
-      "tn": 3,
+      "tn": 4,
       "fn": 0,
       "precisionPct": 100,
       "recallPct": 100,
