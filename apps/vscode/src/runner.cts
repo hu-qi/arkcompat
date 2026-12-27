@@ -53,8 +53,8 @@ export async function scanWithCli(
       cwd: dirname(cli),
       env,
       encoding: "utf8",
-      timeout: 30000,
-      maxBuffer: 8 * 1024 * 1024,
+      timeout: 90000,
+      maxBuffer: 64 * 1024 * 1024,
       killSignal: "SIGKILL",
       ...(signal ? { signal } : {}),
     });
@@ -107,8 +107,8 @@ export async function assessWithCli(
       cwd: dirname(cli),
       env,
       encoding: "utf8",
-      timeout: 30000,
-      maxBuffer: 8 * 1024 * 1024,
+      timeout: 90000,
+      maxBuffer: 64 * 1024 * 1024,
       killSignal: "SIGKILL",
       ...(signal ? { signal } : {}),
     });

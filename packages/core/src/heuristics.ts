@@ -107,7 +107,6 @@ const nativeSeedPackages = new Set([
   "bcrypt",
   "argon2",
   "re2",
-  "fsevents",
   "node-pty",
   "@lydell/node-pty",
   "robotjs",
@@ -115,9 +114,11 @@ const nativeSeedPackages = new Set([
   "serialport",
   "leveldown",
   "rocksdb",
-  "esbuild",
-  "lightningcss",
-  "parcel",
+  "duckdb",
+  "node-sass",
+  "sodium-native",
+  "keytar",
+  "tree-sitter",
 ]);
 
 const electronSeedPackages = new Set([
@@ -189,6 +190,17 @@ const nodeServerSeedPackages = new Set([
   "tar",
   "archiver",
   "unzipper",
+  "undici",
+  "cors",
+  "winston",
+  "ipaddr.js",
+  "openid-client",
+  "http-graceful-shutdown",
+  "croner",
+  "command-exists",
+  "convict",
+  "cheerio",
+  "tough-cookie",
 ]);
 
 const browserDomSeedPackages = new Set([
@@ -204,6 +216,8 @@ const browserDomSeedPackages = new Set([
   "dompurify",
   "quill",
   "codemirror",
+  "idb-keyval",
+  "browser-fs-access",
 ]);
 
 const devToolSeedPackages = new Set([
@@ -246,6 +260,48 @@ const devToolSeedPackages = new Set([
   "concurrently",
   "npm-run-all",
   "rimraf",
+  "esbuild",
+  "lightningcss",
+  "parcel",
+  "fsevents",
+  "sass",
+  "chokidar",
+  "unplugin",
+  "typed-css-modules",
+  "c12",
+  "fake-indexeddb",
+  "pretty-quick",
+]);
+
+/** Build-tool/watcher/ORM hubs that must not propagate transitive taint onto runtime libraries. */
+const taintBridgeStopPackages = new Set([
+  "unplugin",
+  "vite",
+  "rollup",
+  "webpack",
+  "esbuild",
+  "lightningcss",
+  "parcel",
+  "vitest",
+  "jest",
+  "mocha",
+  "eslint",
+  "prettier",
+  "typescript",
+  "vue-tsc",
+  "chokidar",
+  "fsevents",
+  "prisma",
+  "@prisma/client",
+  "c12",
+  "tailwindcss",
+  "unocss",
+  "storybook",
+  "tsx",
+  "ts-node",
+  "tsup",
+  "tsdown",
+  "sass",
 ]);
 
 interface HeuristicHit {
@@ -462,10 +518,22 @@ function classifyNamespacePattern(specifier: string): {
     root === "rollup" ||
     root.startsWith("rollup-") ||
     root.startsWith("@rollup/") ||
+    root === "unplugin" ||
+    root.startsWith("unplugin-") ||
+    root === "vue-eslint-parser" ||
     root === "@vue/test-utils" ||
     root.startsWith("@vue/devtools") ||
     root.startsWith("@faker-js/") ||
     root === "faker" ||
+    root === "lightningcss" ||
+    root === "parcel" ||
+    root === "fsevents" ||
+    root === "sass" ||
+    root === "chokidar" ||
+    root === "typed-css-modules" ||
+    root === "c12" ||
+    root === "fake-indexeddb" ||
+    root === "pretty-quick" ||
     root === "webpack" ||
     root.startsWith("webpack-") ||
     root.startsWith("@webpack-cli/") ||
@@ -561,7 +629,6 @@ function classifyNamespacePattern(specifier: string): {
     root === "multer" ||
     root === "ws" ||
     root === "knex" ||
-    root === "chokidar" ||
     root === "ssh2" ||
     root === "dotenv" ||
     root === "fs-extra" ||
@@ -571,6 +638,17 @@ function classifyNamespacePattern(specifier: string): {
     root === "minimist" ||
     root === "chalk" ||
     root === "prom-client" ||
+    root === "undici" ||
+    root === "cors" ||
+    root === "winston" ||
+    root === "ipaddr.js" ||
+    root === "openid-client" ||
+    root === "http-graceful-shutdown" ||
+    root === "croner" ||
+    root === "command-exists" ||
+    root === "convict" ||
+    root === "cheerio" ||
+    root === "tough-cookie" ||
     root.endsWith("-proxy-agent")
   ) {
     return {
@@ -609,6 +687,7 @@ function classifyNamespacePattern(specifier: string): {
     root === "react-router-dom" ||
     root.startsWith("@remix-run/") ||
     root === "astro" ||
+    root.startsWith("astro:") ||
     root.startsWith("@astrojs/") ||
     root === "nprogress" ||
     root.startsWith("@tanstack/") ||
@@ -617,7 +696,12 @@ function classifyNamespacePattern(specifier: string): {
     root === "lucide-react" ||
     root === "lucide-vue-next" ||
     root.startsWith("@heroicons/") ||
-    root.startsWith("@emotion/")
+    root.startsWith("@emotion/") ||
+    root === "react-aria" ||
+    root === "react-aria-components" ||
+    root === "tippy.js" ||
+    root === "class-variance-authority" ||
+    root.startsWith("contentlayer/")
   ) {
     return {
       category: "web-ui-framework",
@@ -659,11 +743,15 @@ function classifyNamespacePattern(specifier: string): {
       rule: `Heavy canvas/editor/WebGL UI library '${root}'`,
     };
   }
-  if (browserDomSeedPackages.has(root)) {
+  if (
+    browserDomSeedPackages.has(root) ||
+    root.startsWith("@fontsource/") ||
+    root.startsWith("@fontsource-variable/")
+  ) {
     return {
       category: "browser-dom",
       confidence: "medium",
-      rule: `Browser DOM library '${root}'`,
+      rule: `Browser DOM/CSS library '${root}'`,
     };
   }
   if (
@@ -772,6 +860,8 @@ function buildGraphTaintIndex(
       const curr = queue[head++]!;
       const d = dist.get(curr)!;
       if (d >= maxGraphDepth) continue;
+      // Stop taint propagation through build-tool/watcher/ORM hubs so optional dev tooling does not falsely taint runtime libraries.
+      if (d >= 1 && taintBridgeStopPackages.has(curr)) continue;
       const parents = reverseAdj.get(curr);
       if (!parents) continue;
       for (const parent of parents) {
@@ -1139,31 +1229,41 @@ export function buildAdvisoryTriage(
 
     const taintHit = graphIndex.taintByPkgName.get(pkgName);
     const nsHit = classifyNamespacePattern(pkgName);
-    if (
-      nsHit &&
-      nsHit.category === "dev-tooling" &&
-      nsHit.confidence === "high" &&
-      (!taintHit || taintHit.category === "node-server")
-    ) {
-      return {
-        tier: "namespace-pattern",
-        category: nsHit.category,
-        confidence: nsHit.confidence,
-        evidence: nsHit.rule,
-        recommendedAction: categoryActions[nsHit.category],
-      };
+    if (nsHit) {
+      // Dev-tooling and cross-platform/mini-app packages keep their primary category instead of being mislabeled via transitive build/watcher deps.
+      if (
+        nsHit.category === "dev-tooling" ||
+        nsHit.category === "cross-platform-miniapp" ||
+        nsHit.category === "harmonyos-sdk" ||
+        nsHit.category === "harmonyos-legacy-system" ||
+        nsHit.category === "node-builtin" ||
+        nsHit.category === "bun-deno-builtin"
+      ) {
+        return {
+          tier: "namespace-pattern",
+          category: nsHit.category,
+          confidence: nsHit.confidence,
+          evidence: nsHit.rule,
+          recommendedAction: categoryActions[nsHit.category],
+        };
+      }
+      // For known web/node/ui ecosystems, only override with taintHit if it is a genuine runtime native/Electron/RN bridge.
+      if (
+        !taintHit ||
+        (taintHit.category !== "native-addon" &&
+          taintHit.category !== "desktop-electron" &&
+          taintHit.category !== "rn-expo-bridge")
+      ) {
+        return {
+          tier: "namespace-pattern",
+          category: nsHit.category,
+          confidence: nsHit.confidence,
+          evidence: nsHit.rule,
+          recommendedAction: categoryActions[nsHit.category],
+        };
+      }
     }
     if (taintHit) return taintHit;
-
-    if (nsHit) {
-      return {
-        tier: "namespace-pattern",
-        category: nsHit.category,
-        confidence: nsHit.confidence,
-        evidence: nsHit.rule,
-        recommendedAction: categoryActions[nsHit.category],
-      };
-    }
 
     if (manifestHit) return manifestHit;
 

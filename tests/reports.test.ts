@@ -509,3 +509,121 @@ it("renders advisoryTriage chains, manifest signals, and dev-tooling separation 
   expect(zh).toContain("传递依赖污染链示例");
   expect(zh).toContain("本地清单静态信号示例");
 });
+
+it("formats AssessmentReport as SARIF 2.1.0 with severity levels and omits unknown items", () => {
+  const assessment: AssessmentReport = {
+    schemaVersion: "0.1.0",
+    scannerVersion: "0.2.2",
+    target: {
+      os: "HarmonyOS",
+      release: "6.0.0",
+      runtime: "arkts",
+      apiLevel: 20,
+    },
+    snapshots: { rules: "none", knowledge: "none" },
+    dependencies: [],
+    apiAssessments: [
+      {
+        location: { path: "src/a.ts", line: 2, column: 3 },
+        module: "node:fs",
+        path: ["readFileSync"],
+        kind: "call",
+        optional: false,
+        status: "incompatible",
+        ruleId: "r.fs",
+        rationale: "No node:fs in ArkTS",
+        recommendedAction: "Use CoreFileKit",
+      },
+      {
+        location: { path: "src/a.ts", line: 4, column: 1 },
+        module: "window",
+        path: ["open"],
+        kind: "call",
+        optional: false,
+        status: "conditional",
+        recommendedAction: "Use ArkWeb",
+      },
+      {
+        location: { path: "src/a.ts", line: 5, column: 1 },
+        module: "node:fs",
+        path: ["statSync"],
+        kind: "call",
+        optional: false,
+        status: "incompatible",
+        ruleId: "r.fs",
+        rationale: "No node:fs in ArkTS",
+        recommendedAction: "Use CoreFileKit",
+      },
+      {
+        location: { path: "src/a.ts", line: 5, column: 9 },
+        module: "risk-mod",
+        path: ["run"],
+        kind: "call",
+        optional: false,
+        status: "potential-risk",
+        recommendedAction: "Test on device",
+      },
+      {
+        location: { path: "src/a.ts", line: 6, column: 1 },
+        module: "unknown-lib",
+        path: ["foo"],
+        kind: "call",
+        optional: false,
+        status: "unknown",
+        recommendedAction: "Verify",
+      },
+    ],
+    summary: {
+      dependencies: {
+        total: 0,
+        ohpmRelease: 0,
+        gitcodePort: 0,
+        pureJs: 0,
+        missingPort: 0,
+        unknown: 0,
+        recommendedSubstitutes: 0,
+      },
+      apis: {
+        total: 5,
+        incompatible: 2,
+        conditional: 1,
+        potentialRisk: 1,
+        unknown: 1,
+      },
+    },
+    limitations: [],
+    advisoryTriage: {
+      disclaimer: "Unreviewed",
+      dependencies: [],
+      apiModules: [],
+      summary: {
+        totalUnknownRuntimeDeps: 0,
+        triagedRuntimeDeps: 0,
+        unclassifiedRuntimeDeps: 0,
+        totalUnknownExternalApiCalls: 1,
+        triagedExternalApiCalls: 0,
+        unclassifiedExternalApiCalls: 1,
+        byTier: [],
+        byCategory: [],
+      },
+    },
+  };
+  const sarif = JSON.parse(formatAssessmentReport(assessment, "sarif"));
+  expect(sarif.version).toBe("2.1.0");
+  expect(sarif.runs[0].results.length).toBe(4);
+  expect(sarif.runs[0].properties.advisoryTriageSummary).toBeDefined();
+  expect(sarif.runs[0].results[0]).toMatchObject({
+    ruleId: "r.fs",
+    level: "error",
+    locations: [
+      {
+        physicalLocation: {
+          artifactLocation: { uri: "src/a.ts" },
+          region: { startLine: 2, startColumn: 3 },
+        },
+      },
+    ],
+  });
+  expect(sarif.runs[0].results[1].level).toBe("warning");
+  expect(sarif.runs[0].results[3].level).toBe("note");
+});

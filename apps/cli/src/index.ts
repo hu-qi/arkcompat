@@ -87,7 +87,7 @@ function parseLang(raw?: string): ReportLanguage {
 const usage =
   "Usage: arkcompat scan <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--timeout-ms <milliseconds>] [--exclude <dir-or-path>] [--assess] [--format <json|markdown|sarif|summary>] [--lang <en|zh-CN>]\n       arkcompat api-rules <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] --rules <snapshot.json>\n       arkcompat explain <project> --finding-id <sha256> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>]\n       arkcompat summarize <report.json> [--format <markdown|json>] [--lang <en|zh-CN>]\n       arkcompat catalog <project-or-package> [--catalog <index.json>] [--ohpm-registry <ohpm-registry-index.json>] [--transitive] [--format <markdown|json>]\n       arkcompat knowledge-export <snapshot.json>\n       arkcompat ohpm-evidence <capture.json> <package> <version> <observed-at-utc>";
 const assessUsage =
-  "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc> [--cumulative-api-level]] [--ohpm-registry <ohpm-registry-index.json>] [--format <json|markdown|summary>] [--lang <en|zh-CN>]\n       arkcompat --version";
+  "       arkcompat assess <project> --runtime <arkts|arkweb|react-native> --release <x.y.z> [--api-level <integer>] [--exclude <dir-or-path>] [--rules <snapshot.json>] [--knowledge <snapshot.json> --as-of <utc> [--cumulative-api-level]] [--ohpm-registry <ohpm-registry-index.json>] [--format <json|markdown|sarif|summary>] [--lang <en|zh-CN>]\n       arkcompat --version";
 const fullUsage = `${usage}\n${assessUsage}`;
 async function main(args: string[]) {
   if (args.length === 1 && (args[0] === "--help" || args[0] === "-h")) {
@@ -343,7 +343,7 @@ async function main(args: string[]) {
         options.get("--format") ?? "json",
       )) ||
     (command === "assess" &&
-      !["json", "markdown", "summary"].includes(
+      !["json", "markdown", "sarif", "summary"].includes(
         options.get("--format") ?? "json",
       ))
   )
@@ -390,7 +390,6 @@ async function main(args: string[]) {
       resolveBundledDataPath("knowledge/package-compatibility.json");
     const format = options.get("--format") ?? "json";
     const lang = parseLang(options.get("--lang"));
-    if (format === "sarif") throw new Error(fullUsage);
     const ohpmRegistryPath =
       options.get("--ohpm-registry") ??
       (format === "markdown"
@@ -444,7 +443,7 @@ async function main(args: string[]) {
       enableHeuristics: true,
       projectDir: project,
     });
-    if (ohpmRegistry && format !== "summary") {
+    if (ohpmRegistry && format !== "summary" && format !== "sarif") {
       const gap = matchUnknownDependenciesInOhpmRegistry(
         ohpmRegistry,
         report.dependencies,

@@ -17,7 +17,7 @@ inputs:
     description: "scan (inventory only, default) or assess (rules + knowledge + advisoryTriage)."
     default: scan
   format:
-    description: "Output format: json (default), markdown, or summary (assess mode)."
+    description: "Output format: json (default), markdown, sarif, or summary (assess mode)."
     default: json
   lang:
     description: "Report language for markdown/summary output: en (default) or zh-CN."

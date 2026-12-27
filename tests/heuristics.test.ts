@@ -236,7 +236,7 @@ it("ignores @types/* taint seeds and preserves namespace categories for reviewed
   const names = [
     "ts-lib",
     "@types/node",
-    "vue-plugin",
+    "awesome-chart-helper",
     "vue",
     "custom-missing-consumer",
     "custom-missing-port",
@@ -264,7 +264,7 @@ it("ignores @types/* taint seeds and preserves namespace categories for reviewed
         nodes,
         edges: [
           edge("ts-lib", "@types/node"),
-          edge("vue-plugin", "vue"),
+          edge("awesome-chart-helper", "vue"),
           edge("custom-missing-consumer", "custom-missing-port"),
         ],
       },
@@ -276,7 +276,7 @@ it("ignores @types/* taint seeds and preserves namespace categories for reviewed
         availability: "missing-port",
         classification: "missing-port",
       },
-      unknownDep("vue-plugin"),
+      unknownDep("awesome-chart-helper"),
       {
         ...unknownDep("vue"),
         availability: "missing-port",
@@ -293,10 +293,10 @@ it("ignores @types/* taint seeds and preserves namespace categories for reviewed
   });
   const byName = new Map(triage.dependencies.map((d) => [d.name, d]));
   expect(byName.has("ts-lib")).toBe(false);
-  expect(byName.get("vue-plugin")).toMatchObject({
+  expect(byName.get("awesome-chart-helper")).toMatchObject({
     tier: "graph-taint",
     category: "web-ui-framework",
-    via: ["vue-plugin", "vue"],
+    via: ["awesome-chart-helper", "vue"],
   });
   expect(byName.get("custom-missing-consumer")).toMatchObject({
     tier: "graph-taint",
@@ -781,5 +781,88 @@ it("keeps high-confidence dev-tooling packages as dev-tooling when graph-taint o
     name: "eslint",
     tier: "namespace-pattern",
     category: "dev-tooling",
+  });
+});
+
+it("never mislabels build tools, vue-router, or @nestjs/* as native-addon via esbuild/fsevents/unplugin/chokidar", () => {
+  const names = [
+    "vue-router",
+    "unplugin",
+    "esbuild",
+    "sass",
+    "chokidar",
+    "fsevents",
+    "@vitejs/plugin-vue",
+    "vite",
+    "@nestjs/apollo",
+    "prisma",
+    "ssh2-sftp-client",
+    "ssh2",
+    "nan",
+    "@louislam/sqlite3",
+    "@mapbox/node-pre-gyp",
+  ];
+  const nodes = names.map((name) => ({
+    id: `${name}@1.0.0`,
+    name,
+    installName: name,
+    version: "1.0.0",
+    link: false,
+  }));
+  const edge = (from: string, to: string) => ({
+    from: `${from}@1.0.0`,
+    to: `${to}@1.0.0`,
+    name: to,
+    specifier: "1.0.0",
+    section: "dependencies" as const,
+    resolution: "locked" as const,
+  });
+  const triage = buildAdvisoryTriage({
+    report: emptyScan({
+      dependencyGraph: {
+        source: "package-lock.json",
+        lockfileVersion: 3,
+        nodes,
+        edges: [
+          edge("vue-router", "unplugin"),
+          edge("unplugin", "esbuild"),
+          edge("sass", "chokidar"),
+          edge("chokidar", "fsevents"),
+          edge("@vitejs/plugin-vue", "vite"),
+          edge("vite", "esbuild"),
+          edge("@nestjs/apollo", "prisma"),
+          edge("prisma", "chokidar"),
+          edge("ssh2-sftp-client", "ssh2"),
+          edge("ssh2", "nan"),
+          edge("@louislam/sqlite3", "@mapbox/node-pre-gyp"),
+        ],
+      },
+    }),
+    dependencies: [
+      "vue-router",
+      "sass",
+      "@vitejs/plugin-vue",
+      "vite",
+      "@nestjs/apollo",
+      "ssh2-sftp-client",
+      "@louislam/sqlite3",
+    ].map((n) => unknownDep(n)),
+    apiAssessments: [],
+  });
+  const byName = new Map(triage.dependencies.map((d) => [d.name, d]));
+  expect(byName.get("vue-router")?.category).toBe("web-ui-framework");
+  expect(byName.get("sass")?.category).toBe("dev-tooling");
+  expect(byName.get("@vitejs/plugin-vue")?.category).toBe("dev-tooling");
+  expect(byName.get("vite")?.category).toBe("dev-tooling");
+  expect(byName.get("@nestjs/apollo")?.category).toBe("node-server");
+  expect(byName.get("ssh2-sftp-client")).toMatchObject({
+    tier: "graph-taint",
+    category: "native-addon",
+    via: ["ssh2-sftp-client", "ssh2", "nan"],
+  });
+  expect(byName.get("@louislam/sqlite3")).toMatchObject({
+    tier: "graph-taint",
+    category: "native-addon",
+    via: ["@louislam/sqlite3", "@mapbox/node-pre-gyp"],
   });
 });

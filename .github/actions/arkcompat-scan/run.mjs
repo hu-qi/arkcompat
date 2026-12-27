@@ -70,6 +70,7 @@ try {
   if (
     format !== "json" &&
     format !== "markdown" &&
+    format !== "sarif" &&
     (mode !== "assess" || format !== "summary")
   )
     throw new ActionError("unsupported format for selected mode.");
@@ -105,12 +106,13 @@ try {
   for (const entry of excludes) args.push("--exclude", entry);
   if (mode === "assess" || format !== "json") {
     args.push("--format", format);
-    if (format !== "json") args.push("--lang", lang);
+    if (format === "markdown" || format === "summary")
+      args.push("--lang", lang);
   }
   const result = spawnSync(process.execPath, args, {
     encoding: "utf8",
-    timeout: 60000,
-    maxBuffer: 16 * 1024 * 1024,
+    timeout: 120000,
+    maxBuffer: 64 * 1024 * 1024,
     killSignal: "SIGKILL",
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -136,7 +138,7 @@ try {
     incompatibleCount = report.summary.apis.incompatible;
   }
   const directory = mkdtempSync(join(realpathSync(temp), "arkcompat-scan-"));
-  const ext = format === "json" ? "json" : "md";
+  const ext = format === "json" ? "json" : format === "sarif" ? "sarif" : "md";
   const reportPath = join(directory, `report.${ext}`);
   if (/[\r\n]/.test(reportPath))
     throw new ActionError("invalid runner output path.");
