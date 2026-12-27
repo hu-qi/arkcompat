@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T15:00:00Z",
+  "generatedAt": "2026-12-27T04:39:09Z",
   "records": [
     {
       "availability": "ohpm-release",
@@ -5070,6 +5070,52 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "runtime-device-test",
+          "unverified-edge-apis"
+        ],
+        "included": [
+          "zero-deps",
+          "no-node-or-dom-imports-static-audit"
+        ]
+      },
+      "id": "npm.clsx.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "2.1.1",
+          "url": "https://registry.npmjs.org/clsx/2.1.1"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "2.1.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-27T04:39:09Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "clsx",
+        "versionRange": ">=2.0.0 <3.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-27T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -6711,6 +6757,52 @@
       "validUntil": "2027-06-23T00:00:00Z"
     },
     {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "runtime-device-test",
+          "unverified-edge-apis"
+        ],
+        "included": [
+          "zero-deps",
+          "no-node-or-dom-imports-static-audit"
+        ]
+      },
+      "id": "npm.crc-32.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "1.2.2",
+          "url": "https://registry.npmjs.org/crc-32/1.2.2"
+        },
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "1.2.2",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-27T04:39:09Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "crc-32",
+        "versionRange": ">=1.2.0 <2.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-27T00:00:00Z"
+    },
+    {
       "availability": "ohpm-release",
       "features": {
         "excluded": [
@@ -7860,6 +7952,62 @@
         "versionRange": "^0.0.1"
       },
       "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "ohpm-release",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "ohpm-port-exists",
+          "registry-metadata-verified"
+        ]
+      },
+      "id": "npm.date-fns.to.wolfx-date-fns.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "1.0.1",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40wolfx%2Fdate-fns"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "4.4.0",
+          "url": "https://registry.npmjs.org/date-fns/4.4.0"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "1.0.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-27T04:39:09Z",
+        "reviewer": "agent:arkcompat-catalog-verifier",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "date-fns",
+        "versionRange": ">=0.0.0"
+      },
+      "target": {
+        "name": "@wolfx/date-fns",
+        "registry": "ohpm",
+        "versionRange": "^1.0.1"
+      },
+      "validUntil": "2027-06-27T00:00:00Z"
     },
     {
       "availability": "ohpm-release",
@@ -12936,6 +13084,62 @@
         "versionRange": "^0.0.1"
       },
       "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "ohpm-release",
+      "features": {
+        "excluded": [
+          "unverified-edge-apis",
+          "runtime-device-test"
+        ],
+        "included": [
+          "ohpm-port-exists",
+          "registry-metadata-verified"
+        ]
+      },
+      "id": "npm.fuse-js.to.isrc-fuse-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "1.0.1",
+          "url": "https://ohpm.openharmony.cn/ohpmweb/registry/oh-package/openapi/v1/detail/%40isrc%2Ffuse.js"
+        },
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "7.5.0",
+          "url": "https://registry.npmjs.org/fuse.js/7.5.0"
+        },
+        {
+          "license": "Apache-2.0",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "1.0.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-27T04:39:09Z",
+        "reviewer": "agent:arkcompat-catalog-verifier",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "fuse.js",
+        "versionRange": ">=0.0.0"
+      },
+      "target": {
+        "name": "@isrc/fuse.js",
+        "registry": "ohpm",
+        "versionRange": "^1.0.1"
+      },
+      "validUntil": "2027-06-27T00:00:00Z"
     },
     {
       "availability": "ohpm-release",
@@ -20569,6 +20773,52 @@
       "availability": "pure-js",
       "features": {
         "excluded": [
+          "runtime-device-test",
+          "unverified-edge-apis"
+        ],
+        "included": [
+          "zero-deps",
+          "no-node-or-dom-imports-static-audit"
+        ]
+      },
+      "id": "npm.lodash-throttle.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "4.1.1",
+          "url": "https://registry.npmjs.org/lodash.throttle/4.1.1"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "4.1.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-27T04:39:09Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "lodash.throttle",
+        "versionRange": ">=4.1.0 <5.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-27T00:00:00Z"
+    },
+    {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
           "direct-ets-import-without-types"
         ],
         "included": [
@@ -23317,6 +23567,52 @@
         "versionRange": "^1.0.6"
       },
       "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "pure-js",
+      "features": {
+        "excluded": [
+          "runtime-device-test",
+          "unverified-edge-apis"
+        ],
+        "included": [
+          "zero-deps",
+          "no-node-or-dom-imports-static-audit"
+        ]
+      },
+      "id": "npm.mitt.pure-js.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "3.0.1",
+          "url": "https://registry.npmjs.org/mitt/3.0.1"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "3.0.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        }
+      ],
+      "relation": "partial",
+      "review": {
+        "reviewedAt": "2026-12-27T04:39:09Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "mitt",
+        "versionRange": ">=3.0.0 <4.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-27T00:00:00Z"
     },
     {
       "availability": "ohpm-release",
@@ -27076,6 +27372,49 @@
       },
       "target": null,
       "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "requires-arkweb-or-cross-platform-bridge",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.pinia.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "4.1.1",
+          "url": "https://registry.npmjs.org/pinia/4.1.1"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "4.1.1",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-27T04:39:09Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "pinia",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-27T00:00:00Z"
     },
     {
       "availability": "ohpm-release",
@@ -35822,6 +36161,49 @@
         "versionRange": "^1.0.0"
       },
       "validUntil": "2027-06-23T00:00:00Z"
+    },
+    {
+      "availability": "missing-port",
+      "features": {
+        "excluded": [
+          "requires-arkweb-or-cross-platform-bridge",
+          "runtime-device-test"
+        ],
+        "included": []
+      },
+      "id": "npm.vue-router.missing-port.api20",
+      "profile": {
+        "apiLevel": 20,
+        "os": "HarmonyOS",
+        "releaseRange": ">=6.0.0",
+        "runtime": "arkts"
+      },
+      "provenance": [
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "5.7.7",
+          "url": "https://registry.npmjs.org/vue-router/5.7.7"
+        },
+        {
+          "license": "MIT",
+          "retrievedAt": "2026-12-27T04:39:09Z",
+          "sourceVersion": "5.7.7",
+          "url": "https://github.com/hu-qi/arkcompat/blob/main/docs/evidence/registry-purejs-audit-2026-12-27.json"
+        }
+      ],
+      "relation": "none",
+      "review": {
+        "reviewedAt": "2026-12-27T04:39:09Z",
+        "reviewer": "agent:arkcompat-runtime-audit",
+        "state": "reviewed"
+      },
+      "source": {
+        "name": "vue-router",
+        "versionRange": ">=0.0.0"
+      },
+      "target": null,
+      "validUntil": "2027-06-27T00:00:00Z"
     },
     {
       "availability": "missing-port",

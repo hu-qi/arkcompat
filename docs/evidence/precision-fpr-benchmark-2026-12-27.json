@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "0.1.0",
+  "benchmarkId": "precision-fpr-v1",
+  "generatedAt": "2026-12-27T04:41:28Z",
+  "labelProvenance": "author-curated-engineering-benchmark (NOT a third-party independent audit)",
+  "knowledgeSnapshot": {
+    "id": "arkcompat-api20-api26-v3-2026-12-23",
+    "records": 768,
+    "asOf": "2026-12-27T04:39:09Z"
+  },
+  "suites": {
+    "apiIncompatibility": {
+      "total": 17,
+      "tp": 10,
+      "fp": 0,
+      "tn": 7,
+      "fn": 0,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "fprPct": 0,
+      "failures": []
+    },
+    "dependencyClassification": {
+      "total": 15,
+      "tp": 12,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "fprPct": 0,
+      "failures": []
+    },
+    "nativeAddonTriagePrecision": {
+      "total": 10,
+      "tp": 3,
+      "fp": 0,
+      "tn": 7,
+      "fn": 0,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "fprPct": 0,
+      "failures": []
+    }
+  },
+  "negativeControlSanityChecks": {
+    "neg-axios.isCancel": true,
+    "neg-relative-local": true,
+    "neg-subpath-import": true
+  }
+}

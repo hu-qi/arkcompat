@@ -102,3 +102,20 @@ capture in the test. The gate runs offline and checks metadata consistency.
 A matching declaration alone cannot establish license approval, compatibility
 across the range or eligibility for promotion. An OHPM lookup for a pure JS
 package such as Day.js does not change its classification.
+
+## 6. Active Snapshot & 2026-12-27 Registry Audit Addendum
+
+The historical Stage 2 sections above remain intact for audit traceability. The currently bundled active datasets are:
+
+| Path | Snapshot / Generated At | Counts | Evidence & Notes |
+| --- | --- | --- | --- |
+| `data/rules/harmonyos-api-rules.json` | `harmonyos-api-rules` | **2,219** static rules | All 68 Node built-ins (`arkts` + `arkweb`), 844 unambiguous DOM globals, SDK API 21–26 `@since`/`@deprecated` gates |
+| `data/knowledge/package-compatibility.json` | `arkcompat-api20-api26-v3-2026-12-23` / `generatedAt: "2026-12-27T04:39:09Z"` | **768** total (**766** `reviewed`, **2** `candidate`) | Negative controls retained (`zod` stays `candidate: unknown`; `highlight.js` not promoted) |
+
+On **2026-12-27T04:39:09Z**, eight evidence-backed records were added using read-only registry metadata and static npm tarball inspection (zero script execution), pinned in [registry-purejs-audit-2026-12-27.json](evidence/registry-purejs-audit-2026-12-27.json):
+
+- **`ohpm-release` (2)**: `date-fns` → `@wolfx/date-fns@^1.0.1` (`MIT`), `fuse.js` → `@isrc/fuse.js@^1.0.1` (`Apache-2.0`); `features.excluded` explicitly records `["unverified-edge-apis", "runtime-device-test"]`.
+- **`pure-js` (4)**: `clsx` (`>=2.0.0 <3.0.0`, `MIT`), `mitt` (`>=3.0.0 <4.0.0`, `MIT`), `crc-32` (`>=1.2.0 <2.0.0`, `Apache-2.0`), `lodash.throttle` (`>=4.1.0 <5.0.0`, `MIT`) — verified 0 dependencies and 0 Node/DOM references in the fetched tarballs; `features.excluded` records `["runtime-device-test", "unverified-edge-apis"]`.
+- **`missing-port` (2)**: `vue-router` (`MIT`) and `pinia` (`MIT`) — peer `vue` is already classified `missing-port`; `features.excluded` records `["requires-arkweb-or-cross-platform-bridge", "runtime-device-test"]`.
+
+These eight additions carry automated static-audit reviewer labels (`agent:arkcompat-runtime-audit` / `agent:arkcompat-catalog-verifier`), not human third-party sign-off or HarmonyOS physical-device runs. Engineering Precision/Recall/FPR sanity checks are recorded separately in [precision-fpr-benchmark-2026-12-27.json](evidence/precision-fpr-benchmark-2026-12-27.json) (`labelProvenance: "author-curated-engineering-benchmark"`).

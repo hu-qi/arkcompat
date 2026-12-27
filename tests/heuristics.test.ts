@@ -801,6 +801,11 @@ it("never mislabels build tools, vue-router, or @nestjs/* as native-addon via es
     "nan",
     "@louislam/sqlite3",
     "@mapbox/node-pre-gyp",
+    "ts-jest",
+    "@jest/transform",
+    "jest-haste-map",
+    "@parcel/watcher",
+    "node-addon-api",
   ];
   const nodes = names.map((name) => ({
     id: `${name}@1.0.0`,
@@ -835,6 +840,10 @@ it("never mislabels build tools, vue-router, or @nestjs/* as native-addon via es
           edge("ssh2-sftp-client", "ssh2"),
           edge("ssh2", "nan"),
           edge("@louislam/sqlite3", "@mapbox/node-pre-gyp"),
+          edge("ts-jest", "@jest/transform"),
+          edge("@jest/transform", "jest-haste-map"),
+          edge("jest-haste-map", "@parcel/watcher"),
+          edge("@parcel/watcher", "node-addon-api"),
         ],
       },
     }),
@@ -844,6 +853,7 @@ it("never mislabels build tools, vue-router, or @nestjs/* as native-addon via es
       "@vitejs/plugin-vue",
       "vite",
       "@nestjs/apollo",
+      "ts-jest",
       "ssh2-sftp-client",
       "@louislam/sqlite3",
     ].map((n) => unknownDep(n)),
@@ -855,6 +865,10 @@ it("never mislabels build tools, vue-router, or @nestjs/* as native-addon via es
   expect(byName.get("@vitejs/plugin-vue")?.category).toBe("dev-tooling");
   expect(byName.get("vite")?.category).toBe("dev-tooling");
   expect(byName.get("@nestjs/apollo")?.category).toBe("node-server");
+  expect(byName.get("ts-jest")).toMatchObject({
+    tier: "namespace-pattern",
+    category: "dev-tooling",
+  });
   expect(byName.get("ssh2-sftp-client")).toMatchObject({
     tier: "graph-taint",
     category: "native-addon",
