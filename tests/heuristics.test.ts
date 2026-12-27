@@ -880,3 +880,54 @@ it("never mislabels build tools, vue-router, or @nestjs/* as native-addon via es
     via: ["@louislam/sqlite3", "@mapbox/node-pre-gyp"],
   });
 });
+
+it("classifies contentlayer, tstyche, @tauri-apps/*, wasm32 bindings, @editorjs/*, @lezer/*, @opentelemetry/*, and Deno npm: specifiers", () => {
+  const apiModules = [
+    "contentlayer/generated",
+    "next-auth/react",
+    "tstyche",
+    "@tauri-apps/api/core",
+    "@oxc-parser/binding-wasm32-wasip1",
+    "@editorjs/editorjs",
+    "@lezer/highlight",
+    "@opentelemetry/api",
+    "npm:mitata",
+  ];
+  const triage = buildAdvisoryTriage({
+    report: emptyScan(),
+    dependencies: [
+      unknownDep("contentlayer"),
+      unknownDep("next-auth"),
+      unknownDep("kafkajs"),
+      unknownDep("@tauri-apps/plugin-fs"),
+      unknownDep("morgan"),
+    ],
+    apiAssessments: apiModules.map((mod, idx) => ({
+      location: { path: "src/b.ts", line: idx + 1, column: 1 },
+      module: mod,
+      path: ["run"],
+      kind: "call",
+      optional: false,
+      status: "unknown",
+      reason: "no-exact-rule",
+      recommendedAction: "verify",
+    })),
+  });
+  const modMap = new Map(triage.apiModules.map((m) => [m.module, m.category]));
+  expect(modMap.get("contentlayer/generated")).toBe("web-ui-framework");
+  expect(modMap.get("next-auth/react")).toBe("web-ui-framework");
+  expect(modMap.get("tstyche")).toBe("dev-tooling");
+  expect(modMap.get("@tauri-apps/api/core")).toBe("native-addon");
+  expect(modMap.get("@oxc-parser/binding-wasm32-wasip1")).toBe("native-addon");
+  expect(modMap.get("@editorjs/editorjs")).toBe("ui-heavy-widget");
+  expect(modMap.get("@lezer/highlight")).toBe("ui-heavy-widget");
+  expect(modMap.get("@opentelemetry/api")).toBe("node-server");
+  expect(modMap.get("npm:mitata")).toBe("bun-deno-builtin");
+
+  const depMap = new Map(triage.dependencies.map((d) => [d.name, d.category]));
+  expect(depMap.get("contentlayer")).toBe("web-ui-framework");
+  expect(depMap.get("next-auth")).toBe("web-ui-framework");
+  expect(depMap.get("kafkajs")).toBe("node-server");
+  expect(depMap.get("@tauri-apps/plugin-fs")).toBe("native-addon");
+  expect(depMap.get("morgan")).toBe("node-server");
+});
