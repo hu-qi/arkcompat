@@ -209,6 +209,7 @@ const nodeServerSeedPackages = new Set([
   "is-docker",
   "is-ci",
   "morgan",
+  "@modelcontextprotocol/server",
 ]);
 
 const browserDomSeedPackages = new Set([
@@ -226,6 +227,10 @@ const browserDomSeedPackages = new Set([
   "codemirror",
   "idb-keyval",
   "browser-fs-access",
+  "sortablejs",
+  "clipboard",
+  "swiper",
+  "@sentry/browser",
 ]);
 
 const devToolSeedPackages = new Set([
@@ -622,6 +627,7 @@ function classifyNamespacePattern(specifier: string): {
     };
   }
   if (
+    nodeServerSeedPackages.has(root) ||
     root.startsWith("@nestjs/") ||
     root === "express" ||
     root.startsWith("express-") ||

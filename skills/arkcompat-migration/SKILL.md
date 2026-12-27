@@ -11,7 +11,7 @@ Use **ArkCompat** as your deterministic compatibility engine when helping develo
 
 ### Option A: MCP Server (`arkcompat-mcp`)
 If the `arkcompat` MCP server is connected, prefer its structured tools:
-1. `compat.assess` — Full assessment (dependency graph incl. npm / pnpm v9–v12 two-document & `catalog:` / Yarn / OHPM + static API rules + replacement knowledge + `tsconfig`/`jsconfig`/`babel.config.js` alias & `local-internal-module` separation + structural `advisoryTriage` + OHPM registry gap lookup).
+1. `compat.assess` — Full assessment (dependency graph incl. npm / pnpm v9–v12 two-document & `catalog:` / Yarn / OHPM + static API rules + replacement knowledge + `tsconfig`/`jsconfig`/`babel.config.js`/Node `package.json` `"imports"` `#subpath` alias & `local-internal-module` separation + structural `advisoryTriage` + OHPM registry gap lookup).
 2. `compat.plan` — **Compact P0→P4 prioritized migration plan** (`lang: "en" | "zh-CN"`). Call this right after `compat.assess` on large repositories so you do not flood your context window with thousands of flat rows. Includes `advisoryTriageSummary` separating verified conclusions from unreviewed structural triage.
 3. `compat.triage` — **Drill into unreviewed structural advisory triage** (`tier?: "graph-taint" | "manifest-static" | "namespace-pattern" | "section-scope"`, `category?`, `limit?`). Returns transitive lockfile taint chains (`via`), offline `node_modules` manifest signals, namespace/scope classifications, and `devDependencies` scope separations for unknown dependencies and API modules.
 4. `compat.summarize` — Compact executive summary of the most recent assessment or scan (incl. optional `advisoryTriage` counts).
@@ -48,7 +48,10 @@ Follow this 4-step loop until all incompatible APIs and unmigrated dependencies 
 2. **Dependency Replacement Selection**
    - **`recommended-substitute` (`reviewed`)**: Adopt the recommended OHPM package (e.g., `axios` → `@ohos/axios`) and check `features.excluded` notes (e.g., replace legacy `CancelToken` with `AbortController`).
    - **`candidate` hints & `compat.catalog`**: When `recommendedAction` surfaces a candidate OHPM target (e.g., `@ohos/ohos_iabtcf`) or `compat.catalog` finds an OHPM match, verify its API surface and `.ets`/ArkTS compatibility before adopting.
-   - **Pure JS / Small Utilities**: For small pure-JS helpers with no Node/DOM calls (e.g., `is-buffer`, `fast-deep-equal`), prefer pure-JS ArkTS-compatible implementations or verified OHPM ports.
+   - **Pure JS / Small Utilities**: For small pure-JS helpers with no Node/DOM calls (e.g., `is-buffer`, `fast-deep-equal`, `clsx`, `crc-32`, `colord`, `destr`, `base-64`, `klona`), prefer pure-JS ArkTS-compatible implementations or verified OHPM ports. Watch for **device-verified HarmonyOS runtime gotchas** in `features.excluded`:
+     - Bare ArkTS lacks global `atob()` and `URL` (e.g., `jwt-decode@4.0.0` and `@braintree/sanitize-url@7.1.2` threw `ReferenceError` on API 26 device) and unguarded `process.env.NODE_ENV` (e.g., `tiny-invariant@1.3.3`).
+     - Prefer browser/ESM entries when default entries import Node APIs (`redux/dist/redux.browser.mjs`, `lru-cache/dist/esm/browser/index.min.js`).
+     - Rename vendored `index.js` files to avoid hvigor duplicate filename error `10311011` (`lodash.throttle`, `lodash.debounce`), wrap generic `.mjs` helpers lacking ArkTS typing (`mitt` error `10605999`) via a JS bridge, and verify upstream versions/side effects (`@isrc/fuse.js@1.0.1` is ported from `v6.6.2` and mutates `globalThis.process`).
 
 3. **API & Source Refactoring**
    - Replace `node:*` built-ins (`node:fs`, `node:crypto`, `node:http`, `node:buffer`, `node:path`, etc.) with HarmonyOS `@kit.*` / `@ohos.*` APIs (e.g., `@kit.CoreFileKit`, `@kit.CryptoArchitectureKit`, `@kit.NetworkKit`, `@kit.ArkTS` `util`/`buffer`).

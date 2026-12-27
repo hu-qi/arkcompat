@@ -931,3 +931,38 @@ it("classifies contentlayer, tstyche, @tauri-apps/*, wasm32 bindings, @editorjs/
   expect(depMap.get("@tauri-apps/plugin-fs")).toBe("native-addon");
   expect(depMap.get("morgan")).toBe("node-server");
 });
+
+it("classifies direct nodeServerSeedPackages (execa, dockerode, testcontainers, MCP server) and browser DOM libs (sortablejs, clipboard, swiper, @sentry/browser)", () => {
+  const triage = buildAdvisoryTriage({
+    report: emptyScan(),
+    dependencies: [
+      unknownDep("execa"),
+      unknownDep("dockerode"),
+      unknownDep("testcontainers"),
+      unknownDep("@modelcontextprotocol/server"),
+      unknownDep("sortablejs"),
+      unknownDep("clipboard"),
+      unknownDep("swiper"),
+      unknownDep("@sentry/browser"),
+    ],
+    apiAssessments: [],
+  });
+  const map = new Map(triage.dependencies.map((d) => [d.name, d]));
+  for (const name of [
+    "execa",
+    "dockerode",
+    "testcontainers",
+    "@modelcontextprotocol/server",
+  ]) {
+    expect(map.get(name)).toMatchObject({
+      tier: "namespace-pattern",
+      category: "node-server",
+    });
+  }
+  for (const name of ["sortablejs", "clipboard", "swiper", "@sentry/browser"]) {
+    expect(map.get(name)).toMatchObject({
+      tier: "namespace-pattern",
+      category: "browser-dom",
+    });
+  }
+});
