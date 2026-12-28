@@ -69,7 +69,7 @@ export function createServer(
     },
     ({ project, target, exclude }, ctx) =>
       respond(() =>
-        scanner.scan(
+        scanner.scanWire(
           project,
           {
             os: target.os,

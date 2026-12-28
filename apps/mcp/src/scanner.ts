@@ -188,6 +188,34 @@ export class WorkspaceScanner {
     }
   }
 
+  async scanWire(
+    project: string,
+    target: TargetProfile,
+    signal?: AbortSignal,
+    exclude?: string[],
+  ): Promise<ScanReport | object> {
+    const report = await this.scan(project, target, signal, exclude);
+    const maxWireBytes = 3 * 1024 * 1024;
+    if (Buffer.byteLength(JSON.stringify(report), "utf8") <= maxWireBytes) {
+      return report;
+    }
+    return {
+      compact: true,
+      reason: "wire-budget-auto-compacted",
+      schemaVersion: report.schemaVersion,
+      scannerVersion: report.scannerVersion,
+      target: report.target,
+      snapshots: report.snapshots,
+      coverage: {
+        ...report.coverage,
+        limitations: report.coverage.limitations.slice(0, 100),
+      },
+      summary: buildScanSummary(report),
+      sampleFindings: report.findings.slice(0, 50),
+      note: "Full scan report is cached in memory; call compat.summarize or compat.explain, or use compat.assess with compat.plan/compat.triage.",
+    };
+  }
+
   explain(findingId: string) {
     const finding = this.report?.findings.find((item) => item.id === findingId);
     if (!finding || !this.report)

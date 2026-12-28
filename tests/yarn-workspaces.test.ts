@@ -1073,3 +1073,72 @@ it("projects Yarn Berry v10 workspace modules as Berry instead of Classic", asyn
     ],
   ]);
 });
+
+it("matches Berry workspace entries that merge devDependencies into dependencies while rejecting stale devDependencies", async () => {
+  const root = await mkdtemp(join(tmpdir(), "arkcompat-berry-devmerge-"));
+  roots.push(root);
+  await mkdir(join(root, "packages", "ok"), { recursive: true });
+  await mkdir(join(root, "packages", "stale"), { recursive: true });
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({ name: "root", private: true, workspaces: ["packages/*"] }),
+  );
+  await writeFile(
+    join(root, "packages", "ok", "package.json"),
+    JSON.stringify({
+      name: "@scope/ok",
+      version: "1.0.0",
+      dependencies: { clsx: "^2.1.1" },
+      devDependencies: { vitest: "^5.0.0" },
+    }),
+  );
+  await writeFile(
+    join(root, "packages", "stale", "package.json"),
+    JSON.stringify({
+      name: "@scope/stale",
+      version: "1.0.0",
+      dependencies: { clsx: "^2.1.1" },
+      devDependencies: { vitest: "^6.0.0" },
+    }),
+  );
+  await writeFile(
+    join(root, "yarn.lock"),
+    [
+      "__metadata:",
+      "  version: 10",
+      "  cacheKey: 10",
+      '"@scope/ok@workspace:packages/ok":',
+      "  version: 0.0.0-use.local",
+      '  resolution: "@scope/ok@workspace:packages/ok"',
+      "  dependencies:",
+      '    clsx: "npm:^2.1.1"',
+      '    vitest: "npm:^5.0.0"',
+      "  linkType: soft",
+      '"@scope/stale@workspace:packages/stale":',
+      "  version: 0.0.0-use.local",
+      '  resolution: "@scope/stale@workspace:packages/stale"',
+      "  dependencies:",
+      '    clsx: "npm:^2.1.1"',
+      '    vitest: "npm:^5.0.0"',
+      "  linkType: soft",
+      '"clsx@npm:^2.1.1":',
+      "  version: 2.1.1",
+      '  resolution: "clsx@npm:2.1.1"',
+      "  linkType: hard",
+      '"vitest@npm:^5.0.0":',
+      "  version: 5.1.0",
+      '  resolution: "vitest@npm:5.1.0"',
+      "  linkType: hard",
+      "",
+    ].join("\n"),
+  );
+  const report = await scanProject(root, target);
+  expect(report.modules?.map((m) => [m.path, m.coverage])).toEqual([
+    ["packages/ok", "yarn-berry-lockfile-partial"],
+    ["packages/stale", "declarations-only"],
+  ]);
+  expect(report.coverage.limitations).toContainEqual({
+    code: "yarn-berry-workspace-manifest-lock-mismatch",
+    path: "packages/stale/package.json",
+  });
+});

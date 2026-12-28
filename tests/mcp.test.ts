@@ -620,3 +620,25 @@ it("runs compat.assess and compat.catalog with bundled snapshots over stdio", as
     reason: "requested",
   });
 });
+
+it("auto-compacts compat.scan wire output above 3 MiB while keeping full report cached", async () => {
+  const root = await fixture();
+  const scanner = await WorkspaceScanner.create(root, true);
+  const baseReport = await scanProject(join(root, "project"), target);
+  const oversized = {
+    ...baseReport,
+    findings: Array.from({ length: 12000 }, (_, i) => ({
+      ...baseReport.findings[0]!,
+      id: i.toString(16).padStart(64, "0"),
+    })),
+  };
+  scanner.scan = async () => oversized;
+  const wire = (await scanner.scanWire("project", target)) as {
+    compact: boolean;
+    reason: string;
+    sampleFindings: unknown[];
+  };
+  expect(wire.compact).toBe(true);
+  expect(wire.reason).toBe("wire-budget-auto-compacted");
+  expect(wire.sampleFindings).toHaveLength(50);
+});

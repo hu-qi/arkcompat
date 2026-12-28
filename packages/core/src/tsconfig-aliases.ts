@@ -2,7 +2,7 @@ import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const maxTsconfigBytes = 1024 * 1024;
-const maxSearchDepth = 2;
+const maxSearchDepth = 3;
 const skippedDirs = new Set([
   "node_modules",
   "oh_modules",
