@@ -45,18 +45,6 @@ function declarationsMatchManifest(
   entry: YarnBerryWorkspaceEntry,
   declared: ReturnType<typeof effectiveDependencies>,
 ) {
-  const expected = declared
-    .filter(
-      (dependency) =>
-        dependency.section === "dependencies" ||
-        dependency.section === "optionalDependencies",
-    )
-    .map((dependency) => [
-      dependency.section,
-      dependency.name,
-      normalizedBerrySpecifier(dependency.specifier),
-    ])
-    .sort();
   const actual = effectiveDependencies(entry.dependencies)
     .filter(
       (dependency) =>
@@ -69,7 +57,55 @@ function declarationsMatchManifest(
       normalizedBerrySpecifier(dependency.specifier),
     ])
     .sort();
-  return JSON.stringify(expected) === JSON.stringify(actual);
+  const actualJson = JSON.stringify(actual);
+
+  const expectedNoDev = declared
+    .filter(
+      (dependency) =>
+        dependency.section === "dependencies" ||
+        dependency.section === "optionalDependencies",
+    )
+    .map((dependency) => [
+      dependency.section,
+      dependency.name,
+      normalizedBerrySpecifier(dependency.specifier),
+    ])
+    .sort();
+  if (JSON.stringify(expectedNoDev) === actualJson) return true;
+
+  // Real Yarn Berry lockfiles merge devDependencies into the workspace's dependencies map.
+  const merged = new Map<
+    string,
+    { section: "dependencies" | "optionalDependencies"; specifier: string }
+  >();
+  for (const dependency of declared) {
+    if (dependency.section === "devDependencies") {
+      merged.set(dependency.name, {
+        section: "dependencies",
+        specifier: normalizedBerrySpecifier(dependency.specifier),
+      });
+    }
+  }
+  for (const dependency of declared) {
+    if (dependency.section === "dependencies") {
+      merged.set(dependency.name, {
+        section: "dependencies",
+        specifier: normalizedBerrySpecifier(dependency.specifier),
+      });
+    }
+  }
+  for (const dependency of declared) {
+    if (dependency.section === "optionalDependencies") {
+      merged.set(dependency.name, {
+        section: "optionalDependencies",
+        specifier: normalizedBerrySpecifier(dependency.specifier),
+      });
+    }
+  }
+  const expectedWithDev = [...merged.entries()]
+    .map(([name, info]) => [info.section, name, info.specifier])
+    .sort();
+  return JSON.stringify(expectedWithDev) === actualJson;
 }
 
 function workspaceNode(workspace: WorkspaceManifest): LockedPackage {

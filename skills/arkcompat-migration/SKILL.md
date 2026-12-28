@@ -11,13 +11,13 @@ Use **ArkCompat** as your deterministic compatibility engine when helping develo
 
 ### Option A: MCP Server (`arkcompat-mcp`)
 If the `arkcompat` MCP server is connected, prefer its structured tools:
-1. `compat.assess` — Full assessment (dependency graph incl. npm / pnpm v9–v12 two-document & `catalog:` / Yarn / OHPM + static API rules + replacement knowledge + `tsconfig`/`jsconfig`/`babel.config.js`/Node `package.json` `"imports"` `#subpath` alias & `local-internal-module` separation + structural `advisoryTriage` + OHPM registry gap lookup).
+1. `compat.assess` — Full assessment (dependency graph incl. npm / pnpm v6 & v9–v12 two-document, `patch_hash` & `catalog:` / Yarn Classic v1 & Berry v8/v10 / Bun `bun.lock` v1 JSONC / OHPM + static API rules + replacement knowledge + `tsconfig`/`jsconfig`/`babel.config.js`/SvelteKit `$lib`/Node `package.json` `"imports"` `#subpath` alias & `local-internal-module` separation + structural `advisoryTriage` + OHPM registry gap lookup).
 2. `compat.plan` — **Compact P0→P4 prioritized migration plan** (`lang: "en" | "zh-CN"`). Call this right after `compat.assess` on large repositories so you do not flood your context window with thousands of flat rows. Includes `advisoryTriageSummary` separating verified conclusions from unreviewed structural triage.
 3. `compat.triage` — **Drill into unreviewed structural advisory triage** (`tier?: "graph-taint" | "manifest-static" | "namespace-pattern" | "section-scope"`, `category?`, `limit?`). Returns transitive lockfile taint chains (`via`), offline `node_modules` manifest signals, namespace/scope classifications, and `devDependencies` scope separations for unknown dependencies and API modules.
-4. `compat.summarize` — Compact executive summary of the most recent assessment or scan (incl. optional `advisoryTriage` counts).
-5. `compat.catalog` — Query any npm or OHPM package name (or workspace project) against the 5,311-package OHPM registry and Top-3,000 npm cross-reference index.
-6. `compat.query_knowledge` — Query exact semver + target profile replacement records.
-7. `compat.scan` / `compat.explain` — Raw inventory and single-finding evidence trace.
+4. `compat.summarize` — Compact executive summary of the most recent assessment or scan (takes `{}`).
+5. `compat.catalog` — Query any npm or OHPM package name (`{ package: "axios" }`) or workspace project (`{ project: ".", includeTransitive?: true }`) against the 5,311-package OHPM registry and Top-3,000 npm cross-reference index.
+6. `compat.query_knowledge` — Query exact semver + target profile replacement records (`{ package, version, target }`).
+7. `compat.scan` / `compat.explain` — Raw inventory and single-finding evidence trace (`{ findingId }` — 64-char SHA-256 hex).
 
 ### Option B: CLI (`@arkcompat/cli`)
 If MCP is not configured, run the CLI directly via `npx` or global `arkcompat`:
@@ -49,9 +49,9 @@ Follow this 4-step loop until all incompatible APIs and unmigrated dependencies 
    - **`recommended-substitute` (`reviewed`)**: Adopt the recommended OHPM package (e.g., `axios` → `@ohos/axios`) and check `features.excluded` notes (e.g., replace legacy `CancelToken` with `AbortController`).
    - **`candidate` hints & `compat.catalog`**: When `recommendedAction` surfaces a candidate OHPM target (e.g., `@ohos/ohos_iabtcf`) or `compat.catalog` finds an OHPM match, verify its API surface and `.ets`/ArkTS compatibility before adopting.
    - **Pure JS / Small Utilities**: For small pure-JS helpers with no Node/DOM calls (e.g., `is-buffer`, `fast-deep-equal`, `clsx`, `crc-32`, `colord`, `destr`, `base-64`, `klona`), prefer pure-JS ArkTS-compatible implementations or verified OHPM ports. Watch for **device-verified HarmonyOS runtime gotchas** in `features.excluded`:
-     - Bare ArkTS lacks global `atob()` and `URL` (e.g., `jwt-decode@4.0.0` and `@braintree/sanitize-url@7.1.2` threw `ReferenceError` on API 26 device) and unguarded `process.env.NODE_ENV` (e.g., `tiny-invariant@1.3.3`).
-     - Prefer browser/ESM entries when default entries import Node APIs (`redux/dist/redux.browser.mjs`, `lru-cache/dist/esm/browser/index.min.js`).
-     - Rename vendored `index.js` files to avoid hvigor duplicate filename error `10311011` (`lodash.throttle`, `lodash.debounce`), wrap generic `.mjs` helpers lacking ArkTS typing (`mitt` error `10605999`) via a JS bridge, and verify upstream versions/side effects (`@isrc/fuse.js@1.0.1` is ported from `v6.6.2` and mutates `globalThis.process`).
+     - Bare ArkTS lacks global `atob()` and `URL` (e.g., `jwt-decode@4.0.0` and `@braintree/sanitize-url@7.1.2` threw `ReferenceError` on API 26 device) and unguarded `process.env.NODE_ENV` (e.g., `tiny-invariant@1.3.3`). `jotai@2.12.5` (`esm/vanilla/internals.mjs`) references `import.meta.env` and crashed ArkCompiler `es2abc`.
+     - Prefer browser/ESM entries when default entries import Node APIs or `process.env` (`redux@5` `dist/redux.browser.mjs`, `redux@4` `dist/redux.js` UMD, `reselect` `dist/reselect.browser.mjs`, `tailwind-merge@1` `dist/tailwind-merge.mjs`, `lru-cache/dist/esm/browser/index.min.js`, `js-yaml/dist/js-yaml.mjs`).
+     - Rename vendored `index.js` files to avoid hvigor duplicate filename error `10311011` (`lodash.throttle`, `lodash.debounce`, `ms`, `bytes`), wrap generic `.mjs` helpers lacking ArkTS typing (`mitt` error `10605999`) via a JS bridge, check `TextEncoder`/`TextDecoder` availability on native API 20 (`re2js@1.1.0` passed on API 26), and verify upstream versions/side effects (`@isrc/fuse.js@1.0.1` is ported from `v6.6.2` and mutates `globalThis.process`).
 
 3. **API & Source Refactoring**
    - Replace `node:*` built-ins (`node:fs`, `node:crypto`, `node:http`, `node:buffer`, `node:path`, etc.) with HarmonyOS `@kit.*` / `@ohos.*` APIs (e.g., `@kit.CoreFileKit`, `@kit.CryptoArchitectureKit`, `@kit.NetworkKit`, `@kit.ArkTS` `util`/`buffer`).

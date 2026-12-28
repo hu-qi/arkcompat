@@ -238,6 +238,12 @@ const browserDomSeedPackages = new Set([
   "@azure/msal-browser",
   "@astral-sh/ruff-wasm-web",
   "@contentauth/c2pa-wasm",
+  "workbox-window",
+  "detect-browser",
+  "ua-parser-js",
+  "chartjs-adapter-date-fns",
+  "polished",
+  "body-scroll-lock",
 ]);
 
 const devToolSeedPackages = new Set([
@@ -441,12 +447,13 @@ function classifyNamespacePattern(specifier: string): {
   if (
     specifier.startsWith("bun:") ||
     specifier.startsWith("deno:") ||
+    specifier.startsWith("cloudflare:") ||
     specifier.startsWith("npm:")
   ) {
     return {
       category: "bun-deno-builtin",
       confidence: "high",
-      rule: "Bun/Deno runtime built-in or npm: specifier prefix",
+      rule: "Bun/Deno/Cloudflare runtime built-in or npm: specifier prefix",
     };
   }
   const root = normalizePackageRoot(specifier);
@@ -522,6 +529,9 @@ function classifyNamespacePattern(specifier: string): {
     };
   }
   if (
+    specifier === "preact/test-utils" ||
+    root === "jscodeshift" ||
+    root === "@solidjs/testing-library" ||
     root.startsWith("@types/") ||
     root.startsWith("@babel/") ||
     root.startsWith("@eslint/") ||
@@ -708,7 +718,15 @@ function classifyNamespacePattern(specifier: string): {
     root === "resend" ||
     root === "stripe" ||
     root === "@hocuspocus/server" ||
-    root.startsWith("@aws-sdk/")
+    root.startsWith("@aws-sdk/") ||
+    root === "iconv-lite" ||
+    root === "imapflow" ||
+    root === "rss-parser" ||
+    root === "rate-limiter-flexible" ||
+    root === "@notionhq/client" ||
+    root === "@honeybadger-io/js" ||
+    root === "srvx" ||
+    root === "crossws"
   ) {
     return {
       category: "node-server",
@@ -772,7 +790,12 @@ function classifyNamespacePattern(specifier: string): {
     root === "react-error-boundary" ||
     root === "react-email" ||
     root === "@trpc/client" ||
-    root.startsWith("@mantine/")
+    root.startsWith("@mantine/") ||
+    root === "prop-types" ||
+    root === "preact" ||
+    root === "lit" ||
+    root.startsWith("@dnd-kit/") ||
+    root === "hoist-non-react-statics"
   ) {
     return {
       category: "web-ui-framework",

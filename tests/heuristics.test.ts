@@ -1001,4 +1001,87 @@ it("detects SvelteKit $lib aliases without executing svelte.config.js and classi
   expect(map.get("@floating-ui/dom")).toBe("browser-dom");
   expect(map.get("y-indexeddb")).toBe("browser-dom");
   expect(map.get("oxlint")).toBe("dev-tooling");
+
+  const triage2 = buildAdvisoryTriage({
+    report: emptyScan(),
+    dependencies: [
+      unknownDep("iconv-lite"),
+      unknownDep("imapflow"),
+      unknownDep("rss-parser"),
+      unknownDep("rate-limiter-flexible"),
+      unknownDep("workbox-window"),
+      unknownDep("ua-parser-js"),
+      unknownDep("prop-types"),
+    ],
+    apiAssessments: [
+      {
+        location: { path: "src/worker.ts", line: 1, column: 1 },
+        module: "cloudflare:workers",
+        path: ["env"],
+        kind: "call",
+        optional: false,
+        status: "unknown",
+        reason: "no-exact-rule",
+        recommendedAction: "verify",
+      },
+    ],
+  });
+  const m2 = new Map(triage2.dependencies.map((d) => [d.name, d.category]));
+  expect(m2.get("iconv-lite")).toBe("node-server");
+  expect(m2.get("imapflow")).toBe("node-server");
+  expect(m2.get("rss-parser")).toBe("node-server");
+  expect(m2.get("rate-limiter-flexible")).toBe("node-server");
+  expect(m2.get("workbox-window")).toBe("browser-dom");
+  expect(m2.get("ua-parser-js")).toBe("browser-dom");
+  expect(m2.get("prop-types")).toBe("web-ui-framework");
+  expect(triage2.apiModules[0]?.category).toBe("bun-deno-builtin");
+
+  // Depth-3 tsconfig.json aliases (e.g. examples/react/<app>/tsconfig.json)
+  const monoDir = await makeTempDir("arkcompat-depth3-alias-");
+  await mkdir(join(monoDir, "examples", "react", "app"), { recursive: true });
+  await writeFile(
+    join(monoDir, "examples", "react", "app", "tsconfig.json"),
+    JSON.stringify({ compilerOptions: { paths: { "@/*": ["./src/*"] } } }),
+  );
+  expect(collectTsconfigAliasPatterns(monoDir)).toEqual(["@/*"]);
+
+  const triage3 = buildAdvisoryTriage({
+    report: emptyScan(),
+    dependencies: [
+      unknownDep("preact"),
+      unknownDep("lit"),
+      unknownDep("@dnd-kit/core"),
+      unknownDep("hoist-non-react-statics"),
+      unknownDep("polished"),
+      unknownDep("body-scroll-lock"),
+      unknownDep("jscodeshift"),
+      unknownDep("@solidjs/testing-library"),
+      unknownDep("srvx"),
+      unknownDep("crossws"),
+    ],
+    apiAssessments: [
+      {
+        location: { path: "test.tsx", line: 1, column: 1 },
+        module: "preact/test-utils",
+        path: ["act"],
+        kind: "call",
+        optional: false,
+        status: "unknown",
+        reason: "no-exact-rule",
+        recommendedAction: "verify",
+      },
+    ],
+  });
+  const m3 = new Map(triage3.dependencies.map((d) => [d.name, d.category]));
+  expect(m3.get("preact")).toBe("web-ui-framework");
+  expect(m3.get("lit")).toBe("web-ui-framework");
+  expect(m3.get("@dnd-kit/core")).toBe("web-ui-framework");
+  expect(m3.get("hoist-non-react-statics")).toBe("web-ui-framework");
+  expect(m3.get("polished")).toBe("browser-dom");
+  expect(m3.get("body-scroll-lock")).toBe("browser-dom");
+  expect(m3.get("jscodeshift")).toBe("dev-tooling");
+  expect(m3.get("@solidjs/testing-library")).toBe("dev-tooling");
+  expect(m3.get("srvx")).toBe("node-server");
+  expect(m3.get("crossws")).toBe("node-server");
+  expect(triage3.apiModules[0]?.category).toBe("dev-tooling");
 });
