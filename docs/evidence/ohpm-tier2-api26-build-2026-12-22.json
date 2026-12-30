@@ -2,8 +2,9 @@
   "schemaVersion": "0.1.0",
   "verifiedAt": "2026-12-22T14:00:00Z",
   "scope": "tier2-api26-static-and-hap-compile",
-  "runtimeExecutionStatus": "pending-device-reconnect",
-  "runtimeExecutionNote": "Connected device 88Z9K26526047078 disconnected before installing this batch HAP (hdc list targets returned [Empty]); no device runtime pass is claimed for these 36 packages.",
+  "runtimeExecutionStatus": "completed-on-reconnect",
+  "runtimeExecutionNote": "Executed on reconnected device 88Z9K26526047078 (EMA-AL00U, OpenHarmony-7.0.0.130, API 26) on 2026-12-30: 34/36 passed; 2 failed with missing ArkTS globals (@msgpack/msgpack: TextEncoder is not defined; entities: atob is not defined). See docs/evidence/phone-api26-ohpm36-2026-12-30.json.",
+  "runtimeEvidencePath": "docs/evidence/phone-api26-ohpm36-2026-12-30.json",
   "environment": {
     "targetSdkVersion": "26.0.0",
     "compatibleSdkVersion": "26.0.0",
