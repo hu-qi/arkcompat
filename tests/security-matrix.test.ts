@@ -51,7 +51,7 @@ afterEach(async () => {
   await Promise.all(
     roots.splice(0).map((root) => rm(root, { recursive: true, force: true })),
   );
-});
+}, 30_000);
 
 describe("scanner security matrix", () => {
   it("normalizes absolute and dot-dot project roots while keeping report paths relative", async () => {
